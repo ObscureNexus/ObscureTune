@@ -33,11 +33,11 @@ Ideen teils aus den YouTube-Morphe-Patches, bewertet für Musik im Auto. Standar
 
 | Option | Status | Begründung |
 |---|---|---|
-| Puffer: Normal / Groß (Einstellungen → Player und Audio → Driving) | umgesetzt | Funklöcher und Tunnel. Normal = Upstream (Nachladen unter 20 s, bis 90 s voraus, 2 MB). Groß = Standard im Fork (Nachladen unter 60 s, bis 240 s voraus, 6 MB). Wirkt live, ohne Neustart. |
+| Puffer: Normal / Groß (Einstellungen → Player und Audio → Driving) | umgesetzt | Funklöcher und Tunnel. Normal = Upstream (Nachladen unter 20 s, bis 90 s voraus, 2 MB). Groß = Standard im Fork (Nachladen unter 60 s, bis 240 s voraus, 6 MB). Wirkt live, ohne Neustart. Gilt auch für den vorgeladenen Folgetitel (Gapless-Playlist und zweiter Player nutzen dieselbe `PlaybackLoadControl`; der zweite Player hat ein eigenes Byte-Budget, Spitzenbedarf also bis 2 × 6 MB). Aus dem Code abgeleitet, nicht auf einem Gerät gemessen. |
 | Nächsten Titel früher laden | entfällt | Upstream startet den Preload des Folgetitels schon 5 s nach Start des aktuellen (`NEXT_TRACK_PRELOAD_DELAY_MS`), dazu Gapless und Crossfade (`docs/playback.md`). Kein Bedarf. |
 | Song-Cache standardmäßig an | umgesetzt | Bereits gespielte Titel bleiben bei Funkverlust verfügbar (Standardwert `songCacheEnabled` von aus auf an, Fork-Abweichung). |
-| Sleep-Timer-Taste im Player-Bereich | geplant | Die schwebende Queue-Leiste (mit Sleep-Timer) entfällt in der Drei-Spalten-Ansicht. |
-| Spultasten −/+ N s im Player-Bereich | geplant | Nutzt die vorhandene Einstellung `seekDurationSeconds`. Ersetzt Doppeltipp, der beim Fahren fehleranfällig ist. |
+| Sleep-Timer-Taste im Player-Bereich | umgesetzt | Die schwebende Queue-Leiste (mit Sleep-Timer) entfällt in der Drei-Spalten-Ansicht. Reihe unter der Seekbar: −N s, Like, Shuffle, Repeat, Sleep-Timer, +N s. |
+| Spultasten −/+ N s im Player-Bereich | umgesetzt | Nutzt die vorhandene Einstellung `seekDurationSeconds`. Ersetzt Doppeltipp, der beim Fahren fehleranfällig ist. |
 | Breitere Ziehgriffe in der Warteschlange | geplant | Touchziele ≥ 56 dp. |
 | Home-Regale: Größe und Typen | geplant | Die festen Werte aus `AhuHome.kt` werden Einstellungen. |
 | Entfernen ohne Rückfrage | geplant | Mit „Rückgängig“-Hinweis statt Bestätigungsdialog. |

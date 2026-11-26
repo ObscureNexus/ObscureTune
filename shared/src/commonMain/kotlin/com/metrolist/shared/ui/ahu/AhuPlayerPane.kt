@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.FilledTonalIconToggleButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -23,19 +24,30 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.action_like
+import com.metrolist.shared.generated.resources.menu_seek_backward
+import com.metrolist.shared.generated.resources.menu_seek_forward
 import com.metrolist.shared.generated.resources.pause
 import com.metrolist.shared.generated.resources.play
 import com.metrolist.shared.generated.resources.repeat
 import com.metrolist.shared.generated.resources.shuffle
+import com.metrolist.shared.generated.resources.sleep_timer
+import com.metrolist.shared.playback.LocalPlayerSession
+import com.metrolist.shared.playback.SleepTimerState
+import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.components.PlayerPrimaryControls
+import com.metrolist.shared.ui.components.SleepTimerDialog
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.player.PlayerProgressSlider
@@ -44,6 +56,7 @@ import org.jetbrains.compose.resources.stringResource
 
 private const val REPEAT_OFF = 0
 private const val REPEAT_ONE = 1
+private const val MILLIS_PER_SECOND = 1000L
 
 /**
  * Right pane of the AHU three-pane layout: the current track with large transport controls.
@@ -57,6 +70,10 @@ fun AhuPlayerPane(
     val uiState by viewModel.uiState.collectAsState()
     val isLoading by viewModel.isPlaybackLoading.collectAsState()
     val song = uiState.currentSong ?: return
+    val session = LocalPlayerSession.current
+    val sleepTimerState by session?.sleepTimerState?.collectAsState() ?: remember { mutableStateOf(SleepTimerState()) }
+    var showSleepTimer by remember { mutableStateOf(false) }
+    val seekSeconds = Settings.shared.seekDurationSeconds
 
     Column(
         modifier = modifier.fillMaxSize().padding(16.dp),
@@ -115,6 +132,12 @@ fun AhuPlayerPane(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            AhuSeekButton(
+                seconds = seekSeconds,
+                forward = false,
+                description = stringResource(Res.string.menu_seek_backward),
+                onClick = { viewModel.seekBy(-seekSeconds * MILLIS_PER_SECOND) },
+            )
             AhuToggle(
                 checked = uiState.isLiked,
                 onCheckedChange = { viewModel.toggleLike() },
@@ -133,7 +156,28 @@ fun AhuPlayerPane(
                 description = stringResource(Res.string.repeat),
                 icon = if (uiState.repeatMode == REPEAT_ONE) MetrolistIcons.Rounded.RepeatOne else MetrolistIcons.Rounded.Repeat,
             )
+            AhuToggle(
+                checked = sleepTimerState.isActive,
+                onCheckedChange = { showSleepTimer = true },
+                description = stringResource(Res.string.sleep_timer),
+                icon = MetrolistIcons.Outlined.Bedtime,
+            )
+            AhuSeekButton(
+                seconds = seekSeconds,
+                forward = true,
+                description = stringResource(Res.string.menu_seek_forward),
+                onClick = { viewModel.seekBy(seekSeconds * MILLIS_PER_SECOND) },
+            )
         }
+    }
+    if (showSleepTimer) {
+        SleepTimerDialog(
+            state = sleepTimerState,
+            onDismiss = { showSleepTimer = false },
+            onStart = { durationMs, fadeOut, finishCurrentSong -> session?.startSleepTimer(durationMs, fadeOut, finishCurrentSong) },
+            onStopAfterCurrentSong = { fadeOut -> session?.stopAfterCurrentSong(fadeOut) },
+            onCancelTimer = { session?.cancelSleepTimer() },
+        )
     }
 }
 
@@ -150,5 +194,24 @@ private fun AhuToggle(
         modifier = Modifier.size(Ahu.MIN_TOUCH_DP.dp),
     ) {
         Icon(icon, contentDescription = description, modifier = Modifier.size(28.dp))
+    }
+}
+
+@Composable
+private fun AhuSeekButton(
+    seconds: Int,
+    forward: Boolean,
+    description: String,
+    onClick: () -> Unit,
+) {
+    FilledTonalIconButton(onClick = onClick, modifier = Modifier.size(Ahu.MIN_TOUCH_DP.dp)) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Icon(
+                MetrolistIcons.Outlined.FastForward,
+                contentDescription = description,
+                modifier = Modifier.size(24.dp).graphicsLayer { scaleX = if (forward) 1f else -1f },
+            )
+            Text(text = seconds.toString(), style = MaterialTheme.typography.labelSmall)
+        }
     }
 }

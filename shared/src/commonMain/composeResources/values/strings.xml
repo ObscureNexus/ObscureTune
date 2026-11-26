@@ -494,7 +494,7 @@
     <string name="queue">Queue</string>
     <string name="driving_group">Driving</string>
     <string name="buffer_ahead">Playback buffer</string>
-    <string name="buffer_ahead_description">A larger buffer bridges short dropouts such as tunnels, and uses more data and memory</string>
+    <string name="buffer_ahead_description">A larger buffer bridges short dropouts such as tunnels. Applies to the current and the next track. Uses more data and memory</string>
     <string name="buffer_ahead_normal">Normal</string>
     <string name="buffer_ahead_large">Large</string>
     <string name="ui_profile_group">Large screens and cars</string>
