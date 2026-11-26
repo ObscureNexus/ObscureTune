@@ -345,6 +345,7 @@ class Settings(
     var dynamicTheme by preference(true)
     var themeMode by preference(ThemeMode.MUTAGEN_OOZE)
     var uiProfile by preference(UiProfile.AUTO)
+    var bufferAhead by preference(BufferAhead.LARGE)
     var showAdvancedFeatures by preference(false)
     var autoPureBlack by preference(AutoPureBlackKey, false)
     var selectedThemeColor by preference(0L)
@@ -608,7 +609,7 @@ class Settings(
     var showUploadedPlaylist by preference(true)
     var showCachedPlaylist by preference(true)
 
-    var songCacheEnabled by preference(false)
+    var songCacheEnabled by preference(true)
     var maxSongCacheSize by preference(1024)
     var maxImageCacheSize by preference(512)
     var audioCacheLocation by preference("INTERNAL")

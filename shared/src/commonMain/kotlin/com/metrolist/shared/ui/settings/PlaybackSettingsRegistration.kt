@@ -15,6 +15,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.runtime.Composable
 import com.metrolist.shared.generated.resources.*
+import com.metrolist.shared.settings.BufferAhead
 import com.metrolist.shared.settings.KeepScreenOnMode
 import com.metrolist.shared.settings.LoudnessLevel
 import com.metrolist.shared.settings.Settings
@@ -290,6 +291,23 @@ internal fun SettingsUiRegistryBuilder.registerPlaybackSettings(host: SharedSett
             ) {
                 settings.crossfadeGapless = it
                 host.onSettingChanged(SettingsChangeEffect.AUDIO, null)
+            }
+        }
+        if (host.platform == SettingsPlatform.ANDROID) {
+            val bufferChoices =
+                listOf(
+                    SettingsChoice(BufferAhead.NORMAL.name, stringResource(Res.string.buffer_ahead_normal)),
+                    SettingsChoice(BufferAhead.LARGE.name, stringResource(Res.string.buffer_ahead_large)),
+                )
+            group("driving", stringResource(Res.string.driving_group)) {
+                choice(
+                    id = "bufferAhead",
+                    title = stringResource(Res.string.buffer_ahead),
+                    valueLabel = bufferChoices.first { it.id == settings.bufferAhead.name }.label,
+                    choices = bufferChoices,
+                    selectedChoiceId = settings.bufferAhead.name,
+                    description = stringResource(Res.string.buffer_ahead_description),
+                ) { settings.bufferAhead = BufferAhead.valueOf(it) }
             }
         }
         group("queue", stringResource(Res.string.queue)) {

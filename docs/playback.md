@@ -55,3 +55,7 @@ FCast v3 subscribes to media-end events and matches their media URL to the loade
 Desktop Radio retains the initial page continuation and its recommendation mode for autoplay. Android persists explicit chip selection separately from the default selected chip, so restoring a queue keeps the chosen feed.
 
 A seek during FCast startup updates the pending position used to accept receiver reports. This also applies when replay starts after Stop or an end event.
+
+## Fork: playback buffer
+
+The AHU fork adds the `bufferAhead` setting (Player and audio, Driving group). For HTTP audio, `PlaybackLoadControl` refills in bursts: with `NORMAL` it reloads below 20 s, buffers up to 90 s ahead and caps the allocator at 2 MB; with `LARGE` (fork default) it reloads below 60 s, buffers up to 240 s ahead and caps at 6 MB. Video targets are unchanged. The values are read on every load decision, so a change applies without recreating the player. The next-track preload (`NEXT_TRACK_PRELOAD_DELAY_MS`, 5 s into the current track) is unchanged. `songCacheEnabled` defaults to on in the fork.

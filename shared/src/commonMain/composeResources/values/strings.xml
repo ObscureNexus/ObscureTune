@@ -492,6 +492,11 @@
     <string name="audio_quality_low">Low</string>
     <!-- Translators: Name of the player’s upcoming-track queue. -->
     <string name="queue">Queue</string>
+    <string name="driving_group">Driving</string>
+    <string name="buffer_ahead">Playback buffer</string>
+    <string name="buffer_ahead_description">A larger buffer bridges short dropouts such as tunnels, and uses more data and memory</string>
+    <string name="buffer_ahead_normal">Normal</string>
+    <string name="buffer_ahead_large">Large</string>
     <string name="ui_profile_group">Large screens and cars</string>
     <string name="ui_profile">Layout profile</string>
     <string name="ui_profile_description">Lists, header tabs, larger touch targets and a three-pane view while playing</string>

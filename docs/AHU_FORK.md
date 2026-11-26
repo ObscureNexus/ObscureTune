@@ -27,6 +27,24 @@ Drei Schalter, nach Zweck getrennt:
 
 Updater: `UPDATER_ENABLED=false` (Build-Konstante). Ein eigener Update-Kanal braucht eigene Infrastruktur und ist noch nicht vorhanden.
 
+## Fahr-Optionen (Einstellungen → „Fahren“)
+
+Ideen teils aus den YouTube-Morphe-Patches, bewertet für Musik im Auto. Standardwerte gelten nur bei aktivem Profil (`Ahu.active`), sonst bleibt Upstream-Verhalten.
+
+| Option | Status | Begründung |
+|---|---|---|
+| Puffer: Normal / Groß (Einstellungen → Player und Audio → Driving) | umgesetzt | Funklöcher und Tunnel. Normal = Upstream (Nachladen unter 20 s, bis 90 s voraus, 2 MB). Groß = Standard im Fork (Nachladen unter 60 s, bis 240 s voraus, 6 MB). Wirkt live, ohne Neustart. |
+| Nächsten Titel früher laden | entfällt | Upstream startet den Preload des Folgetitels schon 5 s nach Start des aktuellen (`NEXT_TRACK_PRELOAD_DELAY_MS`), dazu Gapless und Crossfade (`docs/playback.md`). Kein Bedarf. |
+| Song-Cache standardmäßig an | umgesetzt | Bereits gespielte Titel bleiben bei Funkverlust verfügbar (Standardwert `songCacheEnabled` von aus auf an, Fork-Abweichung). |
+| Sleep-Timer-Taste im Player-Bereich | geplant | Die schwebende Queue-Leiste (mit Sleep-Timer) entfällt in der Drei-Spalten-Ansicht. |
+| Spultasten −/+ N s im Player-Bereich | geplant | Nutzt die vorhandene Einstellung `seekDurationSeconds`. Ersetzt Doppeltipp, der beim Fahren fehleranfällig ist. |
+| Breitere Ziehgriffe in der Warteschlange | geplant | Touchziele ≥ 56 dp. |
+| Home-Regale: Größe und Typen | geplant | Die festen Werte aus `AhuHome.kt` werden Einstellungen. |
+| Entfernen ohne Rückfrage | geplant | Mit „Rückgängig“-Hinweis statt Bestätigungsdialog. |
+| Größere Touch-Fläche der Seekbar | geplant | Standard-Slider bleibt unverändert (Upstream-Regel), nur die unsichtbare Zielfläche wächst. |
+
+Bewusst nicht übernommen: eigene Seekbar-Thumbs/GIFs (Dekoration, Upstream-Regel), Doppeltipp-Spulen, Umsortieren per Long-Press (versehentliche Eingriffe), Mute-/Link-kopieren-/Watch-later-/PiP-Tasten (kein Nutzen im Auto), Live-/DVR-Seeking (Musik).
+
 ## Layoutsysteme
 
 Entscheidung nach **verfügbarer Fensterbreite** (dp), nicht nach Gerät. Split-Screen ändert die Fenstergröße zur Laufzeit.

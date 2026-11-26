@@ -35,6 +35,12 @@ enum class KeepScreenOnMode {
             }
 }
 
+/** How far ahead audio is buffered; a large buffer bridges short network dropouts such as tunnels. */
+enum class BufferAhead {
+    NORMAL,
+    LARGE,
+}
+
 /** How much the layout adapts to a large, touch-only screen such as a tablet or car head unit. */
 enum class UiProfile {
     AUTO,

@@ -9,10 +9,16 @@ import androidx.media3.exoplayer.analytics.PlayerId
 import androidx.media3.exoplayer.source.TrackGroupArray
 import androidx.media3.exoplayer.trackselection.ExoTrackSelection
 import androidx.media3.exoplayer.upstream.DefaultAllocator
+import com.metrolist.shared.settings.BufferAhead
+import com.metrolist.shared.settings.Settings
+
+private fun largeBuffer(): Boolean = Settings.shared.bufferAhead == BufferAhead.LARGE
 
 internal fun playbackTargetBufferBytes(hasVideo: Boolean): Int =
     if (hasVideo) {
         DefaultLoadControl.DEFAULT_VIDEO_BUFFER_SIZE_FOR_LOCAL_PLAYBACK + DefaultLoadControl.DEFAULT_AUDIO_BUFFER_SIZE
+    } else if (largeBuffer()) {
+        6 * 1024 * 1024
     } else {
         2 * 1024 * 1024
     }
@@ -70,13 +76,15 @@ private class PlaybackLoadControl(
     override fun shouldContinueLoading(parameters: LoadControl.Parameters): Boolean {
         if (!usesAudioBursts) return super.shouldContinueLoading(parameters)
         val byteBudgetReached = getAllocator(parameters.playerId).totalBytesAllocated >= playbackTargetBufferBytes(false)
+        val large = largeBuffer()
+        val burstCeilingUs = if (large) 240_000_000L else 90_000_000L
         val refillDurationUs =
             Util
-                .getMediaDurationForPlayoutDuration(20_000_000L, parameters.playbackSpeed.coerceAtLeast(1f))
-                .coerceAtMost(90_000_000L)
+                .getMediaDurationForPlayoutDuration(if (large) 60_000_000L else 20_000_000L, parameters.playbackSpeed.coerceAtLeast(1f))
+                .coerceAtMost(burstCeilingUs)
         loadingAudioBurst =
             when {
-                byteBudgetReached || parameters.bufferedDurationUs >= 90_000_000L -> false
+                byteBudgetReached || parameters.bufferedDurationUs >= burstCeilingUs -> false
                 parameters.bufferedDurationUs < refillDurationUs -> true
                 else -> loadingAudioBurst
             }
