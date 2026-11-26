@@ -56,6 +56,8 @@ import com.metrolist.shared.generated.resources.spotify_sign_in
 import com.metrolist.shared.generated.resources.spotify_sign_in_again
 import com.metrolist.shared.playlistimport.awaitProviderCredentials
 import com.metrolist.shared.spotifyimport.spotifySessionCookie
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.utils.BlockScreenshots
@@ -116,7 +118,7 @@ fun SpotifyLoginScreen(
                 TopAppBar(
                     title = { Text(stringResource(Res.string.spotify_sign_in)) },
                     navigationIcon = {
-                        IconButton(onClick = onNavigateBack, shapes = IconButtonDefaults.shapes()) {
+                        IconButton(onClick = onNavigateBack, shapes = ahuIconButtonShapes()) {
                             Icon(MetrolistIcons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.back))
                         }
                     },
@@ -223,7 +225,7 @@ fun SpotifyLoginScreen(
                                     webView?.reload()
                                 },
                                 modifier = Modifier.padding(top = 16.dp),
-                                shapes = ButtonDefaults.shapes(),
+                                shapes = ahuButtonShapes(),
                             ) {
                                 Text(stringResource(Res.string.retry))
                             }
@@ -237,7 +239,7 @@ fun SpotifyLoginScreen(
                                         webView?.loadUrl(SPOTIFY_LOGIN_URL)
                                     },
                                     modifier = Modifier.padding(top = 8.dp),
-                                    shapes = ButtonDefaults.shapes(),
+                                    shapes = ahuButtonShapes(),
                                 ) {
                                     Text(stringResource(Res.string.spotify_sign_in_again))
                                 }

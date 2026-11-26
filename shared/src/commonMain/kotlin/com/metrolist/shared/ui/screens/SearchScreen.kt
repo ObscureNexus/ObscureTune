@@ -81,6 +81,7 @@ import com.metrolist.shared.model.SearchFilter
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.YTItem
 import com.metrolist.shared.ui.LocalIsTv
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.tv.tvFocusHighlight
 import com.metrolist.shared.viewmodels.SearchViewModel
@@ -290,7 +291,7 @@ fun SearchBar(
                         placeholder = { Text(text = placeholder, maxLines = 1, overflow = TextOverflow.Clip) },
                         leadingIcon = {
                             if (isQuerySubmitted) {
-                                IconButton(onClick = onBack, modifier = Modifier.size(48.dp), shapes = IconButtonDefaults.shapes()) {
+                                IconButton(onClick = onBack, modifier = Modifier.size(48.dp), shapes = ahuIconButtonShapes()) {
                                     Icon(
                                         imageVector = MetrolistIcons.AutoMirrored.Filled.ArrowBack,
                                         contentDescription = backLabel,
@@ -307,14 +308,14 @@ fun SearchBar(
                         },
                         trailingIcon = {
                             if (query.isNotEmpty()) {
-                                IconButton(onClick = onClear, modifier = Modifier.size(48.dp), shapes = IconButtonDefaults.shapes()) {
+                                IconButton(onClick = onClear, modifier = Modifier.size(48.dp), shapes = ahuIconButtonShapes()) {
                                     Icon(imageVector = MetrolistIcons.Default.Clear, contentDescription = clearLabel)
                                 }
                             } else if (onMicrophoneClick != null) {
                                 IconButton(
                                     onClick = onMicrophoneClick,
                                     modifier = Modifier.size(48.dp),
-                                    shapes = IconButtonDefaults.shapes(),
+                                    shapes = ahuIconButtonShapes(),
                                 ) {
                                     Icon(
                                         imageVector = MetrolistIcons.Rounded.Mic,
@@ -354,7 +355,7 @@ fun SearchBar(
                         IconButton(
                             onClick = onBack,
                             modifier = Modifier.size(barHeight).tvFocusHighlight(CircleShape, scale = 1f),
-                            shapes = IconButtonDefaults.shapes(),
+                            shapes = ahuIconButtonShapes(),
                         ) {
                             Icon(
                                 imageVector = MetrolistIcons.AutoMirrored.Filled.ArrowBack,
@@ -449,7 +450,7 @@ fun SearchBar(
                         IconButton(
                             onClick = onClear,
                             modifier = Modifier.size(barHeight).tvFocusHighlight(CircleShape, scale = 1f),
-                            shapes = IconButtonDefaults.shapes(),
+                            shapes = ahuIconButtonShapes(),
                         ) {
                             Icon(
                                 imageVector = MetrolistIcons.Default.Clear,
@@ -462,7 +463,7 @@ fun SearchBar(
                         IconButton(
                             onClick = onMicrophoneClick,
                             modifier = Modifier.size(barHeight).tvFocusHighlight(CircleShape, scale = 1f),
-                            shapes = IconButtonDefaults.shapes(),
+                            shapes = ahuIconButtonShapes(),
                         ) {
                             Icon(
                                 imageVector = MetrolistIcons.Rounded.Mic,
@@ -516,7 +517,7 @@ fun SearchBar(
                         IconButton(
                             onClick = { onRemoveHistoryItem(historyItem) },
                             modifier = Modifier.size(48.dp),
-                            shapes = IconButtonDefaults.shapes(),
+                            shapes = ahuIconButtonShapes(),
                         ) {
                             Icon(
                                 MetrolistIcons.Default.Close,

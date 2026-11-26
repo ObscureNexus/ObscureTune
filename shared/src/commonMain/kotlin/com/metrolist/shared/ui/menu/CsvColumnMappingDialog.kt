@@ -43,6 +43,7 @@ import com.metrolist.shared.generated.resources.preview
 import com.metrolist.shared.generated.resources.song_title
 import com.metrolist.shared.playlistimport.CsvColumnMapping
 import com.metrolist.shared.playlistimport.CsvPlaylist
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.ExpressiveFilterChip
 import com.metrolist.shared.ui.utils.carouselScroll
@@ -129,14 +130,14 @@ fun CsvColumnMappingDialog(
                     submitting = true
                     onConfirm(mapping)
                 },
-                shapes = ButtonDefaults.shapes(),
+                shapes = ahuButtonShapes(),
             ) { Text(stringResource(Res.string.continue_action)) }
         },
         dismissButton = {
             TextButton(
                 enabled = !submitting,
                 onClick = onDismiss,
-                shapes = ButtonDefaults.shapes(),
+                shapes = ahuButtonShapes(),
             ) { Text(stringResource(Res.string.cancel)) }
         },
     )

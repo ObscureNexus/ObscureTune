@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.sp
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.action_like
 import com.metrolist.shared.generated.resources.unlike
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.components.PlayerMenuAction
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.icons.MetrolistIcons
@@ -156,7 +157,7 @@ private fun QueueMenuHeader(
         }
 
         onLike?.let { action ->
-            IconButton(onClick = action, shapes = IconButtonDefaults.shapes()) {
+            IconButton(onClick = action, shapes = ahuIconButtonShapes()) {
                 Icon(
                     imageVector = if (isLiked) MetrolistIcons.Filled.Favorite else MetrolistIcons.Outlined.FavoriteBorder,
                     contentDescription = stringResource(if (isLiked) Res.string.unlike else Res.string.action_like),

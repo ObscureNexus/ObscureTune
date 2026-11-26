@@ -76,6 +76,7 @@ import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.*
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.LocalIsTv
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.components.focusOutline
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.utils.DragScrollableColumn
@@ -162,7 +163,7 @@ internal fun SettingsSearchField(
                 )
             }
             if (query.isNotEmpty()) {
-                IconButton(onClick = { onQueryChange("") }, modifier = Modifier.size(36.dp), shapes = IconButtonDefaults.shapes()) {
+                IconButton(onClick = { onQueryChange("") }, modifier = Modifier.size(36.dp), shapes = ahuIconButtonShapes()) {
                     Icon(MetrolistIcons.Default.Close, stringResource(Res.string.close), modifier = Modifier.size(20.dp))
                 }
             }

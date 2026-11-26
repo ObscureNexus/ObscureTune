@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.round
 import com.metrolist.shared.model.PlaylistSongSort
 import com.metrolist.shared.model.SortDirection
 import com.metrolist.shared.model.allowsReordering
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.menu.ExpressiveSelectionMenu
 import com.metrolist.shared.ui.menu.trackPressPosition
@@ -177,7 +178,7 @@ fun PlaylistOrderControls(
                                 MaterialTheme.colorScheme.onSecondaryContainer
                             },
                     ),
-                shapes = ButtonDefaults.shapes(),
+                shapes = ahuButtonShapes(),
             ) {
                 Text(if (reorderMode) text.lock else text.reorder, maxLines = 1, softWrap = false)
             }

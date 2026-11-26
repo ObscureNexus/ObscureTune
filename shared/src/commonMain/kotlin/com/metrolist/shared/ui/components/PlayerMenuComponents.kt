@@ -26,12 +26,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.navigation.navigationPopupSource
 import com.metrolist.shared.ui.tv.tvFocusHighlight
 
@@ -61,10 +65,10 @@ fun PlayerMenuActionGroup(
         actions.forEachIndexed { index, action ->
             val shape =
                 when {
-                    actions.size == 1 -> RoundedCornerShape(28.dp)
-                    index == 0 -> RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp, bottomStart = 6.dp, bottomEnd = 6.dp)
-                    index == actions.lastIndex -> RoundedCornerShape(topStart = 6.dp, topEnd = 6.dp, bottomStart = 28.dp, bottomEnd = 28.dp)
-                    else -> RoundedCornerShape(6.dp)
+                    actions.size == 1 -> menuCorner(28.dp)
+                    index == 0 -> menuCorner(28.dp, 6.dp, vertical = true)
+                    index == actions.lastIndex -> menuCorner(6.dp, 28.dp, vertical = true)
+                    else -> menuCorner(6.dp)
                 }
             Card(
                 onClick = action.onClick,
@@ -131,10 +135,10 @@ fun PlayerMenuPrimaryActions(
         actions.forEachIndexed { index, action ->
             val shape =
                 when {
-                    actions.size == 1 -> RoundedCornerShape(28.dp)
-                    index == 0 -> RoundedCornerShape(topStart = 28.dp, bottomStart = 28.dp, topEnd = 6.dp, bottomEnd = 6.dp)
-                    index == actions.lastIndex -> RoundedCornerShape(topStart = 6.dp, bottomStart = 6.dp, topEnd = 28.dp, bottomEnd = 28.dp)
-                    else -> RoundedCornerShape(6.dp)
+                    actions.size == 1 -> menuCorner(28.dp)
+                    index == 0 -> menuCorner(28.dp, 6.dp, vertical = false)
+                    index == actions.lastIndex -> menuCorner(6.dp, 28.dp, vertical = false)
+                    else -> menuCorner(6.dp)
                 }
             Surface(
                 shape = shape,
@@ -195,3 +199,16 @@ fun PlayerMenuActionIcon(
         Icon(action.icon, contentDescription = null, modifier = modifier)
     }
 }
+
+/** Corner shape for grouped menu entries; square in the Carbon theme. [first] rounds the leading edge, [last] the trailing one. */
+private fun menuCorner(
+    first: Dp,
+    last: Dp = first,
+    vertical: Boolean = true,
+): Shape =
+    when {
+        Ahu.carbon -> RectangleShape
+        first == last -> RoundedCornerShape(first)
+        vertical -> RoundedCornerShape(topStart = first, topEnd = first, bottomStart = last, bottomEnd = last)
+        else -> RoundedCornerShape(topStart = first, bottomStart = first, topEnd = last, bottomEnd = last)
+    }

@@ -95,6 +95,7 @@ import com.metrolist.shared.constants.WideNavigationRailExpandedWidth
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.drag_to_reorder_x
 import com.metrolist.shared.generated.resources.expand_sidebar
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.haptics.HapticEvent
 import com.metrolist.shared.ui.haptics.rememberMetrolistHaptics
 import com.metrolist.shared.ui.icons.MetrolistIcons
@@ -490,7 +491,7 @@ private fun <T> DesktopWideNavigationRail(
                                     IconButton(
                                         onClick = onToggleSidebar,
                                         modifier = Modifier.size(48.dp),
-                                        shapes = IconButtonDefaults.shapes(),
+                                        shapes = ahuIconButtonShapes(),
                                     ) {
                                         Icon(
                                             MetrolistIcons.Filled.Menu,
@@ -789,7 +790,7 @@ private fun <T> EditingSidebarNavItem(
             IconButton(
                 onClick = onToggleVisibility,
                 modifier = Modifier.size(40.dp),
-                shapes = IconButtonDefaults.shapes(),
+                shapes = ahuIconButtonShapes(),
             ) {
                 Icon(
                     item.icon,

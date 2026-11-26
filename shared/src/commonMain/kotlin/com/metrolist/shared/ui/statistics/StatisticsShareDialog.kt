@@ -42,6 +42,7 @@ import com.metrolist.shared.generated.resources.statistics_time
 import com.metrolist.shared.generated.resources.statistics_top_albums
 import com.metrolist.shared.generated.resources.statistics_top_artists
 import com.metrolist.shared.generated.resources.statistics_top_tracks
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
 import com.metrolist.shared.ui.screens.StatisticsUiState
@@ -205,14 +206,14 @@ internal fun StatisticsShareDialog(
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss, enabled = !busy, shapes = ButtonDefaults.shapes()) {
+            TextButton(onClick = onDismiss, enabled = !busy, shapes = ahuButtonShapes()) {
                 Text(stringResource(Res.string.cancel))
             }
         },
         confirmButton = {
             Button(
                 enabled = bitmap != null && !busy,
-                shapes = ButtonDefaults.shapes(),
+                shapes = ahuButtonShapes(),
                 onClick = {
                     val image = bitmap ?: return@Button
                     busy = true

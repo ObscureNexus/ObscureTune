@@ -35,6 +35,7 @@ import com.metrolist.shared.generated.resources.playlist
 import com.metrolist.shared.generated.resources.refresh
 import com.metrolist.shared.generated.resources.retry
 import com.metrolist.shared.state.GlobalYouTubeRepository
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.components.ExpressiveFilterChip
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.menu.ExpressiveSelectionMenu
@@ -114,7 +115,7 @@ fun DownloadPlaylistFilterBar(
                     onClick = { filter.setExcluded(true) },
                     label = { Text(stringResource(Res.string.download_filter_not_in_playlist)) },
                 )
-                IconButton(onClick = filter::refresh, enabled = !state.loading, shapes = IconButtonDefaults.shapes()) {
+                IconButton(onClick = filter::refresh, enabled = !state.loading, shapes = ahuIconButtonShapes()) {
                     Icon(MetrolistIcons.Outlined.Refresh, stringResource(if (state.failed) Res.string.retry else Res.string.refresh))
                 }
             }

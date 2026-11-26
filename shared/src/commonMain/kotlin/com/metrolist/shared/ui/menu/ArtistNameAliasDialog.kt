@@ -22,6 +22,7 @@ import com.metrolist.shared.generated.resources.save
 import com.metrolist.shared.model.ArtistItem
 import com.metrolist.shared.settings.ArtistNameAliases
 import com.metrolist.shared.settings.displayTitle
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.components.AlertDialog
 import org.jetbrains.compose.resources.stringResource
 
@@ -47,7 +48,7 @@ fun ArtistNameAliasDialog(
                         ArtistNameAliases.clear(artist.id, artist.channelId, artist.title)
                         onDismiss()
                     },
-                    shapes = ButtonDefaults.shapes(),
+                    shapes = ahuButtonShapes(),
                 ) { Text(stringResource(Res.string.clear_artist_alias)) }
             }
         },
@@ -58,9 +59,9 @@ fun ArtistNameAliasDialog(
                     ArtistNameAliases.set(artist.id, artist.channelId, artist.displayTitle, name.trim())
                     onDismiss()
                 },
-                shapes = ButtonDefaults.shapes(),
+                shapes = ahuButtonShapes(),
             ) { Text(stringResource(Res.string.save)) }
         },
-        dismissButton = { TextButton(onClick = onDismiss, shapes = ButtonDefaults.shapes()) { Text(stringResource(Res.string.cancel)) } },
+        dismissButton = { TextButton(onClick = onDismiss, shapes = ahuButtonShapes()) { Text(stringResource(Res.string.cancel)) } },
     )
 }

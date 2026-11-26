@@ -26,6 +26,7 @@ import com.metrolist.shared.generated.resources.error_unknown
 import com.metrolist.shared.generated.resources.reset
 import com.metrolist.shared.generated.resources.save
 import com.metrolist.shared.generated.resources.title
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.components.AlertDialog
 import org.jetbrains.compose.resources.stringResource
 
@@ -80,7 +81,7 @@ fun EditSongDialog(
                     Text(stringResource(Res.string.error_unknown), color = MaterialTheme.colorScheme.error)
                 }
                 if (onReset != null) {
-                    TextButton(enabled = !editor.busy, onClick = editor::reset, shapes = ButtonDefaults.shapes()) {
+                    TextButton(enabled = !editor.busy, onClick = editor::reset, shapes = ahuButtonShapes()) {
                         Text(stringResource(Res.string.reset))
                     }
                 }
@@ -90,11 +91,11 @@ fun EditSongDialog(
             TextButton(
                 enabled = !editor.busy && editor.title.isNotBlank() && editor.artist.isNotBlank(),
                 onClick = editor::confirm,
-                shapes = ButtonDefaults.shapes(),
+                shapes = ahuButtonShapes(),
             ) { Text(stringResource(Res.string.save)) }
         },
         dismissButton = {
-            TextButton(enabled = !editor.busy, onClick = editor::dismiss, shapes = ButtonDefaults.shapes()) {
+            TextButton(enabled = !editor.busy, onClick = editor::dismiss, shapes = ahuButtonShapes()) {
                 Text(stringResource(Res.string.cancel))
             }
         },

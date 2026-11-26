@@ -81,6 +81,7 @@ import com.metrolist.shared.generated.resources.token_login_title
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.state.GlobalInnerTube
 import com.metrolist.shared.state.SongLikeState
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.components.ExpressiveSwitch
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.tv.RequestTvFocus
@@ -405,7 +406,7 @@ fun TokenLoginScreen(
             LargeTopAppBar(
                 title = { Text(stringResource(Res.string.token_login_title)) },
                 navigationIcon = {
-                    IconButton(onClick = onNavigateBack, enabled = !isSaving, shapes = IconButtonDefaults.shapes()) {
+                    IconButton(onClick = onNavigateBack, enabled = !isSaving, shapes = ahuIconButtonShapes()) {
                         Icon(MetrolistIcons.AutoMirrored.Filled.ArrowBack, stringResource(Res.string.back))
                     }
                 },

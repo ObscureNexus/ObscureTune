@@ -61,6 +61,8 @@ import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.loading
 import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.ahu.Legacy
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.haptics.rememberMetrolistHaptics
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.navigation.navigationPopupSource
@@ -121,7 +123,7 @@ fun VintageClassicControls(
                 onClick = onToggleRepeat,
                 colors = iconColors,
                 modifier = Modifier.size(48.dp).tvFocusHighlight(CircleShape).alpha(if (repeatMode == 0) 0.5f else 1f),
-                shapes = IconButtonDefaults.shapes(),
+                shapes = ahuIconButtonShapes(),
             ) {
                 Icon(
                     imageVector = if (repeatMode == 1) MetrolistIcons.Rounded.RepeatOne else MetrolistIcons.Rounded.Repeat,
@@ -137,7 +139,7 @@ fun VintageClassicControls(
                 enabled = onSkipPrevious != null,
                 colors = iconColors,
                 modifier = Modifier.size(48.dp).tvFocusHighlight(CircleShape),
-                shapes = IconButtonDefaults.shapes(),
+                shapes = ahuIconButtonShapes(),
             ) {
                 Icon(
                     imageVector = MetrolistIcons.Rounded.SkipPrevious,
@@ -190,7 +192,7 @@ fun VintageClassicControls(
                 enabled = onSkipNext != null,
                 colors = iconColors,
                 modifier = Modifier.size(48.dp).tvFocusHighlight(CircleShape),
-                shapes = IconButtonDefaults.shapes(),
+                shapes = ahuIconButtonShapes(),
             ) {
                 Icon(
                     imageVector = MetrolistIcons.Rounded.SkipNext,
@@ -208,7 +210,7 @@ fun VintageClassicControls(
                         contentColor = if (isLiked) MaterialTheme.colorScheme.error else contentColor,
                     ),
                 modifier = Modifier.size(48.dp).tvFocusHighlight(CircleShape),
-                shapes = IconButtonDefaults.shapes(),
+                shapes = ahuIconButtonShapes(),
             ) {
                 Icon(
                     imageVector = if (isLiked) MetrolistIcons.Rounded.Favorite else MetrolistIcons.Rounded.FavoriteBorder,
@@ -437,7 +439,7 @@ private fun VintageBottomBarItem(
                     vertical = 8.dp,
                 ),
             modifier = modifier.tvFocusHighlight(CircleShape),
-            shapes = ButtonDefaults.shapes(),
+            shapes = ahuButtonShapes(),
         ) {
             Icon(imageVector = icon, contentDescription = null, modifier = Modifier.size(VintageBottomBarIconSize))
             Spacer(modifier = Modifier.width(if (spec.showLabels) spec.iconGap else 4.dp))
@@ -458,7 +460,7 @@ private fun VintageBottomBarItem(
                     disabledContentColor = contentColor.copy(alpha = 0.38f),
                 ),
             modifier = modifier.tvFocusHighlight(CircleShape),
-            shapes = IconButtonDefaults.shapes(),
+            shapes = ahuIconButtonShapes(),
         ) {
             Icon(imageVector = icon, contentDescription = label, modifier = Modifier.size(24.dp))
         }

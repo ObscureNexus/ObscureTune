@@ -33,6 +33,7 @@ import com.metrolist.shared.generated.resources.close
 import com.metrolist.shared.generated.resources.import_action_start
 import com.metrolist.shared.generated.resources.menu_paste
 import com.metrolist.shared.generated.resources.or
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.components.ModalBottomSheet
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -75,7 +76,7 @@ internal fun ProviderChoiceDialog(
                     style = MaterialTheme.typography.headlineSmall,
                     modifier = Modifier.weight(1f),
                 )
-                TextButton(onClick = onDismiss, shapes = ButtonDefaults.shapes()) { Text(stringResource(Res.string.close)) }
+                TextButton(onClick = onDismiss, shapes = ahuButtonShapes()) { Text(stringResource(Res.string.close)) }
             }
             Text(
                 text = stringResource(descriptionRes),
@@ -88,7 +89,7 @@ internal fun ProviderChoiceDialog(
                     onConnect()
                 },
                 modifier = Modifier.fillMaxWidth(),
-                shapes = ButtonDefaults.shapes(),
+                shapes = ahuButtonShapes(),
             ) {
                 Text(stringResource(accountActionRes))
             }
@@ -121,7 +122,7 @@ internal fun ProviderChoiceDialog(
                                     ?.toString()
                             if (!text.isNullOrBlank()) onInputChange(text)
                         },
-                        shapes = ButtonDefaults.shapes(),
+                        shapes = ahuButtonShapes(),
                     ) {
                         Text(stringResource(Res.string.menu_paste))
                     }
@@ -138,7 +139,7 @@ internal fun ProviderChoiceDialog(
                     onImportLink(link)
                 },
                 modifier = Modifier.fillMaxWidth(),
-                shapes = ButtonDefaults.shapes(),
+                shapes = ahuButtonShapes(),
             ) {
                 Text(stringResource(Res.string.import_action_start))
             }

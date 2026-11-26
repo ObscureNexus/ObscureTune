@@ -142,6 +142,8 @@ import com.metrolist.shared.settings.SavedPlaylistSongSorting
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.state.SongLikeState
 import com.metrolist.shared.state.SongMetadataState
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.components.AddSongSheetContent
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.CollectionLoadingPlaceholder
@@ -648,7 +650,7 @@ fun PlaylistScreen(
                         IconButton(
                             onClick = onBackClick,
                             modifier = Modifier.tvFocusHighlight(CircleShape),
-                            shapes = IconButtonDefaults.shapes(),
+                            shapes = ahuIconButtonShapes(),
                         ) {
                             Icon(
                                 MetrolistIcons.AutoMirrored.Filled.ArrowBack,
@@ -660,7 +662,7 @@ fun PlaylistScreen(
                         IconButton(
                             modifier = Modifier.tvFocusHighlight(CircleShape).navigationPopupSource(),
                             onClick = { showMenu = true },
-                            shapes = IconButtonDefaults.shapes(),
+                            shapes = ahuIconButtonShapes(),
                         ) {
                             Icon(MetrolistIcons.Default.MoreVert, contentDescription = stringResource(Res.string.more))
                         }
@@ -683,7 +685,7 @@ fun PlaylistScreen(
                     Text(errorMessage ?: stringResource(Res.string.error_unknown))
                     TextButton(
                         onClick = { viewModel.loadPlaylist() },
-                        shapes = ButtonDefaults.shapes(),
+                        shapes = ahuButtonShapes(),
                     ) { Text(stringResource(Res.string.retry)) }
                 }
             } else {
@@ -717,7 +719,7 @@ fun PlaylistScreen(
                                     } else if (errorMessage != null) {
                                         TextButton(
                                             onClick = { viewModel.loadMore(Int.MAX_VALUE, retry = true) },
-                                            shapes = ButtonDefaults.shapes(),
+                                            shapes = ahuButtonShapes(),
                                         ) {
                                             Text(stringResource(Res.string.retry))
                                         }
@@ -910,7 +912,7 @@ fun PlaylistScreen(
                                 IconButton(
                                     modifier = Modifier.navigationPopupSource(),
                                     onClick = { selectedSongForMenu = song },
-                                    shapes = IconButtonDefaults.shapes(),
+                                    shapes = ahuIconButtonShapes(),
                                 ) {
                                     Icon(
                                         MetrolistIcons.Default.MoreVert,
@@ -1097,7 +1099,7 @@ fun PlaylistScreen(
                                     onClick = { launchCoverPicker() },
                                     enabled = coverReadJob == null,
                                     modifier = Modifier.tvFocusHighlight(CircleShape),
-                                    shapes = ButtonDefaults.shapes(),
+                                    shapes = ahuButtonShapes(),
                                 ) {
                                     Text(stringResource(Res.string.choose_from_library))
                                 }
@@ -1105,7 +1107,7 @@ fun PlaylistScreen(
                                     TextButton(
                                         onClick = { stageCoverRemoval() },
                                         modifier = Modifier.tvFocusHighlight(CircleShape),
-                                        shapes = ButtonDefaults.shapes(),
+                                        shapes = ahuButtonShapes(),
                                     ) {
                                         Text(stringResource(Res.string.remove_custom_image))
                                     }
@@ -1134,18 +1136,18 @@ fun PlaylistScreen(
                         TextButton(
                             enabled = editName().isNotBlank() && coverReadJob == null,
                             onClick = { saveFullEdit() },
-                            shapes = ButtonDefaults.shapes(),
+                            shapes = ahuButtonShapes(),
                         ) { Text(stringResource(Res.string.save)) }
                     } else {
                         TextButton(
                             enabled = coverReadJob == null,
                             onClick = { saveFullEdit() },
-                            shapes = ButtonDefaults.shapes(),
+                            shapes = ahuButtonShapes(),
                         ) { Text(stringResource(Res.string.done)) }
                     }
                 },
                 dismissButton = {
-                    TextButton(onClick = { cancelFullEdit() }, shapes = ButtonDefaults.shapes()) { Text(stringResource(Res.string.cancel)) }
+                    TextButton(onClick = { cancelFullEdit() }, shapes = ahuButtonShapes()) { Text(stringResource(Res.string.cancel)) }
                 },
             )
         }
@@ -1190,7 +1192,7 @@ fun PlaylistScreen(
                                 }
                             }
                         },
-                        shapes = ButtonDefaults.shapes(),
+                        shapes = ahuButtonShapes(),
                     ) {
                         Text(
                             stringResource(
@@ -1208,7 +1210,7 @@ fun PlaylistScreen(
                 dismissButton = {
                     TextButton(
                         onClick = { showDeleteDialog = false },
-                        shapes = ButtonDefaults.shapes(),
+                        shapes = ahuButtonShapes(),
                     ) { Text(stringResource(Res.string.cancel)) }
                 },
             )
@@ -1234,13 +1236,13 @@ fun PlaylistScreen(
                             showCoverNoteDialog = false
                             coverPicker.launch(arrayOf("image/*"))
                         },
-                        shapes = ButtonDefaults.shapes(),
+                        shapes = ahuButtonShapes(),
                     ) { Text(stringResource(Res.string.ok)) }
                 },
                 dismissButton = {
                     TextButton(
                         onClick = { showCoverNoteDialog = false },
-                        shapes = ButtonDefaults.shapes(),
+                        shapes = ahuButtonShapes(),
                     ) { Text(stringResource(Res.string.cancel)) }
                 },
             )

@@ -30,6 +30,7 @@ import com.metrolist.shared.generated.resources.close
 import com.metrolist.shared.generated.resources.equalizer
 import com.metrolist.shared.generated.resources.playback_speed
 import com.metrolist.shared.generated.resources.tempo_and_pitch
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.components.ModalBottomSheet
 import com.metrolist.shared.ui.components.PlayerMenuActionGroup
 import com.metrolist.shared.ui.components.rememberModalSheetState
@@ -65,7 +66,7 @@ fun MetroEqSheet(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     if (tempoPitch) {
-                        IconButton(onClick = { showTempoPitch = false }, shapes = IconButtonDefaults.shapes()) {
+                        IconButton(onClick = { showTempoPitch = false }, shapes = ahuIconButtonShapes()) {
                             Icon(MetrolistIcons.AutoMirrored.Filled.ArrowBack, stringResource(Res.string.back))
                         }
                     }
@@ -80,7 +81,7 @@ fun MetroEqSheet(
                         style = MaterialTheme.typography.titleLarge,
                         modifier = Modifier.weight(1f),
                     )
-                    IconButton(onClick = onDismiss, shapes = IconButtonDefaults.shapes()) {
+                    IconButton(onClick = onDismiss, shapes = ahuIconButtonShapes()) {
                         Icon(MetrolistIcons.Default.Close, stringResource(Res.string.close))
                     }
                 }

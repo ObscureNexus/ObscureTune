@@ -53,6 +53,7 @@ import com.metrolist.shared.repository.LYRICS_PREVIEW_VIDEO_ID
 import com.metrolist.shared.repository.LyricsRepository
 import com.metrolist.shared.repository.isLocalLyricsProvider
 import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.components.lyrics.LyricsView
 import com.metrolist.shared.ui.components.withPlaybackAnimationFrame
 import com.metrolist.shared.viewmodels.PlayerViewModel
@@ -201,7 +202,7 @@ fun LyricsSettingsPreview(
                         verticalArrangement = Arrangement.Center,
                     ) {
                         Text(noLyrics)
-                        TextButton(onClick = { attempt++ }, shapes = ButtonDefaults.shapes()) { Text(stringResource(Res.string.retry)) }
+                        TextButton(onClick = { attempt++ }, shapes = ahuButtonShapes()) { Text(stringResource(Res.string.retry)) }
                     }
                 }
 

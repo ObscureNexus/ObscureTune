@@ -74,6 +74,8 @@ import com.metrolist.shared.scrobble.ScrobbleSessions
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.state.GlobalYouTube
 import com.metrolist.shared.ui.ahu.Legacy
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.PopupContent
 import com.metrolist.shared.ui.icons.MetrolistIcons
@@ -540,11 +542,11 @@ private fun buildIntegrationsRegistry(
                             settings.discordAvatar = ""
                             onAccountsChanged()
                         },
-                        shapes = ButtonDefaults.shapes(),
+                        shapes = ahuButtonShapes(),
                     ) { Text(stringResource(Res.string.discord_logout)) }
                 },
                 dismissButton = {
-                    TextButton(onClick = { confirmDiscordLogout = false }, shapes = ButtonDefaults.shapes()) {
+                    TextButton(onClick = { confirmDiscordLogout = false }, shapes = ahuButtonShapes()) {
                         Text(stringResource(Res.string.cancel))
                     }
                 },
@@ -908,11 +910,11 @@ private fun DiscordErrorPanel(
             Icon(MetrolistIcons.Outlined.Warning, null, tint = MaterialTheme.colorScheme.error)
             Spacer(Modifier.width(12.dp))
             Text(message, modifier = Modifier.weight(1f), color = MaterialTheme.colorScheme.error)
-            IconButton(onClick = DiscordRpcManager::clearLastError, enabled = enabled, shapes = IconButtonDefaults.shapes()) {
+            IconButton(onClick = DiscordRpcManager::clearLastError, enabled = enabled, shapes = ahuIconButtonShapes()) {
                 Icon(MetrolistIcons.Default.Close, stringResource(Res.string.dismiss))
             }
         }
-        TextButton(onClick = { host.onCopyText(errorTitle, message) }, enabled = enabled, shapes = ButtonDefaults.shapes()) {
+        TextButton(onClick = { host.onCopyText(errorTitle, message) }, enabled = enabled, shapes = ahuButtonShapes()) {
             Icon(MetrolistIcons.Outlined.ContentCopy, null)
             Spacer(Modifier.width(8.dp))
             Text(stringResource(Res.string.copy))
@@ -1006,7 +1008,7 @@ private fun ScrobbleLoginDialog(
                         singleLine = true,
                         enabled = !connecting,
                     )
-                    TextButton(onClick = { onOpenUrl("https://listenbrainz.org/settings/") }, shapes = ButtonDefaults.shapes()) {
+                    TextButton(onClick = { onOpenUrl("https://listenbrainz.org/settings/") }, shapes = ahuButtonShapes()) {
                         Text(stringResource(Res.string.listenbrainz_user_token))
                         Spacer(Modifier.width(8.dp))
                         Icon(MetrolistIcons.AutoMirrored.Filled.OpenInNew, stringResource(Res.string.open_website))
@@ -1022,7 +1024,7 @@ private fun ScrobbleLoginDialog(
                             },
                         )
                     },
-                    shapes = ButtonDefaults.shapes(),
+                    shapes = ahuButtonShapes(),
                 ) {
                     Text(stringResource(Res.string.scrobble_create_account))
                     Spacer(Modifier.width(8.dp))
@@ -1075,7 +1077,7 @@ private fun ScrobbleLoginDialog(
                         connecting = false
                     }
                 },
-                shapes = ButtonDefaults.shapes(),
+                shapes = ahuButtonShapes(),
             ) {
                 if (connecting) {
                     LoadingIndicator(Modifier.size(18.dp))
@@ -1088,7 +1090,7 @@ private fun ScrobbleLoginDialog(
             TextButton(
                 onClick = onDismiss,
                 enabled = !connecting,
-                shapes = ButtonDefaults.shapes(),
+                shapes = ahuButtonShapes(),
             ) { Text(stringResource(Res.string.cancel)) }
         },
     )

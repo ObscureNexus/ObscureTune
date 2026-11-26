@@ -111,6 +111,8 @@ import com.metrolist.shared.generated.resources.show_more
 import com.metrolist.shared.generated.resources.subscribers
 import com.metrolist.shared.generated.resources.total_views
 import com.metrolist.shared.model.ArtistItem
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.components.ExpandableText
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.components.loadingShimmer
@@ -467,7 +469,7 @@ fun AboutArtistContent(
                         )
                         TextButton(onClick = {
                             openLastFm(artistName)
-                        }, shapes = ButtonDefaults.shapes()) { Text(stringResource(Res.string.artist_lastfm_read_more)) }
+                        }, shapes = ahuButtonShapes()) { Text(stringResource(Res.string.artist_lastfm_read_more)) }
                     }
                 }
             }
@@ -494,7 +496,7 @@ fun AboutArtistContent(
                         )
                         Spacer(Modifier.height(12.dp))
                         data.similarArtists.forEach { name ->
-                            TextButton(onClick = { openLastFm(name) }, shapes = ButtonDefaults.shapes()) { Text(name) }
+                            TextButton(onClick = { openLastFm(name) }, shapes = ahuButtonShapes()) { Text(name) }
                         }
                     }
                 }
@@ -529,7 +531,7 @@ fun AboutArtistContent(
                     TopAppBar(
                         title = { Text(artistName, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                         navigationIcon = {
-                            IconButton(onClick = onBackClick, shapes = IconButtonDefaults.shapes()) {
+                            IconButton(onClick = onBackClick, shapes = ahuIconButtonShapes()) {
                                 Icon(MetrolistIcons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.back))
                             }
                         },
@@ -660,7 +662,7 @@ private fun LastfmHintCard(
                         .onFailure { Logger.w(TAG, "unable to open Last.fm profile", it) }
                 },
                 modifier = Modifier.align(Alignment.End),
-                shapes = ButtonDefaults.shapes(),
+                shapes = ahuButtonShapes(),
             ) {
                 Text(stringResource(Res.string.lastfm_link_text))
             }

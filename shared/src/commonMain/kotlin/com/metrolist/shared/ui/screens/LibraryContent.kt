@@ -122,6 +122,8 @@ import com.metrolist.shared.settings.displayTitle
 import com.metrolist.shared.settings.moveLibraryItems
 import com.metrolist.shared.settings.orderLibraryItems
 import com.metrolist.shared.ui.ahu.Ahu
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.components.ChipShelf
 import com.metrolist.shared.ui.components.CollectionPreviews
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
@@ -523,7 +525,7 @@ fun LibraryContent(
                                 Column(Modifier.fillMaxWidth().padding(24.dp)) {
                                     Text(stringResource(Res.string.library_load_failed), color = MaterialTheme.colorScheme.error)
                                     onRetry?.let { retry ->
-                                        TextButton(onClick = retry, shapes = ButtonDefaults.shapes()) {
+                                        TextButton(onClick = retry, shapes = ahuButtonShapes()) {
                                             Text(stringResource(Res.string.try_again))
                                         }
                                     }
@@ -825,7 +827,7 @@ private fun LibraryHeader(
                                     MaterialTheme.colorScheme.onSecondaryContainer
                                 },
                         ),
-                    shapes = IconButtonDefaults.shapes(),
+                    shapes = ahuIconButtonShapes(),
                 ) {
                     Icon(
                         if (isSearchOpen) MetrolistIcons.Default.Close else MetrolistIcons.Default.Search,
@@ -838,7 +840,7 @@ private fun LibraryHeader(
                     FilledTonalIconButton(
                         onClick = { gridSizeExpanded = true },
                         modifier = Modifier.size(40.dp).tvFocusHighlight(CircleShape).menuAnchorSemantics(gridSizeExpanded),
-                        shapes = IconButtonDefaults.shapes(),
+                        shapes = ahuIconButtonShapes(),
                     ) {
                         Icon(MetrolistIcons.Outlined.Tune, contentDescription = stringResource(Res.string.display_density))
                     }

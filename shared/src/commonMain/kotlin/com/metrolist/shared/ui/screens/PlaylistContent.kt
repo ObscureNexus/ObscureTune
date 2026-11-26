@@ -68,6 +68,7 @@ import com.metrolist.shared.model.playlistTotalDuration
 import com.metrolist.shared.model.withLocalArtwork
 import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.ahu.Ahu
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.components.CollectionHeaderHorizontalPadding
 import com.metrolist.shared.ui.components.CollectionHeaderNavigation
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
@@ -1027,7 +1028,7 @@ private fun PlaylistSuggestionItemRow(
                             IconButton(
                                 onClick = { add(song) },
                                 enabled = !isAddingSuggestion && !song.isUnavailable,
-                                shapes = IconButtonDefaults.shapes(),
+                                shapes = ahuIconButtonShapes(),
                             ) {
                                 Icon(
                                     MetrolistIcons.Default.Add,

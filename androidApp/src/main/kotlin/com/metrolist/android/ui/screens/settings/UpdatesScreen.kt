@@ -142,6 +142,8 @@ import com.metrolist.shared.generated.resources.updates_size
 import com.metrolist.shared.generated.resources.updates_status_current
 import com.metrolist.shared.generated.resources.updates_title
 import com.metrolist.shared.generated.resources.updates_version
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.settings.LocalSettingsPageHasTopBar
 import com.metrolist.shared.ui.settings.settingsPageSubtitle
@@ -567,7 +569,7 @@ fun UpdateDetailsScreen(
                 TopAppBar(
                     title = {},
                     navigationIcon = {
-                        IconButton(onClick = onNavigateBack, shapes = IconButtonDefaults.shapes()) {
+                        IconButton(onClick = onNavigateBack, shapes = ahuIconButtonShapes()) {
                             Icon(
                                 MetrolistIcons.AutoMirrored.Filled.ArrowBack,
                                 contentDescription = stringResource(if (crashRecovery) Res.string.crash_back else Res.string.back),
@@ -590,7 +592,7 @@ fun UpdateDetailsScreen(
                     OutlinedButton(
                         onClick = AppUpdateManager::cancelDownload,
                         modifier = buttonModifier,
-                        shapes = ButtonDefaults.shapes(),
+                        shapes = ahuButtonShapes(),
                     ) {
                         Text(stringResource(if (crashRecovery) Res.string.crash_cancel else Res.string.cancel))
                     }
@@ -601,7 +603,7 @@ fun UpdateDetailsScreen(
                         enabled = !current.installing,
                         onClick = { install(current) },
                         modifier = buttonModifier,
-                        shapes = ButtonDefaults.shapes(),
+                        shapes = ahuButtonShapes(),
                     ) {
                         Text(stringResource(if (crashRecovery) Res.string.crash_updates_install else Res.string.updates_install))
                     }
@@ -611,7 +613,7 @@ fun UpdateDetailsScreen(
                     Button(
                         onClick = { scope.launch { AppUpdateManager.download(context, current.release, crashRecovery) } },
                         modifier = buttonModifier,
-                        shapes = ButtonDefaults.shapes(),
+                        shapes = ahuButtonShapes(),
                     ) {
                         Text(stringResource(if (crashRecovery) Res.string.crash_action_download else Res.string.action_download))
                     }
@@ -636,7 +638,7 @@ fun UpdateDetailsScreen(
                                         .fillMaxWidth()
                                         .padding(start = 16.dp, end = 16.dp, top = 12.dp)
                                         .heightIn(min = 56.dp),
-                                shapes = ButtonDefaults.shapes(),
+                                shapes = ahuButtonShapes(),
                             ) {
                                 Text(
                                     stringResource(
@@ -656,7 +658,7 @@ fun UpdateDetailsScreen(
                                 }
                             },
                             modifier = buttonModifier,
-                            shapes = ButtonDefaults.shapes(),
+                            shapes = ahuButtonShapes(),
                         ) {
                             Text(stringResource(if (crashRecovery) Res.string.crash_updates_retry else Res.string.updates_retry))
                         }
@@ -668,7 +670,7 @@ fun UpdateDetailsScreen(
                         enabled = current !is AppUpdateState.Checking,
                         onClick = { scope.launch { AppUpdateManager.check(context, crashRecovery = crashRecovery) } },
                         modifier = buttonModifier,
-                        shapes = ButtonDefaults.shapes(),
+                        shapes = ahuButtonShapes(),
                     ) {
                         Text(stringResource(if (crashRecovery) Res.string.crash_updates_check else Res.string.updates_check))
                     }

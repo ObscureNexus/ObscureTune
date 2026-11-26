@@ -40,6 +40,7 @@ import com.metrolist.shared.generated.resources.save
 import com.metrolist.shared.model.PlaylistItem
 import com.metrolist.shared.model.canEdit
 import com.metrolist.shared.playlist.PlaylistPartiallyUpdatedException
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.components.AlertDialog
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -204,14 +205,14 @@ internal fun MobilePlaylistEditDialog(editor: MobilePlaylistEditor) {
                                 modifier = Modifier.size(72.dp).clip(RoundedCornerShape(12.dp)),
                             )
                             Column {
-                                TextButton(onClick = editor::chooseCover, enabled = !editor.busy, shapes = ButtonDefaults.shapes()) {
+                                TextButton(onClick = editor::chooseCover, enabled = !editor.busy, shapes = ahuButtonShapes()) {
                                     Text(stringResource(Res.string.choose_from_library))
                                 }
                                 if (editor.coverBytes != null || (!editor.removeCover && !playlist.customThumbnail.isNullOrBlank())) {
                                     TextButton(
                                         onClick = editor::removeCustomCover,
                                         enabled = !editor.busy,
-                                        shapes = ButtonDefaults.shapes(),
+                                        shapes = ahuButtonShapes(),
                                     ) {
                                         Text(stringResource(Res.string.remove_custom_image))
                                     }
@@ -247,14 +248,14 @@ internal fun MobilePlaylistEditDialog(editor: MobilePlaylistEditor) {
             TextButton(
                 enabled = !editor.busy && (editor.deleting || editor.name.isNotBlank()),
                 onClick = editor::confirm,
-                shapes = ButtonDefaults.shapes(),
+                shapes = ahuButtonShapes(),
             ) { Text(stringResource(if (editor.deleting) Res.string.delete else Res.string.save)) }
         },
         dismissButton = {
             TextButton(
                 enabled = !editor.busy,
                 onClick = editor::dismiss,
-                shapes = ButtonDefaults.shapes(),
+                shapes = ahuButtonShapes(),
             ) { Text(stringResource(Res.string.cancel)) }
         },
     )

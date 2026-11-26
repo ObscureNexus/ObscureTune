@@ -82,6 +82,7 @@ import com.metrolist.shared.settings.displayName
 import com.metrolist.shared.settings.displayTitle
 import com.metrolist.shared.state.SongLibraryState
 import com.metrolist.shared.ui.ahu.Ahu
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.CollectionPreviews
 import com.metrolist.shared.ui.components.Material3MenuGroup
@@ -149,7 +150,7 @@ fun artistNavigationMenuAction(
             confirmButton = {
                 TextButton(
                     onClick = { choosingArtist = false },
-                    shapes = ButtonDefaults.shapes(),
+                    shapes = ahuButtonShapes(),
                 ) { Text(stringResource(Res.string.cancel)) }
             },
         )

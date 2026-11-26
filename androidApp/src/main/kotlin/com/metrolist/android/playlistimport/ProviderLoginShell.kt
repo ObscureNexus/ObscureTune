@@ -48,6 +48,8 @@ import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.back
 import com.metrolist.shared.generated.resources.retry
 import com.metrolist.shared.playlistimport.awaitProviderCredentials
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.utils.BlockScreenshots
@@ -119,7 +121,7 @@ internal fun <Credentials> ProviderLoginShell(
                 TopAppBar(
                     title = { Text(stringResource(titleRes)) },
                     navigationIcon = {
-                        IconButton(onClick = onNavigateBack, shapes = IconButtonDefaults.shapes()) {
+                        IconButton(onClick = onNavigateBack, shapes = ahuIconButtonShapes()) {
                             Icon(MetrolistIcons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.back))
                         }
                     },
@@ -218,7 +220,7 @@ internal fun <Credentials> ProviderLoginShell(
                                     webView?.reload()
                                 },
                                 modifier = Modifier.padding(top = 16.dp),
-                                shapes = ButtonDefaults.shapes(),
+                                shapes = ahuButtonShapes(),
                             ) {
                                 Text(stringResource(Res.string.retry))
                             }

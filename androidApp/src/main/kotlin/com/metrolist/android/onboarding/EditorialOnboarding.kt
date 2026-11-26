@@ -53,6 +53,7 @@ import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.state.GlobalYouTube
 import com.metrolist.shared.state.GlobalYouTubeRepository
 import com.metrolist.shared.ui.LocalIsTv
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.onboarding.OnboardingPage
@@ -150,7 +151,7 @@ private fun FinishActions(
         FilledTonalButton(
             onClick = onLogin,
             modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
-            shapes = ButtonDefaults.shapes(),
+            shapes = ahuButtonShapes(),
         ) {
             Icon(MetrolistIcons.AutoMirrored.Filled.Login, contentDescription = null)
             Text(stringResource(Res.string.action_login), modifier = Modifier.padding(start = 10.dp))
@@ -158,7 +159,7 @@ private fun FinishActions(
         OutlinedButton(
             onClick = onRestore,
             modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
-            shapes = ButtonDefaults.shapes(),
+            shapes = ahuButtonShapes(),
         ) {
             Icon(MetrolistIcons.Outlined.SettingsBackupRestore, contentDescription = null)
             Text(stringResource(Res.string.onboarding_restore_backup), modifier = Modifier.padding(start = 10.dp))

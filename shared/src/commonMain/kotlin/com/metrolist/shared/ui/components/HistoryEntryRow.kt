@@ -41,6 +41,7 @@ import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.delete
 import com.metrolist.shared.generated.resources.edit
 import com.metrolist.shared.generated.resources.more_options
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.menu.groupedMenuItemShapes
@@ -166,7 +167,7 @@ fun HistoryEntryRow(
                     IconButton(
                         modifier = Modifier.navigationPopupSource(),
                         onClick = { menuExpanded = true },
-                        shapes = IconButtonDefaults.shapes(),
+                        shapes = ahuIconButtonShapes(),
                     ) {
                         Icon(
                             MetrolistIcons.Outlined.MoreVert,
@@ -235,7 +236,7 @@ fun HistoryEntryRow(
                 }
             }
             onSongMenu?.takeUnless { isSelectMode || showInlineMenu }?.let { open ->
-                IconButton(modifier = Modifier.navigationPopupSource(), onClick = open, shapes = IconButtonDefaults.shapes()) {
+                IconButton(modifier = Modifier.navigationPopupSource(), onClick = open, shapes = ahuIconButtonShapes()) {
                     Icon(MetrolistIcons.Default.MoreVert, stringResource(Res.string.more_options))
                 }
             }

@@ -51,6 +51,7 @@ import com.metrolist.shared.api.lyrics.AiProviderGroup
 import com.metrolist.shared.api.lyrics.AiProviderPreset
 import com.metrolist.shared.api.lyrics.AiProviderPresets
 import com.metrolist.shared.generated.resources.*
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.components.BasicAlertDialog
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.menu.ExpressiveSelectionMenu
@@ -218,7 +219,7 @@ internal fun AiModelPicker(
         Column(Modifier.padding(top = 24.dp)) {
             Row(Modifier.padding(horizontal = 24.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(title, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
-                TextButton({ reload++ }, shapes = ButtonDefaults.shapes()) { Text(stringResource(Res.string.refresh)) }
+                TextButton({ reload++ }, shapes = ahuButtonShapes()) { Text(stringResource(Res.string.refresh)) }
             }
             OutlinedTextField(
                 value = query,
@@ -262,7 +263,7 @@ internal fun AiModelPicker(
                                     ),
                                     color = MaterialTheme.colorScheme.error,
                                 )
-                                TextButton({ reload++ }, shapes = ButtonDefaults.shapes()) { Text(stringResource(Res.string.retry)) }
+                                TextButton({ reload++ }, shapes = ahuButtonShapes()) { Text(stringResource(Res.string.retry)) }
                             }
                         }
                     }
@@ -294,7 +295,7 @@ internal fun AiModelPicker(
                 }
             }
             Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.End) {
-                TextButton({ open = false }, shapes = ButtonDefaults.shapes()) { Text(stringResource(Res.string.cancel)) }
+                TextButton({ open = false }, shapes = ahuButtonShapes()) { Text(stringResource(Res.string.cancel)) }
             }
         }
     }

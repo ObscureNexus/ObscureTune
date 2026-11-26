@@ -82,6 +82,8 @@ import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.withDownloadsPlayable
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.state.SongLikeState
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.components.CollectionLoadingPlaceholder
 import com.metrolist.shared.ui.components.CollectionPreviews
 import com.metrolist.shared.ui.components.CollectionSongsLoadingPlaceholder
@@ -268,7 +270,7 @@ fun AlbumScreen(
                         IconButton(
                             onClick = onBackClick,
                             modifier = Modifier.tvFocusHighlight(CircleShape),
-                            shapes = IconButtonDefaults.shapes(),
+                            shapes = ahuIconButtonShapes(),
                         ) {
                             Icon(
                                 MetrolistIcons.AutoMirrored.Filled.ArrowBack,
@@ -280,7 +282,7 @@ fun AlbumScreen(
                         IconButton(
                             modifier = Modifier.tvFocusHighlight(CircleShape).navigationPopupSource(),
                             onClick = { showMenu = true },
-                            shapes = IconButtonDefaults.shapes(),
+                            shapes = ahuIconButtonShapes(),
                         ) {
                             Icon(MetrolistIcons.Default.MoreVert, contentDescription = stringResource(Res.string.more_actions))
                         }
@@ -315,7 +317,7 @@ fun AlbumScreen(
                         Spacer(Modifier.height(8.dp))
                         TextButton(
                             onClick = { viewModel.refresh() },
-                            shapes = ButtonDefaults.shapes(),
+                            shapes = ahuButtonShapes(),
                         ) { Text(stringResource(Res.string.retry)) }
                     }
                 }
@@ -346,7 +348,7 @@ fun AlbumScreen(
                                         if (isLoadingMore) {
                                             ContainedLoadingIndicator()
                                         } else if (error != null) {
-                                            TextButton(onClick = { viewModel.loadMore(Int.MAX_VALUE) }, shapes = ButtonDefaults.shapes()) {
+                                            TextButton(onClick = { viewModel.loadMore(Int.MAX_VALUE) }, shapes = ahuButtonShapes()) {
                                                 Text(stringResource(Res.string.retry))
                                             }
                                         }
@@ -379,7 +381,7 @@ fun AlbumScreen(
                                         IconButton(
                                             modifier = Modifier.navigationPopupSource(),
                                             onClick = { selectedMenuSong = song },
-                                            shapes = IconButtonDefaults.shapes(),
+                                            shapes = ahuIconButtonShapes(),
                                         ) {
                                             Icon(MetrolistIcons.Default.MoreVert, stringResource(Res.string.more_options))
                                         }

@@ -37,6 +37,7 @@ import com.metrolist.shared.model.PlaylistItem
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.YTItem
 import com.metrolist.shared.state.GlobalYouTubeRepository
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.PopupContent
 import com.metrolist.shared.ui.menu.loadMediaItemSongs
@@ -213,13 +214,13 @@ internal fun rememberMediaDownloadAction(
                                 remove(ids)
                                 onConfirmed()
                             },
-                            shapes = ButtonDefaults.shapes(),
+                            shapes = ahuButtonShapes(),
                         ) { Text(stringResource(Res.string.remove)) }
                     },
                     dismissButton = {
                         TextButton(
                             onClick = { pendingRemovalIds = null },
-                            shapes = ButtonDefaults.shapes(),
+                            shapes = ahuButtonShapes(),
                         ) { Text(stringResource(Res.string.cancel)) }
                     },
                 )

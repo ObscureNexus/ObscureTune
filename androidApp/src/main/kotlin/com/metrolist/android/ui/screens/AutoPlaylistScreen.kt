@@ -164,6 +164,8 @@ import com.metrolist.shared.settings.displayName
 import com.metrolist.shared.state.GlobalYouTubeRepository
 import com.metrolist.shared.state.SongLikeState
 import com.metrolist.shared.state.SongMetadataState
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.CollectionFilterBar
 import com.metrolist.shared.ui.components.CollectionFilterBarText
@@ -745,7 +747,7 @@ fun AutoPlaylistScreen(
                         IconButton(
                             onClick = onBackClick,
                             modifier = Modifier.tvFocusHighlight(CircleShape),
-                            shapes = IconButtonDefaults.shapes(),
+                            shapes = ahuIconButtonShapes(),
                         ) {
                             Icon(MetrolistIcons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.back))
                         }
@@ -754,7 +756,7 @@ fun AutoPlaylistScreen(
                         IconButton(
                             onClick = { editingCover = currentType },
                             modifier = Modifier.tvFocusHighlight(CircleShape),
-                            shapes = IconButtonDefaults.shapes(),
+                            shapes = ahuIconButtonShapes(),
                         ) {
                             Icon(MetrolistIcons.Outlined.Edit, contentDescription = stringResource(Res.string.edit_playlist_cover))
                         }
@@ -769,7 +771,7 @@ fun AutoPlaylistScreen(
                             IconButton(
                                 onClick = { showCollectionMenu = true },
                                 modifier = Modifier.tvFocusHighlight(CircleShape),
-                                shapes = IconButtonDefaults.shapes(),
+                                shapes = ahuIconButtonShapes(),
                             ) {
                                 Icon(MetrolistIcons.Default.MoreVert, stringResource(Res.string.more_actions))
                             }
@@ -778,7 +780,7 @@ fun AutoPlaylistScreen(
                             IconButton(
                                 modifier = Modifier.tvFocusHighlight(CircleShape).navigationPopupSource(),
                                 onClick = action,
-                                shapes = IconButtonDefaults.shapes(),
+                                shapes = ahuIconButtonShapes(),
                             ) {
                                 if (currentType == "uploaded" && isUploading) {
                                     LoadingIndicator(
@@ -909,7 +911,7 @@ fun AutoPlaylistScreen(
                                 IconButton(
                                     modifier = Modifier.navigationPopupSource(),
                                     onClick = { selectedMenuSong = song },
-                                    shapes = IconButtonDefaults.shapes(),
+                                    shapes = ahuIconButtonShapes(),
                                 ) {
                                     Icon(MetrolistIcons.Default.MoreVert, stringResource(Res.string.more))
                                 }
@@ -1253,13 +1255,13 @@ fun AutoPlaylistScreen(
                             selection.exit()
                         }
                     },
-                    shapes = ButtonDefaults.shapes(),
+                    shapes = ahuButtonShapes(),
                 ) { Text(stringResource(Res.string.remove_all)) }
             },
             dismissButton = {
                 TextButton(
                     onClick = { showClearConfirmation = false },
-                    shapes = ButtonDefaults.shapes(),
+                    shapes = ahuButtonShapes(),
                 ) { Text(stringResource(Res.string.cancel)) }
             },
         )
@@ -1291,13 +1293,13 @@ fun AutoPlaylistScreen(
                             if (failed.isEmpty()) selection.exit() else selection.replaceWith(failed.toSet())
                         }
                     },
-                    shapes = ButtonDefaults.shapes(),
+                    shapes = ahuButtonShapes(),
                 ) { Text(stringResource(Res.string.remove), color = MaterialTheme.colorScheme.error) }
             },
             dismissButton = {
                 TextButton(
                     onClick = { pendingRemovalIds = null },
-                    shapes = ButtonDefaults.shapes(),
+                    shapes = ahuButtonShapes(),
                 ) { Text(stringResource(Res.string.cancel)) }
             },
         )

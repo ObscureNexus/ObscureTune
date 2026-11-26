@@ -33,6 +33,7 @@ import com.metrolist.shared.generated.resources.listen_together_connected
 import com.metrolist.shared.generated.resources.listen_together_disconnected
 import com.metrolist.shared.generated.resources.reject
 import com.metrolist.shared.generated.resources.scrobble_connecting
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.components.AlertDialog
 import org.jetbrains.compose.resources.stringResource
 
@@ -142,12 +143,12 @@ fun DeviceConnectPairingDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = onApprove, shapes = ButtonDefaults.shapes()) {
+            TextButton(onClick = onApprove, shapes = ahuButtonShapes()) {
                 Text(stringResource(Res.string.approve))
             }
         },
         dismissButton = {
-            TextButton(onClick = onReject, shapes = ButtonDefaults.shapes()) {
+            TextButton(onClick = onReject, shapes = ahuButtonShapes()) {
                 Text(stringResource(Res.string.reject))
             }
         },

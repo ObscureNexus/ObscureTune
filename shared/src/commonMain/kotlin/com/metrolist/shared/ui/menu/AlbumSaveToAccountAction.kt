@@ -20,6 +20,7 @@ import com.metrolist.shared.generated.resources.ok
 import com.metrolist.shared.state.AlbumLikeState
 import com.metrolist.shared.state.GlobalYouTubeRepository
 import com.metrolist.shared.state.saveBookmarkedAlbum
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.PlayerMenuAction
 import com.metrolist.shared.ui.components.PopupContent
@@ -44,7 +45,7 @@ internal fun rememberAlbumSaveToAccountAction(albumId: String): PlayerMenuAction
             title = { Text(label) },
             text = { Text(stringResource(if (success) Res.string.album_saved_to_account else Res.string.error_occurred)) },
             confirmButton = {
-                TextButton(onClick = { succeeded = null }, shapes = ButtonDefaults.shapes()) {
+                TextButton(onClick = { succeeded = null }, shapes = ahuButtonShapes()) {
                     Text(stringResource(Res.string.ok))
                 }
             },

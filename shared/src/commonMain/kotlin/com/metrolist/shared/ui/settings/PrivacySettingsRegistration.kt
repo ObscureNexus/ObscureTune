@@ -43,6 +43,7 @@ import com.metrolist.shared.settings.HiddenLibraryItemType
 import com.metrolist.shared.settings.HiddenLibraryItems
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.state.SongLikeState
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.components.CollectionPreviews
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.utils.isCrashReportingAvailable
@@ -341,7 +342,7 @@ internal fun SettingsUiRegistryBuilder.registerPrivacySettings(host: SharedSetti
                                                     pendingRestore =
                                                         RestoreRequest.BlockedArtist(artist.id, artist.name, onSettingValueChanged)
                                                 },
-                                                shapes = IconButtonDefaults.shapes(),
+                                                shapes = ahuIconButtonShapes(),
                                             ) {
                                                 Icon(MetrolistIcons.Filled.Remove, stringResource(Res.string.unblock))
                                             }
@@ -448,7 +449,7 @@ private fun HiddenItemRow(
         }
         IconButton(
             onClick = onRemove,
-            shapes = IconButtonDefaults.shapes(),
+            shapes = ahuIconButtonShapes(),
         ) {
             Icon(MetrolistIcons.Filled.Remove, stringResource(Res.string.show_again))
         }

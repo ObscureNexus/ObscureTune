@@ -43,6 +43,7 @@ import com.metrolist.shared.generated.resources.export_failed
 import com.metrolist.shared.generated.resources.export_saved
 import com.metrolist.shared.generated.resources.exporting_collection
 import com.metrolist.shared.model.SongItem
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.BasicAlertDialog
 import com.metrolist.shared.ui.icons.MetrolistIcons
@@ -147,7 +148,7 @@ fun CollectionExportDialog(
         dismissButton = {
             OutlinedButton(
                 onClick = onDismiss,
-                shapes = ButtonDefaults.shapes(),
+                shapes = ahuButtonShapes(),
             ) { Text(stringResource(Res.string.cancel)) }
         },
     )

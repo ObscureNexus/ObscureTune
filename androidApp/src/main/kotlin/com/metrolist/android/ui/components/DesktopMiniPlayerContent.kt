@@ -59,6 +59,7 @@ import com.metrolist.shared.settings.MiniPlayerType
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.SliderStyle
 import com.metrolist.shared.settings.displayName
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.components.LiveBadge
 import com.metrolist.shared.ui.components.PlayerPrimaryControls
 import com.metrolist.shared.ui.components.sliders.PlaybackProgressSlider
@@ -156,14 +157,14 @@ internal fun DesktopMiniPlayerContent(
             ) {
                 val volumeSliderState = rememberSliderState(value = volume)
                 volumeSliderState.value = volume
-                IconButton(onClick = player::toggleShuffle, enabled = !isGuest, shapes = IconButtonDefaults.shapes()) {
+                IconButton(onClick = player::toggleShuffle, enabled = !isGuest, shapes = ahuIconButtonShapes()) {
                     Icon(
                         MetrolistIcons.Rounded.Shuffle,
                         stringResource(Res.string.shuffle),
                         tint = if (shuffled) MaterialTheme.colorScheme.primary else secondaryContentColor,
                     )
                 }
-                IconButton(onClick = player::cycleRepeatMode, enabled = !isGuest, shapes = IconButtonDefaults.shapes()) {
+                IconButton(onClick = player::cycleRepeatMode, enabled = !isGuest, shapes = ahuIconButtonShapes()) {
                     Icon(
                         if (repeatMode == Player.REPEAT_MODE_ONE) MetrolistIcons.Rounded.RepeatOne else MetrolistIcons.Rounded.Repeat,
                         stringResource(

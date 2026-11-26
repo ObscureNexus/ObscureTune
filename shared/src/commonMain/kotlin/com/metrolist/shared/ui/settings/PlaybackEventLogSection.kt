@@ -41,6 +41,7 @@ import com.metrolist.shared.generated.resources.copy
 import com.metrolist.shared.generated.resources.devtools_playback_log_count
 import com.metrolist.shared.generated.resources.devtools_playback_log_title
 import com.metrolist.shared.generated.resources.share
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.utils.DragScrollableColumn
 import com.metrolist.shared.youtube.playback.PlaybackEventLog
@@ -131,7 +132,7 @@ fun PlaybackEventLogSection(
                         containerColor = MaterialTheme.colorScheme.errorContainer,
                         contentColor = MaterialTheme.colorScheme.onErrorContainer,
                     ),
-                shapes = IconButtonDefaults.shapes(),
+                shapes = ahuIconButtonShapes(),
             ) {
                 Icon(MetrolistIcons.Default.Delete, contentDescription = stringResource(Res.string.clear))
             }

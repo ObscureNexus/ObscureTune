@@ -100,6 +100,7 @@ import com.metrolist.shared.model.AlbumTiny
 import com.metrolist.shared.model.ArtistTiny
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.components.focusOutline
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.components.singleLineMarquee
@@ -345,7 +346,7 @@ internal fun DiscordAccountRow(
                 overflow = TextOverflow.Ellipsis,
             )
         }
-        TextButton(onClick = onLogout, enabled = enabled, shapes = ButtonDefaults.shapes()) {
+        TextButton(onClick = onLogout, enabled = enabled, shapes = ahuButtonShapes()) {
             Text(stringResource(Res.string.discord_logout))
         }
     }
@@ -538,7 +539,7 @@ internal fun DiscordPresenceCard(
                 },
                 enabled = enabled,
                 modifier = Modifier.fillMaxWidth(),
-                shapes = ButtonDefaults.shapes(),
+                shapes = ahuButtonShapes(),
             ) {
                 Text(button.first, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 if (editMode) {
@@ -808,7 +809,7 @@ internal fun DiscordTemplateEditorDialog(
                 )
             }
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                TextButton(onClick = onDismiss, shapes = ButtonDefaults.shapes()) {
+                TextButton(onClick = onDismiss, shapes = ahuButtonShapes()) {
                     Text(stringResource(Res.string.cancel))
                 }
                 TextButton(
@@ -828,7 +829,7 @@ internal fun DiscordTemplateEditorDialog(
                         onSaved()
                         onDismiss()
                     },
-                    shapes = ButtonDefaults.shapes(),
+                    shapes = ahuButtonShapes(),
                 ) { Text(stringResource(Res.string.done)) }
             }
         }

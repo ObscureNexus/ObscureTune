@@ -63,6 +63,7 @@ import com.metrolist.shared.generated.resources.devtools_title
 import com.metrolist.shared.generated.resources.disable
 import com.metrolist.shared.generated.resources.settings_crash_reports_summary
 import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.PopupVisibility
 import com.metrolist.shared.ui.icons.MetrolistIcons
@@ -128,7 +129,7 @@ fun DevtoolsSettingsScreen(
             onClick = {
                 crashContext.startActivity(CrashHandler.logsIntent(crashContext))
             },
-            shapes = ButtonDefaults.shapes(),
+            shapes = ahuButtonShapes(),
         ) {
             Text(stringResource(Res.string.crash_logs))
         }
@@ -176,13 +177,13 @@ fun DevtoolsSettingsScreen(
                             Settings.shared.setDevtoolsEnabled(false)
                             onNavigateBack()
                         },
-                        shapes = ButtonDefaults.shapes(),
+                        shapes = ahuButtonShapes(),
                     ) { Text(stringResource(Res.string.disable)) }
                 },
                 dismissButton = {
                     TextButton(
                         onClick = { showDisableConfirmation = false },
-                        shapes = ButtonDefaults.shapes(),
+                        shapes = ahuButtonShapes(),
                     ) { Text(stringResource(Res.string.cancel)) }
                 },
             )

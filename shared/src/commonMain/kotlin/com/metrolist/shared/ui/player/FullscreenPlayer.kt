@@ -111,6 +111,7 @@ import com.metrolist.shared.playback.SleepTimerState
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.LocalIsInPipMode
 import com.metrolist.shared.ui.LocalIsTv
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.components.BlurredArtworkBackground
 import com.metrolist.shared.ui.components.PlayerConnectedButtonGroup
 import com.metrolist.shared.ui.components.PlayerLikeShareButtons
@@ -473,7 +474,7 @@ private fun FullscreenControlsOverlay(
                     IconButton(
                         onClick = onToggleFullscreen,
                         modifier = Modifier.size(48.dp),
-                        shapes = IconButtonDefaults.shapes(),
+                        shapes = ahuIconButtonShapes(),
                     ) {
                         Icon(
                             imageVector = MetrolistIcons.Rounded.KeyboardArrowDown,
@@ -550,7 +551,7 @@ private fun FullscreenControlsOverlay(
                                 IconButton(
                                     onClick = { platform.enterPictureInPicture(isPlaying = isPlaying, hasVideo = showVideoSurface) },
                                     modifier = Modifier.size(40.dp, 32.dp),
-                                    shapes = IconButtonDefaults.shapes(),
+                                    shapes = ahuIconButtonShapes(),
                                 ) {
                                     Icon(
                                         imageVector = MetrolistIcons.Filled.PictureInPicture,
@@ -564,7 +565,7 @@ private fun FullscreenControlsOverlay(
                             IconButton(
                                 onClick = onToggleFullscreen,
                                 modifier = Modifier.size(40.dp, 32.dp),
-                                shapes = IconButtonDefaults.shapes(),
+                                shapes = ahuIconButtonShapes(),
                             ) {
                                 Icon(
                                     imageVector = MetrolistIcons.Default.FullscreenExit,
@@ -641,7 +642,7 @@ private fun FullscreenControlsOverlay(
                         IconButton(
                             onClick = onShowPlayerMenu,
                             modifier = Modifier.size(40.dp).navigationPopupSource(),
-                            shapes = IconButtonDefaults.shapes(),
+                            shapes = ahuIconButtonShapes(),
                         ) {
                             Icon(
                                 MetrolistIcons.Default.MoreVert,

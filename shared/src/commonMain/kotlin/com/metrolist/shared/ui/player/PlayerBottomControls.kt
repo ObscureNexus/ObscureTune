@@ -70,6 +70,7 @@ import com.metrolist.shared.model.isVideoType
 import com.metrolist.shared.playback.LocalPlayerSession
 import com.metrolist.shared.playback.SleepTimerState
 import com.metrolist.shared.ui.LocalIsTv
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.components.PlayerConnectedButtonGroup
 import com.metrolist.shared.ui.components.focusOutline
 import com.metrolist.shared.ui.components.formatSleepTimerRemaining
@@ -240,7 +241,7 @@ internal fun PlayerBottomControls(
                             }
                         },
                         modifier = Modifier.size(touchTarget),
-                        shapes = IconButtonDefaults.shapes(),
+                        shapes = ahuIconButtonShapes(),
                     ) {
                         Icon(
                             imageVector =

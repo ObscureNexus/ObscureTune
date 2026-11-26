@@ -152,6 +152,8 @@ import com.metrolist.shared.generated.resources.search
 import com.metrolist.shared.generated.resources.settings_filter_q_summary
 import com.metrolist.shared.generated.resources.wizard_multiple_variants
 import com.metrolist.shared.generated.resources.wizard_no_models
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
 import com.metrolist.shared.ui.components.ExpressiveFilterChip
@@ -348,7 +350,7 @@ private fun ProfilesPage(
                     }
                 }
                 if (savedProfile) {
-                    IconButton(onClick = { confirmingProfileDelete = true }, shapes = IconButtonDefaults.shapes()) {
+                    IconButton(onClick = { confirmingProfileDelete = true }, shapes = ahuIconButtonShapes()) {
                         Icon(
                             MetrolistIcons.Outlined.Delete,
                             contentDescription = stringResource(Res.string.delete),
@@ -412,7 +414,7 @@ private fun ProfilesPage(
                 TextButton(
                     onClick = { requestSave(false) },
                     enabled = EqualizerProfiles.hasUnsavedChanges,
-                    shapes = ButtonDefaults.shapes(),
+                    shapes = ahuButtonShapes(),
                 ) {
                     Text(stringResource(Res.string.save))
                 }
@@ -421,7 +423,7 @@ private fun ProfilesPage(
                     IconButton(
                         modifier = Modifier.navigationPopupSource(),
                         onClick = { actionsExpanded = true },
-                        shapes = IconButtonDefaults.shapes(),
+                        shapes = ahuIconButtonShapes(),
                     ) {
                         Icon(MetrolistIcons.Default.MoreVert, contentDescription = stringResource(Res.string.more_options))
                     }
@@ -510,13 +512,13 @@ private fun ProfilesPage(
                         EqualizerProfiles.saveCurrent(profileName, saveAs = saveAs)
                         namingProfile = false
                     },
-                    shapes = ButtonDefaults.shapes(),
+                    shapes = ahuButtonShapes(),
                 ) { Text(stringResource(Res.string.save)) }
             },
             dismissButton = {
                 TextButton(
                     onClick = { namingProfile = false },
-                    shapes = ButtonDefaults.shapes(),
+                    shapes = ahuButtonShapes(),
                 ) { Text(stringResource(Res.string.cancel)) }
             },
         )
@@ -536,11 +538,11 @@ private fun ProfilesPage(
                         EqualizerProfiles.delete(activeProfile.id)
                         confirmingProfileDelete = false
                     },
-                    shapes = ButtonDefaults.shapes(),
+                    shapes = ahuButtonShapes(),
                 ) { Text(stringResource(Res.string.delete)) }
             },
             dismissButton = {
-                TextButton(onClick = { confirmingProfileDelete = false }, shapes = ButtonDefaults.shapes()) {
+                TextButton(onClick = { confirmingProfileDelete = false }, shapes = ahuButtonShapes()) {
                     Text(stringResource(Res.string.cancel))
                 }
             },
@@ -803,7 +805,7 @@ private fun EqualizerGraph(
                             EqualizerProfiles.addBand(MIN_EQUALIZER_FREQUENCY, maxFrequency)
                             selectedBand = profile.bands.size
                         },
-                        shapes = ButtonDefaults.shapes(),
+                        shapes = ahuButtonShapes(),
                     ) { Text(stringResource(Res.string.add)) }
                     TextButton(
                         enabled = selectedBand in profile.bands.indices,
@@ -811,12 +813,12 @@ private fun EqualizerGraph(
                             EqualizerProfiles.removeBand(selectedBand)
                             selectedBand = (selectedBand - 1).coerceAtLeast(0)
                         },
-                        shapes = ButtonDefaults.shapes(),
+                        shapes = ahuButtonShapes(),
                     ) { Text(stringResource(Res.string.remove)) }
                     TextButton(
                         enabled = EqualizerProfiles.bandHasChanges(selectedBand),
                         onClick = { EqualizerProfiles.resetBand(selectedBand) },
-                        shapes = ButtonDefaults.shapes(),
+                        shapes = ahuButtonShapes(),
                     ) { Text(stringResource(Res.string.reset)) }
                 }
                 Row(
@@ -940,7 +942,7 @@ private fun EqualizerGraph(
                     }
                 }
                 if (editableBand(selectedBand)) {
-                    TextButton(onClick = { editingQ = true }, shapes = ButtonDefaults.shapes()) {
+                    TextButton(onClick = { editingQ = true }, shapes = ahuButtonShapes()) {
                         Text(stringResource(Res.string.metroeq_q_value, (round(band.q * 100) / 100).toString()))
                     }
                     Text(
@@ -975,10 +977,10 @@ private fun EqualizerGraph(
                     TextButton(onClick = {
                         updateQ(selectedBand, qValue.toDouble())
                         editingQ = false
-                    }, shapes = ButtonDefaults.shapes()) { Text(stringResource(Res.string.save)) }
+                    }, shapes = ahuButtonShapes()) { Text(stringResource(Res.string.save)) }
                 },
                 dismissButton = {
-                    TextButton(onClick = { editingQ = false }, shapes = ButtonDefaults.shapes()) { Text(stringResource(Res.string.cancel)) }
+                    TextButton(onClick = { editingQ = false }, shapes = ahuButtonShapes()) { Text(stringResource(Res.string.cancel)) }
                 },
             )
         }
@@ -1170,7 +1172,7 @@ private fun AutoEqPage(
                         null
                     } else {
                         {
-                            IconButton(onClick = { query = "" }, shapes = IconButtonDefaults.shapes()) {
+                            IconButton(onClick = { query = "" }, shapes = ahuIconButtonShapes()) {
                                 Icon(MetrolistIcons.Outlined.Close, contentDescription = stringResource(Res.string.close))
                             }
                         }
@@ -1307,7 +1309,7 @@ private fun AutoEqError(onRetry: () -> Unit) {
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        FilledTonalButton(onClick = onRetry, shapes = ButtonDefaults.shapes()) { Text(stringResource(Res.string.retry)) }
+        FilledTonalButton(onClick = onRetry, shapes = ahuButtonShapes()) { Text(stringResource(Res.string.retry)) }
     }
 }
 
@@ -1323,7 +1325,7 @@ private fun DialogHeader(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         onBack?.let {
-            IconButton(onClick = it, shapes = IconButtonDefaults.shapes()) {
+            IconButton(onClick = it, shapes = ahuIconButtonShapes()) {
                 Icon(MetrolistIcons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.back))
             }
         }
@@ -1333,7 +1335,7 @@ private fun DialogHeader(
                 Text(it, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
-        IconButton(onClick = onDismiss, shapes = IconButtonDefaults.shapes()) {
+        IconButton(onClick = onDismiss, shapes = ahuIconButtonShapes()) {
             Icon(MetrolistIcons.Outlined.Close, contentDescription = stringResource(Res.string.close))
         }
     }

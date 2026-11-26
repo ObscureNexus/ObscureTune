@@ -51,6 +51,7 @@ import com.metrolist.shared.generated.resources.playlist_direction_ascending
 import com.metrolist.shared.generated.resources.playlist_direction_descending
 import com.metrolist.shared.model.HistorySortMode
 import com.metrolist.shared.model.SortDirection
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.menu.ExpressiveSelectionMenu
 import com.metrolist.shared.ui.menu.trackPressPosition
@@ -127,7 +128,7 @@ fun HistoryFilterBar(
                         },
                         trailingIcon = {
                             if (query.isNotEmpty()) {
-                                IconButton(onClick = { onQueryChange("") }, shapes = IconButtonDefaults.shapes()) {
+                                IconButton(onClick = { onQueryChange("") }, shapes = ahuIconButtonShapes()) {
                                     Icon(
                                         imageVector = MetrolistIcons.Default.Clear,
                                         contentDescription = stringResource(Res.string.clear_search),

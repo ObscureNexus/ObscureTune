@@ -89,6 +89,8 @@ import com.metrolist.shared.generated.resources.onboarding_step_of
 import com.metrolist.shared.generated.resources.pause
 import com.metrolist.shared.generated.resources.play
 import com.metrolist.shared.ui.ahu.Ahu
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.components.GroupedListItem
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.navigation.PredictiveNavigationContent
@@ -211,7 +213,7 @@ private fun OnboardingPageLayout(
                                 Text(stringResource(Res.string.app_name), style = MaterialTheme.typography.titleMedium)
                                 Spacer(Modifier.weight(1f))
                                 if (!Ahu.active) {
-                                    IconButton(onClick = { onPausedChange(!paused) }, shapes = IconButtonDefaults.shapes()) {
+                                    IconButton(onClick = { onPausedChange(!paused) }, shapes = ahuIconButtonShapes()) {
                                         Icon(
                                             if (paused) MetrolistIcons.Filled.PlayArrow else MetrolistIcons.Filled.Pause,
                                             contentDescription = stringResource(if (paused) Res.string.play else Res.string.pause),
@@ -336,7 +338,7 @@ private fun PrivacyLink() {
     Column {
         TextButton(
             onClick = { openFailed = runCatching { uriHandler.openUri(privacyUrl) }.isFailure },
-            shapes = ButtonDefaults.shapes(),
+            shapes = ahuButtonShapes(),
         ) {
             Text(stringResource(Res.string.onboarding_privacy_policy))
         }
@@ -364,7 +366,7 @@ private fun OnboardingBottomActions(
     )
     Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         content.onBack?.let { back ->
-            IconButton(onClick = back, enabled = !content.isWorking, shapes = IconButtonDefaults.shapes()) {
+            IconButton(onClick = back, enabled = !content.isWorking, shapes = ahuIconButtonShapes()) {
                 Icon(MetrolistIcons.AutoMirrored.Filled.ArrowBack, contentDescription = content.backLabel)
             }
         }
@@ -374,7 +376,7 @@ private fun OnboardingBottomActions(
                     onClick = content.onSecondary ?: {},
                     enabled = !content.isWorking,
                     modifier = preferredActionModifier.weight(secondaryWeight.coerceAtLeast(0.001f)).heightIn(min = 56.dp),
-                    shapes = ButtonDefaults.shapes(),
+                    shapes = ahuButtonShapes(),
                 ) { Text(secondary) }
             } ?: run {
                 if (secondaryWeight > 0f) Spacer(Modifier.weight(secondaryWeight))
@@ -387,7 +389,7 @@ private fun OnboardingBottomActions(
                 (if (content.secondaryLabel == null) preferredActionModifier else Modifier)
                     .weight(if (content.page == OnboardingPage.WELCOME) 1f else 3f - secondaryWeight)
                     .heightIn(min = if (content.page == OnboardingPage.WELCOME) 64.dp else 56.dp),
-            shapes = ButtonDefaults.shapes(),
+            shapes = ahuButtonShapes(),
         ) {
             Text(content.primaryLabel)
             if (content.page == OnboardingPage.WELCOME) {

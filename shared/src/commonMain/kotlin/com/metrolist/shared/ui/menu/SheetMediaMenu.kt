@@ -38,6 +38,7 @@ import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.explicit
 import com.metrolist.shared.generated.resources.show_less
 import com.metrolist.shared.generated.resources.show_more
+import com.metrolist.shared.ui.ahu.ahuToggleableShapes
 import com.metrolist.shared.ui.components.AutoPlaylistThumbnail
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
 import com.metrolist.shared.ui.components.ExpandableText
@@ -207,7 +208,7 @@ fun ExpressiveMediaMenuHeader(
                                 checked = action.isChecked,
                                 onCheckedChange = { action.onClick() },
                                 modifier = Modifier.size(56.dp).tvFocusHighlight(CircleShape),
-                                shapes = IconButtonDefaults.toggleableShapes(),
+                                shapes = ahuToggleableShapes(),
                                 colors =
                                     IconButtonDefaults.filledTonalIconToggleButtonColors(
                                         containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,

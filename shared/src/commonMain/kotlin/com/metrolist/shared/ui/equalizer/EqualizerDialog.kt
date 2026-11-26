@@ -73,6 +73,8 @@ import com.metrolist.shared.generated.resources.more_options
 import com.metrolist.shared.generated.resources.no_profiles
 import com.metrolist.shared.generated.resources.save
 import com.metrolist.shared.generated.resources.system_equalizer
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.BasicAlertDialog
 import com.metrolist.shared.ui.components.PopupContent
@@ -170,7 +172,7 @@ private fun EqualizerProfileDialog(
                             style = MaterialTheme.typography.bodyMedium,
                         )
                     }
-                    IconButton(onClick = onDismiss, shapes = IconButtonDefaults.shapes()) {
+                    IconButton(onClick = onDismiss, shapes = ahuIconButtonShapes()) {
                         Icon(MetrolistIcons.Default.Close, stringResource(Res.string.close))
                     }
                 }
@@ -256,16 +258,16 @@ private fun EqualizerProfileDialog(
                     horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    FilledTonalButton(onClick = { onOpenMetroEq(false) }, shapes = ButtonDefaults.shapes()) {
+                    FilledTonalButton(onClick = { onOpenMetroEq(false) }, shapes = ahuButtonShapes()) {
                         Text(stringResource(Res.string.metroeq))
                     }
                     onOpenSystemEqualizer?.let { open ->
-                        FilledTonalButton(onClick = open, shapes = ButtonDefaults.shapes()) {
+                        FilledTonalButton(onClick = open, shapes = ahuButtonShapes()) {
                             Text(stringResource(Res.string.system_equalizer))
                         }
                     }
                     Box {
-                        Button(onClick = { importing = true }, shapes = ButtonDefaults.shapes()) {
+                        Button(onClick = { importing = true }, shapes = ahuButtonShapes()) {
                             Text(stringResource(Res.string.import_profile))
                         }
                         DropdownMenu(expanded = importing, onDismissRequest = { importing = false }) {
@@ -304,11 +306,11 @@ private fun EqualizerProfileDialog(
                         EqualizerProfiles.delete(profile.id)
                         deletingProfile = null
                     },
-                    shapes = ButtonDefaults.shapes(),
+                    shapes = ahuButtonShapes(),
                 ) { Text(stringResource(Res.string.delete)) }
             },
             dismissButton = {
-                TextButton(onClick = { deletingProfile = null }, shapes = ButtonDefaults.shapes()) {
+                TextButton(onClick = { deletingProfile = null }, shapes = ahuButtonShapes()) {
                     Text(stringResource(Res.string.cancel))
                 }
             },
@@ -333,7 +335,7 @@ private fun EqualizerProfileRow(
         if (onEdit != null && onDelete != null) {
             Box {
                 var expanded by remember { mutableStateOf(false) }
-                IconButton(onClick = { expanded = true }, shapes = IconButtonDefaults.shapes()) {
+                IconButton(onClick = { expanded = true }, shapes = ahuIconButtonShapes()) {
                     Icon(MetrolistIcons.Default.MoreVert, stringResource(Res.string.more_options))
                 }
                 DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
@@ -376,7 +378,7 @@ internal fun ConfirmEqualizerProfileChange(
                     onDismiss()
                     action()
                 },
-                shapes = ButtonDefaults.shapes(),
+                shapes = ahuButtonShapes(),
             ) { Text(stringResource(Res.string.save)) }
         },
         dismissButton = {
@@ -384,8 +386,8 @@ internal fun ConfirmEqualizerProfileChange(
                 TextButton(onClick = {
                     onDismiss()
                     action()
-                }, shapes = ButtonDefaults.shapes()) { Text(stringResource(Res.string.metroeq_discard_changes)) }
-                TextButton(onClick = onDismiss, shapes = ButtonDefaults.shapes()) { Text(stringResource(Res.string.cancel)) }
+                }, shapes = ahuButtonShapes()) { Text(stringResource(Res.string.metroeq_discard_changes)) }
+                TextButton(onClick = onDismiss, shapes = ahuButtonShapes()) { Text(stringResource(Res.string.cancel)) }
             }
         },
     )

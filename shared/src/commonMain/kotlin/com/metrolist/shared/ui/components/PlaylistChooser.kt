@@ -54,6 +54,8 @@ import com.metrolist.shared.generated.resources.song_count
 import com.metrolist.shared.model.sortedForPlaylistPicker
 import com.metrolist.shared.settings.LibraryFilterType
 import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.theme.ComponentShapes
 import com.metrolist.shared.ui.utils.DragScrollableColumn
@@ -180,7 +182,7 @@ fun PlaylistChooserContent(
                 FilledTonalIconButton(
                     onClick = onDismiss,
                     enabled = !busy,
-                    shapes = IconButtonDefaults.shapes(),
+                    shapes = ahuIconButtonShapes(),
                 ) {
                     Icon(
                         imageVector = MetrolistIcons.Outlined.Close,
@@ -316,7 +318,7 @@ fun PlaylistChooserContent(
             onClick = onAdd,
             enabled = !busy && selectedIds.any { it !in completedIds },
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
-            shapes = ButtonDefaults.shapes(),
+            shapes = ahuButtonShapes(),
         ) {
             Text(stringResource(Res.string.add))
         }
@@ -324,7 +326,7 @@ fun PlaylistChooserContent(
             TextButton(
                 onClick = onCancel,
                 modifier = Modifier.align(Alignment.End).padding(horizontal = 16.dp),
-                shapes = ButtonDefaults.shapes(),
+                shapes = ahuButtonShapes(),
             ) {
                 Text(stringResource(Res.string.cancel))
             }

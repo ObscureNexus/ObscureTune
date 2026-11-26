@@ -61,6 +61,7 @@ import com.metrolist.shared.playlist.storedPlaylistMembership
 import com.metrolist.shared.settings.HiddenLibraryItems
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.state.GlobalYouTubeRepository
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.ModalBottomSheet
 import com.metrolist.shared.ui.components.PlaylistChooser
@@ -189,13 +190,13 @@ internal fun MobilePlaylistActions(
                         onClick = {
                             workflow.confirmDuplicate()
                         },
-                        shapes = ButtonDefaults.shapes(),
+                        shapes = ahuButtonShapes(),
                     ) { Text(stringResource(Res.string.add_anyway)) }
                 },
                 dismissButton = {
                     TextButton(
                         onClick = { workflow.skipDuplicate() },
-                        shapes = ButtonDefaults.shapes(),
+                        shapes = ahuButtonShapes(),
                     ) { Text(stringResource(Res.string.skip)) }
                 },
             )
@@ -255,7 +256,7 @@ internal fun MobilePlaylistActions(
                     onClick = {
                         workflow.createPlaylist()
                     },
-                    shapes = ButtonDefaults.shapes(),
+                    shapes = ahuButtonShapes(),
                 ) {
                     Text(stringResource(Res.string.save))
                 }
@@ -266,7 +267,7 @@ internal fun MobilePlaylistActions(
                         workflow.dismissCreate()
                     },
                     enabled = !workflow.busy,
-                    shapes = ButtonDefaults.shapes(),
+                    shapes = ahuButtonShapes(),
                 ) {
                     Text(stringResource(Res.string.cancel))
                 }

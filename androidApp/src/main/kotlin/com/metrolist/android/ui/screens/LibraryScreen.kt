@@ -139,6 +139,7 @@ import com.metrolist.shared.state.UploadNotificationState
 import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.Legacy
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.ChipShelf
 import com.metrolist.shared.ui.components.FabMenuPopup
@@ -928,7 +929,7 @@ fun LibraryScreen(
                             }
                         }
                     },
-                    shapes = ButtonDefaults.shapes(),
+                    shapes = ahuButtonShapes(),
                 ) {
                     Text(stringResource(if (deletesPlaylist) Res.string.delete else Res.string.remove_from_library))
                 }
@@ -936,7 +937,7 @@ fun LibraryScreen(
             dismissButton = {
                 TextButton(
                     onClick = { deleteConfirmation.dismiss(request) },
-                    shapes = ButtonDefaults.shapes(),
+                    shapes = ahuButtonShapes(),
                 ) { Text(stringResource(Res.string.cancel)) }
             },
         )
@@ -1010,11 +1011,11 @@ private fun PlaylistNameDialog(
                 enabled = value.isNotBlank(),
                 onClick = onConfirm,
                 modifier = Modifier.tvFocusHighlight(CircleShape),
-                shapes = ButtonDefaults.shapes(),
+                shapes = ahuButtonShapes(),
             ) { Text(confirmLabel) }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss, modifier = Modifier.tvFocusHighlight(CircleShape), shapes = ButtonDefaults.shapes()) {
+            TextButton(onClick = onDismiss, modifier = Modifier.tvFocusHighlight(CircleShape), shapes = ahuButtonShapes()) {
                 Text(stringResource(Res.string.cancel))
             }
         },

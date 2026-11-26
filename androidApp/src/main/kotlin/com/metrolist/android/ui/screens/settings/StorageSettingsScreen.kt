@@ -115,6 +115,7 @@ import com.metrolist.shared.storage.SongCacheLimitsMb
 import com.metrolist.shared.storage.cacheAllocationBytes
 import com.metrolist.shared.storage.imageCacheLimitOptions
 import com.metrolist.shared.storage.songCacheLimitIndex
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.PopupVisibility
 import com.metrolist.shared.ui.icons.MetrolistIcons
@@ -490,7 +491,7 @@ fun StorageSettingsScreen(
                         }
                         clearMusicVideoCacheDialog = false
                     },
-                    shapes = ButtonDefaults.shapes(),
+                    shapes = ahuButtonShapes(),
                 ) {
                     Text(
                         stringResource(Res.string.clear_music_video_cache),
@@ -499,7 +500,7 @@ fun StorageSettingsScreen(
                 }
             },
             dismissButton = {
-                TextButton(onClick = { clearMusicVideoCacheDialog = false }, shapes = ButtonDefaults.shapes()) {
+                TextButton(onClick = { clearMusicVideoCacheDialog = false }, shapes = ahuButtonShapes()) {
                     Text(androidStringResource(android.R.string.cancel))
                 }
             },
@@ -542,7 +543,7 @@ fun StorageSettingsScreen(
                             }
                         }
                     },
-                    shapes = ButtonDefaults.shapes(),
+                    shapes = ahuButtonShapes(),
                 ) {
                     Text(
                         stringResource(Res.string.continue_action),
@@ -556,7 +557,7 @@ fun StorageSettingsScreen(
                         showCacheWarningDialog = false
                         cacheSliderRevision++
                     },
-                    shapes = ButtonDefaults.shapes(),
+                    shapes = ahuButtonShapes(),
                 ) {
                     Text(androidStringResource(android.R.string.cancel))
                 }
@@ -606,7 +607,7 @@ fun StorageSettingsScreen(
             confirmButton = {
                 TextButton(
                     onClick = { showCacheDirectory = false },
-                    shapes = ButtonDefaults.shapes(),
+                    shapes = ahuButtonShapes(),
                 ) { Text(stringResource(Res.string.close)) }
             },
         )

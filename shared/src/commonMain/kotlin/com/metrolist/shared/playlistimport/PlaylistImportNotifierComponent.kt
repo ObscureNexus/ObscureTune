@@ -52,6 +52,7 @@ import com.metrolist.shared.generated.resources.import_status_fetching_tracks
 import com.metrolist.shared.generated.resources.import_status_matching_tracks_short
 import com.metrolist.shared.generated.resources.import_status_saving_tracks
 import com.metrolist.shared.playlistimport.PlaylistImportManager
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
@@ -120,7 +121,7 @@ fun PlaylistImportProgressCard(
                     if (terminal) PlaylistImportStatusManager.dismiss(importInfo.id) else PlaylistImportStatusManager.cancel(importInfo.id)
                 },
                 modifier = Modifier.size(32.dp),
-                shapes = IconButtonDefaults.shapes(),
+                shapes = ahuIconButtonShapes(),
             ) {
                 Icon(
                     MetrolistIcons.Filled.Close,
@@ -173,7 +174,7 @@ fun PlaylistImportProgressIndicator(modifier: Modifier = Modifier) {
                     if (terminal) PlaylistImportStatusManager.dismiss(importInfo.id) else PlaylistImportStatusManager.cancel(importInfo.id)
                 },
                 modifier = Modifier.size(24.dp),
-                shapes = IconButtonDefaults.shapes(),
+                shapes = ahuIconButtonShapes(),
             ) {
                 Icon(
                     MetrolistIcons.Filled.Close,

@@ -22,6 +22,7 @@ import com.metrolist.android.update.GitHubRelease
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.close
 import com.metrolist.shared.generated.resources.updates_release_notes_title
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.update.GitHubMarkdown
 import com.metrolist.shared.ui.update.rememberReleaseNotesState
 import com.mikepenz.markdown.model.State
@@ -55,7 +56,7 @@ fun ReleaseNotesSheet(
             }
             item { GitHubMarkdown(markdownState) }
             item {
-                TextButton(onClick = onDismiss, modifier = Modifier.fillMaxWidth(), shapes = ButtonDefaults.shapes()) {
+                TextButton(onClick = onDismiss, modifier = Modifier.fillMaxWidth(), shapes = ahuButtonShapes()) {
                     Text(stringResource(Res.string.close))
                 }
             }

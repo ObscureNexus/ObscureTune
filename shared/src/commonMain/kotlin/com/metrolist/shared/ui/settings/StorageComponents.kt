@@ -57,6 +57,8 @@ import com.metrolist.shared.generated.resources.clear
 import com.metrolist.shared.generated.resources.size_used
 import com.metrolist.shared.generated.resources.storage_in_total
 import com.metrolist.shared.storage.storageUsageFraction
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.haptics.rememberMetrolistHaptics
 import com.metrolist.shared.ui.icons.MetrolistIcons
@@ -234,7 +236,7 @@ fun StorageUsageRow(
                 )
             }
             if (onClick != null && onClickLabel != null) {
-                IconButton(onClick = onClick, shapes = IconButtonDefaults.shapes()) {
+                IconButton(onClick = onClick, shapes = ahuIconButtonShapes()) {
                     Icon(
                         MetrolistIcons.Outlined.Delete,
                         contentDescription = onClickLabel,
@@ -314,11 +316,11 @@ fun StorageConfirmationDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = { Text(message) },
-        confirmButton = { Button(onClick = onConfirm, shapes = ButtonDefaults.shapes()) { Text(confirmLabel) } },
+        confirmButton = { Button(onClick = onConfirm, shapes = ahuButtonShapes()) { Text(confirmLabel) } },
         dismissButton = {
             OutlinedButton(
                 onClick = onDismiss,
-                shapes = ButtonDefaults.shapes(),
+                shapes = ahuButtonShapes(),
             ) { Text(stringResource(Res.string.cancel)) }
         },
         containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,

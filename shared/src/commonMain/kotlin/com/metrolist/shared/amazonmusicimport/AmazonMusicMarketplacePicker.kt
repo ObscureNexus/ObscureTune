@@ -14,6 +14,7 @@ import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.amazon_music_marketplace
 import com.metrolist.shared.generated.resources.cancel
 import com.metrolist.shared.playlistimport.AmazonMusicPlaylistImporter
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.utils.DragScrollableColumn
 import org.jetbrains.compose.resources.stringResource
@@ -32,12 +33,12 @@ fun AmazonMusicMarketplacePicker(
                     TextButton(
                         onClick = { onSelect(host) },
                         modifier = Modifier.fillMaxWidth(),
-                        shapes = ButtonDefaults.shapes(),
+                        shapes = ahuButtonShapes(),
                     ) { Text(host) }
                 }
             }
         },
         confirmButton = {},
-        dismissButton = { TextButton(onClick = onDismiss, shapes = ButtonDefaults.shapes()) { Text(stringResource(Res.string.cancel)) } },
+        dismissButton = { TextButton(onClick = onDismiss, shapes = ahuButtonShapes()) { Text(stringResource(Res.string.cancel)) } },
     )
 }

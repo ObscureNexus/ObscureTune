@@ -56,6 +56,8 @@ import com.metrolist.shared.model.SearchFilter
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.state.GlobalYouTubeRepository
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
@@ -164,7 +166,7 @@ fun AddSongSheetContent(
                             },
                             trailingIcon = {
                                 if (query.isNotEmpty()) {
-                                    IconButton(onClick = { query = "" }, shapes = IconButtonDefaults.shapes()) {
+                                    IconButton(onClick = { query = "" }, shapes = ahuIconButtonShapes()) {
                                         Icon(
                                             imageVector = MetrolistIcons.Default.Clear,
                                             contentDescription = stringResource(Res.string.clear_search),
@@ -182,7 +184,7 @@ fun AddSongSheetContent(
                 )
                 Button(
                     onClick = { search(query) },
-                    shapes = ButtonDefaults.shapes(),
+                    shapes = ahuButtonShapes(),
                 ) {
                     Text(stringResource(Res.string.search))
                 }
@@ -230,11 +232,11 @@ fun AddSongSheetContent(
                         duplicateSong = null
                         onDismiss()
                     },
-                    shapes = ButtonDefaults.shapes(),
+                    shapes = ahuButtonShapes(),
                 ) { Text(stringResource(Res.string.add_anyway)) }
             },
             dismissButton = {
-                TextButton(onClick = { duplicateSong = null }, shapes = ButtonDefaults.shapes()) { Text(stringResource(Res.string.skip)) }
+                TextButton(onClick = { duplicateSong = null }, shapes = ahuButtonShapes()) { Text(stringResource(Res.string.skip)) }
             },
         )
     }

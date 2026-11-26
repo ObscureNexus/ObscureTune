@@ -76,6 +76,7 @@ import com.metrolist.shared.model.LyricsProvider
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.SliderStyle
 import com.metrolist.shared.settings.ThemeMode
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.components.ExpressiveSwitch
 import com.metrolist.shared.ui.components.ReorderMenu
 import com.metrolist.shared.ui.components.focusOutline
@@ -148,7 +149,7 @@ internal fun CanvasContentOrderSetting(
                         move(source, availableSources[index - 1])
                     },
                     enabled = sourceEnabled && index > 0,
-                    shapes = IconButtonDefaults.shapes(),
+                    shapes = ahuIconButtonShapes(),
                 ) {
                     Icon(MetrolistIcons.Outlined.KeyboardArrowUp, stringResource(Res.string.move_up))
                 }
@@ -157,7 +158,7 @@ internal fun CanvasContentOrderSetting(
                         move(source, availableSources[index + 1])
                     },
                     enabled = sourceEnabled && index < availableSources.lastIndex,
-                    shapes = IconButtonDefaults.shapes(),
+                    shapes = ahuIconButtonShapes(),
                 ) {
                     Icon(MetrolistIcons.Outlined.KeyboardArrowDown, stringResource(Res.string.move_down))
                 }
@@ -548,7 +549,7 @@ internal fun ThemeSeedColorSetting(
                             focusManager.clearFocus()
                             keyboardController?.hide()
                         },
-                        shapes = IconButtonDefaults.shapes(),
+                        shapes = ahuIconButtonShapes(),
                     ) {
                         Icon(
                             imageVector = MetrolistIcons.Filled.Check,

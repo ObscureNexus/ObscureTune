@@ -38,6 +38,7 @@ import com.metrolist.shared.generated.resources.crash_copy_logs
 import com.metrolist.shared.generated.resources.crash_logs
 import com.metrolist.shared.generated.resources.crash_no_log
 import com.metrolist.shared.generated.resources.crash_share_logs
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.utils.DragScrollableColumn
 import com.metrolist.shared.ui.utils.setText
 import com.metrolist.shared.utils.logTextChunks
@@ -79,22 +80,22 @@ fun CrashLogsScreen(
                 } else {
                     onClose()
                 }
-            }, shapes = ButtonDefaults.shapes()) { Text(stringResource(Res.string.crash_close)) }
+            }, shapes = ahuButtonShapes()) { Text(stringResource(Res.string.crash_close)) }
             TextButton(onClick = {
                 selected = null
                 scope.launch { state.clear() }
-            }, shapes = ButtonDefaults.shapes()) { Text(stringResource(Res.string.crash_clear)) }
+            }, shapes = ahuButtonShapes()) { Text(stringResource(Res.string.crash_clear)) }
         }
         val report = selected
         if (report != null) {
             Row {
                 TextButton(
                     onClick = { scope.launch { clipboard.setText(report.text) } },
-                    shapes = ButtonDefaults.shapes(),
+                    shapes = ahuButtonShapes(),
                 ) { Text(stringResource(Res.string.crash_copy_logs)) }
                 TextButton(
                     onClick = { onShare(report.text) },
-                    shapes = ButtonDefaults.shapes(),
+                    shapes = ahuButtonShapes(),
                 ) { Text(stringResource(Res.string.crash_share_logs)) }
             }
             SelectionContainer(Modifier.weight(1f)) {
@@ -106,7 +107,7 @@ fun CrashLogsScreen(
             if (reports.isEmpty()) Text(stringResource(Res.string.crash_no_log))
             DragScrollableColumn {
                 items(reports, key = { it.id }) { entry ->
-                    TextButton(onClick = { selected = entry }, shapes = ButtonDefaults.shapes()) {
+                    TextButton(onClick = { selected = entry }, shapes = ahuButtonShapes()) {
                         Text("${Instant.fromEpochMilliseconds(entry.timestamp)} ·\u00a0${entry.version}")
                     }
                 }

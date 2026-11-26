@@ -64,6 +64,8 @@ import com.metrolist.shared.generated.resources.search_online
 import com.metrolist.shared.generated.resources.search_online_short
 import com.metrolist.shared.generated.resources.song_title
 import com.metrolist.shared.ui.LocalIsTv
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.withStaticCorners
 import com.metrolist.shared.ui.icons.MetrolistIcons
@@ -137,7 +139,7 @@ fun LyricsSearchDialog(
                 Button(
                     onClick = submitSearch,
                     enabled = title.text.isNotBlank(),
-                    shapes = ButtonDefaults.shapes(),
+                    shapes = ahuButtonShapes(),
                     modifier = Modifier.tvFocusHighlight(),
                 ) {
                     Text(stringResource(Res.string.search))
@@ -146,7 +148,7 @@ fun LyricsSearchDialog(
         },
         dismissButton =
             if (onSearchOnline == null) {
-                { OutlinedButton(onClick = onDismiss, shapes = ButtonDefaults.shapes()) { Text(stringResource(Res.string.cancel)) } }
+                { OutlinedButton(onClick = onDismiss, shapes = ahuButtonShapes()) { Text(stringResource(Res.string.cancel)) } }
             } else {
                 null
             },
@@ -220,7 +222,7 @@ private fun LyricsSearchOnlineActions(
             if (layout == LyricsSearchActionLayout.ICON_CANCEL) {
                 OutlinedIconButton(
                     onClick = onCancel,
-                    shapes = IconButtonDefaults.shapes(),
+                    shapes = ahuIconButtonShapes(),
                     modifier = Modifier.size(ButtonDefaults.MinHeight).tvFocusHighlight(CircleShape),
                 ) {
                     Icon(MetrolistIcons.Outlined.Close, contentDescription = cancelLabel)
@@ -228,7 +230,7 @@ private fun LyricsSearchOnlineActions(
             } else {
                 OutlinedButton(
                     onClick = onCancel,
-                    shapes = ButtonDefaults.shapes(),
+                    shapes = ahuButtonShapes(),
                     contentPadding = LyricsSearchActionPadding,
                     modifier = Modifier.tvFocusHighlight(CircleShape),
                 ) {
@@ -287,7 +289,7 @@ private fun LyricsSearchTextField(
         state = state,
         label = { Text(label) },
         trailingIcon = {
-            IconButton(onClick = state::clearText, shapes = IconButtonDefaults.shapes()) {
+            IconButton(onClick = state::clearText, shapes = ahuIconButtonShapes()) {
                 Icon(MetrolistIcons.Default.Clear, stringResource(Res.string.clear))
             }
         },

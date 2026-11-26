@@ -48,6 +48,7 @@ import com.metrolist.shared.model.YTItem
 import com.metrolist.shared.model.isAvailableOffline
 import com.metrolist.shared.model.isVideoShelf
 import com.metrolist.shared.settings.BlockedContent
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.screens.BrowseContent
 import com.metrolist.shared.ui.screens.HomeShelfBuilder
@@ -199,7 +200,7 @@ internal fun HomeSectionActions(
             Button(
                 onClick = onPlayAll,
                 modifier = Modifier.weight(1f).tvFocusHighlight(),
-                shapes = ButtonDefaults.shapes(),
+                shapes = ahuButtonShapes(),
             ) {
                 Icon(MetrolistIcons.Default.PlayArrow, contentDescription = null)
                 Spacer(Modifier.width(8.dp))
@@ -208,7 +209,7 @@ internal fun HomeSectionActions(
             FilledTonalButton(
                 onClick = onShuffle,
                 modifier = Modifier.weight(1f).tvFocusHighlight(),
-                shapes = ButtonDefaults.shapes(),
+                shapes = ahuButtonShapes(),
             ) {
                 Icon(MetrolistIcons.Rounded.Shuffle, contentDescription = null)
                 Spacer(Modifier.width(8.dp))

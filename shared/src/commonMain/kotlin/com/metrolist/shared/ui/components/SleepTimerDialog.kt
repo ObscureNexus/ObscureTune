@@ -124,6 +124,8 @@ import com.metrolist.shared.playback.sleepTimerDurationMs
 import com.metrolist.shared.playback.sleepTimerFieldValue
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.LocalIsTv
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.playback.retainPlaybackKeyFocus
 import com.metrolist.shared.ui.tv.tvFocusHighlight
@@ -220,7 +222,7 @@ fun SleepTimerDialog(
                                     onDismiss()
                                 },
                                 modifier = Modifier.tvFocusHighlight(CircleShape),
-                                shapes = ButtonDefaults.shapes(),
+                                shapes = ahuButtonShapes(),
                             ) { Text(stringResource(Res.string.sleep_timer_end_of_song)) }
                         }
                         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -244,7 +246,7 @@ fun SleepTimerDialog(
                                     FilledTonalIconButton(
                                         onClick = { expanded = !expanded },
                                         modifier = Modifier.tvFocusHighlight(CircleShape),
-                                        shapes = IconButtonDefaults.shapes(),
+                                        shapes = ahuIconButtonShapes(),
                                     ) {
                                         Icon(
                                             MetrolistIcons.Outlined.KeyboardArrowDown,
@@ -318,14 +320,14 @@ fun SleepTimerDialog(
                                 fadeOut = saved.fadeOut
                             },
                             modifier = Modifier.tvFocusHighlight(CircleShape),
-                            shapes = ButtonDefaults.shapes(),
+                            shapes = ahuButtonShapes(),
                         ) { Text(stringResource(Res.string.reset)) }
                     }
                     Spacer(Modifier.weight(1f))
                     OutlinedButton(
                         onClick = onDismiss,
                         modifier = Modifier.tvFocusHighlight(CircleShape),
-                        shapes = ButtonDefaults.shapes(),
+                        shapes = ahuButtonShapes(),
                     ) {
                         Text(stringResource(if (state.isActive) Res.string.close else Res.string.cancel))
                     }
@@ -346,7 +348,7 @@ fun SleepTimerDialog(
                         },
                         enabled = state.isActive || durationMs != null,
                         modifier = Modifier.tvFocusHighlight(CircleShape),
-                        shapes = ButtonDefaults.shapes(),
+                        shapes = ahuButtonShapes(),
                     ) { Text(stringResource(if (state.isActive) Res.string.sleep_timer_cancel else Res.string.ok)) }
                 }
             }

@@ -82,6 +82,8 @@ import com.metrolist.shared.state.PodcastLibrary
 import com.metrolist.shared.state.SongLikeState
 import com.metrolist.shared.state.SongMetadataState
 import com.metrolist.shared.state.setArtistSubscribed
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.components.AddSongSheetContent
 import com.metrolist.shared.ui.components.CollectionPreviews
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
@@ -165,7 +167,7 @@ internal fun MobileAlbumScreen(
                 verticalArrangement = Arrangement.Center,
             ) {
                 Text(loadError ?: errorText)
-                Button(onClick = loader::load, modifier = Modifier.padding(top = 12.dp), shapes = ButtonDefaults.shapes()) {
+                Button(onClick = loader::load, modifier = Modifier.padding(top = 12.dp), shapes = ahuButtonShapes()) {
                     Text(stringResource(Res.string.retry))
                 }
             }
@@ -236,7 +238,7 @@ internal fun MobileAlbumScreen(
                             IconButton(
                                 modifier = Modifier.navigationPopupSource(),
                                 onClick = { onSongMenu(song) },
-                                shapes = IconButtonDefaults.shapes(),
+                                shapes = ahuIconButtonShapes(),
                             ) {
                                 Icon(MetrolistIcons.Default.MoreVert, stringResource(Res.string.more_options))
                             }
@@ -292,7 +294,7 @@ internal fun MobileArtistScreen(
             verticalArrangement = Arrangement.Center,
         ) {
             Text(loadError ?: errorText)
-            Button(onClick = loader::load, modifier = Modifier.padding(top = 12.dp), shapes = ButtonDefaults.shapes()) {
+            Button(onClick = loader::load, modifier = Modifier.padding(top = 12.dp), shapes = ahuButtonShapes()) {
                 Text(stringResource(Res.string.retry))
             }
         }
@@ -581,7 +583,7 @@ internal fun MobilePlaylistScreen(
                 verticalArrangement = Arrangement.Center,
             ) {
                 Text(loadError ?: errorText)
-                Button(onClick = { reloadKey++ }, modifier = Modifier.padding(top = 12.dp), shapes = ButtonDefaults.shapes()) {
+                Button(onClick = { reloadKey++ }, modifier = Modifier.padding(top = 12.dp), shapes = ahuButtonShapes()) {
                     Text(stringResource(Res.string.retry))
                 }
             }
@@ -763,7 +765,7 @@ internal fun MobilePlaylistScreen(
                                         }
                                     }
                                 },
-                                shapes = ButtonDefaults.shapes(),
+                                shapes = ahuButtonShapes(),
                             ) {
                                 Text(stringResource(Res.string.retry))
                             }
@@ -895,7 +897,7 @@ internal fun MobilePlaylistScreen(
                                 modifier = Modifier.navigationPopupSource(),
                                 onClick = { onSongMenu(song) },
                                 enabled = !reorderMode,
-                                shapes = IconButtonDefaults.shapes(),
+                                shapes = ahuIconButtonShapes(),
                             ) {
                                 Icon(MetrolistIcons.Default.MoreVert, stringResource(Res.string.more_options))
                             }

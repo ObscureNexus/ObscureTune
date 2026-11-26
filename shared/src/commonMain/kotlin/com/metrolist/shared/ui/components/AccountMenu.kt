@@ -83,6 +83,8 @@ import com.metrolist.shared.generated.resources.settings
 import com.metrolist.shared.generated.resources.statistics
 import com.metrolist.shared.generated.resources.switch_youtube_channel
 import com.metrolist.shared.ui.ahu.Legacy
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.icons.MetrolistIcons
@@ -393,13 +395,13 @@ internal fun AccountMenuContent(
                         showLogoutDialog = false
                         onLogout()
                     },
-                    shapes = ButtonDefaults.shapes(),
+                    shapes = ahuButtonShapes(),
                 ) {
                     Text(stringResource(Res.string.action_logout), color = colorScheme.error)
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showLogoutDialog = false }, shapes = ButtonDefaults.shapes()) {
+                TextButton(onClick = { showLogoutDialog = false }, shapes = ahuButtonShapes()) {
                     Text(stringResource(Res.string.cancel))
                 }
             },
@@ -556,7 +558,7 @@ private fun AccountMenuHero(
                 enabled = !isLoggingOut,
                 modifier = Modifier.size(48.dp).then(focusModifier(CircleShape)).navigationPopupSource(),
                 colors = IconButtonDefaults.iconButtonColors(contentColor = colorScheme.error),
-                shapes = IconButtonDefaults.shapes(),
+                shapes = ahuIconButtonShapes(),
             ) {
                 Icon(
                     MetrolistIcons.AutoMirrored.Outlined.Logout,

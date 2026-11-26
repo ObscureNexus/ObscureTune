@@ -59,6 +59,8 @@ import com.metrolist.shared.generated.resources.playlist_direction_descending
 import com.metrolist.shared.model.CollectionSort
 import com.metrolist.shared.model.SortDirection
 import com.metrolist.shared.model.allowsReordering
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.menu.ExpressiveSelectionMenu
 import com.metrolist.shared.ui.menu.trackPressPosition
@@ -152,7 +154,7 @@ fun CollectionFilterBar(
                         },
                         trailingIcon = {
                             if (query.isNotEmpty()) {
-                                IconButton(onClick = { onQueryChange("") }, shapes = IconButtonDefaults.shapes()) {
+                                IconButton(onClick = { onQueryChange("") }, shapes = ahuIconButtonShapes()) {
                                     Icon(
                                         imageVector = MetrolistIcons.Default.Clear,
                                         contentDescription = stringResource(Res.string.clear_search),
@@ -303,13 +305,13 @@ fun CollectionFilterBar(
                                     MaterialTheme.colorScheme.onSecondaryContainer
                                 },
                         ),
-                    shapes = ButtonDefaults.shapes(),
+                    shapes = ahuButtonShapes(),
                 ) {
                     Text(if (reorderMode) text.lock else text.reorder, maxLines = 1, softWrap = false)
                 }
             }
             if (onClear != null) {
-                TextButton(onClick = onClear, modifier = Modifier.tvFocusHighlight(CircleShape), shapes = ButtonDefaults.shapes()) {
+                TextButton(onClick = onClear, modifier = Modifier.tvFocusHighlight(CircleShape), shapes = ahuButtonShapes()) {
                     Text(
                         text = text.clear ?: "",
                         color = MaterialTheme.colorScheme.error,

@@ -65,6 +65,7 @@ import com.metrolist.shared.generated.resources.spotify_preview_summary
 import com.metrolist.shared.generated.resources.spotify_selected_playlist_count
 import com.metrolist.shared.generated.resources.spotify_track_limit_warning
 import com.metrolist.shared.spotifyimport.SpotifyImportManager
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.components.ExpressiveFilterChip
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.icons.MetrolistIcons
@@ -128,7 +129,7 @@ internal fun SpotifyPlaylistPickerSheet(
                                 if (allSelected) emptySet() else playlists.mapTo(linkedSetOf(), PlaylistMeta::uri),
                             )
                         },
-                        shapes = ButtonDefaults.shapes(),
+                        shapes = ahuButtonShapes(),
                     ) {
                         Text(stringResource(if (allSelected) Res.string.clear else Res.string.select_all))
                     }
@@ -202,11 +203,11 @@ internal fun SpotifyPlaylistPickerSheet(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                TextButton(onClick = onDismiss, shapes = ButtonDefaults.shapes()) {
+                TextButton(onClick = onDismiss, shapes = ahuButtonShapes()) {
                     Text(androidStringResource(android.R.string.cancel))
                 }
                 Spacer(Modifier.weight(1f))
-                Button(onClick = onReview, enabled = selectedUris.isNotEmpty(), shapes = ButtonDefaults.shapes()) {
+                Button(onClick = onReview, enabled = selectedUris.isNotEmpty(), shapes = ahuButtonShapes()) {
                     Text(stringResource(Res.string.spotify_import_review, selectedUris.size))
                 }
             }
@@ -370,11 +371,11 @@ internal fun SpotifyPlaylistPreviewSheet(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                TextButton(onClick = onBack, shapes = ButtonDefaults.shapes()) {
+                TextButton(onClick = onBack, shapes = ahuButtonShapes()) {
                     Text(stringResource(Res.string.back))
                 }
                 Spacer(Modifier.weight(1f))
-                Button(onClick = onContinue, shapes = ButtonDefaults.shapes()) {
+                Button(onClick = onContinue, shapes = ahuButtonShapes()) {
                     Text(stringResource(Res.string.continue_action))
                 }
             }

@@ -159,6 +159,8 @@ import com.metrolist.shared.settings.displayName
 import com.metrolist.shared.settings.displayTitle
 import com.metrolist.shared.state.SongMetadataState
 import com.metrolist.shared.ui.ahu.Ahu
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.components.BlurredArtworkBackground
 import com.metrolist.shared.ui.components.CollectionPreviews
 import com.metrolist.shared.ui.components.ExpandableText
@@ -327,14 +329,14 @@ private fun ArtistScreenLayout(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(errorMessage, color = MaterialTheme.colorScheme.error, modifier = Modifier.weight(1f))
-                TextButton(onClick = onRefresh, enabled = !isLoading, shapes = ButtonDefaults.shapes()) {
+                TextButton(onClick = onRefresh, enabled = !isLoading, shapes = ahuButtonShapes()) {
                     Text(stringResource(Res.string.retry))
                 }
             }
         }
         if (!hasContent && !isLoading && onBackClick != null) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = onBackClick, shapes = IconButtonDefaults.shapes()) {
+                IconButton(onClick = onBackClick, shapes = ahuIconButtonShapes()) {
                     Icon(MetrolistIcons.AutoMirrored.Filled.ArrowBack, stringResource(Res.string.back))
                 }
             }
@@ -349,7 +351,7 @@ private fun ArtistScreenLayout(
                     ) {
                         Text(stringResource(Res.string.error_occurred), color = MaterialTheme.colorScheme.error)
                         Text(errorMessage?.takeIf(String::isNotBlank) ?: stringResource(Res.string.error_unknown))
-                        Button(onClick = onRefresh, shapes = ButtonDefaults.shapes()) { Text(stringResource(Res.string.retry)) }
+                        Button(onClick = onRefresh, shapes = ahuButtonShapes()) { Text(stringResource(Res.string.retry)) }
                     }
                 }
 
@@ -612,14 +614,14 @@ private fun ArtistScreenContent(
                 },
                 navigationIcon = {
                     if (onBackClick != null) {
-                        IconButton(onClick = onBackClick, modifier = buttonModifier, shapes = IconButtonDefaults.shapes()) {
+                        IconButton(onClick = onBackClick, modifier = buttonModifier, shapes = ahuIconButtonShapes()) {
                             Icon(MetrolistIcons.AutoMirrored.Filled.ArrowBack, stringResource(Res.string.back), tint = iconColor)
                         }
                     }
                 },
                 actions = {
                     if (onRefreshClick != null) {
-                        IconButton(onClick = onRefreshClick, modifier = buttonModifier, shapes = IconButtonDefaults.shapes()) {
+                        IconButton(onClick = onRefreshClick, modifier = buttonModifier, shapes = ahuIconButtonShapes()) {
                             Icon(MetrolistIcons.Outlined.Refresh, stringResource(Res.string.artist_refresh), tint = iconColor)
                         }
                     }
@@ -627,7 +629,7 @@ private fun ArtistScreenContent(
                         IconButton(
                             onClick = barMenuClick,
                             modifier = buttonModifier.navigationPopupSource(),
-                            shapes = IconButtonDefaults.shapes(),
+                            shapes = ahuIconButtonShapes(),
                         ) {
                             Icon(MetrolistIcons.Default.MoreVert, stringResource(Res.string.artist_actions), tint = iconColor)
                         }
@@ -1251,7 +1253,7 @@ private fun ArtistActionRow(
                 FilledTonalIconButton(
                     onClick = onMenuClick,
                     modifier = Modifier.size(rowHeight).navigationPopupSource(),
-                    shapes = IconButtonDefaults.shapes(),
+                    shapes = ahuIconButtonShapes(),
                 ) {
                     Icon(MetrolistIcons.Default.MoreVert, stringResource(Res.string.artist_actions), modifier = Modifier.size(24.dp))
                 }
@@ -1272,7 +1274,7 @@ private fun ArtistUnblockButton(
         onClick = onClick,
         modifier = Modifier.height(48.dp),
         contentPadding = PaddingValues(horizontal = horizontalPadding),
-        shapes = ButtonDefaults.shapes(),
+        shapes = ahuButtonShapes(),
     ) {
         Icon(MetrolistIcons.Filled.Remove, null, modifier = Modifier.size(20.dp))
         Spacer(Modifier.width(8.dp))
@@ -1371,7 +1373,7 @@ private fun ArtistSectionContent(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         if (onPlayItem != null) {
-                            Button(onClick = { onPlayItem(release) }, shapes = ButtonDefaults.shapes()) {
+                            Button(onClick = { onPlayItem(release) }, shapes = ahuButtonShapes()) {
                                 Icon(MetrolistIcons.Filled.PlayArrow, null, modifier = Modifier.size(20.dp))
                                 Spacer(Modifier.width(6.dp))
                                 Text(stringResource(Res.string.play))
@@ -1716,7 +1718,7 @@ private fun ArtistSongListItem(
             overflow = TextOverflow.Ellipsis,
         )
         if (onLikeClick != null) {
-            IconButton(onClick = onLikeClick, modifier = Modifier.size(48.dp), shapes = IconButtonDefaults.shapes()) {
+            IconButton(onClick = onLikeClick, modifier = Modifier.size(48.dp), shapes = ahuIconButtonShapes()) {
                 Icon(
                     imageVector = if (isLiked) MetrolistIcons.Filled.Favorite else MetrolistIcons.Outlined.FavoriteBorder,
                     contentDescription = stringResource(if (isLiked) Res.string.unlike else Res.string.action_like),
@@ -1732,7 +1734,7 @@ private fun ArtistSongListItem(
                 )
             }
         }
-        IconButton(onClick = onMenuClick, modifier = Modifier.size(48.dp).navigationPopupSource(), shapes = IconButtonDefaults.shapes()) {
+        IconButton(onClick = onMenuClick, modifier = Modifier.size(48.dp).navigationPopupSource(), shapes = ahuIconButtonShapes()) {
             Icon(
                 MetrolistIcons.Default.MoreVert,
                 stringResource(Res.string.artist_actions),

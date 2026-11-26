@@ -71,6 +71,7 @@ import com.metrolist.shared.model.LyricsProviderResult
 import com.metrolist.shared.model.LyricsTimingKind
 import com.metrolist.shared.model.supportedTimingKinds
 import com.metrolist.shared.repository.LyricsProviderSearch
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.GroupedListItem
 import com.metrolist.shared.ui.components.loadingShimmer
@@ -103,7 +104,7 @@ fun LyricsProviderDialog(
                     style = MaterialTheme.typography.headlineSmall,
                     modifier = Modifier.weight(1f),
                 )
-                IconButton(onClick = dismiss, shapes = IconButtonDefaults.shapes()) {
+                IconButton(onClick = dismiss, shapes = ahuIconButtonShapes()) {
                     Icon(MetrolistIcons.Default.Close, stringResource(Res.string.close))
                 }
             }
@@ -248,7 +249,7 @@ private fun ExpandButton(
     val state = stringResource(if (expanded) Res.string.expanded else Res.string.collapsed)
     IconButton(
         onClick = onClick,
-        shapes = IconButtonDefaults.shapes(),
+        shapes = ahuIconButtonShapes(),
         colors = IconButtonDefaults.iconButtonColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
         modifier = Modifier.tvFocusHighlight().semantics { stateDescription = state },
     ) {

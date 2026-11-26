@@ -99,6 +99,7 @@ import com.metrolist.shared.settings.LibraryFilterType
 import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.Legacy
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.components.ChipShelf
 import com.metrolist.shared.ui.components.HomeLoadingPlaceholder
 import com.metrolist.shared.ui.components.PopupVisibility
@@ -308,7 +309,7 @@ fun HomeScreen(
                                     .padding(horizontal = 16.dp, vertical = 8.dp)
                                     .focusRequester(initialTvFocusRequester)
                                     .tvFocusHighlight(),
-                            shapes = ButtonDefaults.shapes(),
+                            shapes = ahuButtonShapes(),
                         ) {
                             Text(stringResource(if (showTopRefreshIndicator) Res.string.refreshing else Res.string.refresh))
                         }
@@ -334,7 +335,7 @@ fun HomeScreen(
                             ) {
                                 Text(stringResource(Res.string.error_occurred))
                                 ErrorBox(stringResource(Res.string.home_load_failed))
-                                TextButton(onClick = { viewModel.shared.refresh {} }, shapes = ButtonDefaults.shapes()) {
+                                TextButton(onClick = { viewModel.shared.refresh {} }, shapes = ahuButtonShapes()) {
                                     Text(stringResource(Res.string.try_again))
                                 }
                             }

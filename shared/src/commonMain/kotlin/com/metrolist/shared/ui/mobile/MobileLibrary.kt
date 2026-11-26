@@ -112,6 +112,8 @@ import com.metrolist.shared.state.GlobalYouTubeRepository
 import com.metrolist.shared.state.SongLikeState
 import com.metrolist.shared.state.SongMetadataState
 import com.metrolist.shared.storage.isAvailableDownload
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.components.AddSongSheetContent
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.CollectionFilterBar
@@ -710,7 +712,7 @@ internal fun MobileSongCollectionScreen(
                 verticalArrangement = Arrangement.Center,
             ) {
                 Text(errorText)
-                Button(onClick = { retryGeneration++ }, modifier = Modifier.padding(top = 12.dp), shapes = ButtonDefaults.shapes()) {
+                Button(onClick = { retryGeneration++ }, modifier = Modifier.padding(top = 12.dp), shapes = ahuButtonShapes()) {
                     Text(retryText)
                 }
             }
@@ -908,7 +910,7 @@ internal fun MobileSongCollectionScreen(
                             IconButton(
                                 modifier = Modifier.navigationPopupSource(),
                                 onClick = { openSongMenu(song) },
-                                shapes = IconButtonDefaults.shapes(),
+                                shapes = ahuIconButtonShapes(),
                             ) {
                                 Icon(MetrolistIcons.Default.MoreVert, stringResource(Res.string.more_options))
                             }
@@ -1041,13 +1043,13 @@ internal fun MobileSongCollectionScreen(
                                 onRemoveDownloads(selectedSongs.map(SongItem::id))
                                 selection.exit()
                             },
-                            shapes = ButtonDefaults.shapes(),
+                            shapes = ahuButtonShapes(),
                         ) { Text(stringResource(Res.string.remove), color = MaterialTheme.colorScheme.error) }
                     },
                     dismissButton = {
                         TextButton(
                             onClick = { confirmRemoveSelected = false },
-                            shapes = ButtonDefaults.shapes(),
+                            shapes = ahuButtonShapes(),
                         ) { Text(stringResource(Res.string.cancel)) }
                     },
                 )

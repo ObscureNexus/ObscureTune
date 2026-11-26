@@ -109,6 +109,7 @@ import androidx.compose.ui.unit.round
 import com.metrolist.shared.generated.resources.*
 import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.ahu.Ahu
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.components.ExpressiveSwitch
 import com.metrolist.shared.ui.components.RefreshIndicator
 import com.metrolist.shared.ui.components.SwipeBackLayout
@@ -255,7 +256,7 @@ internal fun SharedSettingsRegistryScreen(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         if (canNavigateBackFromSettings(pageStack, expanded = true)) {
-                            IconButton(onClick = ::closePage, shapes = IconButtonDefaults.shapes()) {
+                            IconButton(onClick = ::closePage, shapes = ahuIconButtonShapes()) {
                                 Icon(MetrolistIcons.AutoMirrored.Filled.ArrowBack, stringResource(Res.string.back))
                             }
                         }
@@ -273,7 +274,7 @@ internal fun SharedSettingsRegistryScreen(
                                 modifier = Modifier.singleLineMarquee(),
                             )
                         }
-                        IconButton(onClick = host.onClose, shapes = IconButtonDefaults.shapes()) {
+                        IconButton(onClick = host.onClose, shapes = ahuIconButtonShapes()) {
                             Icon(MetrolistIcons.Default.Close, stringResource(Res.string.close))
                         }
                     }
@@ -403,7 +404,7 @@ private fun CompactSettingsHome(
                                 Modifier.focusProperties {
                                     if (isTv) down = contentFocusRequester
                                 },
-                            shapes = IconButtonDefaults.shapes(),
+                            shapes = ahuIconButtonShapes(),
                         ) {
                             Icon(MetrolistIcons.AutoMirrored.Filled.ArrowBack, stringResource(Res.string.back))
                         }
@@ -411,7 +412,7 @@ private fun CompactSettingsHome(
                 },
                 actions = {
                     if (host.platform == SettingsPlatform.DESKTOP) {
-                        IconButton(onClick = host.onClose, shapes = IconButtonDefaults.shapes()) {
+                        IconButton(onClick = host.onClose, shapes = ahuIconButtonShapes()) {
                             Icon(MetrolistIcons.Default.Close, stringResource(Res.string.close))
                         }
                     }
@@ -489,7 +490,7 @@ private fun CompactSettingsDetail(
                             Modifier.focusProperties {
                                 if (isTv) down = contentFocusRequester
                             },
-                        shapes = IconButtonDefaults.shapes(),
+                        shapes = ahuIconButtonShapes(),
                     ) {
                         Icon(MetrolistIcons.AutoMirrored.Filled.ArrowBack, stringResource(Res.string.back))
                     }

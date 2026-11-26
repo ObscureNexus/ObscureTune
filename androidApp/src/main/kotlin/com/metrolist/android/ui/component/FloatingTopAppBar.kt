@@ -35,6 +35,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.unit.dp
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 
 private val FloatingBarElementSize = 48.dp
 private val FloatingBarElementShadow = 4.dp
@@ -77,7 +78,7 @@ fun TopBarIconButton(
         IconButton(
             onClick = onClick,
             modifier = modifier,
-            shapes = IconButtonDefaults.shapes(),
+            shapes = ahuIconButtonShapes(),
             content = content,
         )
     }

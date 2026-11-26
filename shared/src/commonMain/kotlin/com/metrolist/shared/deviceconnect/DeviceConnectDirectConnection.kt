@@ -22,6 +22,7 @@ import com.metrolist.shared.generated.resources.device_connect_direct_address
 import com.metrolist.shared.generated.resources.device_connect_direct_failed
 import com.metrolist.shared.generated.resources.device_connect_direct_hint
 import com.metrolist.shared.generated.resources.device_connect_direct_title
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import org.jetbrains.compose.resources.stringResource
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
@@ -39,7 +40,7 @@ fun DeviceConnectDirectConnection(
             it.state == DeviceConnectManager.PeerState.CONNECTING || it.state == DeviceConnectManager.PeerState.HANDSHAKING
         }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        TextButton(onClick = { expanded = !expanded }, shapes = ButtonDefaults.shapes()) {
+        TextButton(onClick = { expanded = !expanded }, shapes = ahuButtonShapes()) {
             Text(stringResource(Res.string.device_connect_direct_title))
         }
         if (expanded) {
@@ -58,7 +59,7 @@ fun DeviceConnectDirectConnection(
             TextButton(
                 onClick = { onConnect(address) },
                 enabled = endpoint != null && !connecting && state.pairingRequests.isEmpty(),
-                shapes = ButtonDefaults.shapes(),
+                shapes = ahuButtonShapes(),
             ) {
                 Text(stringResource(Res.string.connect))
             }

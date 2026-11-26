@@ -36,6 +36,7 @@ import com.metrolist.shared.generated.resources.support_prompt_message
 import com.metrolist.shared.generated.resources.support_prompt_never_show
 import com.metrolist.shared.generated.resources.support_prompt_title
 import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.PopupVisibility
 import com.metrolist.shared.ui.components.images.AsyncImage
@@ -140,7 +141,7 @@ fun SupportPrompt() {
                         Settings.shared.supportPromptDismissed = true
                         dismiss()
                     },
-                    shapes = ButtonDefaults.shapes(),
+                    shapes = ahuButtonShapes(),
                 ) {
                     Text(stringResource(Res.string.support_prompt_never_show))
                 }

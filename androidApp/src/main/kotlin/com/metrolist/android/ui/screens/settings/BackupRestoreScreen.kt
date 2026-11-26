@@ -216,6 +216,7 @@ import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.spotifyimport.SpotifyImportManager
 import com.metrolist.shared.state.GlobalYouTubeRepository
 import com.metrolist.shared.tidalimport.TidalImportManager
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.ExpressiveFilterChip
 import com.metrolist.shared.ui.components.PopupContent
@@ -855,7 +856,7 @@ fun BackupRestoreScreen(onNavigateBack: () -> Unit) {
                         showBackupWarning = false
                         runCatching { createBackupLauncher.launch("${defaultBackupFilename(backupFilenamePrefix)}.zip") }
                     },
-                    shapes = ButtonDefaults.shapes(),
+                    shapes = ahuButtonShapes(),
                 ) {
                     Text(
                         if (warningSeconds == 0) {
@@ -869,7 +870,7 @@ fun BackupRestoreScreen(onNavigateBack: () -> Unit) {
             dismissButton = {
                 TextButton(onClick = {
                     showBackupWarning = false
-                }, shapes = ButtonDefaults.shapes()) { Text(androidStringResource(android.R.string.cancel)) }
+                }, shapes = ahuButtonShapes()) { Text(androidStringResource(android.R.string.cancel)) }
             },
         )
     }
@@ -895,13 +896,13 @@ fun BackupRestoreScreen(onNavigateBack: () -> Unit) {
                             }
                         }
                     },
-                    shapes = ButtonDefaults.shapes(),
+                    shapes = ahuButtonShapes(),
                 ) {
                     Text(stringResource(Res.string.action_restore))
                 }
             },
             dismissButton = {
-                TextButton(onClick = { restoreUri = null }, shapes = ButtonDefaults.shapes()) {
+                TextButton(onClick = { restoreUri = null }, shapes = ahuButtonShapes()) {
                     Text(androidStringResource(android.R.string.cancel))
                 }
             },
@@ -987,7 +988,7 @@ fun BackupRestoreScreen(onNavigateBack: () -> Unit) {
             title = { Text(stringResource(Res.string.restore_failed)) },
             text = { Text(message) },
             confirmButton = {
-                TextButton(onClick = { restoreError = null }, shapes = ButtonDefaults.shapes()) {
+                TextButton(onClick = { restoreError = null }, shapes = ahuButtonShapes()) {
                     Text(androidStringResource(android.R.string.ok))
                 }
             },
@@ -1049,7 +1050,7 @@ fun BackupRestoreScreen(onNavigateBack: () -> Unit) {
                                     inputDialogValue = text
                                 }
                             },
-                            shapes = ButtonDefaults.shapes(),
+                            shapes = ahuButtonShapes(),
                         ) {
                             Text(androidStringResource(android.R.string.paste))
                         }
@@ -1067,7 +1068,7 @@ fun BackupRestoreScreen(onNavigateBack: () -> Unit) {
                         returnToImportInput = { showInputDialog = true }
                         callback?.invoke(value)
                     },
-                    shapes = ButtonDefaults.shapes(),
+                    shapes = ahuButtonShapes(),
                 ) {
                     Text(stringResource(Res.string.import_action_start))
                 }
@@ -1077,7 +1078,7 @@ fun BackupRestoreScreen(onNavigateBack: () -> Unit) {
                     onClick = {
                         showInputDialog = false
                     },
-                    shapes = ButtonDefaults.shapes(),
+                    shapes = ahuButtonShapes(),
                 ) {
                     Text(androidStringResource(android.R.string.cancel))
                 }
@@ -1304,7 +1305,7 @@ fun BackupRestoreScreen(onNavigateBack: () -> Unit) {
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        TextButton(onClick = onBack, modifier = Modifier.tvFocusHighlight(CircleShape), shapes = ButtonDefaults.shapes()) {
+                        TextButton(onClick = onBack, modifier = Modifier.tvFocusHighlight(CircleShape), shapes = ahuButtonShapes()) {
                             Text(stringResource(Res.string.back))
                         }
                         Spacer(Modifier.weight(1f))
@@ -1337,7 +1338,7 @@ fun BackupRestoreScreen(onNavigateBack: () -> Unit) {
                                 showDestinationPicker = false
                                 startUnifiedImport(data, destination)
                             },
-                            shapes = ButtonDefaults.shapes(),
+                            shapes = ahuButtonShapes(),
                         ) {
                             Text(stringResource(Res.string.import_action_start))
                         }
@@ -1382,7 +1383,7 @@ fun BackupRestoreScreen(onNavigateBack: () -> Unit) {
                         errorDetails = null
                         clearRetainedPreparationResult()
                     },
-                    shapes = ButtonDefaults.shapes(),
+                    shapes = ahuButtonShapes(),
                 ) {
                     Text(stringResource(Res.string.close))
                 }
@@ -1413,7 +1414,7 @@ fun BackupRestoreScreen(onNavigateBack: () -> Unit) {
                         pendingDuplicateDestination = null
                         startUnifiedImport(data, dest, ignoreDuplicate = true)
                     },
-                    shapes = ButtonDefaults.shapes(),
+                    shapes = ahuButtonShapes(),
                 ) {
                     Text(stringResource(Res.string.import_duplicate_playlist_import_anyway))
                 }
@@ -1426,7 +1427,7 @@ fun BackupRestoreScreen(onNavigateBack: () -> Unit) {
                         pendingImportData = null
                         clearRetainedPreparationResult()
                     },
-                    shapes = ButtonDefaults.shapes(),
+                    shapes = ahuButtonShapes(),
                 ) {
                     Text(stringResource(Res.string.import_duplicate_playlist_skip))
                 }
@@ -1510,7 +1511,7 @@ fun BackupRestoreScreen(onNavigateBack: () -> Unit) {
             confirmButton = {
                 TextButton(
                     onClick = { spotifyLoadWarning = null },
-                    shapes = ButtonDefaults.shapes(),
+                    shapes = ahuButtonShapes(),
                 ) { Text(stringResource(Res.string.close)) }
             },
         )
@@ -1684,7 +1685,7 @@ fun BackupRestoreScreen(onNavigateBack: () -> Unit) {
                                 )
                                 accountPlaylists = null
                             },
-                            shapes = ButtonDefaults.shapes(),
+                            shapes = ahuButtonShapes(),
                         ) { Text(playlist.title) }
                     }
                 }
@@ -1694,7 +1695,7 @@ fun BackupRestoreScreen(onNavigateBack: () -> Unit) {
                 TextButton(onClick = {
                     accountPlaylists = null
                     clearRetainedPreparationResult()
-                }, shapes = ButtonDefaults.shapes()) { Text(stringResource(Res.string.close)) }
+                }, shapes = ahuButtonShapes()) { Text(stringResource(Res.string.close)) }
             },
         )
     }

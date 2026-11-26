@@ -69,6 +69,8 @@ import com.metrolist.shared.generated.resources.no_other_devices_nearby
 import com.metrolist.shared.generated.resources.none
 import com.metrolist.shared.generated.resources.scrobble_connecting
 import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.utils.toPolygonShape
 import com.metrolist.shared.ui.utils.verticalScrollWithDrag
@@ -112,7 +114,7 @@ fun ConnectedDevicesContent(
                         heading()
                     },
             )
-            FilledTonalIconButton(onClick = onClose, modifier = closeButtonModifier, shapes = IconButtonDefaults.shapes()) {
+            FilledTonalIconButton(onClick = onClose, modifier = closeButtonModifier, shapes = ahuIconButtonShapes()) {
                 Icon(MetrolistIcons.Outlined.Close, stringResource(Res.string.close))
             }
         }
@@ -226,7 +228,7 @@ fun ConnectedDevicesContent(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Box {
-                    TextButton(onClick = { showDefaults = true }, shapes = ButtonDefaults.shapes()) {
+                    TextButton(onClick = { showDefaults = true }, shapes = ahuButtonShapes()) {
                         Text(pairedDevices.firstOrNull { it.deviceId == defaultDeviceId }?.deviceName ?: stringResource(Res.string.none))
                     }
                     DropdownMenu(expanded = showDefaults, onDismissRequest = { showDefaults = false }) {
@@ -250,7 +252,7 @@ fun ConnectedDevicesContent(
                 }
             }
             if (!deviceState.enabled && onEnableDeviceConnect != null) {
-                Button(onClick = onEnableDeviceConnect, modifier = Modifier.fillMaxWidth(), shapes = ButtonDefaults.shapes()) {
+                Button(onClick = onEnableDeviceConnect, modifier = Modifier.fillMaxWidth(), shapes = ahuButtonShapes()) {
                     Text(
                         stringResource(
                             if (permissionRequired) Res.string.device_connect_grant_permission else Res.string.device_connect_enable,
@@ -359,7 +361,7 @@ private fun ConnectedDeviceRow(
             }
             if (connecting) LoadingIndicator(Modifier.size(20.dp))
             if (connected) {
-                IconButton(onClick = onClick, shapes = IconButtonDefaults.shapes()) {
+                IconButton(onClick = onClick, shapes = ahuIconButtonShapes()) {
                     Icon(MetrolistIcons.Outlined.Close, stringResource(Res.string.disconnect_cast))
                 }
             }

@@ -89,6 +89,7 @@ import com.metrolist.shared.model.ArtistItem
 import com.metrolist.shared.model.BuiltinPlaylist
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.displayName
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.components.ChipShelf
 import com.metrolist.shared.ui.components.CollectionPreviews
 import com.metrolist.shared.ui.components.EpisodePlayedIndicator
@@ -530,7 +531,7 @@ private fun DownloadSortHeader(
                 }
             }
         }
-        IconButton(onClick = onToggleDirection, shapes = IconButtonDefaults.shapes()) {
+        IconButton(onClick = onToggleDirection, shapes = ahuIconButtonShapes()) {
             Icon(
                 if (descending) MetrolistIcons.Outlined.KeyboardArrowDown else MetrolistIcons.Outlined.KeyboardArrowUp,
                 contentDescription =
@@ -603,7 +604,7 @@ private fun PodcastLibraryEpisodeRow(
                 IconButton(
                     modifier = Modifier.navigationPopupSource(),
                     onClick = { expanded = true },
-                    shapes = IconButtonDefaults.shapes(),
+                    shapes = ahuIconButtonShapes(),
                 ) {
                     Icon(MetrolistIcons.Default.MoreVert, contentDescription = stringResource(Res.string.more_options))
                 }

@@ -30,6 +30,7 @@ import com.metrolist.shared.generated.resources.ok
 import com.metrolist.shared.generated.resources.sync_playlist
 import com.metrolist.shared.model.isSyncablePlaylistId
 import com.metrolist.shared.state.GlobalYouTubeRepository
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
 import com.metrolist.shared.ui.components.PopupVisibility
@@ -70,7 +71,7 @@ internal fun AhuQueueSyncButton(
             title = { Text(label) },
             text = { Text(stringResource(Res.string.error_occurred)) },
             confirmButton = {
-                TextButton(onClick = { failed = false }, shapes = ButtonDefaults.shapes()) {
+                TextButton(onClick = { failed = false }, shapes = ahuButtonShapes()) {
                     Text(stringResource(Res.string.ok))
                 }
             },

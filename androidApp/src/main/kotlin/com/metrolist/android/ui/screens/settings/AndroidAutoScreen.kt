@@ -76,6 +76,7 @@ import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.getAutomotivePinnedPlaylists
 import com.metrolist.shared.settings.setAutomotivePinnedPlaylists
 import com.metrolist.shared.state.GlobalYouTubeRepository
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.PopupVisibility
 import com.metrolist.shared.ui.components.libraryArtwork
@@ -270,7 +271,7 @@ private fun PinnedPlaylistDialog(
                     TextButton(
                         onClick = onRetry,
                         enabled = !loading,
-                        shapes = ButtonDefaults.shapes(),
+                        shapes = ahuButtonShapes(),
                     ) { Text(stringResource(Res.string.retry)) }
                 }
                 if (loading) {
@@ -342,7 +343,7 @@ private fun PinnedPlaylistDialog(
             TextButton(
                 onClick = onSave,
                 modifier = Modifier.tvFocusHighlight(RoundedCornerShape(100.dp)),
-                shapes = ButtonDefaults.shapes(),
+                shapes = ahuButtonShapes(),
             ) {
                 Text(stringResource(Res.string.save))
             }
@@ -351,7 +352,7 @@ private fun PinnedPlaylistDialog(
             TextButton(
                 onClick = onDismiss,
                 modifier = Modifier.tvFocusHighlight(RoundedCornerShape(100.dp)),
-                shapes = ButtonDefaults.shapes(),
+                shapes = ahuButtonShapes(),
             ) {
                 Text(stringResource(Res.string.cancel))
             }

@@ -30,6 +30,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.*
 import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -70,13 +71,13 @@ internal fun OpenRouterAuthSetting() {
                 TextButton(
                     onClick = { controller.exchange(code) },
                     enabled = !controller.busy && code.isNotBlank(),
-                    shapes = ButtonDefaults.shapes(),
+                    shapes = ahuButtonShapes(),
                 ) {
                     Text(stringResource(Res.string.complete_sign_in))
                 }
                 TextButton(onClick = {
                     controller.cancel()
-                }, enabled = !controller.busy, shapes = ButtonDefaults.shapes()) { Text(stringResource(Res.string.cancel)) }
+                }, enabled = !controller.busy, shapes = ahuButtonShapes()) { Text(stringResource(Res.string.cancel)) }
             }
         } else {
             Row(

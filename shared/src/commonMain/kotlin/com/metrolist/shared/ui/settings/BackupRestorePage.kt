@@ -65,6 +65,7 @@ import com.metrolist.shared.generated.resources.restore_confirm_message
 import com.metrolist.shared.generated.resources.restore_confirm_title
 import com.metrolist.shared.generated.resources.restore_failed
 import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.PopupVisibility
 import kotlinx.coroutines.delay
@@ -161,7 +162,7 @@ fun BackupRestorePage(
             onClick = { showBackupWarning = true },
             modifier = Modifier.fillMaxWidth(),
             enabled = status != BackupRestoreStatus.BUSY,
-            shapes = ButtonDefaults.shapes(),
+            shapes = ahuButtonShapes(),
         ) {
             Text(stringResource(Res.string.create_backup))
         }
@@ -211,7 +212,7 @@ fun BackupRestorePage(
             onClick = { showRestoreWarning = true },
             modifier = Modifier.fillMaxWidth(),
             enabled = status != BackupRestoreStatus.BUSY,
-            shapes = ButtonDefaults.shapes(),
+            shapes = ahuButtonShapes(),
         ) {
             Text(stringResource(Res.string.restore_backup))
         }
@@ -222,7 +223,7 @@ fun BackupRestorePage(
                 onClick = importForeign,
                 modifier = Modifier.fillMaxWidth(),
                 enabled = status != BackupRestoreStatus.BUSY,
-                shapes = ButtonDefaults.shapes(),
+                shapes = ahuButtonShapes(),
             ) {
                 Text(stringResource(Res.string.foreign_import_title))
             }
@@ -240,11 +241,11 @@ fun BackupRestorePage(
                         showRestoreWarning = false
                         onImport()
                     },
-                    shapes = ButtonDefaults.shapes(),
+                    shapes = ahuButtonShapes(),
                 ) { Text(stringResource(Res.string.restore_backup)) }
             },
             dismissButton = {
-                TextButton(onClick = { showRestoreWarning = false }, shapes = ButtonDefaults.shapes()) {
+                TextButton(onClick = { showRestoreWarning = false }, shapes = ahuButtonShapes()) {
                     Text(stringResource(Res.string.cancel))
                 }
             },
@@ -268,7 +269,7 @@ fun BackupRestorePage(
                         showBackupWarning = false
                         onExport()
                     },
-                    shapes = ButtonDefaults.shapes(),
+                    shapes = ahuButtonShapes(),
                 ) {
                     Text(
                         if (warningSeconds == 0) {
@@ -280,7 +281,7 @@ fun BackupRestorePage(
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showBackupWarning = false }, shapes = ButtonDefaults.shapes()) {
+                TextButton(onClick = { showBackupWarning = false }, shapes = ahuButtonShapes()) {
                     Text(stringResource(Res.string.cancel))
                 }
             },

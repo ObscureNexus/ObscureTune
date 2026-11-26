@@ -65,6 +65,8 @@ import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.state.SongLikeState
 import com.metrolist.shared.state.SongMetadataState
 import com.metrolist.shared.state.moveLikedSong
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.CollectionFilterBar
 import com.metrolist.shared.ui.components.DownloadPlaylistFilterBar
@@ -529,12 +531,12 @@ fun StoredPlaylistContent(
                             IconButton(
                                 modifier = Modifier.navigationPopupSource(),
                                 onClick = { onTrackMenu(song) },
-                                shapes = IconButtonDefaults.shapes(),
+                                shapes = ahuIconButtonShapes(),
                             ) {
                                 Icon(MetrolistIcons.Default.MoreVert, stringResource(Res.string.menu))
                             }
                             if (selectionEnabled) {
-                                IconButton(onClick = { onRemoveSongs(setOf(song.id)) }, shapes = IconButtonDefaults.shapes()) {
+                                IconButton(onClick = { onRemoveSongs(setOf(song.id)) }, shapes = ahuIconButtonShapes()) {
                                     Icon(
                                         MetrolistIcons.Outlined.Delete,
                                         contentDescription = stringResource(Res.string.remove_from_device_desc),
@@ -566,13 +568,13 @@ fun StoredPlaylistContent(
                         pendingRemoval = null
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
-                    shapes = ButtonDefaults.shapes(),
+                    shapes = ahuButtonShapes(),
                 ) { Text(stringResource(Res.string.remove)) }
             },
             dismissButton = {
                 TextButton(
                     onClick = { pendingRemoval = null },
-                    shapes = ButtonDefaults.shapes(),
+                    shapes = ahuButtonShapes(),
                 ) { Text(stringResource(Res.string.cancel)) }
             },
         )
@@ -590,11 +592,11 @@ fun StoredPlaylistContent(
                         confirmClear = false
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
-                    shapes = ButtonDefaults.shapes(),
+                    shapes = ahuButtonShapes(),
                 ) { Text(stringResource(Res.string.clear)) }
             },
             dismissButton = {
-                TextButton(onClick = { confirmClear = false }, shapes = ButtonDefaults.shapes()) { Text(stringResource(Res.string.cancel)) }
+                TextButton(onClick = { confirmClear = false }, shapes = ahuButtonShapes()) { Text(stringResource(Res.string.cancel)) }
             },
         )
     }

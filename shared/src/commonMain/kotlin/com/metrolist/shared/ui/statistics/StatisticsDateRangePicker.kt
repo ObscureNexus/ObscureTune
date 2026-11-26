@@ -38,6 +38,7 @@ import com.metrolist.shared.generated.resources.statistics_custom_dates
 import com.metrolist.shared.generated.resources.statistics_date_range
 import com.metrolist.shared.generated.resources.statistics_friday_week
 import com.metrolist.shared.generated.resources.statistics_monday_week
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.components.ChipShelf
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
@@ -92,10 +93,10 @@ internal fun StatisticsDateRangePicker(
             TextButton(enabled = selection != null, onClick = {
                 selection?.let(onSelected)
                 onDismiss()
-            }, shapes = ButtonDefaults.shapes()) { Text(stringResource(Res.string.apply)) }
+            }, shapes = ahuButtonShapes()) { Text(stringResource(Res.string.apply)) }
         },
         dismissButton = {
-            TextButton(onClick = { onDismiss() }, shapes = ButtonDefaults.shapes()) { Text(stringResource(Res.string.cancel)) }
+            TextButton(onClick = { onDismiss() }, shapes = ahuButtonShapes()) { Text(stringResource(Res.string.cancel)) }
         },
     ) {
         Column(Modifier.verticalScroll(rememberScrollState())) {

@@ -48,6 +48,7 @@ import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.edit_playlist
 import com.metrolist.shared.model.PlaylistItem
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.playback.retainPlaybackKeyFocus
@@ -163,7 +164,7 @@ private fun PlaylistTitleAndDescription(
                 modifier = Modifier.weight(1f).then(titleModifier),
             )
             if (onEdit != null) {
-                IconButton(onClick = onEdit, shapes = IconButtonDefaults.shapes()) {
+                IconButton(onClick = onEdit, shapes = ahuIconButtonShapes()) {
                     Icon(MetrolistIcons.Default.Edit, contentDescription = stringResource(Res.string.edit_playlist))
                 }
             }

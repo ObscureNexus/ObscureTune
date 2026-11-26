@@ -122,6 +122,8 @@ import com.metrolist.shared.settings.ArtistNameAliases
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.displayName
 import com.metrolist.shared.settings.displayTitle
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.components.AlbumPlayButton
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.ArtistSubtitle
@@ -522,7 +524,7 @@ private fun SearchEmptyState(
                                     )
                                     IconButton(
                                         onClick = { onHistoryItemInsert(historyItem) },
-                                        shapes = IconButtonDefaults.shapes(),
+                                        shapes = ahuIconButtonShapes(),
                                     ) {
                                         Icon(
                                             imageVector = MetrolistIcons.AutoMirrored.Filled.ArrowBack,
@@ -578,7 +580,7 @@ private fun RecentSectionTitle(
                 label = stringResource(Res.string.clearing_search_history),
             )
         } else {
-            IconButton(onClick = onClearClick, shapes = IconButtonDefaults.shapes()) {
+            IconButton(onClick = onClearClick, shapes = ahuIconButtonShapes()) {
                 Icon(
                     imageVector = MetrolistIcons.Default.Close,
                     contentDescription = text.clearSection(title),
@@ -602,12 +604,12 @@ private fun ConfirmDeleteDialog(
         title = { Text(title) },
         text = { Text(text) },
         confirmButton = {
-            TextButton(onClick = onConfirm, modifier = Modifier.tvFocusHighlight(CircleShape), shapes = ButtonDefaults.shapes()) {
+            TextButton(onClick = onConfirm, modifier = Modifier.tvFocusHighlight(CircleShape), shapes = ahuButtonShapes()) {
                 Text(textData.delete)
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss, modifier = Modifier.tvFocusHighlight(CircleShape), shapes = ButtonDefaults.shapes()) {
+            TextButton(onClick = onDismiss, modifier = Modifier.tvFocusHighlight(CircleShape), shapes = ahuButtonShapes()) {
                 Text(textData.cancel)
             }
         },
@@ -836,7 +838,7 @@ private fun SearchSuggestionRow(
             )
             IconButton(
                 onClick = onInsertClick,
-                shapes = IconButtonDefaults.shapes(),
+                shapes = ahuIconButtonShapes(),
             ) {
                 Icon(
                     imageVector = MetrolistIcons.AutoMirrored.Filled.ArrowBack,
@@ -1072,7 +1074,7 @@ private fun SearchResultsList(
             item(key = "search_failed") {
                 Column(Modifier.fillMaxWidth().padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(stringResource(Res.string.search_online_failed))
-                    TextButton(onClick = { onFilterSelected(selectedFilter) }, shapes = ButtonDefaults.shapes()) {
+                    TextButton(onClick = { onFilterSelected(selectedFilter) }, shapes = ahuButtonShapes()) {
                         Text(stringResource(Res.string.retry))
                     }
                 }
@@ -1128,7 +1130,7 @@ private fun SearchResultsList(
                 item(key = "filtered_results_retry") {
                     Column(Modifier.fillMaxWidth().padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(stringResource(Res.string.search_load_more_failed))
-                        TextButton(onClick = onRetryLoadMore, shapes = ButtonDefaults.shapes()) {
+                        TextButton(onClick = onRetryLoadMore, shapes = ahuButtonShapes()) {
                             Text(stringResource(Res.string.retry))
                         }
                     }
@@ -1468,7 +1470,7 @@ private fun TopResultCard(
                                 IconButton(
                                     modifier = Modifier.navigationPopupSource(),
                                     onClick = { onItemLongClick(mainItem) },
-                                    shapes = IconButtonDefaults.shapes(),
+                                    shapes = ahuIconButtonShapes(),
                                 ) {
                                     Icon(MetrolistIcons.Default.MoreVert, contentDescription = stringResource(Res.string.more_options))
                                 }
@@ -1676,7 +1678,7 @@ private fun TopResultCard(
                                     IconButton(
                                         modifier = Modifier.navigationPopupSource(),
                                         onClick = { onItemLongClick(mainItem) },
-                                        shapes = IconButtonDefaults.shapes(),
+                                        shapes = ahuIconButtonShapes(),
                                     ) {
                                         Icon(MetrolistIcons.Default.MoreVert, contentDescription = stringResource(Res.string.more_options))
                                     }
@@ -1859,7 +1861,7 @@ private fun TopResultItem(
             }
         }
 
-        IconButton(modifier = Modifier.navigationPopupSource(), onClick = onMenuClick, shapes = IconButtonDefaults.shapes()) {
+        IconButton(modifier = Modifier.navigationPopupSource(), onClick = onMenuClick, shapes = ahuIconButtonShapes()) {
             Icon(
                 imageVector = MetrolistIcons.Default.MoreVert,
                 contentDescription = stringResource(Res.string.more_options),

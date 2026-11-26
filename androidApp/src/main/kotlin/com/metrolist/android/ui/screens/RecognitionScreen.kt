@@ -180,6 +180,8 @@ import com.metrolist.shared.recognition.RecognitionStatus
 import com.metrolist.shared.recognition.toSongItem
 import com.metrolist.shared.state.SongLikeState
 import com.metrolist.shared.ui.LocalIsTv
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.HistoryEntryGroupPosition
 import com.metrolist.shared.ui.components.sliders.rememberWavePhase
@@ -275,12 +277,12 @@ fun RecognitionScreen(
                             Intent(AndroidSettings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:${context.packageName}".toUri()),
                         )
                     }
-                }, shapes = ButtonDefaults.shapes()) {
+                }, shapes = ahuButtonShapes()) {
                     Text(stringResource(if (canRequestAgain) Res.string.try_again else Res.string.shortcut_open_settings))
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showPermissionDialog = false }, shapes = ButtonDefaults.shapes()) {
+                TextButton(onClick = { showPermissionDialog = false }, shapes = ahuButtonShapes()) {
                     Text(stringResource(Res.string.cancel))
                 }
             },
@@ -311,7 +313,7 @@ fun RecognitionScreen(
         title = stringResource(Res.string.recognition),
         onNavigateBack = onNavigateBack,
         actions = {
-            IconButton(onClick = onNavigateToHistory, shapes = IconButtonDefaults.shapes()) {
+            IconButton(onClick = onNavigateToHistory, shapes = ahuIconButtonShapes()) {
                 Icon(
                     imageVector = MetrolistIcons.Outlined.History,
                     contentDescription = stringResource(Res.string.recognition_history),
@@ -510,7 +512,7 @@ fun RecognitionHistoryContent(
                     },
                     trailingIcon = {
                         if (query.isNotEmpty()) {
-                            IconButton(onClick = { onQueryChange("") }, shapes = IconButtonDefaults.shapes()) {
+                            IconButton(onClick = { onQueryChange("") }, shapes = ahuIconButtonShapes()) {
                                 Icon(
                                     imageVector = MetrolistIcons.Default.Clear,
                                     contentDescription = stringResource(Res.string.clear_search),
@@ -638,7 +640,7 @@ private fun RecognitionHistoryRow(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            IconButton(onClick = onDelete, shapes = IconButtonDefaults.shapes()) {
+            IconButton(onClick = onDelete, shapes = ahuIconButtonShapes()) {
                 Icon(
                     imageVector = MetrolistIcons.Outlined.Delete,
                     contentDescription = stringResource(Res.string.delete),
@@ -941,7 +943,7 @@ private fun RecognitionCaptureFooter(
                 FilledTonalButton(
                     onClick = onCancel,
                     modifier = Modifier.tvFocusHighlight(RoundedCornerShape(100.dp)),
-                    shapes = ButtonDefaults.shapes(),
+                    shapes = ahuButtonShapes(),
                 ) {
                     Icon(
                         imageVector = MetrolistIcons.Outlined.Close,
@@ -1429,7 +1431,7 @@ private fun RecognitionMessageContent(
             Button(
                 onClick = onRetry,
                 modifier = Modifier.tvFocusHighlight(RoundedCornerShape(100.dp)),
-                shapes = ButtonDefaults.shapes(),
+                shapes = ahuButtonShapes(),
             ) {
                 Icon(
                     imageVector = MetrolistIcons.Outlined.Refresh,

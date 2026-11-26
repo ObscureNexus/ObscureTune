@@ -24,6 +24,7 @@ import com.metrolist.shared.generated.resources.deselect_all
 import com.metrolist.shared.generated.resources.menu
 import com.metrolist.shared.generated.resources.n_selected
 import com.metrolist.shared.generated.resources.select_all
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.navigation.navigationPopupSource
 import org.jetbrains.compose.resources.pluralStringResource
@@ -60,7 +61,7 @@ fun SelectionTopBar(
         navigationIcon =
             if (showClose) {
                 {
-                    IconButton(onClick = onClose, shapes = IconButtonDefaults.shapes()) {
+                    IconButton(onClick = onClose, shapes = ahuIconButtonShapes()) {
                         Icon(MetrolistIcons.Filled.Close, contentDescription = stringResource(Res.string.cancel))
                     }
                 }
@@ -82,7 +83,7 @@ fun SelectionTopBar(
                 modifier = Modifier.navigationPopupSource(),
                 onClick = onMore,
                 enabled = moreEnabled,
-                shapes = IconButtonDefaults.shapes(),
+                shapes = ahuIconButtonShapes(),
             ) {
                 Icon(MetrolistIcons.Default.MoreVert, contentDescription = stringResource(Res.string.menu))
             }

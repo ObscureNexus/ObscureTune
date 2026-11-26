@@ -47,6 +47,7 @@ import com.metrolist.shared.state.AlbumLikeToggleAlreadyInProgressException
 import com.metrolist.shared.state.GlobalYouTubeRepository
 import com.metrolist.shared.state.SongLikeState
 import com.metrolist.shared.storage.trackedDownloadPlaylistId
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.ModalBottomSheet
 import com.metrolist.shared.ui.components.localizedBuiltinPlaylist
@@ -522,11 +523,11 @@ internal fun MobileItemMenu(
                             onDismiss()
                             onOpenItem(item)
                         },
-                        shapes = ButtonDefaults.shapes(),
+                        shapes = ahuButtonShapes(),
                     ) { Text(stringResource(Res.string.play)) }
                 },
                 dismissButton = {
-                    TextButton(onClick = { onDismiss() }, shapes = ButtonDefaults.shapes()) { Text(stringResource(Res.string.dismiss)) }
+                    TextButton(onClick = { onDismiss() }, shapes = ahuButtonShapes()) { Text(stringResource(Res.string.dismiss)) }
                 },
             )
         }

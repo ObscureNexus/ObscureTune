@@ -23,6 +23,7 @@ import com.metrolist.shared.generated.resources.delete_upload_question
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.isUploadedType
 import com.metrolist.shared.state.GlobalYouTubeRepository
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.PlayerMenuAction
 import com.metrolist.shared.ui.icons.MetrolistIcons
@@ -59,7 +60,7 @@ fun rememberDeleteUploadAction(
             confirmButton = {
                 TextButton(
                     enabled = !deleting,
-                    shapes = ButtonDefaults.shapes(),
+                    shapes = ahuButtonShapes(),
                     onClick = {
                         deleting = true
                         scope.launch {
@@ -82,7 +83,7 @@ fun rememberDeleteUploadAction(
                 ) { Text(stringResource(Res.string.delete)) }
             },
             dismissButton = {
-                TextButton(enabled = !deleting, onClick = { confirming = false }, shapes = ButtonDefaults.shapes()) {
+                TextButton(enabled = !deleting, onClick = { confirming = false }, shapes = ahuButtonShapes()) {
                     Text(stringResource(Res.string.cancel))
                 }
             },

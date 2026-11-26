@@ -78,6 +78,7 @@ import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.clear_search
 import com.metrolist.shared.generated.resources.search_songs
 import com.metrolist.shared.ui.LocalIsTv
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.playback.retainPlaybackKeyFocus
 import com.metrolist.shared.ui.tv.tvFocusHighlight
@@ -133,7 +134,7 @@ fun InlineSearchRow(
                         FilledTonalIconButton(
                             onClick = onSearchToggle,
                             modifier = Modifier.focusRequester(searchButtonFocus).tvFocusHighlight(CircleShape),
-                            shapes = IconButtonDefaults.shapes(),
+                            shapes = ahuIconButtonShapes(),
                         ) {
                             Icon(MetrolistIcons.Default.Search, stringResource(Res.string.search_songs))
                         }
@@ -328,7 +329,7 @@ fun CompactSearchBar(
                 IconButton(
                     onClick = { onQueryChange("") },
                     modifier = Modifier.size(24.dp).pointerHoverIcon(PointerIcon.Hand),
-                    shapes = IconButtonDefaults.shapes(),
+                    shapes = ahuIconButtonShapes(),
                 ) {
                     Icon(
                         imageVector = MetrolistIcons.Default.Clear,
@@ -341,7 +342,7 @@ fun CompactSearchBar(
                 IconButton(
                     onClick = onClose,
                     modifier = Modifier.size(24.dp).pointerHoverIcon(PointerIcon.Hand),
-                    shapes = IconButtonDefaults.shapes(),
+                    shapes = ahuIconButtonShapes(),
                 ) {
                     Icon(
                         imageVector = MetrolistIcons.Default.Close,

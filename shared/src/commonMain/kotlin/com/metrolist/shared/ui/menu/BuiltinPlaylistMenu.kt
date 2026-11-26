@@ -25,6 +25,7 @@ import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.more_options
 import com.metrolist.shared.model.BuiltinPlaylist
 import com.metrolist.shared.model.PlaylistItem
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.components.ModalBottomSheet
 import com.metrolist.shared.ui.components.localizedBuiltinPlaylist
 import com.metrolist.shared.ui.components.rememberModalSheetState
@@ -61,7 +62,7 @@ fun BuiltinPlaylistMenuButton(
         IconButton(
             modifier = Modifier.tvFocusHighlight(CircleShape).navigationPopupSource(),
             onClick = { expanded = true },
-            shapes = IconButtonDefaults.shapes(),
+            shapes = ahuIconButtonShapes(),
         ) {
             Icon(MetrolistIcons.Default.MoreVert, stringResource(Res.string.more_options))
         }

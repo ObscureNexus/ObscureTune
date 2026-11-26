@@ -325,6 +325,8 @@ import com.metrolist.shared.ui.YouTubeSyncSnackbar
 import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.Legacy
 import com.metrolist.shared.ui.ahu.LocalAhuSidePanelWidth
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.BottomSheet
 import com.metrolist.shared.ui.components.DISMISSED_ANCHOR
@@ -553,13 +555,13 @@ fun MetrolistApp(
                             YouTubeSessionState.dismissExpiredSessionNotice()
                             navigator.navigate(Screen.Login)
                         },
-                        shapes = ButtonDefaults.shapes(),
+                        shapes = ahuButtonShapes(),
                     ) {
                         Text(stringResource(Res.string.action_login))
                     }
                 },
                 dismissButton = {
-                    TextButton(onClick = YouTubeSessionState::dismissExpiredSessionNotice, shapes = ButtonDefaults.shapes()) {
+                    TextButton(onClick = YouTubeSessionState::dismissExpiredSessionNotice, shapes = ahuButtonShapes()) {
                         Text(stringResource(Res.string.action_not_now))
                     }
                 },
@@ -576,13 +578,13 @@ fun MetrolistApp(
                             ScrobbleSessions.dismissLastFmExpiredNotice()
                             navigator.navigate(Screen.LastFm)
                         },
-                        shapes = ButtonDefaults.shapes(),
+                        shapes = ahuButtonShapes(),
                     ) {
                         Text(stringResource(Res.string.action_login))
                     }
                 },
                 dismissButton = {
-                    TextButton(onClick = ScrobbleSessions::dismissLastFmExpiredNotice, shapes = ButtonDefaults.shapes()) {
+                    TextButton(onClick = ScrobbleSessions::dismissLastFmExpiredNotice, shapes = ahuButtonShapes()) {
                         Text(stringResource(Res.string.action_not_now))
                     }
                 },
@@ -711,13 +713,13 @@ fun MetrolistApp(
                             navigator.navigate(Screen.UpdateDetails)
                             updateScope.launch { AppUpdateManager.download(context, release) }
                         },
-                        shapes = ButtonDefaults.shapes(),
+                        shapes = ahuButtonShapes(),
                     ) {
                         Text(stringResource(Res.string.updates_action))
                     }
                 },
                 dismissButton = {
-                    TextButton(onClick = { updatePrompt = null }, shapes = ButtonDefaults.shapes()) {
+                    TextButton(onClick = { updatePrompt = null }, shapes = ahuButtonShapes()) {
                         Text(stringResource(Res.string.action_not_now))
                     }
                 },
@@ -1044,7 +1046,7 @@ fun MetrolistApp(
                                 scale = 1.08f,
                                 bringIntoView = false,
                             ).navigationPopupSource(),
-                        shapes = IconButtonDefaults.shapes(),
+                        shapes = ahuIconButtonShapes(),
                     ) {
                         TopBarProfileAvatar(
                             accountName = accountName,
@@ -1111,7 +1113,7 @@ fun MetrolistApp(
                                 IconButton(
                                     onClick = { navigator.navigateToRoot(Screen.Search) },
                                     modifier = Modifier.size(captionSize).systemGestureExclusion(),
-                                    shapes = IconButtonDefaults.shapes(),
+                                    shapes = ahuIconButtonShapes(),
                                 ) {
                                     Icon(MetrolistIcons.Outlined.Search, contentDescription = stringResource(Res.string.search))
                                 }
@@ -2086,7 +2088,7 @@ fun MetrolistApp(
                                             playerConnection.togglePlayPause()
                                         }
                                     },
-                                    shapes = ButtonDefaults.shapes(),
+                                    shapes = ahuButtonShapes(),
                                 ) {
                                     Text(stringResource(Res.string.play))
                                 }
@@ -2097,7 +2099,7 @@ fun MetrolistApp(
                                         Settings.shared.pendingContinuePlayback = false
                                         showContinuePlaybackPrompt = false
                                     },
-                                    shapes = ButtonDefaults.shapes(),
+                                    shapes = ahuButtonShapes(),
                                 ) {
                                     Text(stringResource(Res.string.action_not_now))
                                 }
@@ -2171,14 +2173,14 @@ private fun ListenTogetherPlaybackRequestHandler(playerConnection: PlayerConnect
                         AndroidListenTogetherManager.suggestTrack(pending.song)
                         request = null
                     },
-                    shapes = ButtonDefaults.shapes(),
+                    shapes = ahuButtonShapes(),
                 ) {
                     Text(stringResource(Res.string.listen_together_guest_queue))
                 }
             },
             dismissButton = {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    TextButton(onClick = { request = null }, shapes = ButtonDefaults.shapes()) {
+                    TextButton(onClick = { request = null }, shapes = ahuButtonShapes()) {
                         Text(stringResource(Res.string.cancel))
                     }
                     TextButton(
@@ -2199,7 +2201,7 @@ private fun ListenTogetherPlaybackRequestHandler(playerConnection: PlayerConnect
                                 }
                             }
                         },
-                        shapes = ButtonDefaults.shapes(),
+                        shapes = ahuButtonShapes(),
                     ) {
                         Text(stringResource(Res.string.listen_together_guest_solo))
                     }

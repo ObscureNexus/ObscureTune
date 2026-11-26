@@ -130,6 +130,8 @@ import com.metrolist.shared.generated.resources.statistics_plays
 import com.metrolist.shared.generated.resources.statistics_plays_label
 import com.metrolist.shared.generated.resources.statistics_time
 import com.metrolist.shared.generated.resources.wrapped
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.components.ExpressiveFilterChip
 import com.metrolist.shared.ui.components.HeaderPlaybackButtons
 import com.metrolist.shared.ui.components.LoadingScreen
@@ -303,7 +305,7 @@ fun StatisticsScreen(
                                 onNavigateBack?.let { BackButton(it) }
                                 Spacer(Modifier.weight(1f))
                                 onOpenWrapped?.let { open ->
-                                    FilledTonalButton(onClick = open, shapes = ButtonDefaults.shapes()) {
+                                    FilledTonalButton(onClick = open, shapes = ahuButtonShapes()) {
                                         Text(stringResource(Res.string.wrapped))
                                     }
                                 }
@@ -376,7 +378,7 @@ fun StatisticsScreen(
                                                         .fillMaxWidth()
                                                         .height(ButtonDefaults.MediumContainerHeight)
                                                         .tvFocusHighlight(CircleShape),
-                                                shapes = ButtonDefaults.shapes(),
+                                                shapes = ahuButtonShapes(),
                                             ) {
                                                 Icon(MetrolistIcons.Rounded.Shuffle, null)
                                                 Spacer(Modifier.width(8.dp))
@@ -479,7 +481,7 @@ fun StatisticsScreen(
 
 @Composable
 private fun BackButton(onBack: () -> Unit) {
-    IconButton(onClick = onBack, modifier = Modifier.tvFocusHighlight(CircleShape), shapes = IconButtonDefaults.shapes()) {
+    IconButton(onClick = onBack, modifier = Modifier.tvFocusHighlight(CircleShape), shapes = ahuIconButtonShapes()) {
         Icon(MetrolistIcons.AutoMirrored.Filled.ArrowBack, stringResource(Res.string.back))
     }
 }
@@ -788,7 +790,7 @@ fun StatisticsDetailScreen(
                             )
                         }
                         onItemMenu?.let { menu ->
-                            IconButton(onClick = { menu(item) }, enabled = !isLoading, shapes = IconButtonDefaults.shapes()) {
+                            IconButton(onClick = { menu(item) }, enabled = !isLoading, shapes = ahuIconButtonShapes()) {
                                 Icon(MetrolistIcons.Default.MoreVert, stringResource(Res.string.more_options_for, item.title))
                             }
                         }
@@ -907,7 +909,7 @@ private fun StatisticsCarousel(
                 style = MaterialTheme.typography.headlineMedium,
                 color = MaterialTheme.colorScheme.primary,
             )
-            FilledIconButton(onClick = onOpenDetail, shapes = IconButtonDefaults.shapes()) {
+            FilledIconButton(onClick = onOpenDetail, shapes = ahuIconButtonShapes()) {
                 Icon(MetrolistIcons.AutoMirrored.Filled.KeyboardArrowRight, stringResource(Res.string.see_all))
             }
         }

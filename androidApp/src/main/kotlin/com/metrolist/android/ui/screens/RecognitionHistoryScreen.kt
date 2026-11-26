@@ -27,6 +27,8 @@ import com.metrolist.shared.generated.resources.clear
 import com.metrolist.shared.generated.resources.clear_recognition_history_description
 import com.metrolist.shared.generated.resources.clear_recognition_history_question
 import com.metrolist.shared.generated.resources.recognition_history
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.PopupVisibility
 import com.metrolist.shared.ui.icons.MetrolistIcons
@@ -54,7 +56,7 @@ fun RecognitionHistoryScreen(onNavigateBack: () -> Unit) {
         title = stringResource(Res.string.recognition_history),
         onNavigateBack = onNavigateBack,
         actions = {
-            IconButton(onClick = { confirmClearHistory = true }, enabled = history.isNotEmpty(), shapes = IconButtonDefaults.shapes()) {
+            IconButton(onClick = { confirmClearHistory = true }, enabled = history.isNotEmpty(), shapes = ahuIconButtonShapes()) {
                 Icon(
                     imageVector = MetrolistIcons.Outlined.Delete,
                     contentDescription = stringResource(Res.string.clear),
@@ -89,13 +91,13 @@ fun RecognitionHistoryScreen(onNavigateBack: () -> Unit) {
                         confirmClearHistory = false
                         scope.launch(Dispatchers.IO) { database.dao().clearRecognitionHistory() }
                     },
-                    shapes = ButtonDefaults.shapes(),
+                    shapes = ahuButtonShapes(),
                 ) {
                     Text(stringResource(Res.string.clear), color = MaterialTheme.colorScheme.error)
                 }
             },
             dismissButton = {
-                TextButton(onClick = { confirmClearHistory = false }, shapes = ButtonDefaults.shapes()) {
+                TextButton(onClick = { confirmClearHistory = false }, shapes = ahuButtonShapes()) {
                     Text(stringResource(Res.string.cancel))
                 }
             },

@@ -70,6 +70,7 @@ import com.metrolist.shared.generated.resources.lyrics_offset_later
 import com.metrolist.shared.generated.resources.milliseconds_unit
 import com.metrolist.shared.generated.resources.settings_reset_to_default
 import com.metrolist.shared.ui.LocalIsTv
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.playback.retainPlaybackKeyFocus
 import com.metrolist.shared.ui.tv.tvFocusHighlight
@@ -134,7 +135,7 @@ fun LyricsOffsetEditor(
                 color = contentColor,
                 modifier = Modifier.weight(1f),
             )
-            IconButton(onClick = { setOffset(0) }, enabled = offsetMs != 0, shapes = IconButtonDefaults.shapes()) {
+            IconButton(onClick = { setOffset(0) }, enabled = offsetMs != 0, shapes = ahuIconButtonShapes()) {
                 Icon(
                     MetrolistIcons.Outlined.Replay,
                     contentDescription = stringResource(Res.string.settings_reset_to_default),
@@ -149,7 +150,7 @@ fun LyricsOffsetEditor(
                         onDone()
                     },
                     colors = buttonColors,
-                    shapes = IconButtonDefaults.shapes(),
+                    shapes = ahuIconButtonShapes(),
                 ) {
                     Icon(MetrolistIcons.Filled.Check, contentDescription = stringResource(Res.string.done))
                 }
@@ -163,7 +164,7 @@ fun LyricsOffsetEditor(
             FilledTonalIconButton(
                 onClick = { adjustOffset(-OFFSET_STEP_MS) },
                 colors = buttonColors,
-                shapes = IconButtonDefaults.shapes(),
+                shapes = ahuIconButtonShapes(),
                 modifier = Modifier.size(56.dp),
             ) {
                 Icon(MetrolistIcons.Filled.Remove, contentDescription = stringResource(Res.string.lyrics_offset_decrease, OFFSET_STEP_MS))
@@ -263,7 +264,7 @@ fun LyricsOffsetEditor(
             FilledTonalIconButton(
                 onClick = { adjustOffset(OFFSET_STEP_MS) },
                 colors = buttonColors,
-                shapes = IconButtonDefaults.shapes(),
+                shapes = ahuIconButtonShapes(),
                 modifier = Modifier.size(56.dp),
             ) {
                 Icon(MetrolistIcons.Filled.Add, contentDescription = stringResource(Res.string.lyrics_offset_increase, OFFSET_STEP_MS))

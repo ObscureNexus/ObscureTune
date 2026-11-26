@@ -91,6 +91,8 @@ import com.metrolist.shared.generated.resources.token_login
 import com.metrolist.shared.generated.resources.tv_sign_in_warning
 import com.metrolist.shared.state.SongLikeState
 import com.metrolist.shared.ui.LocalIsTv
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.components.AccountPickerList
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
@@ -447,7 +449,7 @@ fun LoginScreen(
                     )
                 },
                 navigationIcon = {
-                    IconButton(onClick = onNavigateBack, shapes = IconButtonDefaults.shapes()) {
+                    IconButton(onClick = onNavigateBack, shapes = ahuIconButtonShapes()) {
                         Icon(MetrolistIcons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.back))
                     }
                 },
@@ -457,7 +459,7 @@ fun LoginScreen(
                         TextButton(
                             onClick = { onPageFinishedForLogin(webViewRef?.url, completeSignIn = true) },
                             enabled = !isLoading,
-                            shapes = ButtonDefaults.shapes(),
+                            shapes = ahuButtonShapes(),
                         ) { Text(stringResource(Res.string.complete_sign_in)) }
                     }
                 },
@@ -650,12 +652,12 @@ fun LoginScreen(
                             TextButton(
                                 onClick = onNavigateToTokenLogin,
                                 modifier = Modifier.tvFocusHighlight(RoundedCornerShape(100.dp)),
-                                shapes = ButtonDefaults.shapes(),
+                                shapes = ahuButtonShapes(),
                             ) { Text(stringResource(Res.string.token_login)) }
                             TextButton(
                                 onClick = onNavigateBack,
                                 modifier = Modifier.tvFocusHighlight(RoundedCornerShape(100.dp)),
-                                shapes = ButtonDefaults.shapes(),
+                                shapes = ahuButtonShapes(),
                             ) { Text(stringResource(Res.string.cancel)) }
                         }
                     },
@@ -666,7 +668,7 @@ fun LoginScreen(
                                 Modifier.tvFocusHighlight(
                                     RoundedCornerShape(100.dp),
                                 ),
-                            shapes = ButtonDefaults.shapes(),
+                            shapes = ahuButtonShapes(),
                         ) { Text(stringResource(Res.string.continue_action)) }
                     },
                 )
@@ -698,7 +700,7 @@ fun LoginScreen(
                             webViewRef?.reload()
                         },
                         modifier = Modifier.padding(top = 16.dp),
-                        shapes = ButtonDefaults.shapes(),
+                        shapes = ahuButtonShapes(),
                     ) {
                         Text(stringResource(Res.string.retry))
                     }
@@ -762,7 +764,7 @@ fun LoginScreen(
                                         loginStage = LoginStage.Authenticating
                                     }
                                 },
-                                shapes = ButtonDefaults.shapes(),
+                                shapes = ahuButtonShapes(),
                             ) {
                                 Text(stringResource(Res.string.continue_action))
                             }

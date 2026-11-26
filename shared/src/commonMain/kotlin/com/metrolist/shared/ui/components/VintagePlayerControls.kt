@@ -50,6 +50,8 @@ import com.metrolist.shared.generated.resources.loading
 import com.metrolist.shared.generated.resources.repeat
 import com.metrolist.shared.generated.resources.shuffle
 import com.metrolist.shared.model.RepeatMode
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
+import com.metrolist.shared.ui.ahu.ahuToggleableShapes
 import com.metrolist.shared.ui.haptics.HapticEvent
 import com.metrolist.shared.ui.haptics.rememberMetrolistHaptics
 import com.metrolist.shared.ui.icons.MetrolistIcons
@@ -151,7 +153,7 @@ fun VintagePlayerControls(
                             checkedContentColor = MaterialTheme.colorScheme.primary,
                         ),
                     modifier = Modifier.tvFocusHighlight(CircleShape),
-                    shapes = IconButtonDefaults.toggleableShapes(),
+                    shapes = ahuToggleableShapes(),
                 ) {
                     Icon(
                         imageVector = MetrolistIcons.Rounded.Shuffle,
@@ -166,7 +168,7 @@ fun VintagePlayerControls(
                 enabled = enabled && onSkipPrevious != null,
                 colors = IconButtonDefaults.iconButtonColors(contentColor = sideButtonColor),
                 modifier = primaryButtonModifier.size(buttonSize).tvFocusHighlight(CircleShape),
-                shapes = IconButtonDefaults.shapes(),
+                shapes = ahuIconButtonShapes(),
             ) {
                 Icon(
                     imageVector = MetrolistIcons.Rounded.SkipPrevious,
@@ -190,7 +192,7 @@ fun VintagePlayerControls(
                         ),
                 enabled = enabled,
                 interactionSource = interactionSource,
-                shapes = IconButtonDefaults.shapes(),
+                shapes = ahuIconButtonShapes(),
             ) {
                 if (isLoading && showLoadingIndicator) {
                     val loadingText = stringResource(Res.string.loading)
@@ -217,7 +219,7 @@ fun VintagePlayerControls(
                 enabled = enabled && onSkipNext != null,
                 colors = IconButtonDefaults.iconButtonColors(contentColor = sideButtonColor),
                 modifier = primaryButtonModifier.size(buttonSize).tvFocusHighlight(CircleShape),
-                shapes = IconButtonDefaults.shapes(),
+                shapes = ahuIconButtonShapes(),
             ) {
                 Icon(
                     imageVector = MetrolistIcons.Rounded.SkipNext,
@@ -241,7 +243,7 @@ fun VintagePlayerControls(
                                 },
                         ),
                     modifier = Modifier.tvFocusHighlight(CircleShape).semantics { stateDescription = repeatDescription },
-                    shapes = IconButtonDefaults.shapes(),
+                    shapes = ahuIconButtonShapes(),
                 ) {
                     Icon(
                         imageVector =

@@ -144,6 +144,7 @@ import com.metrolist.shared.state.rememberArtistSubscription
 import com.metrolist.shared.state.toggleArtistSubscription
 import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.ahu.Ahu
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.components.BlurredArtworkBackground
 import com.metrolist.shared.ui.components.BottomSheetState
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
@@ -1238,7 +1239,7 @@ private fun VintageMiniPlayerContent(
         IconButton(
             onClick = onTogglePlayPause,
             modifier = Modifier.then(AhuTouchSize).testTag("mini_player_play").tvFocusHighlight(CircleShape, scale = 1f),
-            shapes = IconButtonDefaults.shapes(),
+            shapes = ahuIconButtonShapes(),
         ) {
             if (isPlaybackLoading) {
                 val loadingText = stringResource(Res.string.loading)
@@ -1281,7 +1282,7 @@ private fun VintageMiniPlayerContent(
                     contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
                 ),
             modifier = Modifier.then(AhuTouchSize).testTag("mini_player_skip_next").tvFocusHighlight(CircleShape, scale = 1f),
-            shapes = IconButtonDefaults.shapes(),
+            shapes = ahuIconButtonShapes(),
         ) {
             Icon(
                 imageVector = MetrolistIcons.Rounded.SkipNext,

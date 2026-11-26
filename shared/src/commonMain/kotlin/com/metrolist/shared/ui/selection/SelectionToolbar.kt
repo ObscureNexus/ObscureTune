@@ -52,6 +52,7 @@ import com.metrolist.shared.generated.resources.deselect_all
 import com.metrolist.shared.generated.resources.more_actions
 import com.metrolist.shared.generated.resources.n_selected
 import com.metrolist.shared.generated.resources.select_all
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.components.PlayerMenuAction
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.menu.ExpressiveSelectionMenu
@@ -112,7 +113,7 @@ fun SelectionToolbar(
     Surface(color = MaterialTheme.colorScheme.surfaceContainer) {
         Column {
             Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = onClose, shapes = IconButtonDefaults.shapes()) {
+                IconButton(onClick = onClose, shapes = ahuIconButtonShapes()) {
                     Icon(MetrolistIcons.Filled.Close, stringResource(Res.string.close))
                 }
                 Text(
@@ -141,7 +142,7 @@ fun SelectionToolbar(
                             onClick = action.onClick,
                             enabled = count > 0 && action.enabled,
                             modifier = Modifier.size(48.dp).navigationPopupSource(),
-                            shapes = IconButtonDefaults.shapes(),
+                            shapes = ahuIconButtonShapes(),
                         ) { Icon(action.icon, action.title) }
                     }
                     if (actions.overflow.isNotEmpty()) {
@@ -150,7 +151,7 @@ fun SelectionToolbar(
                                 onClick = { menuOpen = true },
                                 enabled = count > 0,
                                 modifier = Modifier.size(48.dp).navigationPopupSource(),
-                                shapes = IconButtonDefaults.shapes(),
+                                shapes = ahuIconButtonShapes(),
                             ) { Icon(MetrolistIcons.Default.MoreVert, stringResource(Res.string.more_actions)) }
                             ExpressiveSelectionMenu(
                                 expanded = menuOpen,
