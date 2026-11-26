@@ -82,7 +82,7 @@ import com.metrolist.shared.generated.resources.menu_history
 import com.metrolist.shared.generated.resources.settings
 import com.metrolist.shared.generated.resources.statistics
 import com.metrolist.shared.generated.resources.switch_youtube_channel
-import com.metrolist.shared.ui.ahu.Ahu
+import com.metrolist.shared.ui.ahu.Legacy
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.icons.MetrolistIcons
@@ -238,7 +238,7 @@ internal fun AccountMenuContent(
     val colorScheme = MaterialTheme.colorScheme
     var showLogoutDialog by remember { mutableStateOf(false) }
     val showHistory = onNavigateToHistory != null
-    val statisticsVisible = !Ahu.hideExtras && showStatistics && onNavigateToStatistics != null
+    val statisticsVisible = Legacy.statistics && showStatistics && onNavigateToStatistics != null
 
     Column(
         modifier = Modifier.verticalScrollWithDrag(rememberScrollState()).then(modifier),
@@ -330,7 +330,7 @@ internal fun AccountMenuContent(
         }
 
         AccountMenuGroup(Modifier.expressiveEntrance(3)) {
-            if (showIntegrations && !Ahu.hideExtras) {
+            if (showIntegrations && Legacy.anyIntegration) {
                 SettingsNavigationRow(
                     title = stringResource(Res.string.integrations),
                     icon = MetrolistIcons.Outlined.Api,

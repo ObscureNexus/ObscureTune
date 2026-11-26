@@ -17,6 +17,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.metrolist.shared.generated.resources.*
 import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import org.jetbrains.compose.resources.stringResource
 
@@ -31,6 +32,7 @@ fun rememberMetrolistSettingsRegistry(
     builder.registerContentSettings(host)
     builder.registerLyricsSettings(host)
     builder.registerPrivacySettings(host)
+    if (Ahu.active) builder.registerLegacySettings()
 
     @Composable
     fun customPage(
@@ -241,6 +243,7 @@ fun rememberMetrolistSettingsRegistry(
         SettingsPageId.LYRICS,
     )
     builder.rootGroup(stringResource(Res.string.settings_privacy_security), SettingsPageId.PRIVACY)
+    if (Ahu.active) builder.rootGroup(stringResource(Res.string.legacy_features), SettingsPageId.LEGACY_FEATURES)
     builder.rootGroup(
         stringResource(Res.string.settings_storage_data),
         *listOf(SettingsPageId.STORAGE, SettingsPageId.BACKUP_RESTORE)

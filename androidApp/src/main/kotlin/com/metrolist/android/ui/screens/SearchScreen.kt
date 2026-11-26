@@ -145,6 +145,7 @@ import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.state.GlobalYouTubeRepository
 import com.metrolist.shared.state.SongLikeState
 import com.metrolist.shared.ui.LocalIsTv
+import com.metrolist.shared.ui.ahu.Legacy
 import com.metrolist.shared.ui.components.CollectionPreviews
 import com.metrolist.shared.ui.components.PopupContent
 import com.metrolist.shared.ui.icons.MetrolistIcons
@@ -583,8 +584,10 @@ fun SearchScreen(
                         onMicrophoneClick =
                             if (voiceSearchEnabled) {
                                 launchVoiceSearch
-                            } else {
+                            } else if (Legacy.recognition) {
                                 { navigator.navigate(Screen.Recognition) }
+                            } else {
+                                null
                             },
                         focusRequester = focusRequester,
                         searchBarEndPadding = searchBarEndPadding,
@@ -594,7 +597,7 @@ fun SearchScreen(
             }
 
             AnimatedVisibility(
-                visible = !isQuerySubmitted && (isTv || showFloatingAction) && !isImeVisible,
+                visible = Legacy.recognition && !isQuerySubmitted && (isTv || showFloatingAction) && !isImeVisible,
                 enter = fadeIn() + slideInVertically { it / 2 },
                 exit = fadeOut() + slideOutVertically { it / 2 },
                 modifier =

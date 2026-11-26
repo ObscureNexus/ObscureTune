@@ -19,6 +19,7 @@ import com.metrolist.shared.settings.BufferAhead
 import com.metrolist.shared.settings.KeepScreenOnMode
 import com.metrolist.shared.settings.LoudnessLevel
 import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.ui.ahu.Legacy
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.utils.formatPlaybackPitch
 import com.metrolist.shared.utils.formatPlaybackSpeed
@@ -95,7 +96,7 @@ internal fun SettingsUiRegistryBuilder.registerPlaybackSettings(host: SharedSett
                 settings.audioQuality = it
                 host.onSettingChanged(SettingsChangeEffect.AUDIO, null)
             }
-            if (host.platform != SettingsPlatform.IOS) {
+            if (host.platform != SettingsPlatform.IOS && Legacy.sponsorBlock) {
                 switch(
                     id = "sponsorBlockEnabled",
                     title = stringResource(Res.string.sponsorblock_podcasts),

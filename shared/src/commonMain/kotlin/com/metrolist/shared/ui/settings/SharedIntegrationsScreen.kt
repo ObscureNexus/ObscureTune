@@ -73,6 +73,7 @@ import com.metrolist.shared.scrobble.ScrobbleProvider
 import com.metrolist.shared.scrobble.ScrobbleSessions
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.state.GlobalYouTube
+import com.metrolist.shared.ui.ahu.Legacy
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.PopupContent
 import com.metrolist.shared.ui.icons.MetrolistIcons
@@ -738,11 +739,13 @@ private fun buildIntegrationsRegistry(
     builder.rootGroup(
         stringResource(Res.string.integrations),
         *listOfNotNull(
-            SettingsPageId.DISCORD,
-            SettingsPageId.LAST_FM,
-            SettingsPageId.LISTEN_BRAINZ,
-            SettingsPageId.DEVICE_CONNECT.takeIf { host.deviceConnect != null },
-            SettingsPageId.LISTEN_TOGETHER.takeIf { host.listenTogetherManager != null || host.onOpenListenTogether != null },
+            SettingsPageId.DISCORD.takeIf { Legacy.discord },
+            SettingsPageId.LAST_FM.takeIf { Legacy.scrobbling },
+            SettingsPageId.LISTEN_BRAINZ.takeIf { Legacy.scrobbling },
+            SettingsPageId.DEVICE_CONNECT.takeIf { host.deviceConnect != null && Legacy.deviceConnect },
+            SettingsPageId.LISTEN_TOGETHER.takeIf {
+                Legacy.listenTogether && (host.listenTogetherManager != null || host.onOpenListenTogether != null)
+            },
         ).toTypedArray(),
     )
     return builder.build()

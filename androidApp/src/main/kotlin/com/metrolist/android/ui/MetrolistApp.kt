@@ -88,6 +88,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
@@ -322,6 +323,7 @@ import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.TokenLoginScreen
 import com.metrolist.shared.ui.YouTubeSyncSnackbar
 import com.metrolist.shared.ui.ahu.Ahu
+import com.metrolist.shared.ui.ahu.Legacy
 import com.metrolist.shared.ui.ahu.LocalAhuSidePanelWidth
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.BottomSheet
@@ -436,6 +438,9 @@ fun MetrolistApp(
     val songArtworkColorsEnabled = materialYouEnabled && Settings.shared.dynamicTheme
 
     Settings.shared.systemInDarkTheme = isSystemInDarkTheme()
+    LaunchedEffect(Unit) {
+        snapshotFlow { Legacy.state() }.collect { Legacy.sync() }
+    }
     val darkTheme = Settings.shared.getCurrentThemeIsDark()
     val pureBlack = Settings.shared.isPureBlackTheme(darkTheme)
 
@@ -1296,7 +1301,7 @@ fun MetrolistApp(
                             }
 
                             IncomingDestination.Recognition -> {
-                                navigator.navigate(Screen.Recognition)
+                                if (Legacy.recognition) navigator.navigate(Screen.Recognition)
                             }
 
                             IncomingDestination.LastFm -> {
@@ -1362,7 +1367,7 @@ fun MetrolistApp(
                             }
 
                             is IncomingDestination.PlaylistImport -> {
-                                navigator.navigate(Screen.PlaylistImport)
+                                if (Legacy.imports) navigator.navigate(Screen.PlaylistImport)
                                 destination.resultMessage?.let { message ->
                                     coroutineScope.launch { snackbarHostState.showSnackbar(message) }
                                 }
@@ -1473,7 +1478,7 @@ fun MetrolistApp(
                                 navigationSuiteType = navigationSuiteType,
                                 navigationVisible = shouldShowNavigationBar && !ahuHeaderNav,
                                 containerColor = if (pureBlack) Color.Black else MaterialTheme.colorScheme.surface,
-                                onSearchLongClick = { navigator.navigate(Screen.Recognition) },
+                                onSearchLongClick = { if (Legacy.recognition) navigator.navigate(Screen.Recognition) },
                                 floatingNavigation = useFloatingNavBar,
                                 onFloatingNavigationOccupiedHeightChanged = {
                                     floatingNavBarHeight = it
@@ -1650,7 +1655,7 @@ fun MetrolistApp(
                                                             )
                                                         }
                                                     }
-                                                    if (!Ahu.hideExtras && Settings.shared.listenTogetherEnabled &&
+                                                    if (Legacy.listenTogether && Settings.shared.listenTogetherEnabled &&
                                                         Screen.ListenTogether !in railScreens
                                                     ) {
                                                         TopBarIconButton(

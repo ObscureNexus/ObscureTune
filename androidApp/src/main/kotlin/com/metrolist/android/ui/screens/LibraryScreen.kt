@@ -138,6 +138,7 @@ import com.metrolist.shared.state.SongLikeState
 import com.metrolist.shared.state.UploadNotificationState
 import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.ahu.Ahu
+import com.metrolist.shared.ui.ahu.Legacy
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.ChipShelf
 import com.metrolist.shared.ui.components.FabMenuPopup
@@ -826,15 +827,17 @@ fun LibraryScreen(
                                 showCreateDialog = true
                             },
                         )
-                        DropdownMenuItem(
-                            modifier = Modifier.tvFocusHighlight(groupedMenuItemShapes(1, 2).shape),
-                            text = { Text(stringResource(Res.string.import_playlist)) },
-                            shape = groupedMenuItemShapes(1, 2).shape,
-                            onClick = {
-                                showNewPlaylistMenu = false
-                                onNavigateToPlaylistImport()
-                            },
-                        )
+                        if (Legacy.imports) {
+                            DropdownMenuItem(
+                                modifier = Modifier.tvFocusHighlight(groupedMenuItemShapes(1, 2).shape),
+                                text = { Text(stringResource(Res.string.import_playlist)) },
+                                shape = groupedMenuItemShapes(1, 2).shape,
+                                onClick = {
+                                    showNewPlaylistMenu = false
+                                    onNavigateToPlaylistImport()
+                                },
+                            )
+                        }
                     }
                 }
             }

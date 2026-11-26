@@ -98,6 +98,7 @@ import com.metrolist.shared.model.isAvailableOffline
 import com.metrolist.shared.settings.LibraryFilterType
 import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.ahu.Ahu
+import com.metrolist.shared.ui.ahu.Legacy
 import com.metrolist.shared.ui.components.ChipShelf
 import com.metrolist.shared.ui.components.HomeLoadingPlaceholder
 import com.metrolist.shared.ui.components.PopupVisibility
@@ -351,6 +352,8 @@ fun HomeScreen(
                                     modifier = Modifier.padding(top = 1.dp),
                                 )
                             }
+                        }
+                        if (Legacy.wrapped) {
                             item(key = "wrapped_card") {
                                 WrappedHomeCard(
                                     onClick = onNavigateToWrapped,
@@ -394,7 +397,7 @@ fun HomeScreen(
             homeContent()
         }
 
-        if (!isTv && !Ahu.active) {
+        if (!isTv && (!Ahu.active || Legacy.recognition)) {
             AnimatedVisibility(
                 visible = (LocalIsTv.current || showFloatingActions),
                 enter = fadeIn() + slideInVertically { it / 2 },
