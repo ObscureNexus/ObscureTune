@@ -492,6 +492,11 @@
     <string name="audio_quality_low">Low</string>
     <!-- Translators: Name of the player’s upcoming-track queue. -->
     <string name="queue">Queue</string>
+    <string name="list_density">List density</string>
+    <string name="list_density_description">Row height in the Carbon theme; touch targets stay 48 dp or larger</string>
+    <string name="list_density_roomy">Roomy</string>
+    <string name="list_density_standard">Standard</string>
+    <string name="list_density_compact">Compact</string>
     <string name="home_shelf_items">Home shelf length</string>
     <string name="home_shelf_items_description">Rows shown per shelf in the large-screen layout</string>
     <string name="home_show_all_shelves">Video and mood shelves</string>

@@ -109,7 +109,7 @@ fun AhuPlayerPane(
                 AsyncImage(
                     url = song.displayThumbnail,
                     contentDescription = null,
-                    modifier = Modifier.size(Ahu.MIN_TOUCH_DP.dp).clip(RoundedCornerShape(8.dp)),
+                    modifier = Modifier.size(Ahu.MIN_TOUCH_DP.dp).clip(RoundedCornerShape(if (Ahu.carbon) 0.dp else 8.dp)),
                 )
                 Column(Modifier.weight(1f)) {
                     Text(
@@ -146,7 +146,7 @@ fun AhuPlayerPane(
                         Modifier
                             .fillMaxHeight()
                             .aspectRatio(1f, matchHeightConstraintsFirst = true)
-                            .clip(RoundedCornerShape(8.dp)),
+                            .clip(RoundedCornerShape(if (Ahu.carbon) 0.dp else 8.dp)),
                 )
             }
             Column {

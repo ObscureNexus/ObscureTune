@@ -36,6 +36,13 @@ enum class KeepScreenOnMode {
             }
 }
 
+/** Row height of lists and settings in the Carbon theme; all three keep a 48 dp or larger touch target. */
+enum class ListDensity {
+    ROOMY,
+    STANDARD,
+    COMPACT,
+}
+
 /** How far ahead audio is buffered; a large buffer bridges short network dropouts such as tunnels. */
 enum class BufferAhead {
     NORMAL,

@@ -22,6 +22,7 @@ import com.metrolist.shared.settings.AnimatedCoverResolution
 import com.metrolist.shared.settings.AppLayout
 import com.metrolist.shared.settings.DensityScale
 import com.metrolist.shared.settings.LibraryGridColumnsRange
+import com.metrolist.shared.settings.ListDensity
 import com.metrolist.shared.settings.MiniPlayerType
 import com.metrolist.shared.settings.MusicVideoQuality
 import com.metrolist.shared.settings.PlayerBackgroundStyle
@@ -41,6 +42,13 @@ import com.metrolist.shared.settings.updateDefaultOpenTab
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
+
+private fun listDensityLabel(density: ListDensity) =
+    when (density) {
+        ListDensity.ROOMY -> Res.string.list_density_roomy
+        ListDensity.STANDARD -> Res.string.list_density_standard
+        ListDensity.COMPACT -> Res.string.list_density_compact
+    }
 
 private val HomeShelfItemChoices = listOf(3, 5, 8, 12)
 
@@ -202,6 +210,14 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     selectedChoiceId = settings.uiProfile.name,
                     description = stringResource(Res.string.ui_profile_description),
                 ) { settings.uiProfile = UiProfile.valueOf(it) }
+                choice(
+                    id = "listDensity",
+                    title = stringResource(Res.string.list_density),
+                    valueLabel = stringResource(listDensityLabel(settings.listDensity)),
+                    choices = ListDensity.entries.map { SettingsChoice(it.name, stringResource(listDensityLabel(it))) },
+                    selectedChoiceId = settings.listDensity.name,
+                    description = stringResource(Res.string.list_density_description),
+                ) { settings.listDensity = ListDensity.valueOf(it) }
                 choice(
                     id = "homeShelfItems",
                     title = stringResource(Res.string.home_shelf_items),

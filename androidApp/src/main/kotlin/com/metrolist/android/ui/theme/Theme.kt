@@ -133,7 +133,8 @@ fun MetrolistTheme(
             }
         }
 
-    val motionScheme = remember { MotionScheme.expressive() }
+    // Carbon is square and flat: springs that overshoot would drive animated corner radii below zero.
+    val motionScheme = remember(carbon) { if (carbon) MotionScheme.standard() else MotionScheme.expressive() }
     val animatedColorScheme = animateColorScheme(colorScheme, motionScheme)
     val background = colorScheme.surface.toArgb()
     DisposableEffect(context, background) {

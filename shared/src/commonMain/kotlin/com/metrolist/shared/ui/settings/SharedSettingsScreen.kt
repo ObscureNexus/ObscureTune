@@ -1021,7 +1021,7 @@ internal fun SettingsNavigationRow(
         modifier =
             modifier
                 .fillMaxWidth()
-                .heightIn(min = if (Ahu.carbon) 56.dp else 72.dp)
+                .heightIn(min = if (Ahu.carbon) (Ahu.listRowDp + 8).dp else 72.dp)
                 .then(focusModifier(shape))
                 .clip(shape)
                 .background(containerColor)
@@ -1190,7 +1190,7 @@ private fun SettingsItemRow(
                 Modifier
                     .bringIntoViewRequester(bringIntoViewRequester)
                     .fillMaxWidth()
-                    .heightIn(min = if (Ahu.carbon) 56.dp else 72.dp)
+                    .heightIn(min = if (Ahu.carbon) (Ahu.listRowDp + 8).dp else 72.dp)
                     .clip(shape)
                     .background(background)
                     .focusOutline(shape)

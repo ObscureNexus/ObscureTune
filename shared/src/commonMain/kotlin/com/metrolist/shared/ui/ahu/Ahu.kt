@@ -8,6 +8,7 @@ package com.metrolist.shared.ui.ahu
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
+import com.metrolist.shared.settings.ListDensity
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.ThemeMode
 import com.metrolist.shared.settings.UiProfile
@@ -31,10 +32,20 @@ object Ahu {
     const val MEDIUM_HEADER_MIN_WIDTH_DP = 400
 
     /** List row height: Carbon rows are denser because lines replace the gaps between tiles. */
-    val listRowDp: Int get() = if (carbon) 56 else LIST_ROW_DP
+    val listRowDp: Int
+        get() =
+            if (!carbon) {
+                LIST_ROW_DP
+            } else {
+                when (Settings.shared.listDensity) {
+                    ListDensity.ROOMY -> 64
+                    ListDensity.STANDARD -> 56
+                    ListDensity.COMPACT -> 48
+                }
+            }
 
     /** Artwork slot in list rows. */
-    val listArtworkDp: Int get() = if (carbon) 40 else 56
+    val listArtworkDp: Int get() = if (carbon) listRowDp - 16 else 56
 
     /** Items shown per home shelf before the shelf header leads to the full list. */
     const val HOME_SHELF_ITEMS = 5

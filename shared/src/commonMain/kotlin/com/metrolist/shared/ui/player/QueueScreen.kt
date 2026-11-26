@@ -1430,7 +1430,7 @@ private fun TrackItem(
         modifier =
             modifier
                 .fillMaxWidth()
-                .heightIn(min = if (Ahu.carbon) 56.dp else 60.dp)
+                .heightIn(min = if (Ahu.carbon) Ahu.listRowDp.dp else 60.dp)
                 .ahuRowDivider()
                 .tvFocusHighlight(shape)
                 .currentSongSemantics(isActive, isPlaying)
@@ -1480,8 +1480,10 @@ private fun TrackItem(
             Box(
                 modifier =
                     Modifier
-                        .squareArtworkSlot(44.dp, if (isActive) 1f else track.thumbnailAspectRatio)
-                        .graphicsLayer { rotationZ = artworkRotation }
+                        .squareArtworkSlot(
+                            if (Ahu.carbon) Ahu.listArtworkDp.dp else 44.dp,
+                            if (isActive) 1f else track.thumbnailAspectRatio,
+                        ).graphicsLayer { rotationZ = artworkRotation }
                         .clip(artworkShape)
                         .background(MaterialTheme.colorScheme.surfaceContainerHighest),
                 contentAlignment = Alignment.Center,

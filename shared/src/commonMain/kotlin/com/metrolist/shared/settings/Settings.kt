@@ -347,6 +347,7 @@ class Settings(
     var themeMode by preference(ThemeMode.MUTAGEN_OOZE)
     var uiProfile by preference(UiProfile.AUTO)
     var bufferAhead by preference(BufferAhead.LARGE)
+    var listDensity by preference(ListDensity.STANDARD)
     var homeShelfItems by preference(Ahu.HOME_SHELF_ITEMS)
     var homeShowAllShelves by preference(false)
     var showAdvancedFeatures by preference(false)
