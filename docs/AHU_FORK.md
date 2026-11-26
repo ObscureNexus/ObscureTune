@@ -66,6 +66,10 @@ Einstellungen → Legacy features (nur im aktiven Profil sichtbar). Zehn Schalte
 
 Grenzen: Der Code bleibt im Build, die App wird dadurch nicht kleiner; für den Arbeitsspeicher bringt nur das Wegfallen laufender Dienste etwas (nicht gemessen). Wer vom aktiven Profil zurück auf Standard wechselt, behält die ausgeschalteten Hauptschalter. Lyrics aus heißt: keine Lyrics-Taste im Player, keine Lyrics-Einstellungsseite, kein Laden oder Vorladen von Texten (`PlayerViewModel.setLyricsVisible` und `prefetchLyrics` sind dann wirkungslos); gespeicherte Texte bleiben in der Datenbank. Wrapped, Statistiken und Playlist-Import nur über die Oberfläche geprüft, nicht über Intents.
 
+## Split-Screen-Player
+
+Im aktiven Profil ersetzt `AhuPlayerPane(compact = true)` den Hochformat-Player (`PlayerScreen`, `ahuCompact`): Kopfzeile mit Einklappen, kleinem Cover (56 dp), Titel/Künstler und Menü, darunter Seekbar, die unveränderte Steuerung (zurück, Play, weiter), die Tastenreihe (±N s, Favorit, Shuffle, Repeat, Sleep, Sound) und der Rest der Höhe als Warteschlangen-Liste. Weggefallen sind im kompakten Fenster das große Cover, der Audio/Video-Umschalter, Cast, Teilen (steckt im Menü) und die Lyrics-Taste. Die Liste braucht Höhe: bei 640×720 Pixel (450 dp) bleiben vier Zeilen, bei sehr niedrigen Fenstern weniger. Das Hochformat-Layout von Upstream wird nicht mehr komponiert, wenn `ahuCompact` gilt. In `PlayerScreen.kt` steht dafür `@Suppress("ktlint")` an einer Stelle, damit der große Block nicht neu eingerückt wird und Upstream-Merges nicht konfliktieren.
+
 ## Layoutsysteme
 
 Entscheidung nach **verfügbarer Fensterbreite** (dp), nicht nach Gerät. Split-Screen ändert die Fenstergröße zur Laufzeit.

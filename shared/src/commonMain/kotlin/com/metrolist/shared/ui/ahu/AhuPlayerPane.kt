@@ -19,6 +19,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.FilledTonalIconToggleButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -37,8 +38,10 @@ import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.action_like
 import com.metrolist.shared.generated.resources.ahu_audio
+import com.metrolist.shared.generated.resources.collapse
 import com.metrolist.shared.generated.resources.menu_seek_backward
 import com.metrolist.shared.generated.resources.menu_seek_forward
+import com.metrolist.shared.generated.resources.more_options
 import com.metrolist.shared.generated.resources.pause
 import com.metrolist.shared.generated.resources.play
 import com.metrolist.shared.generated.resources.repeat
@@ -54,6 +57,7 @@ import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.equalizer.MetroEqSheet
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.player.PlayerProgressSlider
+import com.metrolist.shared.ui.player.QueueScreen
 import com.metrolist.shared.viewmodels.PlayerViewModel
 import org.jetbrains.compose.resources.stringResource
 
@@ -69,6 +73,9 @@ private const val MILLIS_PER_SECOND = 1000L
 fun AhuPlayerPane(
     viewModel: PlayerViewModel,
     modifier: Modifier = Modifier,
+    compact: Boolean = false,
+    onCollapse: (() -> Unit)? = null,
+    onMenu: (() -> Unit)? = null,
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val isLoading by viewModel.isPlaybackLoading.collectAsState()
@@ -82,35 +89,80 @@ fun AhuPlayerPane(
     val speed by viewModel.playbackSpeed.collectAsState()
 
     Column(
-        modifier = modifier.fillMaxSize().padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        modifier = modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = if (compact) 8.dp else 16.dp),
+        verticalArrangement = Arrangement.spacedBy(if (compact) 8.dp else 12.dp),
     ) {
-        Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
-            AsyncImage(
-                url = song.displayThumbnail,
-                contentDescription = null,
-                modifier =
-                    Modifier
-                        .fillMaxHeight()
-                        .aspectRatio(1f, matchHeightConstraintsFirst = true)
-                        .clip(RoundedCornerShape(8.dp)),
-            )
-        }
-        Column {
-            Text(
-                text = song.title,
-                style = MaterialTheme.typography.headlineSmall,
-                color = MaterialTheme.colorScheme.onSurface,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            Text(
-                text = song.artists.joinToString(", ") { it.name },
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
+        if (compact) {
+            // Split-screen: the cover shrinks into the header so the queue list gets the room.
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                onCollapse?.let {
+                    IconButton(onClick = it, modifier = Modifier.size(Ahu.MIN_TOUCH_DP.dp)) {
+                        Icon(
+                            MetrolistIcons.Rounded.KeyboardArrowDown,
+                            contentDescription = stringResource(Res.string.collapse),
+                            tint = MaterialTheme.colorScheme.onSurface,
+                        )
+                    }
+                }
+                AsyncImage(
+                    url = song.displayThumbnail,
+                    contentDescription = null,
+                    modifier = Modifier.size(Ahu.MIN_TOUCH_DP.dp).clip(RoundedCornerShape(8.dp)),
+                )
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        text = song.title,
+                        style = MaterialTheme.typography.titleLarge,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    Text(
+                        text = song.artists.joinToString(", ") { it.name },
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+                onMenu?.let {
+                    IconButton(onClick = it, modifier = Modifier.size(Ahu.MIN_TOUCH_DP.dp)) {
+                        Icon(
+                            MetrolistIcons.Rounded.MoreVert,
+                            contentDescription = stringResource(Res.string.more_options),
+                            tint = MaterialTheme.colorScheme.onSurface,
+                        )
+                    }
+                }
+            }
+        } else {
+            Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
+                AsyncImage(
+                    url = song.displayThumbnail,
+                    contentDescription = null,
+                    modifier =
+                        Modifier
+                            .fillMaxHeight()
+                            .aspectRatio(1f, matchHeightConstraintsFirst = true)
+                            .clip(RoundedCornerShape(8.dp)),
+                )
+            }
+            Column {
+                Text(
+                    text = song.title,
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Text(
+                    text = song.artists.joinToString(", ") { it.name },
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
         }
         PlayerProgressSlider(
             viewModel = viewModel,
@@ -130,7 +182,7 @@ fun AhuPlayerPane(
             onSkipPrevious = viewModel::previous,
             onTogglePlay = viewModel::togglePlayPause,
             onSkipNext = viewModel::next,
-            buttonHeight = 72.dp,
+            buttonHeight = if (compact) 64.dp else 72.dp,
             showLabels = false,
         )
         Row(
@@ -179,6 +231,16 @@ fun AhuPlayerPane(
                 forward = true,
                 description = stringResource(Res.string.menu_seek_forward),
                 onClick = { viewModel.seekBy(seekSeconds * MILLIS_PER_SECOND) },
+            )
+        }
+        if (compact) {
+            QueueScreen(
+                onClose = {},
+                viewModel = viewModel,
+                modifier = Modifier.fillMaxWidth().weight(1f),
+                backHandlerEnabled = false,
+                handleDismissalBack = false,
+                showCollapse = false,
             )
         }
     }

@@ -192,6 +192,8 @@ import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.LocalIsInPipMode
 import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.LocalPlayerImmersiveMode
+import com.metrolist.shared.ui.ahu.Ahu
+import com.metrolist.shared.ui.ahu.AhuPlayerPane
 import com.metrolist.shared.ui.ahu.Legacy
 import com.metrolist.shared.ui.components.BlurredArtworkBackground
 import com.metrolist.shared.ui.components.BottomSheet
@@ -889,6 +891,8 @@ fun PlayerScreen(
                     playerLayoutMode(screenWidth, maxHeight) == PlayerLayoutMode.LANDSCAPE
                 }
             val useTabletLayout = isTv && useLandscapeLayout && minOf(screenWidth, maxHeight) >= 600.dp
+            // Large-screen profile: a narrow window shows the compact pane (header, controls, queue list) instead of the classic player.
+            val ahuCompact = Ahu.active && !isTv && !useLandscapeLayout
             val compactPortraitHeight = !useLandscapeLayout && maxHeight < 560.dp
             // Short split-screen windows shrink the centred artwork to a sliver; show it beside the title as lyrics do.
             val artworkBesideTitle = !useLandscapeLayout && !isTv && !usesFullscreenThumbnail && maxHeight < ArtworkBesideTitleMaxHeight
@@ -1081,7 +1085,7 @@ fun PlayerScreen(
                                 .background(backgroundColor),
                     )
 
-                    if (isPlayerContentVisible && !isInPipMode && !isFullscreen) {
+                    if (!ahuCompact && isPlayerContentVisible && !isInPipMode && !isFullscreen) {
                         Box(Modifier.fillMaxSize().graphicsLayer { alpha = if (queueCoversPlayer) 0f else 1f }) {
                             if (playerBackground == PlayerBackgroundStyle.BLURRED_ARTWORK && currentSong?.displayThumbnail != null) {
                                 PlayerBackgroundArtwork(currentSong.displayThumbnail!!, artworkCrossfade) { backgroundUrl ->
@@ -1236,7 +1240,20 @@ fun PlayerScreen(
                         }
                     }
 
-                    SharedTransitionLayout(
+                    if (ahuCompact) {
+                        if (isPlayerContentVisible && !isInPipMode) {
+                            AhuPlayerPane(
+                                viewModel = viewModel,
+                                compact = true,
+                                onCollapse = { bottomSheetState.collapseSoft() },
+                                onMenu = { showPlayerMenu = true },
+                                modifier = Modifier.windowInsetsPadding(WindowInsets.safeDrawing),
+                            )
+                        }
+                    }
+                    // Kept unindented on purpose: re-indenting the whole body would conflict with every upstream change here.
+                    @Suppress("ktlint")
+                    if (!ahuCompact) SharedTransitionLayout(
                         modifier =
                             Modifier
                                 .fillMaxSize()
@@ -2309,7 +2326,7 @@ fun PlayerScreen(
                         }
                     }
 
-                    if (!useLandscapeLayout) {
+                    if (!useLandscapeLayout && !ahuCompact) {
                         playerControlsTransition.AnimatedVisibility(
                             visible = { (_, minimalUi) -> !minimalUi },
                             enter =
