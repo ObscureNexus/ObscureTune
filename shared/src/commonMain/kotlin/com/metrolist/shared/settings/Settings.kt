@@ -216,6 +216,7 @@ import com.metrolist.shared.model.PlaylistPickerSort
 import com.metrolist.shared.model.PlaylistSongSort
 import com.metrolist.shared.model.SortDirection
 import com.metrolist.shared.playback.SleepTimerDefaults
+import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.youtube.playback.PlaybackNetworkState
 import com.metrolist.shared.youtube.playback.PlaybackNetworkStateStore
 import com.russhwolf.settings.get
@@ -346,6 +347,8 @@ class Settings(
     var themeMode by preference(ThemeMode.MUTAGEN_OOZE)
     var uiProfile by preference(UiProfile.AUTO)
     var bufferAhead by preference(BufferAhead.LARGE)
+    var homeShelfItems by preference(Ahu.HOME_SHELF_ITEMS)
+    var homeShowAllShelves by preference(false)
     var showAdvancedFeatures by preference(false)
     var autoPureBlack by preference(AutoPureBlackKey, false)
     var selectedThemeColor by preference(0L)

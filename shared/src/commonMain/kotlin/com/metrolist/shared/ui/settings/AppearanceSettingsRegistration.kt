@@ -42,6 +42,8 @@ import com.metrolist.shared.ui.icons.MetrolistIcons
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 
+private val HomeShelfItemChoices = listOf(3, 5, 8, 12)
+
 @Composable
 internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSettingsHost) {
     val settings = Settings.shared
@@ -195,6 +197,20 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     selectedChoiceId = settings.uiProfile.name,
                     description = stringResource(Res.string.ui_profile_description),
                 ) { settings.uiProfile = UiProfile.valueOf(it) }
+                choice(
+                    id = "homeShelfItems",
+                    title = stringResource(Res.string.home_shelf_items),
+                    valueLabel = settings.homeShelfItems.toString(),
+                    choices = HomeShelfItemChoices.map { SettingsChoice(it.toString(), it.toString()) },
+                    selectedChoiceId = settings.homeShelfItems.toString(),
+                    description = stringResource(Res.string.home_shelf_items_description),
+                ) { settings.homeShelfItems = it.toInt() }
+                switch(
+                    id = "homeShowAllShelves",
+                    title = stringResource(Res.string.home_show_all_shelves),
+                    description = stringResource(Res.string.home_show_all_shelves_description),
+                    checked = settings.homeShowAllShelves,
+                ) { settings.homeShowAllShelves = it }
                 switch(
                     id = "showAdvancedFeatures",
                     title = stringResource(Res.string.show_advanced_features),

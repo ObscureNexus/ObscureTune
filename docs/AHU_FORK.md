@@ -39,9 +39,9 @@ Ideen teils aus den YouTube-Morphe-Patches, bewertet für Musik im Auto. Standar
 | Sleep-Timer-Taste im Player-Bereich | umgesetzt | Die schwebende Queue-Leiste (mit Sleep-Timer) entfällt in der Drei-Spalten-Ansicht. Reihe unter der Seekbar: −N s, Like, Shuffle, Repeat, Sleep-Timer, +N s. |
 | Spultasten −/+ N s im Player-Bereich | umgesetzt | Nutzt die vorhandene Einstellung `seekDurationSeconds`. Ersetzt Doppeltipp, der beim Fahren fehleranfällig ist. |
 | Breitere Ziehgriffe in der Warteschlange | umgesetzt | Touchziele ≥ 56 dp. |
-| Home-Regale: Größe und Typen | geplant | Die festen Werte aus `AhuHome.kt` werden Einstellungen. |
-| Entfernen ohne Rückfrage | geplant | Mit „Rückgängig“-Hinweis statt Bestätigungsdialog. |
-| Größere Touch-Fläche der Seekbar | geplant | Standard-Slider bleibt unverändert (Upstream-Regel), nur die unsichtbare Zielfläche wächst. |
+| Home-Regale: Länge 3/5/8/12 und Video-/Stimmungs-Regale (Einstellungen → Aussehen → Large screens and cars) | umgesetzt | Die festen Werte aus `AhuHome.kt` sind Einstellungen (`homeShelfItems`, `homeShowAllShelves`). Gelten nur im aktiven Profil. |
+| Entfernen ohne Rückfrage | entfällt | Das Entfernen aus der Warteschlange hat keinen Bestätigungsdialog, es gibt direkt „Rückgängig“. Das Löschen einer Playlist fragt nach und soll das wegen Datenverlust auch tun. |
+| Größere Touch-Fläche der Seekbar | entfällt | Der Standard-Slider von Material 3 hat bereits eine Zielhöhe von 48 dp (nach den M3-Vorgaben, nicht auf dem Gerät gemessen). Ein Wrapper für 56 dp brächte wenig und berührt die Upstream-Regel „Standard-Slider unverändert“. |
 
 Bewusst nicht übernommen: eigene Seekbar-Thumbs/GIFs (Dekoration, Upstream-Regel), Doppeltipp-Spulen, Umsortieren per Long-Press (versehentliche Eingriffe), Mute-/Link-kopieren-/Watch-later-/PiP-Tasten (kein Nutzen im Auto), Live-/DVR-Seeking (Musik).
 

@@ -6,22 +6,29 @@
 package com.metrolist.shared.ui.ahu
 
 import com.metrolist.shared.model.isVideoShelf
+import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.screens.HomeShelf
 import com.metrolist.shared.ui.screens.HomeShelfStyle
 
 /**
- * Reduces Home to short single-column lists. Tile carousels, mood chips and video shelves are
- * dropped; each remaining shelf keeps its header and its first [Ahu.HOME_SHELF_ITEMS] rows.
+ * Reduces Home to short single-column lists. Tile carousels become song lists that keep the shelf
+ * header and its first `homeShelfItems` rows. Mood chips and video shelves are dropped unless
+ * `homeShowAllShelves` is on; then they keep their own style.
  */
 fun List<HomeShelf>.toAhuShelves(): List<HomeShelf> =
     if (!Ahu.active) {
         this
     } else {
-        filterNot { it.style == HomeShelfStyle.MOOD_AND_GENRES || it.items.isVideoShelf() }
+        val showAll = Settings.shared.homeShowAllShelves
+        val limit = Settings.shared.homeShelfItems
+        filter { showAll || !it.isMoodOrVideo() }
             .map { shelf ->
-                shelf.copy(
-                    style = HomeShelfStyle.SONG_LIST,
-                    items = shelf.items.take(Ahu.HOME_SHELF_ITEMS),
-                )
+                if (shelf.isMoodOrVideo()) {
+                    shelf
+                } else {
+                    shelf.copy(style = HomeShelfStyle.SONG_LIST, items = shelf.items.take(limit))
+                }
             }.filter { it.items.isNotEmpty() }
     }
+
+private fun HomeShelf.isMoodOrVideo(): Boolean = style == HomeShelfStyle.MOOD_AND_GENRES || items.isVideoShelf()

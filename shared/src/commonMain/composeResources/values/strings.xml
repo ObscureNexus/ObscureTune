@@ -492,6 +492,10 @@
     <string name="audio_quality_low">Low</string>
     <!-- Translators: Name of the player’s upcoming-track queue. -->
     <string name="queue">Queue</string>
+    <string name="home_shelf_items">Home shelf length</string>
+    <string name="home_shelf_items_description">Rows shown per shelf in the large-screen layout</string>
+    <string name="home_show_all_shelves">Video and mood shelves</string>
+    <string name="home_show_all_shelves_description">Show video shelves and mood chips on Home in the large-screen layout</string>
     <string name="driving_group">Driving</string>
     <string name="buffer_ahead">Playback buffer</string>
     <string name="buffer_ahead_description">A larger buffer bridges short dropouts such as tunnels. Applies to the current and the next track. Uses more data and memory</string>
