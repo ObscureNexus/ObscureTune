@@ -36,6 +36,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.action_like
+import com.metrolist.shared.generated.resources.ahu_audio
 import com.metrolist.shared.generated.resources.menu_seek_backward
 import com.metrolist.shared.generated.resources.menu_seek_forward
 import com.metrolist.shared.generated.resources.pause
@@ -48,7 +49,9 @@ import com.metrolist.shared.playback.SleepTimerState
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.components.PlayerPrimaryControls
 import com.metrolist.shared.ui.components.SleepTimerDialog
+import com.metrolist.shared.ui.components.TempoPitchControls
 import com.metrolist.shared.ui.components.images.AsyncImage
+import com.metrolist.shared.ui.equalizer.MetroEqSheet
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.player.PlayerProgressSlider
 import com.metrolist.shared.viewmodels.PlayerViewModel
@@ -73,7 +76,10 @@ fun AhuPlayerPane(
     val session = LocalPlayerSession.current
     val sleepTimerState by session?.sleepTimerState?.collectAsState() ?: remember { mutableStateOf(SleepTimerState()) }
     var showSleepTimer by remember { mutableStateOf(false) }
+    var showAudio by remember { mutableStateOf(false) }
+    var showEqualizer by remember { mutableStateOf(false) }
     val seekSeconds = Settings.shared.seekDurationSeconds
+    val speed by viewModel.playbackSpeed.collectAsState()
 
     Column(
         modifier = modifier.fillMaxSize().padding(16.dp),
@@ -162,11 +168,38 @@ fun AhuPlayerPane(
                 description = stringResource(Res.string.sleep_timer),
                 icon = MetrolistIcons.Outlined.Bedtime,
             )
+            AhuToggle(
+                checked = Settings.shared.audioNormalization || Settings.shared.audioBoostDb > 0f || Settings.shared.equalizerEnabled,
+                onCheckedChange = { showAudio = true },
+                description = stringResource(Res.string.ahu_audio),
+                icon = MetrolistIcons.Outlined.Equalizer,
+            )
             AhuSeekButton(
                 seconds = seekSeconds,
                 forward = true,
                 description = stringResource(Res.string.menu_seek_forward),
                 onClick = { viewModel.seekBy(seekSeconds * MILLIS_PER_SECOND) },
+            )
+        }
+    }
+    if (showAudio) {
+        AhuAudioSheet(
+            onDismiss = { showAudio = false },
+            onOpenEqualizer = {
+                showAudio = false
+                showEqualizer = true
+            },
+        )
+    }
+    if (showEqualizer) {
+        MetroEqSheet(onDismiss = { showEqualizer = false }, varispeed = Settings.shared.varispeed) { onBack ->
+            TempoPitchControls(
+                speed = speed,
+                pitch = 1f,
+                onSpeedChange = { session?.setPlaybackSpeed(it) },
+                onPitchChange = null,
+                varispeed = Settings.shared.varispeed,
+                onDone = onBack,
             )
         }
     }

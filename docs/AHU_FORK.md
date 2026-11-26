@@ -50,6 +50,14 @@ Bewusst nicht übernommen: eigene Seekbar-Thumbs/GIFs (Dekoration, Upstream-Rege
 
 Ab 960 dp Fensterbreite (aktives Profil) öffnen alle Sheets (`ModalBottomSheet`, darunter das Drei-Punkte-Menü) als Panel am linken Rand statt unten (`LocalAhuSidePanelWidth`, `AhuSidePanel`). In der Drei-Spalten-Ansicht deckt es genau die linke Spalte ab, sonst bis 440 dp. Tippen daneben oder Zurück schließt es. Hauptaktionen im Menü: Radio, Zu Playlist hinzufügen und, innerhalb einer Playlist, „Aus Playlist entfernen“; „Teilen“ steht als normaler Listeneintrag. Das „Entfernen“ in Playlisten ist nur im Code umgesetzt, nicht im Emulator geprüft.
 
+## Absturz-Fenster
+
+Entfernt, weil sie zum Upstream-Projekt führen: der Upload des Logs zu einem öffentlichen Paste-Dienst (samt Hinweis, Fortschritt und Wiederholen), die Update-Prüfung mit Dialog und Taste sowie die Texte „Report-Link teilen“. Erhalten: „Share logs“ (Android-Auswahldialog, der Nutzer wählt das Ziel selbst), „Copy logs“, „Crash logs“ und „Restart app“. Das Log wird weiterhin vor dem Teilen und Anzeigen geschwärzt (`redactCrashLog`). `CrashLogUploader` bleibt für Listen Together im Quellbaum (dort im Profil ausgeblendet). Das Fenster ist nur kompiliert, nicht im Emulator angesehen (die Activity ist nicht exportiert).
+
+## Sound im Player-Bereich
+
+Siebte Taste unter der Seekbar öffnet ein Panel (`AhuAudioSheet`): Lautstärke-Boost 0 bis +12 dB (der MetroEQ-Vorverstärker `audioBoostDb`, mit Spitzenschutz), Normalisierung mit Zielpegel (Aggressive −7, Loud −11, Balanced −14, Quiet −19 LUFS) und der Zugang zum vollständigen MetroEQ (Bänder, Presets, AutoEQ, Tempo). Die Funktionen sind Upstream; neu ist nur der schnelle Zugang. Änderungen wirken sofort (die Wiedergabe beobachtet die Einstellungen). Tonhöhe im Tempo-Dialog ist hier nicht angebunden. Nicht per Gehör geprüft, nur Bedienung im Emulator.
+
 ## Layoutsysteme
 
 Entscheidung nach **verfügbarer Fensterbreite** (dp), nicht nach Gerät. Split-Screen ändert die Fenstergröße zur Laufzeit.
