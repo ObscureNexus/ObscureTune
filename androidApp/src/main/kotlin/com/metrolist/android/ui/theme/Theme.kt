@@ -39,6 +39,7 @@ import com.metrolist.android.utils.isAndroidTv
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.ThemePaletteStyle
 import com.metrolist.shared.ui.LocalIsTv
+import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.components.FocusOutlineProvider
 import com.metrolist.shared.ui.haptics.MetrolistHapticsProvider
 import com.metrolist.shared.ui.theme.DefaultThemeColor
@@ -118,7 +119,9 @@ fun MetrolistTheme(
 
     val colorScheme =
         remember(baseColorScheme, pureBlack, darkTheme) {
-            if (darkTheme && pureBlack) {
+            if (Ahu.ENABLED) {
+                ahuColorScheme()
+            } else if (darkTheme && pureBlack) {
                 baseColorScheme.pureBlack()
             } else {
                 baseColorScheme
@@ -135,7 +138,7 @@ fun MetrolistTheme(
 
     MaterialExpressiveTheme(
         colorScheme = animatedColorScheme,
-        typography = getAppTypography(),
+        typography = getAppTypography().let { if (Ahu.ENABLED) it.ahuScaled() else it },
         shapes = MetrolistShapes,
         motionScheme = motionScheme,
     ) {
