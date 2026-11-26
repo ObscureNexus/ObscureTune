@@ -35,6 +35,9 @@ import org.jetbrains.compose.resources.stringResource
 /** Window width from which the queue and player panes sit next to the tab content. */
 internal const val AHU_THREE_PANE_MIN_WIDTH_DP = Ahu.EXPANDED_MIN_WIDTH_DP
 
+/** Widest the side menu gets when no player panes narrow the content column. */
+internal const val AHU_SIDE_MENU_MAX_WIDTH_DP = 440
+
 /** Share of the window width kept by the tab content; the queue and player panes share the rest. */
 private const val CONTENT_WIDTH_FRACTION = 0.3f
 

@@ -42,6 +42,7 @@ import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.collapse
 import androidx.compose.ui.semantics.contentDescription
@@ -57,6 +58,8 @@ import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.bottom_sheet_pane_title
 import com.metrolist.shared.generated.resources.dismiss
 import com.metrolist.shared.generated.resources.expand
+import com.metrolist.shared.ui.ahu.AhuSidePanel
+import com.metrolist.shared.ui.ahu.LocalAhuSidePanelWidth
 import com.metrolist.shared.ui.navigation.LocalNavigationContainerState
 import com.metrolist.shared.ui.navigation.blockInput
 import com.metrolist.shared.ui.theme.ComponentShapes
@@ -149,6 +152,7 @@ fun ModalBottomSheet(
     val scrimAlpha by animateFloatAsState(if (visible) 1f else 0f, MaterialTheme.motionScheme.fastEffectsSpec())
     val containers = LocalNavigationContainerState.current
     remember { containers?.takePopupSource() }
+    val sidePanelWidth = LocalAhuSidePanelWidth.current
     ModalSheetDialog(onDismissRequest = dismissSheet, properties = properties, contentColor = contentColor) { backProgress ->
         CompositionLocalProvider(LocalDensity provides density) {
             Box(Modifier.fillMaxSize().blockInput(!requestedVisible || !sheetState.acceptsInput)) {
@@ -169,6 +173,18 @@ fun ModalBottomSheet(
                             },
                         ),
                 )
+                if (sidePanelWidth != null) {
+                    AhuSidePanel(
+                        width = sidePanelWidth,
+                        visibleFraction = scrimAlpha,
+                        containerColor = containerColor,
+                        contentColor = contentColor,
+                        // The sheet state derives its anchors from the reported bounds; the panel is as tall as the window.
+                        modifier = modifier.onSizeChanged { sheetState.updateBounds(it.height.toFloat(), it.height.toFloat()) },
+                        content = content,
+                    )
+                    return@Box
+                }
                 // Insets are independent of the sheet offset, so expanding cannot remeasure its anchors.
                 Layout(
                     modifier =

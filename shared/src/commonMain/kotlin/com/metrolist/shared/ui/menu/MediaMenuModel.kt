@@ -81,6 +81,7 @@ import com.metrolist.shared.settings.HiddenHomeItems
 import com.metrolist.shared.settings.displayName
 import com.metrolist.shared.settings.displayTitle
 import com.metrolist.shared.state.SongLibraryState
+import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.CollectionPreviews
 import com.metrolist.shared.ui.components.Material3MenuGroup
@@ -258,6 +259,17 @@ fun songMediaMenuModel(
             },
         )
 
+    // Large-screen profile: the main actions are radio, add to playlist and, inside a playlist, removal.
+    // Sharing is a regular list entry instead of a main button.
+    val removeAsPrimary = Ahu.active && onRemove != null
+    val removePrimaryAction =
+        onRemove?.takeIf { removeAsPrimary }?.let {
+            action(MetrolistIcons.Outlined.Delete, removeLabel ?: removeFromPlaylistLabel, onDismiss, it)
+        }
+    val displacedShareAction =
+        onShare?.takeIf { Ahu.active }?.let {
+            action(MetrolistIcons.Outlined.Share, stringResource(Res.string.share), onDismiss, it, onLongClick = onAltShare)
+        }
     val primaryActions =
         leadingPrimaryActions +
             songPrimaryActions(
@@ -266,9 +278,9 @@ fun songMediaMenuModel(
                 isGuest = isGuest,
                 onStartRadio = onStartRadio,
                 onAddToPlaylist = onAddToPlaylist,
-                onShare = onShare,
+                onShare = onShare.takeUnless { Ahu.active },
                 onAltShare = onAltShare,
-            ) + trailingPrimaryActions
+            ) + listOfNotNull(removePrimaryAction) + trailingPrimaryActions
 
     val detailsAction =
         onShowDetails?.let {
@@ -299,7 +311,7 @@ fun songMediaMenuModel(
                     onMoveDown?.let {
                         action(MetrolistIcons.Default.ChevronRight, moveDownLabel, onDismiss, it)
                     },
-                    onRemove?.let {
+                    onRemove?.takeUnless { removeAsPrimary }?.let {
                         action(
                             MetrolistIcons.Outlined.Delete,
                             removeLabel ?: removeFromPlaylistLabel,
@@ -337,7 +349,7 @@ fun songMediaMenuModel(
                     )?.let(::add)
                     if (isPlayerMenu) detailsAction?.let(::add)
                 },
-            additional = listOfNotNull(detailsAction.takeUnless { isPlayerMenu }) + additionalActions,
+            additional = listOfNotNull(detailsAction.takeUnless { isPlayerMenu }, displacedShareAction) + additionalActions,
         )
 
     return MediaMenuModel(

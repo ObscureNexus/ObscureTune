@@ -46,6 +46,10 @@ Ideen teils aus den YouTube-Morphe-Patches, bewertet für Musik im Auto. Standar
 
 Bewusst nicht übernommen: eigene Seekbar-Thumbs/GIFs (Dekoration, Upstream-Regel), Doppeltipp-Spulen, Umsortieren per Long-Press (versehentliche Eingriffe), Mute-/Link-kopieren-/Watch-later-/PiP-Tasten (kein Nutzen im Auto), Live-/DVR-Seeking (Musik).
 
+## Kontextmenü als Seitenpanel
+
+Ab 960 dp Fensterbreite (aktives Profil) öffnen alle Sheets (`ModalBottomSheet`, darunter das Drei-Punkte-Menü) als Panel am linken Rand statt unten (`LocalAhuSidePanelWidth`, `AhuSidePanel`). In der Drei-Spalten-Ansicht deckt es genau die linke Spalte ab, sonst bis 440 dp. Tippen daneben oder Zurück schließt es. Hauptaktionen im Menü: Radio, Zu Playlist hinzufügen und, innerhalb einer Playlist, „Aus Playlist entfernen“; „Teilen“ steht als normaler Listeneintrag. Das „Entfernen“ in Playlisten ist nur im Code umgesetzt, nicht im Emulator geprüft.
+
 ## Layoutsysteme
 
 Entscheidung nach **verfügbarer Fensterbreite** (dp), nicht nach Gerät. Split-Screen ändert die Fenstergröße zur Laufzeit.

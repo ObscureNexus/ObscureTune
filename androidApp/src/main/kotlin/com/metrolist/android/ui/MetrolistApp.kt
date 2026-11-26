@@ -180,6 +180,7 @@ import com.metrolist.android.playback.SongDownloadManager
 import com.metrolist.android.playback.isRunnable
 import com.metrolist.android.playback.resolveIncomingPlaybackSong
 import com.metrolist.android.playback.voiceSearchRequest
+import com.metrolist.android.ui.ahu.AHU_SIDE_MENU_MAX_WIDTH_DP
 import com.metrolist.android.ui.ahu.AHU_THREE_PANE_MIN_WIDTH_DP
 import com.metrolist.android.ui.ahu.AhuNavTabs
 import com.metrolist.android.ui.ahu.AhuPanes
@@ -321,6 +322,7 @@ import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.TokenLoginScreen
 import com.metrolist.shared.ui.YouTubeSyncSnackbar
 import com.metrolist.shared.ui.ahu.Ahu
+import com.metrolist.shared.ui.ahu.LocalAhuSidePanelWidth
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.BottomSheet
 import com.metrolist.shared.ui.components.DISMISSED_ANCHOR
@@ -855,6 +857,13 @@ fun MetrolistApp(
             Ahu.active && hasMedia && ahuScreenWidthDp >= AHU_THREE_PANE_MIN_WIDTH_DP && !LocalIsInPipMode.current && !useDesktopUi
         val ahuPanesWidth = if (ahuThreePane) ahuPanesWidthDp(ahuScreenWidthDp).dp else 0.dp
         val shouldShowMiniPlayer = hasMedia && !ahuThreePane
+        // AHU: on a wide window, sheets and context menus open as a panel over the left column instead of at the bottom.
+        val ahuSidePanelWidth: Dp? =
+            when {
+                !Ahu.active || useDesktopUi || ahuScreenWidthDp < AHU_THREE_PANE_MIN_WIDTH_DP -> null
+                ahuThreePane -> (ahuScreenWidthDp - ahuPanesWidth.value).dp
+                else -> minOf(AHU_SIDE_MENU_MAX_WIDTH_DP, ahuScreenWidthDp).dp
+            }
         val immersiveContent = remember { mutableStateOf(false) }
         val shouldRenderMiniPlayer = shouldShowMiniPlayer && !shouldHideMiniPlayerForIme
 
@@ -1004,6 +1013,7 @@ fun MetrolistApp(
             LocalListenTogetherManager provides listenTogetherManager,
             LocalIsTv provides isAndroidTv,
             LocalMenuState provides menuState,
+            LocalAhuSidePanelWidth provides ahuSidePanelWidth,
             LocalUseDesktopUi provides useDesktopUi,
             LocalContextMenuAnchor provides menuAnchor,
             LocalMouseScrollFactors provides rememberMouseScrollFactors(),
