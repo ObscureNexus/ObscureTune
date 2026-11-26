@@ -69,6 +69,7 @@ import com.metrolist.shared.settings.targetHeight
 import com.metrolist.shared.state.GlobalYouTubeRepository
 import com.metrolist.shared.state.SongLikeState
 import com.metrolist.shared.state.SongMetadataState
+import com.metrolist.shared.ui.ahu.Legacy
 import com.metrolist.shared.ui.theme.DefaultThemeColor
 import com.metrolist.shared.utils.Logger
 import com.metrolist.shared.utils.ShareUrls
@@ -1235,6 +1236,7 @@ class PlayerViewModel(
     }
 
     fun setLyricsVisible(visible: Boolean) {
+        if (visible && !Legacy.lyrics) return
         _uiState.value =
             _uiState.value.copy(
                 isLyricsVisible = visible,
@@ -1363,6 +1365,7 @@ class PlayerViewModel(
     fun getQueueSongs(entryKeys: Set<Long>): List<SongItem> = playerConnection.queueSongs(entryKeys)
 
     suspend fun prefetchLyrics(song: QueueItemUiModel) {
+        if (!Legacy.lyrics) return
         try {
             lyricsFetchJob?.join()
             lyricsRepository.getLyrics(

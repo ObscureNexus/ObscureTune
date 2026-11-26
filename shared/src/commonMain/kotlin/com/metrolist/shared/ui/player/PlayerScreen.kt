@@ -192,6 +192,7 @@ import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.LocalIsInPipMode
 import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.LocalPlayerImmersiveMode
+import com.metrolist.shared.ui.ahu.Legacy
 import com.metrolist.shared.ui.components.BlurredArtworkBackground
 import com.metrolist.shared.ui.components.BottomSheet
 import com.metrolist.shared.ui.components.BottomSheetState
@@ -788,8 +789,9 @@ fun PlayerScreen(
 
     var canvasMinimalUi by rememberSaveable { mutableStateOf(false) }
     if (!isCanvasBackdropVisible || !allowArtworkExpansion) canvasMinimalUi = false
-    val shouldFetchLyrics = playerContentState.isActive && (uiState.isLyricsVisible || uiState.isSubtitleActive)
-    val shouldLoadLyrics = shouldFetchLyrics || (playerContentState.isActive && (Settings.shared.showLyricsOnPlayer || canvasMinimalUi))
+    val shouldFetchLyrics = Legacy.lyrics && playerContentState.isActive && (uiState.isLyricsVisible || uiState.isSubtitleActive)
+    val shouldLoadLyrics =
+        shouldFetchLyrics || (Legacy.lyrics && playerContentState.isActive && (Settings.shared.showLyricsOnPlayer || canvasMinimalUi))
 
     LaunchedEffect(
         currentSong?.id,

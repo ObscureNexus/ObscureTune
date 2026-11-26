@@ -18,6 +18,8 @@ import com.metrolist.shared.generated.resources.legacy_imports_desc
 import com.metrolist.shared.generated.resources.legacy_integrations
 import com.metrolist.shared.generated.resources.legacy_listentogether
 import com.metrolist.shared.generated.resources.legacy_listentogether_desc
+import com.metrolist.shared.generated.resources.legacy_lyrics
+import com.metrolist.shared.generated.resources.legacy_lyrics_desc
 import com.metrolist.shared.generated.resources.legacy_more
 import com.metrolist.shared.generated.resources.legacy_recognition
 import com.metrolist.shared.generated.resources.legacy_recognition_desc
@@ -110,6 +112,12 @@ internal fun SettingsUiRegistryBuilder.registerLegacySettings() {
                 description = stringResource(Res.string.legacy_recognition_desc),
                 checked = settings.legacyRecognition,
             ) { settings.legacyRecognition = it }
+            switch(
+                id = "legacyLyrics",
+                title = stringResource(Res.string.legacy_lyrics),
+                description = stringResource(Res.string.legacy_lyrics_desc),
+                checked = settings.legacyLyrics,
+            ) { settings.legacyLyrics = it }
             switch(
                 id = "legacySponsorBlock",
                 title = stringResource(Res.string.legacy_sponsorblock),

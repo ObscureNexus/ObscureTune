@@ -60,6 +60,7 @@ import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.loading
 import com.metrolist.shared.ui.LocalIsTv
+import com.metrolist.shared.ui.ahu.Legacy
 import com.metrolist.shared.ui.haptics.rememberMetrolistHaptics
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.navigation.navigationPopupSource
@@ -398,14 +399,16 @@ fun VintageClassicBottomBar(
                     modifier = Modifier.weight(1f, fill = false).semantics { contentDescription = sleepTimerDescription },
                 )
             }
-            VintageBottomBarItem(
-                icon = MetrolistIcons.Default.Lyrics,
-                label = lyricsText,
-                showLabel = spec.showLabels,
-                spec = spec,
-                contentColor = contentColor,
-                onClick = onLyricsClick,
-            )
+            if (Legacy.lyrics) {
+                VintageBottomBarItem(
+                    icon = MetrolistIcons.Default.Lyrics,
+                    label = lyricsText,
+                    showLabel = spec.showLabels,
+                    spec = spec,
+                    contentColor = contentColor,
+                    onClick = onLyricsClick,
+                )
+            }
         }
     }
 }

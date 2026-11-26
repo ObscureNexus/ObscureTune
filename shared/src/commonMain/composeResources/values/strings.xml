@@ -530,6 +530,8 @@
     <string name="legacy_statistics_desc">Listening statistics in the account menu</string>
     <string name="legacy_recognition">Music recognition</string>
     <string name="legacy_recognition_desc">Identify songs with the microphone</string>
+    <string name="legacy_lyrics">Lyrics</string>
+    <string name="legacy_lyrics_desc">Lyrics view, button, settings and loading of lyrics</string>
     <string name="legacy_sponsorblock">SponsorBlock</string>
     <string name="legacy_sponsorblock_desc">Skip sponsor segments in podcasts</string>
     <string name="ahu_audio">Sound</string>

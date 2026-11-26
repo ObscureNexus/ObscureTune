@@ -359,6 +359,7 @@ class Settings(
     var legacyStatistics by preference(false)
     var legacyRecognition by preference(false)
     var legacySponsorBlock by preference(false)
+    var legacyLyrics by preference(false)
     var autoPureBlack by preference(AutoPureBlackKey, false)
     var selectedThemeColor by preference(0L)
     var themePaletteStyle by preference(ThemePaletteStyle.TONAL_SPOT)

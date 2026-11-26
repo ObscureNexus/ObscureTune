@@ -60,11 +60,11 @@ Siebte Taste unter der Seekbar öffnet ein Panel (`AhuAudioSheet`): Lautstärke-
 
 ## Legacy features
 
-Einstellungen → Legacy features (nur im aktiven Profil sichtbar). Neun Schalter, alle standardmäßig aus: Listen Together, Device Connect, Discord, Scrobbling (Last.fm und ListenBrainz), Playlist-Import, Wrapped, Statistiken, Musikerkennung, SponsorBlock. Im Standard-Layout sind alle Funktionen an wie bei Upstream (`Legacy.*` ist dort immer wahr).
+Einstellungen → Legacy features (nur im aktiven Profil sichtbar). Zehn Schalter, alle standardmäßig aus: Lyrics, Listen Together, Device Connect, Discord, Scrobbling (Last.fm und ListenBrainz), Playlist-Import, Wrapped, Statistiken, Musikerkennung, SponsorBlock. Im Standard-Layout sind alle Funktionen an wie bei Upstream (`Legacy.*` ist dort immer wahr).
 
 „Aus“ heißt zweierlei: (1) die Einstiegspunkte verschwinden (Konto-Menü, Integrationsliste, Home-Karte, Suche, Bibliotheksmenü, Einstellungszeilen, App-Intents), (2) `Legacy.sync()` stellt den eigenen Hauptschalter des Features aus (`listenTogetherEnabled`, `deviceConnectEnabled`, `enableDiscordIntegration`, `lastFmEnabled`, `listenBrainzEnabled`, `sponsorBlockEnabled`), damit Dienste, Verbindungen und Hintergrundarbeit nicht starten. Das nutzt Upstreams eigene Prüfungen, ohne sie zu ändern. Daten werden nie gelöscht. Beim Einschalten werden Listen Together und Last.fm wieder aktiviert, die übrigen Hauptschalter setzt man in der jeweiligen Integrationsseite selbst.
 
-Grenzen: Der Code bleibt im Build, die App wird dadurch nicht kleiner; für den Arbeitsspeicher bringt nur das Wegfallen laufender Dienste etwas (nicht gemessen). Wer vom aktiven Profil zurück auf Standard wechselt, behält die ausgeschalteten Hauptschalter. Lyrics sind (noch) nicht Teil der Liste. Wrapped, Statistiken und Playlist-Import nur über die Oberfläche geprüft, nicht über Intents.
+Grenzen: Der Code bleibt im Build, die App wird dadurch nicht kleiner; für den Arbeitsspeicher bringt nur das Wegfallen laufender Dienste etwas (nicht gemessen). Wer vom aktiven Profil zurück auf Standard wechselt, behält die ausgeschalteten Hauptschalter. Lyrics aus heißt: keine Lyrics-Taste im Player, keine Lyrics-Einstellungsseite, kein Laden oder Vorladen von Texten (`PlayerViewModel.setLyricsVisible` und `prefetchLyrics` sind dann wirkungslos); gespeicherte Texte bleiben in der Datenbank. Wrapped, Statistiken und Playlist-Import nur über die Oberfläche geprüft, nicht über Intents.
 
 ## Layoutsysteme
 

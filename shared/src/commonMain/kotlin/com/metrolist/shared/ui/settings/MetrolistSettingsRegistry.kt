@@ -18,6 +18,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import com.metrolist.shared.generated.resources.*
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.ahu.Ahu
+import com.metrolist.shared.ui.ahu.Legacy
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import org.jetbrains.compose.resources.stringResource
 
@@ -30,7 +31,7 @@ fun rememberMetrolistSettingsRegistry(
     builder.registerAppearanceSettings(host)
     builder.registerPlaybackSettings(host)
     builder.registerContentSettings(host)
-    builder.registerLyricsSettings(host)
+    if (Legacy.lyrics) builder.registerLyricsSettings(host)
     builder.registerPrivacySettings(host)
     if (Ahu.active) builder.registerLegacySettings()
 
@@ -239,8 +240,7 @@ fun rememberMetrolistSettingsRegistry(
     )
     builder.rootGroup(
         stringResource(Res.string.settings_playback),
-        SettingsPageId.PLAYER,
-        SettingsPageId.LYRICS,
+        *listOfNotNull(SettingsPageId.PLAYER, SettingsPageId.LYRICS.takeIf { Legacy.lyrics }).toTypedArray(),
     )
     builder.rootGroup(stringResource(Res.string.settings_privacy_security), SettingsPageId.PRIVACY)
     if (Ahu.active) builder.rootGroup(stringResource(Res.string.legacy_features), SettingsPageId.LEGACY_FEATURES)

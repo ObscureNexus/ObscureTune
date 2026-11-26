@@ -43,6 +43,7 @@ import com.metrolist.shared.generated.resources.video_viewer
 import com.metrolist.shared.model.RepeatMode
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.LocalIsTv
+import com.metrolist.shared.ui.ahu.Legacy
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.navigation.navigationPopupSource
 import com.metrolist.shared.ui.tv.tvFocusHighlight
@@ -109,7 +110,7 @@ actual fun PlayerConnectedButtonGroup(
                     checked = isShuffled,
                 )
             },
-            onLyricsClick?.let {
+            onLyricsClick?.takeIf { Legacy.lyrics }?.let {
                 PlayerControlAction(
                     icon = MetrolistIcons.Default.Lyrics,
                     contentDescription = stringResource(Res.string.lyrics),
