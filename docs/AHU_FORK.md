@@ -55,6 +55,8 @@ Entscheidung nach **verfügbarer Fensterbreite** (dp), nicht nach Gerät. Split-
 | WIDE | breit, nichts läuft | Tabs im Header, einspaltige Liste über die volle Breite. |
 | COMPACT | schmale Fenster (Split-Screen) | eine Spalte, untere Navigationsleiste, Player als Sheet. Upstream-Logik unverändert. |
 
+Die Breiten werden in der effektiven App-Dichte gerechnet (Pixelbreite des Fensters durch `LocalDensity`), nicht aus `Configuration.screenWidthDp`: Upstream skaliert die Oberfläche automatisch (`appearanceDensity`, hier Faktor 0,85 im Emulator), sonst wäre die linke Spalte breiter als 30 %.
+
 Konstanten: `AHU_THREE_PANE_MIN_WIDTH_DP`, `ahuPanesWidthDp` in `androidApp/.../ui/ahu/AhuPanes.kt`.
 
 Bekannte Einschränkungen: Nach einem Kaltstart ist die mittlere Spalte leer (mit Hinweistext), bis ein Titel gespielt wird (Upstream stellt die Queue erst beim Abspielen wieder her). Die Schwelle von 960 dp ist auf einer echten Head Unit noch ungeprüft (`adb shell wm size` / `wm density`).

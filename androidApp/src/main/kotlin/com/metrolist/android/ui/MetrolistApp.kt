@@ -123,6 +123,7 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.customActions
@@ -847,7 +848,9 @@ fun MetrolistApp(
         val isImeVisible = WindowInsets.ime.asPaddingValues().calculateBottomPadding() > 0.dp
         val shouldHideMiniPlayerForIme = isLandscape && isImeVisible
         // AHU: in wide, non-split windows the mini player and player sheet give way to a queue pane and a player pane.
-        val ahuScreenWidthDp = LocalConfiguration.current.screenWidthDp
+        // Window width in the app's effective density; the system configuration ignores the appearance density scaling.
+        val ahuDensity = LocalDensity.current
+        val ahuScreenWidthDp = (LocalWindowInfo.current.containerSize.width / ahuDensity.density).toInt()
         val ahuThreePane =
             Ahu.active && hasMedia && ahuScreenWidthDp >= AHU_THREE_PANE_MIN_WIDTH_DP && !LocalIsInPipMode.current && !useDesktopUi
         val ahuPanesWidth = if (ahuThreePane) ahuPanesWidthDp(ahuScreenWidthDp).dp else 0.dp
