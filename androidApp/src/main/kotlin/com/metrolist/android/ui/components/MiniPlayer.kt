@@ -180,6 +180,8 @@ import kotlin.math.roundToInt
 
 private val MiniPlayerProgressDiameter = 48.dp
 
+private val AhuTouchSize: Modifier = if (Ahu.ENABLED) Modifier.size(Ahu.MIN_TOUCH_DP.dp) else Modifier
+
 @UnstableApi
 @Composable
 fun MiniPlayer(
@@ -1235,7 +1237,7 @@ private fun VintageMiniPlayerContent(
 
         IconButton(
             onClick = onTogglePlayPause,
-            modifier = Modifier.testTag("mini_player_play").tvFocusHighlight(CircleShape, scale = 1f),
+            modifier = Modifier.then(AhuTouchSize).testTag("mini_player_play").tvFocusHighlight(CircleShape, scale = 1f),
             shapes = IconButtonDefaults.shapes(),
         ) {
             if (isPlaybackLoading) {
@@ -1278,7 +1280,7 @@ private fun VintageMiniPlayerContent(
                     containerColor = MaterialTheme.colorScheme.secondaryContainer,
                     contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
                 ),
-            modifier = Modifier.testTag("mini_player_skip_next").tvFocusHighlight(CircleShape, scale = 1f),
+            modifier = Modifier.then(AhuTouchSize).testTag("mini_player_skip_next").tvFocusHighlight(CircleShape, scale = 1f),
             shapes = IconButtonDefaults.shapes(),
         ) {
             Icon(
