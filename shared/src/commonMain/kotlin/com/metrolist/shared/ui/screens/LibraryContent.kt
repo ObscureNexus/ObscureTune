@@ -121,6 +121,7 @@ import com.metrolist.shared.settings.displayName
 import com.metrolist.shared.settings.displayTitle
 import com.metrolist.shared.settings.moveLibraryItems
 import com.metrolist.shared.settings.orderLibraryItems
+import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.components.ChipShelf
 import com.metrolist.shared.ui.components.CollectionPreviews
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
@@ -403,7 +404,7 @@ fun LibraryContent(
             onManualOrderChange(reorderOrder)
         }
         val sizedGrid = isGridView && useGridItemSize && pinchColumns == 0
-        val gridGap = if (isGridView) (14 - (if (pinchColumns > 0) pinchColumns else gridColumns) * 2).dp else 8.dp
+        val gridGap = if (isGridView) (14 - (if (pinchColumns > 0) pinchColumns else gridColumns) * 2).dp else if (Ahu.ENABLED) 2.dp else 8.dp
         val currentLayout =
             LibraryLayout(
                 isGridView,
@@ -678,7 +679,7 @@ private fun LibraryHeader(
     val sortingFilter = selectedFilter?.let { LibraryFilterType.valueOf(it.name) } ?: LibraryFilterType.ALL
     val sorting = Settings.shared.librarySorting(sortingFilter)
     val ascending = sorting.direction == SortDirection.ASCENDING
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(if (Ahu.ENABLED) 2.dp else 8.dp)) {
         ChipShelf(
             options = LibraryFilter.entries.filterNot { it == LibraryFilter.PODCASTS && Settings.shared.hidePodcasts },
             selectedOption = selectedFilter,
@@ -835,7 +836,7 @@ private fun LibraryHeader(
                     )
                 }
             }
-            ButtonGroup(
+            if (!Ahu.ENABLED) ButtonGroup(
                 overflowIndicator = { menuState -> ButtonGroupDefaults.OverflowIndicator(menuState) },
                 horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
             ) {

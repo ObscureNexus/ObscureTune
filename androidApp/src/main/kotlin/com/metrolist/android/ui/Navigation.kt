@@ -258,7 +258,7 @@ private fun floatingNavigationItems(): List<Screen> =
         if (isEmpty()) add(Screen.EasterEgg)
     }
 
-private fun visibleNavigationItems(): List<Screen> =
+internal fun visibleNavigationItems(): List<Screen> =
     buildList {
         if (Settings.shared.showBottomNavHome) add(Screen.Home)
         if (Settings.shared.showBottomNavSearch) add(Screen.Search)

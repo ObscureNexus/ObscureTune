@@ -101,6 +101,7 @@ import com.metrolist.shared.settings.LibraryFilterType
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.displayName
 import com.metrolist.shared.ui.LocalIsTv
+import com.metrolist.shared.ui.ahu.toAhuShelves
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
 import com.metrolist.shared.ui.components.DesktopHorizontalScrollControls
 import com.metrolist.shared.ui.components.GenreCard
@@ -225,7 +226,7 @@ fun HomeContent(
     BoxWithConstraints(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         val isWide = maxWidth > 840.dp
         val effectiveShelves =
-            shelves ?: (shelfCache ?: localShelfCache).build(uiState, text, maxWidth)
+            (shelves ?: (shelfCache ?: localShelfCache).build(uiState, text, maxWidth)).toAhuShelves()
 
         DragScrollableColumn(
             state = listState,

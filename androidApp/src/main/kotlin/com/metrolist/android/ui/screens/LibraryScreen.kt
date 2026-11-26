@@ -137,6 +137,7 @@ import com.metrolist.shared.state.GlobalYouTubeRepository
 import com.metrolist.shared.state.SongLikeState
 import com.metrolist.shared.state.UploadNotificationState
 import com.metrolist.shared.ui.LocalIsTv
+import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.ChipShelf
 import com.metrolist.shared.ui.components.FabMenuPopup
@@ -258,7 +259,7 @@ fun LibraryScreen(
         Settings.shared.libraryFilter = LibraryFilterType.ALL
     }
     val gridFilter = selectedFilter?.let { LibraryFilterType.valueOf(it.name) } ?: LibraryFilterType.ALL
-    val isGridView = Settings.shared.libraryGridView(gridFilter)
+    val isGridView = !Ahu.ENABLED && Settings.shared.libraryGridView(gridFilter)
     var manualOrder by remember { mutableStateOf(Settings.shared.libraryManualOrder) }
     var isSearchOpen by remember { mutableStateOf(false) }
     val hiddenItemVersion by HiddenLibraryItems.version.collectAsStateWithLifecycle()
@@ -798,7 +799,8 @@ fun LibraryScreen(
             ) { content() }
         }
 
-        ScrollingAddButton(
+        // AHU: the add button only appears where it is used, so it never covers list rows.
+        if (!Ahu.ENABLED || selectedFilter == LibraryFilter.PLAYLISTS) ScrollingAddButton(
             label = stringResource(Res.string.new_playlist),
             onClick = { showNewPlaylistMenu = true },
             state = rememberScrollingFabState(activeLibraryGridState),

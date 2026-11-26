@@ -1,0 +1,154 @@
+/**
+ * Metrolist Project (C) 2026
+ * Licensed under GPL-3.0 | See git history for contributors
+ */
+
+package com.metrolist.shared.ui.ahu
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.FilledTonalIconToggleButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import com.metrolist.shared.generated.resources.Res
+import com.metrolist.shared.generated.resources.action_like
+import com.metrolist.shared.generated.resources.pause
+import com.metrolist.shared.generated.resources.play
+import com.metrolist.shared.generated.resources.repeat
+import com.metrolist.shared.generated.resources.shuffle
+import com.metrolist.shared.ui.components.PlayerPrimaryControls
+import com.metrolist.shared.ui.components.images.AsyncImage
+import com.metrolist.shared.ui.icons.MetrolistIcons
+import com.metrolist.shared.ui.player.PlayerProgressSlider
+import com.metrolist.shared.viewmodels.PlayerViewModel
+import org.jetbrains.compose.resources.stringResource
+
+private const val REPEAT_OFF = 0
+private const val REPEAT_ONE = 1
+
+/**
+ * Right pane of the AHU three-pane layout: the current track with large transport controls.
+ * It replaces the mini player and the expanded player while all three panes are visible.
+ */
+@Composable
+fun AhuPlayerPane(
+    viewModel: PlayerViewModel,
+    modifier: Modifier = Modifier,
+) {
+    val uiState by viewModel.uiState.collectAsState()
+    val isLoading by viewModel.isPlaybackLoading.collectAsState()
+    val song = uiState.currentSong ?: return
+
+    Column(
+        modifier = modifier.fillMaxSize().padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
+            AsyncImage(
+                url = song.displayThumbnail,
+                contentDescription = null,
+                modifier =
+                    Modifier
+                        .fillMaxHeight()
+                        .aspectRatio(1f, matchHeightConstraintsFirst = true)
+                        .clip(RoundedCornerShape(8.dp)),
+            )
+        }
+        Column {
+            Text(
+                text = song.title,
+                style = MaterialTheme.typography.headlineSmall,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text = song.artists.joinToString(", ") { it.name },
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        PlayerProgressSlider(
+            viewModel = viewModel,
+            duration = uiState.duration,
+            isPlaying = uiState.isPlaying,
+            textBackgroundColor = MaterialTheme.colorScheme.onSurface,
+            canSeek = true,
+            isCasting = false,
+            songId = song.id,
+            isLive = uiState.isResourceLive,
+        )
+        PlayerPrimaryControls(
+            isPlaying = uiState.isPlaying,
+            isLoading = isLoading,
+            playText = stringResource(Res.string.play),
+            pauseText = stringResource(Res.string.pause),
+            onSkipPrevious = viewModel::previous,
+            onTogglePlay = viewModel::togglePlayPause,
+            onSkipNext = viewModel::next,
+            buttonHeight = 72.dp,
+            showLabels = false,
+        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            AhuToggle(
+                checked = uiState.isLiked,
+                onCheckedChange = { viewModel.toggleLike() },
+                description = stringResource(Res.string.action_like),
+                icon = if (uiState.isLiked) MetrolistIcons.Default.Favorite else MetrolistIcons.Outlined.FavoriteBorder,
+            )
+            AhuToggle(
+                checked = uiState.isShuffleOn,
+                onCheckedChange = { viewModel.toggleShuffle() },
+                description = stringResource(Res.string.shuffle),
+                icon = MetrolistIcons.Rounded.Shuffle,
+            )
+            AhuToggle(
+                checked = uiState.repeatMode != REPEAT_OFF,
+                onCheckedChange = { viewModel.toggleRepeat() },
+                description = stringResource(Res.string.repeat),
+                icon = if (uiState.repeatMode == REPEAT_ONE) MetrolistIcons.Rounded.RepeatOne else MetrolistIcons.Rounded.Repeat,
+            )
+        }
+    }
+}
+
+@Composable
+private fun AhuToggle(
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+    description: String,
+    icon: ImageVector,
+) {
+    FilledTonalIconToggleButton(
+        checked = checked,
+        onCheckedChange = onCheckedChange,
+        modifier = Modifier.size(Ahu.MIN_TOUCH_DP.dp),
+    ) {
+        Icon(icon, contentDescription = description, modifier = Modifier.size(28.dp))
+    }
+}

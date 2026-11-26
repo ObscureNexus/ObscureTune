@@ -143,6 +143,7 @@ import com.metrolist.shared.settings.PlayerBackgroundStyle
 import com.metrolist.shared.settings.PlayerType
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.LocalIsTv
+import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.components.CrossfadeArtwork
 import com.metrolist.shared.ui.components.PlayerConnectedButtonGroup
 import com.metrolist.shared.ui.components.PlayerLikeShareButtons
@@ -914,7 +915,7 @@ internal fun LandscapePlayerContent(
         val primaryControlSize = if (compactHeight) 64.dp else 104.dp
         val horizontalPadding = if (compactHeight) 16.dp else LandscapePlayerHorizontalPadding
         val verticalPadding = if (compactHeight) 8.dp else LandscapePlayerVerticalPadding
-        val topButtonSize = if (compactHeight) 36.dp else 40.dp
+        val topButtonSize = if (Ahu.ENABLED) Ahu.MIN_TOUCH_DP.dp else if (compactHeight) 36.dp else 40.dp
         // Phones keep cast and the audio/video switch in the player menu; only TV has room for the switch on top.
         val showTopVideoSwitch = showVideoButton && isTv
         // Only the TV audio/video switcher and the classic header sit above the controls.
@@ -942,7 +943,7 @@ internal fun LandscapePlayerContent(
                     ),
                 modifier =
                     Modifier
-                        .size(if (compactHeight) 36.dp else 40.dp)
+                        .size(if (Ahu.ENABLED) Ahu.MIN_TOUCH_DP.dp else if (compactHeight) 36.dp else 40.dp)
                         .tvFocusHighlight(CircleShape, bringIntoView = false)
                         .navigationPopupSource()
                         .playerControlBlend(),
@@ -999,7 +1000,7 @@ internal fun LandscapePlayerContent(
                             Modifier
                                 .fillMaxWidth()
                                 .padding(vertical = if (compactHeight) 6.dp else 12.dp)
-                                .height(if (compactHeight) 44.dp else 48.dp),
+                                .height(if (Ahu.ENABLED) Ahu.MIN_TOUCH_DP.dp else if (compactHeight) 44.dp else 48.dp),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
@@ -1051,7 +1052,7 @@ internal fun LandscapePlayerContent(
                                     ?.takeIf { sleepTimerState.isActive }
                                     ?.let(::formatSleepTimerRemaining),
                             sleepTimerContentDescription = sleepTimerContentDescription(sleepTimerState),
-                            touchTarget = if (compactHeight) 36.dp else 40.dp,
+                            touchTarget = if (Ahu.ENABLED) Ahu.MIN_TOUCH_DP.dp else if (compactHeight) 36.dp else 40.dp,
                         )
 
                         overflowButton()
@@ -1179,7 +1180,7 @@ internal fun LandscapePlayerContent(
             BoxWithConstraints(
                 modifier =
                     Modifier
-                        .weight(1f)
+                        .weight(if (Ahu.ENABLED) 0.8f else 1f)
                         .fillMaxHeight()
                         .padding(horizontal = horizontalPadding),
                 contentAlignment = Alignment.Center,
@@ -1296,7 +1297,7 @@ internal fun LandscapePlayerContent(
             Column(
                 modifier =
                     Modifier
-                        .weight(1f)
+                        .weight(if (Ahu.ENABLED) 1.2f else 1f)
                         .fillMaxHeight()
                         .padding(
                             start = LandscapeRightPaneStartGap,
@@ -1350,6 +1351,8 @@ internal fun LandscapePlayerContent(
                                         style =
                                             if (compactHeight) {
                                                 MaterialTheme.typography.titleLarge
+                                            } else if (Ahu.ENABLED) {
+                                                MaterialTheme.typography.headlineMedium
                                             } else {
                                                 MaterialTheme.typography.headlineSmall
                                             },
@@ -1382,7 +1385,7 @@ internal fun LandscapePlayerContent(
                                                 MaterialTheme.typography.bodyMedium
                                             } else {
                                                 MaterialTheme.typography.bodyLarge.copy(
-                                                    fontSize = 18.sp,
+                                                    fontSize = if (Ahu.ENABLED) 22.sp else 18.sp,
                                                 )
                                             },
                                         color = controlsColor.copy(alpha = 0.9f),
@@ -1636,9 +1639,9 @@ private fun PlayerActionButtons(
                     hapticManager.perform(HapticEvent.PRESS)
                     (onAltShareSong ?: onShareSong).invoke()
                 },
-                groupHeight = 40.dp,
-                buttonWidth = 48.dp,
-                iconSize = 20.dp,
+                groupHeight = if (Ahu.ENABLED) Ahu.MIN_TOUCH_DP.dp else 40.dp,
+                buttonWidth = if (Ahu.ENABLED) 64.dp else 48.dp,
+                iconSize = if (Ahu.ENABLED) 24.dp else 20.dp,
             )
         }
     }

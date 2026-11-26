@@ -1,0 +1,90 @@
+/**
+ * Metrolist Project (C) 2026
+ * Licensed under GPL-3.0 | See git history for contributors
+ */
+
+package com.metrolist.android.ui.ahu
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import com.metrolist.android.ui.icon
+import com.metrolist.android.ui.iconFilled
+import com.metrolist.android.ui.labelRes
+import com.metrolist.shared.ui.ahu.Ahu
+import com.metrolist.shared.ui.navigation.Screen
+import org.jetbrains.compose.resources.stringResource
+
+/** True while the header tabs are visible, so full-bleed screens can leave room for them. */
+internal val LocalAhuHeaderNav = staticCompositionLocalOf { false }
+
+/**
+ * Top-level destinations as tabs in the header. Replaces the side rail so the content keeps the
+ * full window width. The selected tab carries the selection fill; labels stay visible.
+ */
+@Composable
+internal fun AhuNavTabs(
+    screens: List<Screen>,
+    selected: Screen?,
+    onSelect: (Screen) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier = modifier,
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        screens.forEach { screen ->
+            val label = screen.labelRes?.let { stringResource(it) } ?: return@forEach
+            val isSelected = screen == selected
+            val icon = if (isSelected) screen.iconFilled ?: screen.icon else screen.icon ?: screen.iconFilled
+            Row(
+                modifier =
+                    Modifier
+                        .heightIn(min = Ahu.MIN_TOUCH_DP.dp)
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(if (isSelected) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent)
+                        .clickable { onSelect(screen) }
+                        .semantics {
+                            role = Role.Tab
+                            this.selected = isSelected
+                        }.padding(horizontal = 16.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                if (icon != null) {
+                    Icon(
+                        imageVector = icon,
+                        contentDescription = null,
+                        modifier = Modifier.size(24.dp),
+                        tint = if (isSelected) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                Text(
+                    text = label,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = if (isSelected) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+    }
+}

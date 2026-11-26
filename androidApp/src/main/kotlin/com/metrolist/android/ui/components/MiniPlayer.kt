@@ -143,6 +143,7 @@ import com.metrolist.shared.state.SongMetadataState
 import com.metrolist.shared.state.rememberArtistSubscription
 import com.metrolist.shared.state.toggleArtistSubscription
 import com.metrolist.shared.ui.LocalIsTv
+import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.components.BlurredArtworkBackground
 import com.metrolist.shared.ui.components.BottomSheetState
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
@@ -677,7 +678,7 @@ internal fun MiniPlayerCard(
         )
 
     val cornerRadius =
-        if (useDesktopLayout) {
+        if (useDesktopLayout || Ahu.ENABLED) {
             0.dp
         } else if (isModern) {
             modernMiniPlayerHeight(LocalDensity.current) / 2

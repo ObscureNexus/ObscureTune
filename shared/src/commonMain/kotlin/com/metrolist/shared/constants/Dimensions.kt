@@ -15,6 +15,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.metrolist.shared.settings.GridItemSize
 import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.ui.ahu.Ahu
 
 val MiniPlayerHeight = 64.dp
 val ModernMiniPlayerHeight = 66.dp
@@ -24,8 +25,9 @@ fun modernMiniPlayerHeight(density: Density): Dp =
         maxOf(ModernMiniPlayerHeight, 16.sp.toDp() + 14.sp.toDp() + 2.dp + 16.dp)
     }
 
-val ModernMiniPlayerHorizontalPadding = 12.dp
-val ModernMiniPlayerBottomSpacing = 6.dp
+// AHU: the mini player docks flush to the screen edges instead of floating.
+val ModernMiniPlayerHorizontalPadding = if (Ahu.ENABLED) 0.dp else 12.dp
+val ModernMiniPlayerBottomSpacing = if (Ahu.ENABLED) 0.dp else 6.dp
 val QueuePeekHeight = 64.dp
 
 val ListItemHeight = 64.dp

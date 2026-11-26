@@ -99,10 +99,12 @@ import com.metrolist.android.LocalPlayerExpanded
 import com.metrolist.android.LocalPlaylistAdder
 import com.metrolist.android.extensions.findActivity
 import com.metrolist.android.playback.LocalPlayerConnection
+import com.metrolist.android.ui.ahu.LocalAhuHeaderNav
 import com.metrolist.android.ui.component.AdaptiveModalBottomSheet
 import com.metrolist.android.ui.component.Material3MenuGroup
 import com.metrolist.android.ui.component.Material3MenuItemData
 import com.metrolist.android.ui.component.SwipeGestureHandler
+import com.metrolist.android.ui.component.tabContentTopPadding
 import com.metrolist.android.ui.menu.AlbumMenu
 import com.metrolist.android.ui.menu.ArtistMenu
 import com.metrolist.android.ui.menu.PodcastMenu
@@ -452,6 +454,7 @@ fun SearchScreen(
                             .fillMaxSize()
                             .widthIn(max = 1400.dp)
                             .windowInsetsPadding(WindowInsets.statusBars)
+                            .then(if (LocalAhuHeaderNav.current) Modifier.padding(top = tabContentTopPadding()) else Modifier)
                             .then(
                                 if (isResultsPage) {
                                     Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))

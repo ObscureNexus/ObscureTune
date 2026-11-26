@@ -45,6 +45,7 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
@@ -178,6 +179,11 @@ import com.metrolist.android.playback.SongDownloadManager
 import com.metrolist.android.playback.isRunnable
 import com.metrolist.android.playback.resolveIncomingPlaybackSong
 import com.metrolist.android.playback.voiceSearchRequest
+import com.metrolist.android.ui.ahu.AhuNavTabs
+import com.metrolist.android.ui.ahu.AhuPanes
+import com.metrolist.android.ui.ahu.AHU_PANES_WIDTH_FRACTION
+import com.metrolist.android.ui.ahu.AHU_THREE_PANE_MIN_WIDTH_DP
+import com.metrolist.android.ui.ahu.LocalAhuHeaderNav
 import com.metrolist.android.ui.component.BottomSheetMenu
 import com.metrolist.android.ui.component.FloatingTopAppBar
 import com.metrolist.android.ui.component.LocalMenuState
@@ -313,6 +319,7 @@ import com.metrolist.shared.ui.LocalIsInPipMode
 import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.TokenLoginScreen
 import com.metrolist.shared.ui.YouTubeSyncSnackbar
+import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.BottomSheet
 import com.metrolist.shared.ui.components.DISMISSED_ANCHOR
@@ -465,7 +472,7 @@ fun MetrolistApp(
             .value
             .takeIf { songArtworkColorsEnabled }
     MetrolistTheme(
-        darkTheme = darkTheme,
+        darkTheme = darkTheme || Ahu.ENABLED,
         dynamicColor = materialYouEnabled && hasDynamicColorSdk && artworkSeedColor == null,
         themeColor =
             resolveThemeSeedColor(
@@ -830,13 +837,20 @@ fun MetrolistApp(
                 }
             }
         val useNavigationRail = !navigationSuiteType.isNavigationBar
+        // AHU: wide windows put the destinations in the header instead of a side rail.
+        val ahuHeaderNav = Ahu.ENABLED && useNavigationRail && !useDesktopUi && !usesDirectionalNavigation
+        val showAhuTabs = ahuHeaderNav && shouldShowNavigationBar
         // Hiding navigation must not move the retained lookahead tree between scaffolds.
         val useFloatingNavBar =
             Settings.shared.floatingNavBar && !useDesktopUi && !usesDirectionalNavigation &&
                 navigationSuiteType.isNavigationBar
         val isImeVisible = WindowInsets.ime.asPaddingValues().calculateBottomPadding() > 0.dp
         val shouldHideMiniPlayerForIme = isLandscape && isImeVisible
-        val shouldShowMiniPlayer = hasMedia
+        // AHU: in wide, non-split windows the mini player and player sheet give way to a queue pane and a player pane.
+        val ahuScreenWidthDp = LocalConfiguration.current.screenWidthDp
+        val ahuThreePane = Ahu.ENABLED && hasMedia && ahuScreenWidthDp >= AHU_THREE_PANE_MIN_WIDTH_DP && !LocalIsInPipMode.current && !useDesktopUi
+        val ahuPanesWidth = if (ahuThreePane) (ahuScreenWidthDp * AHU_PANES_WIDTH_FRACTION).dp else 0.dp
+        val shouldShowMiniPlayer = hasMedia && !ahuThreePane
         val immersiveContent = remember { mutableStateOf(false) }
         val shouldRenderMiniPlayer = shouldShowMiniPlayer && !shouldHideMiniPlayerForIme
 
@@ -954,7 +968,7 @@ fun MetrolistApp(
         val miniPlayerRailPadding = {
             if (
                 adaptiveFormFactor == AdaptiveFormFactor.TOUCH &&
-                useNavigationRail
+                useNavigationRail && !ahuHeaderNav
             ) {
                 WideNavigationRailCollapsedWidth * navigationVisibilityProgress.value
             } else {
@@ -1433,6 +1447,7 @@ fun MetrolistApp(
                         CompositionLocalProvider(
                             LocalContentObscured provides (isInPipMode || contentObscured),
                             LocalFloatingNavBar provides useFloatingNavBar,
+                            LocalAhuHeaderNav provides showAhuTabs,
                             LocalPlayerExpanded provides isPlayerExpanded,
                             LocalPlayerExpandedOrExpanding provides isPlayerExpandedOrExpanding,
                             LocalImmersiveContent provides immersiveContent,
@@ -1442,7 +1457,7 @@ fun MetrolistApp(
                                 navigationState = navigationState,
                                 adaptiveLayout = adaptiveLayout,
                                 navigationSuiteType = navigationSuiteType,
-                                navigationVisible = shouldShowNavigationBar,
+                                navigationVisible = shouldShowNavigationBar && !ahuHeaderNav,
                                 containerColor = if (pureBlack) Color.Black else MaterialTheme.colorScheme.surface,
                                 onSearchLongClick = { navigator.navigate(Screen.Recognition) },
                                 floatingNavigation = useFloatingNavBar,
@@ -1461,6 +1476,14 @@ fun MetrolistApp(
                                 modifier =
                                     Modifier
                                         .fillMaxSize()
+                                        .padding(end = ahuPanesWidth)
+                                        .then(
+                                            if (ahuThreePane) {
+                                                Modifier.windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom))
+                                            } else {
+                                                Modifier
+                                            },
+                                        )
                                         .windowInsetsPadding(horizontalSystemBars.only(WindowInsetsSides.Horizontal))
                                         .focusProperties {
                                             onEnter = { if (isPlayerExpandedOrExpanding) cancelFocusChange() }
@@ -1509,8 +1532,21 @@ fun MetrolistApp(
                                         containerColor = Color.Transparent,
                                         contentWindowInsets = WindowInsets(0),
                                         topBar = {
-                                            if (shouldShowTopBar) {
+                                            if (shouldShowTopBar || showAhuTabs) {
                                                 val topBarTitle: @Composable () -> Unit = {
+                                                  if (showAhuTabs) {
+                                                    AhuNavTabs(
+                                                        screens = visibleNavigationItems(),
+                                                        selected = navigationState.currentRoute,
+                                                        onSelect = { screen ->
+                                                            val scrollToTop =
+                                                                navigationState.topLevelRoute == screen &&
+                                                                    (screen == Screen.Home || screen == Screen.Library)
+                                                            navigator.navigate(screen)
+                                                            if (scrollToTop) requestScrollToTop(screen)
+                                                        },
+                                                    )
+                                                  } else {
                                                     AppTitleWithUpdateWarning(
                                                         title =
                                                             when (navigationState.topLevelRoute) {
@@ -1532,6 +1568,7 @@ fun MetrolistApp(
                                                             },
                                                         showWarning = hasPendingUpdate && navigationState.topLevelRoute == Screen.Home,
                                                     )
+                                                  }
                                                 }
                                                 val topBarSubtitle: @Composable () -> Unit = {
                                                     if (navigationState.topLevelRoute == Screen.Home &&
@@ -1599,7 +1636,7 @@ fun MetrolistApp(
                                                             )
                                                         }
                                                     }
-                                                    if (Settings.shared.listenTogetherEnabled && Screen.ListenTogether !in railScreens) {
+                                                    if (!Ahu.ENABLED && Settings.shared.listenTogetherEnabled && Screen.ListenTogether !in railScreens) {
                                                         TopBarIconButton(
                                                             floating = useFloatingTopBar,
                                                             onClick = { navigator.navigate(Screen.ListenTogether) },
@@ -1844,7 +1881,14 @@ fun MetrolistApp(
                             }
                         }
 
-                        BottomSheet(
+                        if (ahuThreePane) {
+                            AhuPanes(
+                                viewModel = playerViewModel,
+                                modifier = Modifier.align(Alignment.TopEnd).width(ahuPanesWidth),
+                            )
+                        }
+
+                        if (!ahuThreePane) BottomSheet(
                             state = playerBottomSheetState,
                             modifier =
                                 Modifier
