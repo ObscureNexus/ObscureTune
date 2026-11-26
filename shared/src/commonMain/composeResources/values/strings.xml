@@ -492,6 +492,7 @@
     <string name="audio_quality_low">Low</string>
     <!-- Translators: Name of the player’s upcoming-track queue. -->
     <string name="queue">Queue</string>
+    <string name="ahu_queue_empty">Queue is empty. Press play to continue.</string>
     <!-- Translators: Small header above the queue title at the top of the classic player. -->
     <string name="now_playing">Now playing</string>
     <!-- Translators: Option or section label for persistent queue in the settings. -->

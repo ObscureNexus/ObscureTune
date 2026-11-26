@@ -56,6 +56,7 @@ import com.metrolist.shared.generated.resources.settings_playback
 import com.metrolist.shared.generated.resources.side_menu_welcome
 import com.metrolist.shared.generated.resources.yes
 import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.icons.MetrolistIconsBrand
 import com.metrolist.shared.ui.onboarding.OnboardingPage
@@ -90,8 +91,10 @@ internal fun OnboardingScreen(
                 if (hasLegacyInstallation && !libraryStartedFresh) add(OnboardingPage.MIGRATION_COMPLETE)
                 if (isCrashReportingAvailable()) add(OnboardingPage.CRASH_REPORTS)
                 add(OnboardingPage.NOTIFICATIONS)
-                add(OnboardingPage.LANGUAGE_LYRICS)
-                add(OnboardingPage.PLAYBACK)
+                if (!Ahu.ENABLED) {
+                    add(OnboardingPage.LANGUAGE_LYRICS)
+                    add(OnboardingPage.PLAYBACK)
+                }
                 add(OnboardingPage.FINISH)
             }
         }

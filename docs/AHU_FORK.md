@@ -20,7 +20,9 @@ Entscheidung nach **verfügbarer Fensterbreite** (dp), nicht nach Gerät. Split-
 
 Konstanten: `AHU_THREE_PANE_MIN_WIDTH_DP`, `AHU_PANES_WIDTH_FRACTION` in `androidApp/.../ui/ahu/AhuPanes.kt`.
 
-Bekannte Einschränkungen: Nach einem Kaltstart ist die mittlere Spalte leer, bis ein Titel gespielt wird (Upstream stellt die Queue erst beim Abspielen wieder her). Die schwebende Queue-Werkzeugleiste hat noch einen unnötigen Einklappen-Pfeil.
+Bekannte Einschränkungen: Nach einem Kaltstart ist die mittlere Spalte leer (mit Hinweistext), bis ein Titel gespielt wird (Upstream stellt die Queue erst beim Abspielen wieder her). Die Schwelle von 900 dp ist auf einer echten Head Unit noch ungeprüft (`adb shell wm size` / `wm density`).
+
+Onboarding: im AHU-Modus 4 statt 6 Schritte (ohne Sprache/Lyrics und Wiedergabe), ohne Dekor-Hintergrund. Integrationen sind nur über das Konto-Menü erreichbar und dort ausgeblendet.
 
 ## Grundsätze
 

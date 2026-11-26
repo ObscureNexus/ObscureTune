@@ -89,6 +89,7 @@ import com.metrolist.shared.generated.resources.onboarding_step_of
 import com.metrolist.shared.generated.resources.pause
 import com.metrolist.shared.generated.resources.play
 import com.metrolist.shared.ui.components.GroupedListItem
+import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.navigation.PredictiveNavigationContent
 import com.metrolist.shared.ui.utils.verticalScrollWithDrag
@@ -184,7 +185,7 @@ private fun OnboardingPageLayout(
             stateDescription = stepDescription
         },
     ) {
-        AnimatedVisibility(visible = welcome, enter = fadeIn(tween(320)), exit = fadeOut(tween(320))) {
+        AnimatedVisibility(visible = welcome && !Ahu.ENABLED, enter = fadeIn(tween(320)), exit = fadeOut(tween(320))) {
             WelcomeBackdrop(paused, onFinished = { onPausedChange(true) })
         }
         BoxWithConstraints(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
@@ -209,11 +210,13 @@ private fun OnboardingPageLayout(
                                 welcomeContent(Modifier.size(24.dp))
                                 Text(stringResource(Res.string.app_name), style = MaterialTheme.typography.titleMedium)
                                 Spacer(Modifier.weight(1f))
-                                IconButton(onClick = { onPausedChange(!paused) }, shapes = IconButtonDefaults.shapes()) {
-                                    Icon(
-                                        if (paused) MetrolistIcons.Filled.PlayArrow else MetrolistIcons.Filled.Pause,
-                                        contentDescription = stringResource(if (paused) Res.string.play else Res.string.pause),
-                                    )
+                                if (!Ahu.ENABLED) {
+                                    IconButton(onClick = { onPausedChange(!paused) }, shapes = IconButtonDefaults.shapes()) {
+                                        Icon(
+                                            if (paused) MetrolistIcons.Filled.PlayArrow else MetrolistIcons.Filled.Pause,
+                                            contentDescription = stringResource(if (paused) Res.string.play else Res.string.pause),
+                                        )
+                                    }
                                 }
                             }
                         }

@@ -12,15 +12,24 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import com.metrolist.shared.generated.resources.Res
+import com.metrolist.shared.generated.resources.ahu_queue_empty
 import com.metrolist.shared.ui.ahu.AhuPlayerPane
 import com.metrolist.shared.ui.player.QueueScreen
 import com.metrolist.shared.viewmodels.PlayerViewModel
+import org.jetbrains.compose.resources.stringResource
 
 /** Window width from which the queue and player panes sit next to the tab content. */
 internal const val AHU_THREE_PANE_MIN_WIDTH_DP = 900
@@ -46,14 +55,24 @@ internal fun AhuPanes(
     ) {
         VerticalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         Box(Modifier.weight(QUEUE_PANE_WEIGHT).fillMaxHeight()) {
-            QueueScreen(
-                onClose = {},
-                viewModel = viewModel,
-                modifier = Modifier.fillMaxHeight(),
-                backHandlerEnabled = false,
-                handleDismissalBack = false,
-                showCollapse = false,
-            )
+            val uiState by viewModel.uiState.collectAsState()
+            if (uiState.queueItems.isEmpty()) {
+                Text(
+                    text = stringResource(Res.string.ahu_queue_empty),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.align(Alignment.Center).padding(24.dp),
+                )
+            } else {
+                QueueScreen(
+                    onClose = {},
+                    viewModel = viewModel,
+                    modifier = Modifier.fillMaxHeight(),
+                    backHandlerEnabled = false,
+                    handleDismissalBack = false,
+                    showCollapse = false,
+                )
+            }
         }
         VerticalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         Box(Modifier.weight(PLAYER_PANE_WEIGHT).fillMaxHeight()) {
