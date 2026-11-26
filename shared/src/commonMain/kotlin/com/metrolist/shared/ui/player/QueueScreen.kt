@@ -157,6 +157,7 @@ import com.metrolist.shared.playback.SleepTimerState
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.ahu.Ahu
+import com.metrolist.shared.ui.ahu.AhuQueueSyncButton
 import com.metrolist.shared.ui.components.ChipShelf
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
 import com.metrolist.shared.ui.components.PlayerMenuAction
@@ -1211,6 +1212,7 @@ private fun PlaylistHeader(
                 } else {
                     actions()
                 }
+                if (selectedCount == 0 && Ahu.active) AhuQueueSyncButton(playlist?.name)
                 if (selectedCount == 0 && !LocalIsTv.current) {
                     FilledTonalIconToggleButton(
                         checked = isUnlocked,
