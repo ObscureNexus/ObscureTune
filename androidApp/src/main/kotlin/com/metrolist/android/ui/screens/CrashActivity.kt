@@ -34,7 +34,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ButtonGroup
@@ -84,13 +83,8 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.metrolist.android.MainActivity
 import com.metrolist.android.R
-import com.metrolist.android.ui.screens.settings.UpdateDetailsScreen
-import com.metrolist.android.update.AppUpdateManager
-import com.metrolist.android.update.AppUpdateState
 import com.metrolist.android.update.GitHubRelease
 import com.metrolist.android.utils.CrashHandler
-import com.metrolist.android.utils.CrashLogUploader
-import com.metrolist.android.utils.CrashPaste
 import com.metrolist.android.utils.redactCrashLog
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.crash_close
@@ -148,9 +142,6 @@ class CrashActivity : ComponentActivity() {
             ?.text
             ?: getString(R.string.crash_no_log)
     }
-    private val crashViewModel: CrashViewModel by viewModels {
-        CrashViewModel.Factory(crashLog)
-    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -191,42 +182,15 @@ class CrashActivity : ComponentActivity() {
                         (resources.configuration.uiMode and Configuration.UI_MODE_TYPE_MASK == Configuration.UI_MODE_TYPE_TELEVISION),
                 ) {
                     var showLogs by remember { mutableStateOf(intent.action == CrashHandler.ACTION_LOGS) }
-                    var showUpdate by remember { mutableStateOf(false) }
                     val clipboard = LocalClipboard.current
                     val scope = rememberCoroutineScope()
-                    var updatePrompt by remember { mutableStateOf<GitHubRelease?>(null) }
-                    LaunchedEffect(Unit) {
-                        updatePrompt = AppUpdateManager.check(this@CrashActivity, crashRecovery = true)
-                    }
-                    updatePrompt?.let { release ->
-                        AlertDialog(
-                            onDismissRequest = { updatePrompt = null },
-                            title = { Text(stringResource(Res.string.crash_updates_prompt_title)) },
-                            text = { Text(stringResource(Res.string.crash_updates_prompt_text, release.version)) },
-                            confirmButton = {
-                                TextButton(onClick = {
-                                    updatePrompt = null
-                                    showUpdate = true
-                                    scope.launch { AppUpdateManager.download(this@CrashActivity, release, crashRecovery = true) }
-                                }) { Text(stringResource(Res.string.crash_updates_install)) }
-                            },
-                            dismissButton = {
-                                TextButton(onClick = { updatePrompt = null }) {
-                                    Text(stringResource(Res.string.crash_updates_prompt_later))
-                                }
-                            },
-                        )
-                    }
                     if (showLogs) {
                         CrashLogsScreen(CrashHandler.store(this), onClose = {
                             if (intent.action == CrashHandler.ACTION_LOGS) finish() else showLogs = false
                         }, onShare = ::shareCrashLog)
-                    } else if (showUpdate) {
-                        UpdateDetailsScreen(onNavigateBack = { showUpdate = false }, crashRecovery = true)
                     } else {
                         CrashScreen(
                             crashLog = crashLog,
-                            uploadState = crashViewModel.uploadState,
                             onClose = { finishAffinity() },
                             onRestart = {
                                 startActivity(
@@ -239,18 +203,7 @@ class CrashActivity : ComponentActivity() {
                             },
                             onCopy = { scope.launch { clipboard.setText(crashLog) } },
                             onLogs = { showLogs = true },
-                            onUpdate = { showUpdate = true },
-                            onRetryUpload = crashViewModel::upload,
-                            onShare = { paste ->
-                                shareCrashLog(
-                                    crashLogWithPaste(
-                                        crashLog,
-                                        paste,
-                                        getString(R.string.crash_paste_id, paste?.id.orEmpty()),
-                                        getString(R.string.crash_paste_url, paste?.url.orEmpty()),
-                                    ),
-                                )
-                            },
+                            onShare = { shareCrashLog(redactCrashLog(crashLog)) },
                         )
                     }
                 }
@@ -299,21 +252,15 @@ class CrashActivity : ComponentActivity() {
 @Composable
 private fun CrashScreen(
     crashLog: String,
-    uploadState: CrashUploadState,
     onClose: () -> Unit,
     onRestart: () -> Unit,
     onCopy: () -> Unit,
     onLogs: () -> Unit,
-    onUpdate: () -> Unit,
-    onRetryUpload: () -> Unit,
-    onShare: (CrashPaste?) -> Unit,
+    onShare: () -> Unit,
 ) {
     val verticalScrollState = rememberScrollState()
     val horizontalScrollState = rememberScrollState()
-    val paste = (uploadState as? CrashUploadState.Uploaded)?.paste
-    val pasteIdLine = stringResource(Res.string.crash_paste_id, paste?.id.orEmpty())
-    val pasteUrlLine = stringResource(Res.string.crash_paste_url, paste?.url.orEmpty())
-    CrashScreenshotHint(onCopy = onCopy, onShare = { onShare(paste) })
+    CrashScreenshotHint(onCopy = onCopy, onShare = onShare)
     Scaffold(
         topBar = {
             TopAppBar(
@@ -339,7 +286,7 @@ private fun CrashScreen(
         },
         floatingActionButton = {
             ExtendedFloatingActionButton(
-                onClick = { onShare(paste) },
+                onClick = onShare,
                 icon = {
                     Icon(
                         MetrolistIcons.Outlined.Share,
@@ -414,11 +361,6 @@ private fun CrashScreen(
                     )
                 }
             }
-            CrashUpdateButton(onUpdate)
-            CrashUploadStatus(
-                state = uploadState,
-                onRetry = onRetryUpload,
-            )
 
             Spacer(modifier = Modifier.height(16.dp))
 
@@ -431,7 +373,7 @@ private fun CrashScreen(
                         .padding(16.dp),
             ) {
                 Text(
-                    text = crashLogWithPaste(crashLog, paste, pasteIdLine, pasteUrlLine),
+                    text = redactCrashLog(crashLog),
                     style =
                         MaterialTheme.typography.bodySmall.copy(
                             fontFamily = FontFamily.Monospace,
@@ -445,154 +387,5 @@ private fun CrashScreen(
 
             Spacer(modifier = Modifier.height(88.dp))
         }
-    }
-}
-
-@Composable
-private fun CrashUploadStatus(
-    state: CrashUploadState,
-    onRetry: () -> Unit,
-) {
-    // The paste ID and URL sit at the top of the log itself, so screenshots of the log carry them.
-    if (state is CrashUploadState.Uploaded) return
-    Surface(
-        modifier = Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite },
-        shape = RoundedCornerShape(16.dp),
-        color = MaterialTheme.colorScheme.surfaceContainer,
-    ) {
-        when (state) {
-            CrashUploadState.Idle -> {
-                Column(modifier = Modifier.padding(16.dp)) {
-                    Text(
-                        text = stringResource(Res.string.crash_upload_disclosure),
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                    TextButton(onClick = onRetry, shapes = ButtonDefaults.shapes()) {
-                        Text(stringResource(Res.string.crash_upload))
-                    }
-                }
-            }
-
-            CrashUploadState.Uploading -> {
-                Row(
-                    modifier = Modifier.padding(16.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    ContainedLoadingIndicator(
-                        modifier = Modifier.size(20.dp),
-                    )
-                    Spacer(modifier = Modifier.width(12.dp))
-                    Text(
-                        text = stringResource(Res.string.crash_uploading),
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                }
-            }
-
-            CrashUploadState.Failed -> {
-                Column(modifier = Modifier.padding(16.dp)) {
-                    Text(
-                        text = stringResource(Res.string.crash_upload_failed),
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                    TextButton(onClick = onRetry, shapes = ButtonDefaults.shapes()) {
-                        Text(stringResource(Res.string.crash_retry))
-                    }
-                }
-            }
-
-            is CrashUploadState.Uploaded -> {
-                Unit
-            }
-        }
-    }
-}
-
-internal fun crashLogWithPaste(
-    crashLog: String,
-    paste: CrashPaste?,
-    pasteIdLine: String,
-    pasteUrlLine: String,
-): String =
-    if (paste == null) {
-        redactCrashLog(crashLog)
-    } else {
-        buildString {
-            appendLine(pasteIdLine)
-            appendLine(pasteUrlLine)
-            appendLine()
-            append(redactCrashLog(crashLog))
-        }
-    }
-
-private sealed interface CrashUploadState {
-    data object Idle : CrashUploadState
-
-    data object Uploading : CrashUploadState
-
-    data object Failed : CrashUploadState
-
-    data class Uploaded(
-        val paste: CrashPaste,
-    ) : CrashUploadState
-}
-
-private class CrashViewModel(
-    private val crashLog: String,
-    private val uploader: CrashLogUploader = CrashLogUploader(),
-) : ViewModel() {
-    var uploadState by mutableStateOf<CrashUploadState>(CrashUploadState.Idle)
-        private set
-
-    private var uploadJob: Job? = null
-
-    fun upload() {
-        if (uploadJob?.isActive == true) return
-        uploadState = CrashUploadState.Uploading
-        uploadJob =
-            viewModelScope.launch {
-                uploadState =
-                    try {
-                        CrashUploadState.Uploaded(uploader.upload(crashLog))
-                    } catch (e: CancellationException) {
-                        throw e
-                    } catch (e: Exception) {
-                        Timber.w(e, "Could not upload crash log")
-                        CrashUploadState.Failed
-                    }
-            }
-    }
-
-    class Factory(
-        private val crashLog: String,
-    ) : ViewModelProvider.Factory {
-        override fun <T : ViewModel> create(modelClass: Class<T>): T {
-            require(modelClass.isAssignableFrom(CrashViewModel::class.java))
-            @Suppress("UNCHECKED_CAST")
-            return CrashViewModel(crashLog) as T
-        }
-    }
-}
-
-@Composable
-private fun CrashUpdateButton(onUpdate: () -> Unit) {
-    val state by AppUpdateManager.state.collectAsState()
-    val release =
-        when (val value = state) {
-            is AppUpdateState.Available -> value.release
-            is AppUpdateState.Downloading -> value.release
-            is AppUpdateState.Downloaded -> value.release
-            else -> null
-        }
-    TextButton(onClick = onUpdate, shapes = ButtonDefaults.shapes()) {
-        Text(
-            when {
-                release != null -> "${stringResource(Res.string.crash_updates_action)} ·\u00a0${release.version}"
-                state is AppUpdateState.Checking -> stringResource(Res.string.crash_updates_checking)
-                state is AppUpdateState.Error -> stringResource(Res.string.crash_updates_error)
-                state is AppUpdateState.UpToDate -> stringResource(Res.string.crash_updates_no_updates)
-                else -> stringResource(Res.string.crash_updates_check)
-            },
-        )
     }
 }

@@ -510,6 +510,10 @@
     <string name="theme_mode_mutagen_ooze">Mutagen Ooze</string>
     <string name="show_advanced_features">Show all features</string>
     <string name="show_advanced_features_description">Statistics, integrations, Listen Together and other extras hidden in the large-screen layout</string>
+    <string name="ahu_audio">Sound</string>
+    <string name="volume_boost">Volume boost</string>
+    <string name="volume_boost_description">Raises the output level. Peak protection limits distortion</string>
+    <string name="ahu_audio_equalizer_description">Bands, presets and AutoEQ profiles</string>
     <string name="ahu_queue_empty">Queue is empty. Press play to continue.</string>
     <!-- Translators: Small header above the queue title at the top of the classic player. -->
     <string name="now_playing">Now playing</string>
@@ -5489,8 +5493,8 @@
     <string name="crash_close" translatable="false">Close</string>
     <string name="crash_copy_logs" translatable="false">Copy logs</string>
     <string name="crash_screenshot_title" translatable="false">Share the crash report</string>
-    <string name="crash_screenshot_description" translatable="false">Screenshots do not include the details needed to fix a crash. Share the report link or crash log instead.</string>
-    <string name="crash_screenshot_hint" translatable="false">Share the report link or log, not a screenshot.</string>
+    <string name="crash_screenshot_description" translatable="false">Screenshots do not include the details needed to fix a crash. Share the crash log instead.</string>
+    <string name="crash_screenshot_hint" translatable="false">Share the log, not a screenshot.</string>
     <string name="crash_file_size_unit_byte" translatable="false">B</string>
     <string name="crash_file_size_unit_gigabyte" translatable="false">GB</string>
     <string name="crash_file_size_unit_kilobyte" translatable="false">kB</string>
