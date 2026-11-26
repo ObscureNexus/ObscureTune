@@ -117,9 +117,10 @@ fun MetrolistTheme(
             }
         }
 
+    val mutagen = Ahu.mutagenTheme
     val colorScheme =
-        remember(baseColorScheme, pureBlack, darkTheme) {
-            if (Ahu.ENABLED) {
+        remember(baseColorScheme, pureBlack, darkTheme, mutagen) {
+            if (mutagen) {
                 ahuColorScheme()
             } else if (darkTheme && pureBlack) {
                 baseColorScheme.pureBlack()
@@ -138,7 +139,7 @@ fun MetrolistTheme(
 
     MaterialExpressiveTheme(
         colorScheme = animatedColorScheme,
-        typography = getAppTypography().let { if (Ahu.ENABLED) it.ahuScaled() else it },
+        typography = getAppTypography().let { if (Ahu.active) it.ahuScaled() else it },
         shapes = MetrolistShapes,
         motionScheme = motionScheme,
     ) {

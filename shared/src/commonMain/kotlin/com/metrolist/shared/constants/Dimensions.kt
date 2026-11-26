@@ -26,8 +26,8 @@ fun modernMiniPlayerHeight(density: Density): Dp =
     }
 
 // AHU: the mini player docks flush to the screen edges instead of floating.
-val ModernMiniPlayerHorizontalPadding = if (Ahu.ENABLED) 0.dp else 12.dp
-val ModernMiniPlayerBottomSpacing = if (Ahu.ENABLED) 0.dp else 6.dp
+val ModernMiniPlayerHorizontalPadding get() = if (Ahu.active) 0.dp else 12.dp
+val ModernMiniPlayerBottomSpacing get() = if (Ahu.active) 0.dp else 6.dp
 val QueuePeekHeight = 64.dp
 
 val ListItemHeight = 64.dp

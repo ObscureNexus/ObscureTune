@@ -29,6 +29,7 @@ import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.isLive
 import com.metrolist.shared.model.isPodcast
 import com.metrolist.shared.playback.MusicQueue
+import com.metrolist.shared.playback.MusicQueueEntry
 import com.metrolist.shared.playback.MusicQueueSnapshot
 import com.metrolist.shared.playback.MusicQueueState
 import com.metrolist.shared.playback.PlaybackSeekSource
@@ -503,6 +504,11 @@ class PlayerConnection(
                 val (state, snapshot) = restored
                 _queueSnapshot.value = snapshot
                 _queueSongs.value = snapshot.displayedItems
+                _queueState.value =
+                    MusicQueueState(
+                        entries = snapshot.displayedItems.mapIndexed { index, item -> MusicQueueEntry(index.toLong(), item) },
+                        currentIndex = snapshot.currentIndex,
+                    )
                 _currentMediaItemIndex.value = snapshot.currentIndex
                 val song = snapshot.displayedItems.getOrNull(snapshot.currentIndex)
                 _queueTitle.value = state.queueTitle

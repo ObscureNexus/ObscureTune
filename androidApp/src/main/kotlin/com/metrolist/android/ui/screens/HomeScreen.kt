@@ -341,7 +341,7 @@ fun HomeScreen(
                     }
 
                     else -> {
-                        if (!Ahu.ENABLED) {
+                        if (!Ahu.active) {
                             item {
                                 ChipShelf(
                                     options = uiState.chips,
@@ -394,7 +394,7 @@ fun HomeScreen(
             homeContent()
         }
 
-        if (!isTv && !Ahu.ENABLED) {
+        if (!isTv && !Ahu.active) {
             AnimatedVisibility(
                 visible = (LocalIsTv.current || showFloatingActions),
                 enter = fadeIn() + slideInVertically { it / 2 },

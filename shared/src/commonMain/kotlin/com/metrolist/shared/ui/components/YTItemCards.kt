@@ -786,7 +786,7 @@ fun YTListItem(
         modifier =
             modifier
                 .fillMaxWidth()
-                .heightIn(min = if (Ahu.ENABLED) Ahu.LIST_ROW_DP.dp else 48.dp)
+                .heightIn(min = if (Ahu.active) Ahu.LIST_ROW_DP.dp else 48.dp)
                 .alpha(if (itemEnabled) 1f else 0.38f)
                 .clip(if (currentSong) CircleShape else gridCellShape())
                 .background(colors.container)
@@ -819,7 +819,7 @@ fun YTListItem(
             modifier =
                 Modifier
                     .then(pageArtwork?.modifier(uiEnhanced(ThumbnailCornerRadius, 12.dp)) ?: Modifier)
-                    .squareArtworkSlot(if (Ahu.ENABLED) 56.dp else 48.dp, if (currentSong) 1f else item.thumbnailAspectRatio)
+                    .squareArtworkSlot(if (Ahu.active) 56.dp else 48.dp, if (currentSong) 1f else item.thumbnailAspectRatio)
                     .graphicsLayer { rotationZ = artworkRotation }
                     .clip(shape)
                     .background(MaterialTheme.colorScheme.secondaryContainer),
@@ -1135,13 +1135,13 @@ fun ListCard(
     isPlaying: Boolean = false,
 ) {
     Row(
-        Modifier.fillMaxWidth().height(if (Ahu.ENABLED) Ahu.LIST_ROW_DP.dp else 48.dp),
+        Modifier.fillMaxWidth().height(if (Ahu.active) Ahu.LIST_ROW_DP.dp else 48.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Artwork(
             thumbnail,
             icon,
-            modifier = Modifier.squareArtworkSlot(if (Ahu.ENABLED) 56.dp else 48.dp, artworkAspectRatio).then(artworkModifier),
+            modifier = Modifier.squareArtworkSlot(if (Ahu.active) 56.dp else 48.dp, artworkAspectRatio).then(artworkModifier),
             iconSize = 24.dp,
             cover = cover,
             localArtwork = localArtwork,

@@ -34,6 +34,13 @@ enum class KeepScreenOnMode {
             }
 }
 
+/** How much the layout adapts to a large, touch-only screen such as a tablet or car head unit. */
+enum class UiProfile {
+    AUTO,
+    STANDARD,
+    DRIVE,
+}
+
 enum class AppLayout {
     EXPRESS,
     COMFORTABLE,

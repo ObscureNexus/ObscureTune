@@ -179,11 +179,11 @@ import com.metrolist.android.playback.SongDownloadManager
 import com.metrolist.android.playback.isRunnable
 import com.metrolist.android.playback.resolveIncomingPlaybackSong
 import com.metrolist.android.playback.voiceSearchRequest
-import com.metrolist.android.ui.ahu.AHU_PANES_WIDTH_FRACTION
 import com.metrolist.android.ui.ahu.AHU_THREE_PANE_MIN_WIDTH_DP
 import com.metrolist.android.ui.ahu.AhuNavTabs
 import com.metrolist.android.ui.ahu.AhuPanes
 import com.metrolist.android.ui.ahu.LocalAhuHeaderNav
+import com.metrolist.android.ui.ahu.ahuPanesWidthDp
 import com.metrolist.android.ui.component.BottomSheetMenu
 import com.metrolist.android.ui.component.FloatingTopAppBar
 import com.metrolist.android.ui.component.LocalMenuState
@@ -434,7 +434,7 @@ fun MetrolistApp(
 
     Settings.shared.systemInDarkTheme = isSystemInDarkTheme()
     val darkTheme = Settings.shared.getCurrentThemeIsDark()
-    val pureBlack = Settings.shared.isPureBlackTheme(darkTheme)
+    val pureBlack = !Ahu.mutagenTheme && Settings.shared.isPureBlackTheme(darkTheme)
 
     val coroutineScope = rememberCoroutineScope()
     LaunchedEffect(authManager) {
@@ -472,7 +472,7 @@ fun MetrolistApp(
             .value
             .takeIf { songArtworkColorsEnabled }
     MetrolistTheme(
-        darkTheme = darkTheme || Ahu.ENABLED,
+        darkTheme = darkTheme || Ahu.mutagenTheme,
         dynamicColor = materialYouEnabled && hasDynamicColorSdk && artworkSeedColor == null,
         themeColor =
             resolveThemeSeedColor(
@@ -838,7 +838,7 @@ fun MetrolistApp(
             }
         val useNavigationRail = !navigationSuiteType.isNavigationBar
         // AHU: wide windows put the destinations in the header instead of a side rail.
-        val ahuHeaderNav = Ahu.ENABLED && useNavigationRail && !useDesktopUi && !usesDirectionalNavigation
+        val ahuHeaderNav = Ahu.active && useNavigationRail && !useDesktopUi && !usesDirectionalNavigation
         val showAhuTabs = ahuHeaderNav && shouldShowNavigationBar
         // Hiding navigation must not move the retained lookahead tree between scaffolds.
         val useFloatingNavBar =
@@ -849,8 +849,8 @@ fun MetrolistApp(
         // AHU: in wide, non-split windows the mini player and player sheet give way to a queue pane and a player pane.
         val ahuScreenWidthDp = LocalConfiguration.current.screenWidthDp
         val ahuThreePane =
-            Ahu.ENABLED && hasMedia && ahuScreenWidthDp >= AHU_THREE_PANE_MIN_WIDTH_DP && !LocalIsInPipMode.current && !useDesktopUi
-        val ahuPanesWidth = if (ahuThreePane) (ahuScreenWidthDp * AHU_PANES_WIDTH_FRACTION).dp else 0.dp
+            Ahu.active && hasMedia && ahuScreenWidthDp >= AHU_THREE_PANE_MIN_WIDTH_DP && !LocalIsInPipMode.current && !useDesktopUi
+        val ahuPanesWidth = if (ahuThreePane) ahuPanesWidthDp(ahuScreenWidthDp).dp else 0.dp
         val shouldShowMiniPlayer = hasMedia && !ahuThreePane
         val immersiveContent = remember { mutableStateOf(false) }
         val shouldRenderMiniPlayer = shouldShowMiniPlayer && !shouldHideMiniPlayerForIme
@@ -1537,6 +1537,7 @@ fun MetrolistApp(
                                                     if (showAhuTabs) {
                                                         AhuNavTabs(
                                                             screens = visibleNavigationItems(),
+                                                            showLabels = !ahuThreePane,
                                                             selected = navigationState.currentRoute,
                                                             onSelect = { screen ->
                                                                 val scrollToTop =
@@ -1636,7 +1637,7 @@ fun MetrolistApp(
                                                             )
                                                         }
                                                     }
-                                                    if (!Ahu.ENABLED && Settings.shared.listenTogetherEnabled &&
+                                                    if (!Ahu.hideExtras && Settings.shared.listenTogetherEnabled &&
                                                         Screen.ListenTogether !in railScreens
                                                     ) {
                                                         TopBarIconButton(

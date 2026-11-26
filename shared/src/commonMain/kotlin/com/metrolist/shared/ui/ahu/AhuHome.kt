@@ -14,7 +14,7 @@ import com.metrolist.shared.ui.screens.HomeShelfStyle
  * dropped; each remaining shelf keeps its header and its first [Ahu.HOME_SHELF_ITEMS] rows.
  */
 fun List<HomeShelf>.toAhuShelves(): List<HomeShelf> =
-    if (!Ahu.ENABLED) {
+    if (!Ahu.active) {
         this
     } else {
         filterNot { it.style == HomeShelfStyle.MOOD_AND_GENRES || it.items.isVideoShelf() }

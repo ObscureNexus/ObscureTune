@@ -213,7 +213,7 @@ fun AlbumContent(
         ) {
             BoxWithConstraints(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
                 val isWide = maxWidth >= 960.dp
-                val isMedium = maxWidth >= (if (Ahu.ENABLED) Ahu.MEDIUM_HEADER_MIN_WIDTH_DP else 600).dp && !isWide
+                val isMedium = maxWidth >= (if (Ahu.active) Ahu.MEDIUM_HEADER_MIN_WIDTH_DP else 600).dp && !isWide
                 LaunchedEffect(effectiveQuery.isNotBlank(), isWide) {
                     if (effectiveQuery.isNotBlank() && !isWide) {
                         searchListState.animateScrollToItem(listOfNotNull(header).size + 1)

@@ -156,6 +156,7 @@ import com.metrolist.shared.playback.QueueRemoval
 import com.metrolist.shared.playback.SleepTimerState
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.LocalIsTv
+import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.components.ChipShelf
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
 import com.metrolist.shared.ui.components.PlayerMenuAction
@@ -585,7 +586,7 @@ fun QueueScreen(
                     )
                 }
 
-                if (state.chips.isNotEmpty()) {
+                if (!Ahu.active && state.chips.isNotEmpty()) {
                     ChipShelf(
                         options = state.chips,
                         selectedOption = state.chips.firstOrNull(RadioQueueChip::isSelected),
@@ -913,7 +914,7 @@ fun QueueScreen(
             )
         }
 
-        if (!isTv && (hasSelection || canControlPlayback)) {
+        if (!isTv && (hasSelection || (canControlPlayback && showCollapse))) {
             QueueBottomToolbar(
                 isShuffleOn = state.isShuffleOn,
                 repeatMode = state.repeatMode,

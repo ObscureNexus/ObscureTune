@@ -185,7 +185,7 @@ private fun OnboardingPageLayout(
             stateDescription = stepDescription
         },
     ) {
-        AnimatedVisibility(visible = welcome && !Ahu.ENABLED, enter = fadeIn(tween(320)), exit = fadeOut(tween(320))) {
+        AnimatedVisibility(visible = welcome && !Ahu.active, enter = fadeIn(tween(320)), exit = fadeOut(tween(320))) {
             WelcomeBackdrop(paused, onFinished = { onPausedChange(true) })
         }
         BoxWithConstraints(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
@@ -210,7 +210,7 @@ private fun OnboardingPageLayout(
                                 welcomeContent(Modifier.size(24.dp))
                                 Text(stringResource(Res.string.app_name), style = MaterialTheme.typography.titleMedium)
                                 Spacer(Modifier.weight(1f))
-                                if (!Ahu.ENABLED) {
+                                if (!Ahu.active) {
                                     IconButton(onClick = { onPausedChange(!paused) }, shapes = IconButtonDefaults.shapes()) {
                                         Icon(
                                             if (paused) MetrolistIcons.Filled.PlayArrow else MetrolistIcons.Filled.Pause,

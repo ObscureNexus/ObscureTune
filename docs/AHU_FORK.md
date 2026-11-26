@@ -1,12 +1,31 @@
 # Metrolist AHU (Android Head Unit) Fork
 
+Dieser Fork ist ein eigenständiges Projekt auf Basis von Metrolist (GPL-3.0, Urheber siehe Git-Historie). Er ist nicht mit den Metrolist-Maintainern verbunden. Der endgültige Produktname ist noch offen; „Metrolist“ steht hier nur als Herkunftsangabe.
+
 Eigenständiger Fork von Metrolist für Android-Tablets/Head Units (8–14 Zoll, u. a. 1280×720, 1920×720, 1024×600). Nur Touch. Gestaltung nach `../docs/TUI_HANDBUCH_MUTAGEN_OOZE.md` (Prinzipien, nicht TUI-Spezifika).
 
 ## Git / Upstream
 
 - Remote `upstream` = mostafaalagamy/Metrolist. Branch `main` bleibt unverändert Upstream-Spiegel, Arbeit auf `ahu/main`.
-- Updates: `git fetch upstream && git merge upstream/main` (rerere aktiv). Insbesondere YouTube-/InnerTube-Code (`shared/.../api`, `youtube`, innertubex) wird nie lokal verändert.
-- Regel für Konfliktarmut: AHU-UI als **neue Dateien/Pakete** (`.../ui/ahu/`) und über **einen Schalter** einhängen; bestehende Upstream-Dateien nur an wenigen Einstiegsstellen minimal ändern. Desktop/iOS-Module bleiben im Baum, werden nur aus `settings.gradle.kts` ausgenommen.
+- Updates: `git fetch upstream && git merge upstream/main` (rerere aktiv). Letzter Test: Upstream hatte keine neuen Commits, ein Merge ist noch nicht erprobt. Insbesondere YouTube-/InnerTube-Code (`shared/.../api`, `youtube`, innertubex) wird nie lokal verändert.
+- Regel für Konfliktarmut (größte Eingriffsflächen in Upstream-Dateien: `MetrolistApp.kt`, `LibraryScreen.kt`, `LibraryContent.kt`, `PlayerLayout.kt`; bei Merges dort zuerst prüfen): AHU-UI als **neue Dateien/Pakete** (`.../ui/ahu/`) und über **einen Schalter** einhängen; bestehende Upstream-Dateien nur an wenigen Einstiegsstellen minimal ändern. Desktop/iOS-Module bleiben im Baum, werden nur aus `settings.gradle.kts` ausgenommen.
+
+## Profil statt Fest-Schalter
+
+`Ahu.active` (`shared/.../ui/ahu/Ahu.kt`) wird zur Laufzeit aus der Einstellung `uiProfile` bestimmt (Einstellungen → Aussehen → „Large screens and cars“):
+
+| Profil | Wirkung |
+|---|---|
+| AUTO (Standard) | aktiv, wenn die **kleinste Display-Seite ≥ 600 dp** ist (Gerät, nicht Fenster; Split-Screen ändert das Layout also nicht grundlegend). Handys bleiben im Standard-Layout. |
+| STANDARD | Upstream-Layout. |
+| DRIVE | immer das Großbildschirm-Layout. |
+
+Drei Schalter, nach Zweck getrennt:
+- `Ahu.active`: Layout und Dichte (Listen, Header-Tabs, Touchziele, Schriftgröße ×1,2, gekürzter Einrichtungsassistent).
+- `Ahu.mutagenTheme` (`active` und Einstellung `driveMutagenTheme`): feste dunkle Mutagen-Palette statt Upstream-Farben; Pure-Black wird dabei ignoriert.
+- `Ahu.hideExtras` (`active` und nicht `showAdvancedFeatures`): blendet Statistiken, Integrationen, Listen Together, Android Auto, AI-Übersetzung aus.
+
+Updater: `UPDATER_ENABLED=false` (Build-Konstante). Ein eigener Update-Kanal braucht eigene Infrastruktur und ist noch nicht vorhanden.
 
 ## Layoutsysteme
 
@@ -14,13 +33,13 @@ Entscheidung nach **verfügbarer Fensterbreite** (dp), nicht nach Gerät. Split-
 
 | System | Bedingung | Aufbau |
 |---|---|---|
-| THREE-PANE | Breite ≥ 900 dp, Titel läuft | links Tab-Inhalt (40 %), Mitte Warteschlange, rechts Player (zusammen 60 %). Mini-Player und Player-Sheet entfallen. Tabs Home/Search/Library im Header. |
+| THREE-PANE | Breite ≥ 960 dp, Titel läuft | links Tab-Inhalt (30 %, mind. 320 dp, Header nur Symbole), Mitte Warteschlange, rechts Player (zusammen 70 %). Mini-Player und Player-Sheet entfallen. Tabs Home/Search/Library im Header. |
 | WIDE | breit, nichts läuft | Tabs im Header, einspaltige Liste über die volle Breite. |
 | COMPACT | schmale Fenster (Split-Screen) | eine Spalte, untere Navigationsleiste, Player als Sheet. Upstream-Logik unverändert. |
 
-Konstanten: `AHU_THREE_PANE_MIN_WIDTH_DP`, `AHU_PANES_WIDTH_FRACTION` in `androidApp/.../ui/ahu/AhuPanes.kt`.
+Konstanten: `AHU_THREE_PANE_MIN_WIDTH_DP`, `ahuPanesWidthDp` in `androidApp/.../ui/ahu/AhuPanes.kt`.
 
-Bekannte Einschränkungen: Nach einem Kaltstart ist die mittlere Spalte leer (mit Hinweistext), bis ein Titel gespielt wird (Upstream stellt die Queue erst beim Abspielen wieder her). Die Schwelle von 900 dp ist auf einer echten Head Unit noch ungeprüft (`adb shell wm size` / `wm density`).
+Bekannte Einschränkungen: Nach einem Kaltstart ist die mittlere Spalte leer (mit Hinweistext), bis ein Titel gespielt wird (Upstream stellt die Queue erst beim Abspielen wieder her). Die Schwelle von 960 dp ist auf einer echten Head Unit noch ungeprüft (`adb shell wm size` / `wm density`).
 
 Onboarding: im AHU-Modus 4 statt 6 Schritte (ohne Sprache/Lyrics und Wiedergabe), ohne Dekor-Hintergrund. Integrationen sind nur über das Konto-Menü erreichbar und dort ausgeblendet.
 

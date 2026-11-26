@@ -339,7 +339,7 @@ fun SettingsScreen(
             add(SettingsPageId.PLAYER_ARTWORK)
             add(SettingsPageId.MINI_PLAYER_STYLE)
             add(SettingsPageId.LYRICS_SOURCES)
-            if (!Ahu.ENABLED) add(SettingsPageId.LYRICS_AI_TRANSLATION)
+            if (!Ahu.hideExtras) add(SettingsPageId.LYRICS_AI_TRANSLATION)
             add(SettingsPageId.LYRICS_ROMANIZATION)
             add(SettingsPageId.HIDDEN_HOME_ITEMS)
             add(SettingsPageId.HIDDEN_LIBRARY_ITEMS)
@@ -357,7 +357,7 @@ fun SettingsScreen(
                 add(SettingsPageId.DEVTOOLS)
                 add(SettingsPageId.PLAYBACK_BENCHMARK)
             }
-            if (!Ahu.ENABLED) add(SettingsPageId.ANDROID_AUTO)
+            if (!Ahu.hideExtras) add(SettingsPageId.ANDROID_AUTO)
         }
 
     fun openSupportedLinks() {

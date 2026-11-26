@@ -91,7 +91,7 @@ internal fun OnboardingScreen(
                 if (hasLegacyInstallation && !libraryStartedFresh) add(OnboardingPage.MIGRATION_COMPLETE)
                 if (isCrashReportingAvailable()) add(OnboardingPage.CRASH_REPORTS)
                 add(OnboardingPage.NOTIFICATIONS)
-                if (!Ahu.ENABLED) {
+                if (!Ahu.active) {
                     add(OnboardingPage.LANGUAGE_LYRICS)
                     add(OnboardingPage.PLAYBACK)
                 }

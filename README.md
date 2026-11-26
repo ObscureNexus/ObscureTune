@@ -11,6 +11,8 @@
   </div>
 </div>
 
+> **Fork notice:** this is an independent fork of [Metrolist](https://github.com/MetrolistGroup/Metrolist), tuned for tablets and car head units. It is not affiliated with the Metrolist maintainers. See [docs/AHU_FORK.md](docs/AHU_FORK.md).
+
 <br>
 
 <div style="display: flex; gap: 0.5rem; align-items: center;">

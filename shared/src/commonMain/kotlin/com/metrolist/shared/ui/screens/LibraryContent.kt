@@ -417,7 +417,7 @@ fun LibraryContent(
                         }
                     ) * 2
                 ).dp
-            } else if (Ahu.ENABLED) {
+            } else if (Ahu.active) {
                 2.dp
             } else {
                 8.dp
@@ -696,7 +696,7 @@ private fun LibraryHeader(
     val sortingFilter = selectedFilter?.let { LibraryFilterType.valueOf(it.name) } ?: LibraryFilterType.ALL
     val sorting = Settings.shared.librarySorting(sortingFilter)
     val ascending = sorting.direction == SortDirection.ASCENDING
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(if (Ahu.ENABLED) 2.dp else 8.dp)) {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(if (Ahu.active) 2.dp else 8.dp)) {
         ChipShelf(
             options = LibraryFilter.entries.filterNot { it == LibraryFilter.PODCASTS && Settings.shared.hidePodcasts },
             selectedOption = selectedFilter,
@@ -853,7 +853,7 @@ private fun LibraryHeader(
                     )
                 }
             }
-            if (!Ahu.ENABLED) {
+            if (!Ahu.active) {
                 ButtonGroup(
                     overflowIndicator = { menuState -> ButtonGroupDefaults.OverflowIndicator(menuState) },
                     horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),

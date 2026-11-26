@@ -916,7 +916,7 @@ internal fun LandscapePlayerContent(
         val horizontalPadding = if (compactHeight) 16.dp else LandscapePlayerHorizontalPadding
         val verticalPadding = if (compactHeight) 8.dp else LandscapePlayerVerticalPadding
         val topButtonSize =
-            if (Ahu.ENABLED) {
+            if (Ahu.active) {
                 Ahu.MIN_TOUCH_DP.dp
             } else if (compactHeight) {
                 36.dp
@@ -951,7 +951,7 @@ internal fun LandscapePlayerContent(
                 modifier =
                     Modifier
                         .size(
-                            if (Ahu.ENABLED) {
+                            if (Ahu.active) {
                                 Ahu.MIN_TOUCH_DP.dp
                             } else if (compactHeight) {
                                 36.dp
@@ -1015,7 +1015,7 @@ internal fun LandscapePlayerContent(
                                 .fillMaxWidth()
                                 .padding(vertical = if (compactHeight) 6.dp else 12.dp)
                                 .height(
-                                    if (Ahu.ENABLED) {
+                                    if (Ahu.active) {
                                         Ahu.MIN_TOUCH_DP.dp
                                     } else if (compactHeight) {
                                         44.dp
@@ -1075,7 +1075,7 @@ internal fun LandscapePlayerContent(
                                     ?.let(::formatSleepTimerRemaining),
                             sleepTimerContentDescription = sleepTimerContentDescription(sleepTimerState),
                             touchTarget =
-                                if (Ahu.ENABLED) {
+                                if (Ahu.active) {
                                     Ahu.MIN_TOUCH_DP.dp
                                 } else if (compactHeight) {
                                     36.dp
@@ -1209,7 +1209,7 @@ internal fun LandscapePlayerContent(
             BoxWithConstraints(
                 modifier =
                     Modifier
-                        .weight(if (Ahu.ENABLED) 0.8f else 1f)
+                        .weight(if (Ahu.active) 0.8f else 1f)
                         .fillMaxHeight()
                         .padding(horizontal = horizontalPadding),
                 contentAlignment = Alignment.Center,
@@ -1326,7 +1326,7 @@ internal fun LandscapePlayerContent(
             Column(
                 modifier =
                     Modifier
-                        .weight(if (Ahu.ENABLED) 1.2f else 1f)
+                        .weight(if (Ahu.active) 1.2f else 1f)
                         .fillMaxHeight()
                         .padding(
                             start = LandscapeRightPaneStartGap,
@@ -1380,7 +1380,7 @@ internal fun LandscapePlayerContent(
                                         style =
                                             if (compactHeight) {
                                                 MaterialTheme.typography.titleLarge
-                                            } else if (Ahu.ENABLED) {
+                                            } else if (Ahu.active) {
                                                 MaterialTheme.typography.headlineMedium
                                             } else {
                                                 MaterialTheme.typography.headlineSmall
@@ -1414,7 +1414,7 @@ internal fun LandscapePlayerContent(
                                                 MaterialTheme.typography.bodyMedium
                                             } else {
                                                 MaterialTheme.typography.bodyLarge.copy(
-                                                    fontSize = if (Ahu.ENABLED) 22.sp else 18.sp,
+                                                    fontSize = if (Ahu.active) 22.sp else 18.sp,
                                                 )
                                             },
                                         color = controlsColor.copy(alpha = 0.9f),
@@ -1668,9 +1668,9 @@ private fun PlayerActionButtons(
                     hapticManager.perform(HapticEvent.PRESS)
                     (onAltShareSong ?: onShareSong).invoke()
                 },
-                groupHeight = if (Ahu.ENABLED) Ahu.MIN_TOUCH_DP.dp else 40.dp,
-                buttonWidth = if (Ahu.ENABLED) 64.dp else 48.dp,
-                iconSize = if (Ahu.ENABLED) 24.dp else 20.dp,
+                groupHeight = if (Ahu.active) Ahu.MIN_TOUCH_DP.dp else 40.dp,
+                buttonWidth = if (Ahu.active) 64.dp else 48.dp,
+                iconSize = if (Ahu.active) 24.dp else 20.dp,
             )
         }
     }

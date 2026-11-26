@@ -238,7 +238,7 @@ internal fun AccountMenuContent(
     val colorScheme = MaterialTheme.colorScheme
     var showLogoutDialog by remember { mutableStateOf(false) }
     val showHistory = onNavigateToHistory != null
-    val statisticsVisible = !Ahu.ENABLED && showStatistics && onNavigateToStatistics != null
+    val statisticsVisible = !Ahu.hideExtras && showStatistics && onNavigateToStatistics != null
 
     Column(
         modifier = Modifier.verticalScrollWithDrag(rememberScrollState()).then(modifier),
@@ -330,7 +330,7 @@ internal fun AccountMenuContent(
         }
 
         AccountMenuGroup(Modifier.expressiveEntrance(3)) {
-            if (showIntegrations && !Ahu.ENABLED) {
+            if (showIntegrations && !Ahu.hideExtras) {
                 SettingsNavigationRow(
                     title = stringResource(Res.string.integrations),
                     icon = MetrolistIcons.Outlined.Api,

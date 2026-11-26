@@ -448,7 +448,7 @@ private fun ArtistScreenContent(
         contentAlignment = Alignment.TopCenter,
     ) {
         val isWide = maxWidth >= 960.dp
-        val isMedium = maxWidth >= (if (Ahu.ENABLED) Ahu.MEDIUM_HEADER_MIN_WIDTH_DP else 600).dp && !isWide
+        val isMedium = maxWidth >= (if (Ahu.active) Ahu.MEDIUM_HEADER_MIN_WIDTH_DP else 600).dp && !isWide
         // Phones show the whole square profile picture; wider layouts keep the banner strip.
         val squareHeader = !isWide && !isMedium
         val headerImageHeight =

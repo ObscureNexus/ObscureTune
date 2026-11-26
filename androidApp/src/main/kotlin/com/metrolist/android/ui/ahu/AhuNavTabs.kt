@@ -39,7 +39,7 @@ internal val LocalAhuHeaderNav = staticCompositionLocalOf { false }
 
 /**
  * Top-level destinations as tabs in the header. Replaces the side rail so the content keeps the
- * full window width. The selected tab carries the selection fill; labels stay visible.
+ * full window width. The selected tab carries the selection fill; labels can be dropped to icon-only when space is tight.
  */
 @Composable
 internal fun AhuNavTabs(
@@ -47,6 +47,7 @@ internal fun AhuNavTabs(
     selected: Screen?,
     onSelect: (Screen) -> Unit,
     modifier: Modifier = Modifier,
+    showLabels: Boolean = true,
 ) {
     Row(
         modifier = modifier,
@@ -69,23 +70,25 @@ internal fun AhuNavTabs(
                         .semantics {
                             role = Role.Tab
                             this.selected = isSelected
-                        }.padding(horizontal = 16.dp),
+                        }.padding(horizontal = if (showLabels) 16.dp else 14.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 if (icon != null) {
                     Icon(
                         imageVector = icon,
-                        contentDescription = null,
-                        modifier = Modifier.size(24.dp),
+                        contentDescription = label.takeUnless { showLabels },
+                        modifier = Modifier.size(28.dp),
                         tint = contentColor,
                     )
                 }
-                Text(
-                    text = label,
-                    style = MaterialTheme.typography.titleMedium,
-                    color = contentColor,
-                )
+                if (showLabels) {
+                    Text(
+                        text = label,
+                        style = MaterialTheme.typography.titleMedium,
+                        color = contentColor,
+                    )
+                }
             }
         }
     }

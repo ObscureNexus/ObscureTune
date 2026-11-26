@@ -26,16 +26,24 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.ahu_queue_empty
+import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.AhuPlayerPane
 import com.metrolist.shared.ui.player.QueueScreen
 import com.metrolist.shared.viewmodels.PlayerViewModel
 import org.jetbrains.compose.resources.stringResource
 
 /** Window width from which the queue and player panes sit next to the tab content. */
-internal const val AHU_THREE_PANE_MIN_WIDTH_DP = 900
+internal const val AHU_THREE_PANE_MIN_WIDTH_DP = Ahu.EXPANDED_MIN_WIDTH_DP
 
-/** Share of the window width taken by the queue and player panes together; the tab content keeps the rest. */
-internal const val AHU_PANES_WIDTH_FRACTION = 0.6f
+/** Share of the window width kept by the tab content; the queue and player panes share the rest. */
+private const val CONTENT_WIDTH_FRACTION = 0.3f
+
+/** The tab content never gets narrower than this, so the header icons and list rows still fit. */
+private const val CONTENT_MIN_WIDTH_DP = 320
+
+/** Width of the queue and player panes together for a window [windowWidthDp] wide. */
+internal fun ahuPanesWidthDp(windowWidthDp: Int): Float =
+    windowWidthDp - maxOf(windowWidthDp * CONTENT_WIDTH_FRACTION, CONTENT_MIN_WIDTH_DP.toFloat())
 
 private const val QUEUE_PANE_WEIGHT = 1.2f
 private const val PLAYER_PANE_WEIGHT = 1f

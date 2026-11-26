@@ -180,7 +180,7 @@ import kotlin.math.roundToInt
 
 private val MiniPlayerProgressDiameter = 48.dp
 
-private val AhuTouchSize: Modifier = if (Ahu.ENABLED) Modifier.size(Ahu.MIN_TOUCH_DP.dp) else Modifier
+private val AhuTouchSize: Modifier = if (Ahu.active) Modifier.size(Ahu.MIN_TOUCH_DP.dp) else Modifier
 
 @UnstableApi
 @Composable
@@ -680,7 +680,7 @@ internal fun MiniPlayerCard(
         )
 
     val cornerRadius =
-        if (useDesktopLayout || Ahu.ENABLED) {
+        if (useDesktopLayout || Ahu.active) {
             0.dp
         } else if (isModern) {
             modernMiniPlayerHeight(LocalDensity.current) / 2

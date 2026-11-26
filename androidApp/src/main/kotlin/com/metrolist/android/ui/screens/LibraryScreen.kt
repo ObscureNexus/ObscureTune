@@ -259,7 +259,7 @@ fun LibraryScreen(
         Settings.shared.libraryFilter = LibraryFilterType.ALL
     }
     val gridFilter = selectedFilter?.let { LibraryFilterType.valueOf(it.name) } ?: LibraryFilterType.ALL
-    val isGridView = !Ahu.ENABLED && Settings.shared.libraryGridView(gridFilter)
+    val isGridView = !Ahu.active && Settings.shared.libraryGridView(gridFilter)
     var manualOrder by remember { mutableStateOf(Settings.shared.libraryManualOrder) }
     var isSearchOpen by remember { mutableStateOf(false) }
     val hiddenItemVersion by HiddenLibraryItems.version.collectAsStateWithLifecycle()
@@ -800,7 +800,7 @@ fun LibraryScreen(
         }
 
         // AHU: the add button only appears where it is used, so it never covers list rows.
-        if (!Ahu.ENABLED || selectedFilter == LibraryFilter.PLAYLISTS) {
+        if (!Ahu.active || selectedFilter == LibraryFilter.PLAYLISTS) {
             ScrollingAddButton(
                 label = stringResource(Res.string.new_playlist),
                 onClick = { showNewPlaylistMenu = true },

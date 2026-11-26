@@ -5,14 +5,21 @@
 
 package com.metrolist.shared.ui.ahu
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.setValue
+import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.settings.UiProfile
+
 /**
- * Switches the Android Head Unit (AHU) presentation: dark fixed palette, larger type,
- * lists instead of tile grids. This fork always runs in AHU mode; the single flag keeps
+ * Large-screen presentation for tablets and car head units: lists instead of tile grids, header tabs,
+ * larger touch targets and type, and a three-pane layout while a title plays.
+ *
+ * The profile is a runtime setting ([UiProfile]). Reads are snapshot state, so composables that check
+ * [active] recompose when the profile or the device configuration changes. The single entry point keeps
  * the upstream code paths intact so upstream merges stay small.
  */
 object Ahu {
-    const val ENABLED = true
-
     /** Smallest touch target used by AHU controls. */
     const val MIN_TOUCH_DP = 56
 
@@ -24,4 +31,33 @@ object Ahu {
 
     /** Items shown per home shelf before the shelf header leads to the full list. */
     const val HOME_SHELF_ITEMS = 5
+
+    /** Smallest screen dimension (not window) from which the automatic profile switches to the large-screen layout. */
+    const val AUTO_MIN_SMALLEST_WIDTH_DP = 600
+
+    /** Window width from which the queue and player panes sit next to the tab content. */
+    const val EXPANDED_MIN_WIDTH_DP = 960
+
+    /**
+     * Smallest width of the physical display in dp, set by the host activity. The device value, not the window,
+     * decides the automatic profile so entering split-screen does not swap the whole interface.
+     */
+    var deviceSmallestWidthDp by mutableIntStateOf(0)
+
+    /** True when the large-screen layout applies: lists, header tabs, larger touch targets and type. */
+    val active: Boolean
+        get() =
+            when (Settings.shared.uiProfile) {
+                UiProfile.DRIVE -> true
+                UiProfile.STANDARD -> false
+                UiProfile.AUTO -> deviceSmallestWidthDp >= AUTO_MIN_SMALLEST_WIDTH_DP
+            }
+
+    /** True when rarely used features are tucked away, so the interface keeps to the essentials. */
+    val hideExtras: Boolean
+        get() = active && !Settings.shared.showAdvancedFeatures
+
+    /** True when the fixed Mutagen palette replaces the upstream colors. */
+    val mutagenTheme: Boolean
+        get() = active && Settings.shared.driveMutagenTheme
 }

@@ -31,6 +31,7 @@ import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.SliderStyle
 import com.metrolist.shared.settings.ThemeMode
 import com.metrolist.shared.settings.ThemePaletteStyle
+import com.metrolist.shared.settings.UiProfile
 import com.metrolist.shared.settings.YouTubeCanvasMode
 import com.metrolist.shared.settings.desktopDefaultOpenTab
 import com.metrolist.shared.settings.desktopDefaultOpenTabs
@@ -171,6 +172,36 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     destination = SettingsPageId.FONTS,
                     description = stringResource(Res.string.settings_fonts_overview),
                 )
+            }
+        }
+        if (host.platform == SettingsPlatform.ANDROID) {
+            val profileChoices =
+                listOf(
+                    SettingsChoice(UiProfile.AUTO.name, stringResource(Res.string.ui_profile_auto)),
+                    SettingsChoice(UiProfile.STANDARD.name, stringResource(Res.string.ui_profile_standard)),
+                    SettingsChoice(UiProfile.DRIVE.name, stringResource(Res.string.ui_profile_drive)),
+                )
+            group("uiProfile", stringResource(Res.string.ui_profile_group)) {
+                choice(
+                    id = "uiProfile",
+                    title = stringResource(Res.string.ui_profile),
+                    valueLabel = profileChoices.first { it.id == settings.uiProfile.name }.label,
+                    choices = profileChoices,
+                    selectedChoiceId = settings.uiProfile.name,
+                    description = stringResource(Res.string.ui_profile_description),
+                ) { settings.uiProfile = UiProfile.valueOf(it) }
+                switch(
+                    id = "driveMutagenTheme",
+                    title = stringResource(Res.string.drive_mutagen_theme),
+                    description = stringResource(Res.string.drive_mutagen_theme_description),
+                    checked = settings.driveMutagenTheme,
+                ) { settings.driveMutagenTheme = it }
+                switch(
+                    id = "showAdvancedFeatures",
+                    title = stringResource(Res.string.show_advanced_features),
+                    description = stringResource(Res.string.show_advanced_features_description),
+                    checked = settings.showAdvancedFeatures,
+                ) { settings.showAdvancedFeatures = it }
             }
         }
         if (host.platform == SettingsPlatform.DESKTOP) {

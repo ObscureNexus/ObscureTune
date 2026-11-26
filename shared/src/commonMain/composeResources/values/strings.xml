@@ -492,6 +492,16 @@
     <string name="audio_quality_low">Low</string>
     <!-- Translators: Name of the player’s upcoming-track queue. -->
     <string name="queue">Queue</string>
+    <string name="ui_profile_group">Large screens and cars</string>
+    <string name="ui_profile">Layout profile</string>
+    <string name="ui_profile_description">Lists, header tabs, larger touch targets and a three-pane view while playing</string>
+    <string name="ui_profile_auto">Automatic (by screen size)</string>
+    <string name="ui_profile_standard">Standard</string>
+    <string name="ui_profile_drive">Large screen / car</string>
+    <string name="drive_mutagen_theme">Mutagen colors</string>
+    <string name="drive_mutagen_theme_description">Fixed dark palette with high contrast in the large-screen layout</string>
+    <string name="show_advanced_features">Show all features</string>
+    <string name="show_advanced_features_description">Statistics, integrations, Listen Together and other extras hidden in the large-screen layout</string>
     <string name="ahu_queue_empty">Queue is empty. Press play to continue.</string>
     <!-- Translators: Small header above the queue title at the top of the classic player. -->
     <string name="now_playing">Now playing</string>
