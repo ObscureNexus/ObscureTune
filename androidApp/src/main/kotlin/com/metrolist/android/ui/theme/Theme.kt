@@ -42,6 +42,7 @@ import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.components.FocusOutlineProvider
 import com.metrolist.shared.ui.haptics.MetrolistHapticsProvider
+import com.metrolist.shared.ui.theme.CarbonShapes
 import com.metrolist.shared.ui.theme.DefaultThemeColor
 import com.metrolist.shared.ui.theme.MetrolistShapes
 import com.metrolist.shared.ui.theme.ThemeColorExtractor
@@ -118,9 +119,12 @@ fun MetrolistTheme(
         }
 
     val mutagen = Ahu.mutagenTheme
+    val carbon = Ahu.carbon
     val colorScheme =
-        remember(baseColorScheme, pureBlack, darkTheme, mutagen) {
-            if (mutagen) {
+        remember(baseColorScheme, pureBlack, darkTheme, mutagen, carbon) {
+            if (carbon) {
+                carbonColorScheme()
+            } else if (mutagen) {
                 ahuColorScheme()
             } else if (darkTheme && pureBlack) {
                 baseColorScheme.pureBlack()
@@ -139,8 +143,8 @@ fun MetrolistTheme(
 
     MaterialExpressiveTheme(
         colorScheme = animatedColorScheme,
-        typography = getAppTypography().let { if (Ahu.active) it.ahuScaled() else it },
-        shapes = MetrolistShapes,
+        typography = if (carbon) carbonTypography() else getAppTypography().let { if (Ahu.active) it.ahuScaled() else it },
+        shapes = if (carbon) CarbonShapes else MetrolistShapes,
         motionScheme = motionScheme,
     ) {
         CompositionLocalProvider(LocalIsTv provides isTv) {

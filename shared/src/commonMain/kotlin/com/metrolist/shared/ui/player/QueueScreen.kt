@@ -195,7 +195,7 @@ import sh.calvin.reorderable.rememberReorderableLazyListState
 
 private val queueHorizontalInset = 12.dp
 private val queueItemGap = 4.dp
-private val queueItemShape = RoundedCornerShape(12.dp)
+private val queueItemShape get() = RoundedCornerShape(if (Ahu.carbon) 0.dp else 12.dp)
 
 sealed class QueueEvent {
     data class PlayTrack(
@@ -1360,7 +1360,7 @@ private fun TrackItem(
             targetValue = if (isActive) 1f else 0f,
             animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec(),
             label = "queueCurrentShape",
-        ).value.coerceIn(0f, 1f)
+        ).value.coerceIn(0f, 1f).let { if (Ahu.carbon) 0f else it }
     val shape =
         RoundedCornerShape(
             object : CornerSize {
@@ -1375,7 +1375,7 @@ private fun TrackItem(
                     )
             },
         )
-    val artworkShape = animatedCurrentSongArtworkShape(isActive, RoundedCornerShape(6.dp))
+    val artworkShape = animatedCurrentSongArtworkShape(isActive, RoundedCornerShape(if (Ahu.carbon) 0.dp else 6.dp))
     val motionScale = rememberCoroutineScope().coroutineContext[MotionDurationScale]?.scaleFactor ?: 1f
     val motionEnabled = isActive && motionScale > 0f && !rememberReducedMotion()
     val artworkRotation by rememberArtworkShapeRotation(spinning = isPlaying, motionEnabled = motionEnabled)

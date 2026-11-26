@@ -89,6 +89,7 @@ import com.metrolist.shared.generated.resources.share
 import com.metrolist.shared.settings.PlayerBackgroundStyle
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.LocalIsTv
+import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.haptics.HapticEvent
 import com.metrolist.shared.ui.haptics.rememberMetrolistHaptics
 import com.metrolist.shared.ui.icons.MetrolistIcons
@@ -214,9 +215,11 @@ fun PlayerPrimaryControls(
         } else {
             160.dp
         }
-    val sideShape = RoundedCornerShape(effectiveSideButtonHeight / 2)
+    val sideShape = RoundedCornerShape(if (Ahu.carbon) 0.dp else effectiveSideButtonHeight / 2)
     val playShape =
-        if (useRoundedRect) {
+        if (Ahu.carbon) {
+            RoundedCornerShape(0.dp)
+        } else if (useRoundedRect) {
             RoundedCornerShape(16.dp)
         } else if (isCompact) {
             if (isPlaying) RoundedCornerShape(14.dp) else RoundedCornerShape(28.dp)

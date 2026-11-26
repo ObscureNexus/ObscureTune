@@ -508,6 +508,7 @@
     <string name="ui_profile_standard">Standard</string>
     <string name="ui_profile_drive">Large screen / car</string>
     <string name="theme_mode_mutagen_ooze">Mutagen Ooze</string>
+    <string name="theme_mode_carbon">Carbon</string>
     <string name="show_advanced_features">Show all features</string>
     <string name="show_advanced_features_description">Android Auto and AI lyrics translation, hidden in the large-screen layout</string>
     <string name="legacy_features">Legacy features</string>

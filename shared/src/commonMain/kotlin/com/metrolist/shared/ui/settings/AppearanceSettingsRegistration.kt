@@ -74,6 +74,11 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                 stringResource(Res.string.theme_mode_mutagen_ooze),
                 preview = { ThemeModePreview(ThemeMode.MUTAGEN_OOZE) },
             ),
+            SettingsChoice(
+                ThemeMode.CARBON.name,
+                stringResource(Res.string.theme_mode_carbon),
+                preview = { ThemeModePreview(ThemeMode.CARBON) },
+            ),
         )
     val selectedThemeMode = settings.themeMode
     val paletteChoices =

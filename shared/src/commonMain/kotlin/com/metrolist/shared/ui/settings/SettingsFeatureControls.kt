@@ -388,6 +388,11 @@ internal fun ThemeModePreview(
                 Box(Modifier.fillMaxSize().background(Color.Black))
             }
 
+            ThemeMode.CARBON -> {
+                Box(Modifier.weight(3f).fillMaxHeight().background(Color(0xFF161616)))
+                Box(Modifier.weight(1f).fillMaxHeight().background(Color(0xFF0F62FE)))
+            }
+
             ThemeMode.MUTAGEN_OOZE -> {
                 Box(Modifier.weight(3f).fillMaxHeight().background(Color(0xFF1D0038)))
                 Box(Modifier.weight(1f).fillMaxHeight().background(Color(0xFF2AFF87)))

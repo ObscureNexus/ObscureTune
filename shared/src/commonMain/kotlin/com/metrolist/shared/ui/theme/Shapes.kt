@@ -11,6 +11,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.constants.ThumbnailCornerRadius
 import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.ui.ahu.Ahu
 
 val MetrolistShapes =
     Shapes(
@@ -21,17 +22,30 @@ val MetrolistShapes =
         extraLarge = RoundedCornerShape(32.dp),
     )
 
+/** Carbon is square: every corner radius collapses to zero, whatever the Material value would be. */
+private fun r(radius: Dp): Dp = if (Ahu.carbon) 0.dp else radius
+
+/** Square variant of [MetrolistShapes] for the Carbon theme. */
+val CarbonShapes =
+    Shapes(
+        extraSmall = RoundedCornerShape(0.dp),
+        small = RoundedCornerShape(0.dp),
+        medium = RoundedCornerShape(0.dp),
+        large = RoundedCornerShape(0.dp),
+        extraLarge = RoundedCornerShape(0.dp),
+    )
+
 object ComponentShapes {
-    val CardShape = RoundedCornerShape(20.dp)
-    val BottomSheetShape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp)
-    val SmallThumbnailShape get() = RoundedCornerShape(uiEnhanced(4.dp, 8.dp))
-    val ThumbnailShape get() = RoundedCornerShape(uiEnhanced(6.dp, 12.dp))
-    val AlbumArtShape get() = RoundedCornerShape(uiEnhanced(16.dp, 32.dp))
-    val MenuExteriorShape = RoundedCornerShape(28.dp)
-    val MenuGroupShape = RoundedCornerShape(20.dp)
-    val MenuItemShape = RoundedCornerShape(8.dp)
-    val SearchExteriorCornerRadius = 24.dp
-    val SearchItemCornerRadius = 6.dp
+    val CardShape get() = RoundedCornerShape(r(20.dp))
+    val BottomSheetShape get() = RoundedCornerShape(topStart = r(32.dp), topEnd = r(32.dp))
+    val SmallThumbnailShape get() = RoundedCornerShape(r(uiEnhanced(4.dp, 8.dp)))
+    val ThumbnailShape get() = RoundedCornerShape(r(uiEnhanced(6.dp, 12.dp)))
+    val AlbumArtShape get() = RoundedCornerShape(r(uiEnhanced(16.dp, 32.dp)))
+    val MenuExteriorShape get() = RoundedCornerShape(r(28.dp))
+    val MenuGroupShape get() = RoundedCornerShape(r(20.dp))
+    val MenuItemShape get() = RoundedCornerShape(r(8.dp))
+    val SearchExteriorCornerRadius get() = r(24.dp)
+    val SearchItemCornerRadius get() = r(6.dp)
 }
 
 fun <T> uiEnhanced(

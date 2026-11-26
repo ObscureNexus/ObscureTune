@@ -15,6 +15,7 @@ import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import com.metrolist.android.ui.theme.ahuColorScheme
+import com.metrolist.android.ui.theme.carbonColorScheme
 import com.metrolist.android.ui.theme.systemDynamicColorScheme
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.ThemeMode
@@ -114,6 +115,11 @@ internal fun resolveWidgetColorSchemes(
         ThemeMode.DARK, ThemeMode.PURE_BLACK -> {
             val dark = buildScheme(isDark = true)
             WidgetColorSchemes(light = dark, dark = dark)
+        }
+
+        ThemeMode.CARBON -> {
+            val carbon = carbonColorScheme()
+            WidgetColorSchemes(light = carbon, dark = carbon)
         }
 
         ThemeMode.MUTAGEN_OOZE -> {

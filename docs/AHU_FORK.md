@@ -70,6 +70,16 @@ Grenzen: Der Code bleibt im Build, die App wird dadurch nicht kleiner; für den 
 
 Im aktiven Profil ersetzt `AhuPlayerPane(compact = true)` den Hochformat-Player (`PlayerScreen`, `ahuCompact`): Kopfzeile mit Einklappen, kleinem Cover (56 dp), Titel/Künstler und Menü, darunter Seekbar, die unveränderte Steuerung (zurück, Play, weiter), die Tastenreihe (±N s, Favorit, Shuffle, Repeat, Sleep, Sound) und der Rest der Höhe als Warteschlangen-Liste. Weggefallen sind im kompakten Fenster das große Cover, der Audio/Video-Umschalter, Cast, Teilen (steckt im Menü) und die Lyrics-Taste. Die Liste braucht Höhe: bei 640×720 Pixel (450 dp) bleiben vier Zeilen, bei sehr niedrigen Fenstern weniger. Das Hochformat-Layout von Upstream wird nicht mehr komponiert, wenn `ahuCompact` gilt. In `PlayerScreen.kt` steht dafür `@Suppress("ktlint")` an einer Stelle, damit der große Block nicht neu eingerückt wird und Upstream-Merges nicht konfliktieren.
 
+## Carbon-Theme (Prototyp)
+
+Neuer Eintrag „Carbon“ bei Theme mode (`ThemeMode.CARBON`, `Ahu.carbon`), Akzent Carbon-Blau. Er übersetzt die IBM-Carbon-Sprache auf die Material-Komponenten, ohne sie zu ersetzen:
+- Farben: Gray 100 (`#161616`, Ebenen `#262626`, `#393939`, `#525252`), Blau `#4589FF` nur für die Hauptaktion (Play, Seekbar, Akzenttexte), Auswahl und Sekundärtasten in Grau (`carbonColorScheme`).
+- Formen: alle Radien 0 (`CarbonShapes`, `ComponentShapes` als Getter), dazu Play-/Skip-Tasten, Toggle-Tasten, aktuelle Warteschlangenzeile.
+- Schrift: IBM Plex Sans (OFL, siehe `docs/THIRD_PARTY_FONTS.md`) mit der Carbon-Skala (`carbonTypography`), ohne den Faktor 1,2 des Mutagen-Themes.
+- Noch nicht umgesetzt: Linien statt Kacheln mit Lücken in Listen, engere Abstände, die übrigen rund 300 fest verdrahteten Rundungen (Chips, Schloss-Taste, Cover), Trefferflächen sind unverändert mindestens 56 dp. Der Standard-Slider bleibt (Upstream-Regel). Nicht gemessen, ob mehr Inhalt auf den Bildschirm passt.
+
+Entscheidung: Nur die Verbindung zu YouTube Music muss mit Upstream kompatibel bleiben; für den Rest darf der Fork abweichen und sich bei neuen Upstream-Funktionen nur inspirieren lassen. Das macht einen späteren tieferen Carbon-Umbau möglich.
+
 ## Layoutsysteme
 
 Entscheidung nach **verfügbarer Fensterbreite** (dp), nicht nach Gerät. Split-Screen ändert die Fenstergröße zur Laufzeit.

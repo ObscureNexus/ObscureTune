@@ -20,6 +20,7 @@ import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.FilledTonalIconToggleButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -31,6 +32,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextOverflow
@@ -286,6 +288,7 @@ private fun AhuToggle(
     FilledTonalIconToggleButton(
         checked = checked,
         onCheckedChange = onCheckedChange,
+        shape = if (Ahu.carbon) RectangleShape else IconButtonDefaults.filledShape,
         modifier = Modifier.size(Ahu.MIN_TOUCH_DP.dp),
     ) {
         Icon(icon, contentDescription = description, modifier = Modifier.size(28.dp))
@@ -299,7 +302,11 @@ private fun AhuSeekButton(
     description: String,
     onClick: () -> Unit,
 ) {
-    FilledTonalIconButton(onClick = onClick, modifier = Modifier.size(Ahu.MIN_TOUCH_DP.dp)) {
+    FilledTonalIconButton(
+        onClick = onClick,
+        shape = if (Ahu.carbon) RectangleShape else IconButtonDefaults.filledShape,
+        modifier = Modifier.size(Ahu.MIN_TOUCH_DP.dp),
+    ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Icon(
                 MetrolistIcons.Outlined.FastForward,
