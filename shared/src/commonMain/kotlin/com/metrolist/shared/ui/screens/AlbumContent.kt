@@ -55,6 +55,7 @@ import com.metrolist.shared.model.filterForPlaylistSearch
 import com.metrolist.shared.model.indexOfPlaylistOccurrence
 import com.metrolist.shared.model.sortedForPlaylist
 import com.metrolist.shared.state.SongMetadataState
+import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.components.AlbumHeader
 import com.metrolist.shared.ui.components.CollectionHeaderHorizontalPadding
 import com.metrolist.shared.ui.components.CollectionHeaderNavigation
@@ -212,7 +213,7 @@ fun AlbumContent(
         ) {
             BoxWithConstraints(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
                 val isWide = maxWidth >= 960.dp
-                val isMedium = maxWidth >= 600.dp && !isWide
+                val isMedium = maxWidth >= (if (Ahu.ENABLED) Ahu.MEDIUM_HEADER_MIN_WIDTH_DP else 600).dp && !isWide
                 LaunchedEffect(effectiveQuery.isNotBlank(), isWide) {
                     if (effectiveQuery.isNotBlank() && !isWide) {
                         searchListState.animateScrollToItem(listOfNotNull(header).size + 1)

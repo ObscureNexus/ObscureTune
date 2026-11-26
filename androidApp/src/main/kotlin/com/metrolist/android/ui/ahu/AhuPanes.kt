@@ -52,6 +52,7 @@ internal fun AhuPanes(
                 modifier = Modifier.fillMaxHeight(),
                 backHandlerEnabled = false,
                 handleDismissalBack = false,
+                showCollapse = false,
             )
         }
         VerticalDivider(color = MaterialTheme.colorScheme.outlineVariant)

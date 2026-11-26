@@ -67,6 +67,7 @@ import com.metrolist.shared.model.playlistSearchIndices
 import com.metrolist.shared.model.playlistTotalDuration
 import com.metrolist.shared.model.withLocalArtwork
 import com.metrolist.shared.ui.LocalIsTv
+import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.components.CollectionHeaderHorizontalPadding
 import com.metrolist.shared.ui.components.CollectionHeaderNavigation
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
@@ -311,7 +312,7 @@ fun PlaylistContent(
         ) {
             BoxWithConstraints(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
                 val isWide = maxWidth >= 960.dp
-                val isMedium = maxWidth >= 600.dp && !isWide
+                val isMedium = maxWidth >= (if (Ahu.ENABLED) Ahu.MEDIUM_HEADER_MIN_WIDTH_DP else 600).dp && !isWide
                 val updateSearchQuery: (String) -> Unit = { newQuery ->
                     searchListState.preparePlaylistSearch(effectiveQuery, newQuery, isWide, listState)
                     updateQuery(newQuery)

@@ -392,6 +392,7 @@ fun QueueScreen(
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
     session: QueueSession? = null,
     isDesktopPanel: Boolean = false,
+    showCollapse: Boolean = true,
     headerActions: @Composable RowScope.() -> Unit = {},
 ) {
     val lazyListState = session?.listState ?: rememberLazyListState()
@@ -919,6 +920,7 @@ fun QueueScreen(
                 collapseIcon =
                     if (isDesktopPanel) MetrolistIcons.AutoMirrored.Filled.KeyboardArrowRight else MetrolistIcons.Rounded.KeyboardArrowDown,
                 selectionActions = queueSelectionActions.takeIf { hasSelection },
+                showCollapse = showCollapse,
                 onEvent = onEvent,
                 modifier =
                     Modifier
@@ -958,6 +960,7 @@ private fun QueueBottomToolbar(
     repeatMode: Int,
     collapseIcon: ImageVector,
     selectionActions: List<PlayerMenuAction>? = null,
+    showCollapse: Boolean = true,
     onEvent: (QueueEvent) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -965,7 +968,7 @@ private fun QueueBottomToolbar(
         ?: remember { mutableStateOf(SleepTimerState()) }
     val hapticManager = rememberMetrolistHaptics()
     Row(
-        modifier = modifier.width(240.dp).height(72.dp),
+        modifier = modifier.width(if (showCollapse || selectionActions != null) 240.dp else 176.dp).height(72.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -1075,7 +1078,7 @@ private fun QueueBottomToolbar(
                     optionEnabled = { it.enabled },
                 )
             }
-        } else {
+        } else if (showCollapse) {
             Surface(
                 onClick = { onEvent(QueueEvent.Dismiss) },
                 modifier = Modifier.size(56.dp).tvFocusHighlight(RoundedCornerShape(16.dp), scale = 1f),
@@ -1664,6 +1667,7 @@ fun QueueScreen(
     nestedScrollConnection: NestedScrollConnection? = null,
     backHandlerEnabled: Boolean = true,
     handleDismissalBack: Boolean = true,
+    showCollapse: Boolean = true,
 ) {
     val uiState by viewModel.uiState.collectAsState()
     var selectedEntryKeys by session::selectedEntryKeys
@@ -1802,6 +1806,7 @@ fun QueueScreen(
     QueueScreen(
         state = state,
         session = session,
+        showCollapse = showCollapse,
         isListenTogetherGuest = isListenTogetherGuest,
         onEvent = { event ->
             if (!canControlPlayback &&

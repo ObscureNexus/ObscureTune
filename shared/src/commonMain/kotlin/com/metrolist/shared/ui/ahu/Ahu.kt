@@ -19,6 +19,9 @@ object Ahu {
     /** Row height of AHU lists. */
     const val LIST_ROW_DP = 64
 
+    /** Width from which collection headers put the cover beside the title; lower than upstream so narrow panes stay compact. */
+    const val MEDIUM_HEADER_MIN_WIDTH_DP = 400
+
     /** Items shown per home shelf before the shelf header leads to the full list. */
     const val HOME_SHELF_ITEMS = 5
 }
