@@ -404,7 +404,24 @@ fun LibraryContent(
             onManualOrderChange(reorderOrder)
         }
         val sizedGrid = isGridView && useGridItemSize && pinchColumns == 0
-        val gridGap = if (isGridView) (14 - (if (pinchColumns > 0) pinchColumns else gridColumns) * 2).dp else if (Ahu.ENABLED) 2.dp else 8.dp
+        val gridGap =
+            if (isGridView) {
+                (
+                    14 - (
+                        if (pinchColumns >
+                            0
+                        ) {
+                            pinchColumns
+                        } else {
+                            gridColumns
+                        }
+                    ) * 2
+                ).dp
+            } else if (Ahu.ENABLED) {
+                2.dp
+            } else {
+                8.dp
+            }
         val currentLayout =
             LibraryLayout(
                 isGridView,
@@ -836,38 +853,40 @@ private fun LibraryHeader(
                     )
                 }
             }
-            if (!Ahu.ENABLED) ButtonGroup(
-                overflowIndicator = { menuState -> ButtonGroupDefaults.OverflowIndicator(menuState) },
-                horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
-            ) {
-                listOf(false, true).forEachIndexed { index, grid ->
-                    val icon = if (grid) MetrolistIcons.Default.GridView else MetrolistIcons.AutoMirrored.Outlined.List
-                    val label = if (grid) text.grid else text.list
-                    customItem(
-                        buttonGroupContent = {
-                            val interactionSource = remember { MutableInteractionSource() }
-                            val shapes = if (index == 0) staticConnectedLeadingButtonShapes() else staticConnectedTrailingButtonShapes()
-                            ToggleButton(
-                                checked = isGridView == grid,
-                                interactionSource = interactionSource,
-                                onCheckedChange = { onGridViewChange(grid) },
-                                modifier = Modifier.size(40.dp).animateWidth(interactionSource, 12.dp).tvFocusHighlight(shapes.shape),
-                                shapes = shapes,
-                                contentPadding = PaddingValues(0.dp),
-                            ) {
-                                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                                    Icon(icon, contentDescription = label, modifier = Modifier.size(20.dp))
+            if (!Ahu.ENABLED) {
+                ButtonGroup(
+                    overflowIndicator = { menuState -> ButtonGroupDefaults.OverflowIndicator(menuState) },
+                    horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
+                ) {
+                    listOf(false, true).forEachIndexed { index, grid ->
+                        val icon = if (grid) MetrolistIcons.Default.GridView else MetrolistIcons.AutoMirrored.Outlined.List
+                        val label = if (grid) text.grid else text.list
+                        customItem(
+                            buttonGroupContent = {
+                                val interactionSource = remember { MutableInteractionSource() }
+                                val shapes = if (index == 0) staticConnectedLeadingButtonShapes() else staticConnectedTrailingButtonShapes()
+                                ToggleButton(
+                                    checked = isGridView == grid,
+                                    interactionSource = interactionSource,
+                                    onCheckedChange = { onGridViewChange(grid) },
+                                    modifier = Modifier.size(40.dp).animateWidth(interactionSource, 12.dp).tvFocusHighlight(shapes.shape),
+                                    shapes = shapes,
+                                    contentPadding = PaddingValues(0.dp),
+                                ) {
+                                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                                        Icon(icon, contentDescription = label, modifier = Modifier.size(20.dp))
+                                    }
                                 }
-                            }
-                        },
-                        menuContent = {
-                            DropdownMenuItem(
-                                leadingIcon = { Icon(icon, contentDescription = null) },
-                                text = { Text(label) },
-                                onClick = { onGridViewChange(grid) },
-                            )
-                        },
-                    )
+                            },
+                            menuContent = {
+                                DropdownMenuItem(
+                                    leadingIcon = { Icon(icon, contentDescription = null) },
+                                    text = { Text(label) },
+                                    onClick = { onGridViewChange(grid) },
+                                )
+                            },
+                        )
+                    }
                 }
             }
         }

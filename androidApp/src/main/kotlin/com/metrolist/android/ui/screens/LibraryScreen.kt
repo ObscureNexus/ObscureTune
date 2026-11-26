@@ -800,40 +800,42 @@ fun LibraryScreen(
         }
 
         // AHU: the add button only appears where it is used, so it never covers list rows.
-        if (!Ahu.ENABLED || selectedFilter == LibraryFilter.PLAYLISTS) ScrollingAddButton(
-            label = stringResource(Res.string.new_playlist),
-            onClick = { showNewPlaylistMenu = true },
-            state = rememberScrollingFabState(activeLibraryGridState),
-            modifier =
-                Modifier
-                    .align(Alignment.BottomEnd)
-                    .padding(end = 16.dp, bottom = floatingActionsBottomInset.value + 16.dp),
-        ) {
-            FabMenuPopup(
-                expanded = rootActive && showNewPlaylistMenu,
-                onDismissRequest = { showNewPlaylistMenu = false },
+        if (!Ahu.ENABLED || selectedFilter == LibraryFilter.PLAYLISTS) {
+            ScrollingAddButton(
+                label = stringResource(Res.string.new_playlist),
+                onClick = { showNewPlaylistMenu = true },
+                state = rememberScrollingFabState(activeLibraryGridState),
+                modifier =
+                    Modifier
+                        .align(Alignment.BottomEnd)
+                        .padding(end = 16.dp, bottom = floatingActionsBottomInset.value + 16.dp),
             ) {
-                DropdownMenuGroup(shapes = MenuDefaults.groupShape(0, 1)) {
-                    DropdownMenuItem(
-                        modifier = Modifier.tvFocusHighlight(groupedMenuItemShapes(0, 2).shape).navigationPopupSource(),
-                        text = { Text(stringResource(Res.string.create_playlist)) },
-                        shape = groupedMenuItemShapes(0, 2).shape,
-                        onClick = {
-                            showNewPlaylistMenu = false
-                            remoteCreationAvailable = GlobalYouTubeRepository.instance.canManagePlaylists()
-                            createLocally = !remoteCreationAvailable
-                            showCreateDialog = true
-                        },
-                    )
-                    DropdownMenuItem(
-                        modifier = Modifier.tvFocusHighlight(groupedMenuItemShapes(1, 2).shape),
-                        text = { Text(stringResource(Res.string.import_playlist)) },
-                        shape = groupedMenuItemShapes(1, 2).shape,
-                        onClick = {
-                            showNewPlaylistMenu = false
-                            onNavigateToPlaylistImport()
-                        },
-                    )
+                FabMenuPopup(
+                    expanded = rootActive && showNewPlaylistMenu,
+                    onDismissRequest = { showNewPlaylistMenu = false },
+                ) {
+                    DropdownMenuGroup(shapes = MenuDefaults.groupShape(0, 1)) {
+                        DropdownMenuItem(
+                            modifier = Modifier.tvFocusHighlight(groupedMenuItemShapes(0, 2).shape).navigationPopupSource(),
+                            text = { Text(stringResource(Res.string.create_playlist)) },
+                            shape = groupedMenuItemShapes(0, 2).shape,
+                            onClick = {
+                                showNewPlaylistMenu = false
+                                remoteCreationAvailable = GlobalYouTubeRepository.instance.canManagePlaylists()
+                                createLocally = !remoteCreationAvailable
+                                showCreateDialog = true
+                            },
+                        )
+                        DropdownMenuItem(
+                            modifier = Modifier.tvFocusHighlight(groupedMenuItemShapes(1, 2).shape),
+                            text = { Text(stringResource(Res.string.import_playlist)) },
+                            shape = groupedMenuItemShapes(1, 2).shape,
+                            onClick = {
+                                showNewPlaylistMenu = false
+                                onNavigateToPlaylistImport()
+                            },
+                        )
+                    }
                 }
             }
         }

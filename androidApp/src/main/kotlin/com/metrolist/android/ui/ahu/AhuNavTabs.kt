@@ -56,6 +56,8 @@ internal fun AhuNavTabs(
         screens.forEach { screen ->
             val label = screen.labelRes?.let { stringResource(it) } ?: return@forEach
             val isSelected = screen == selected
+            val contentColor =
+                if (isSelected) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurfaceVariant
             val icon = if (isSelected) screen.iconFilled ?: screen.icon else screen.icon ?: screen.iconFilled
             Row(
                 modifier =
@@ -76,13 +78,13 @@ internal fun AhuNavTabs(
                         imageVector = icon,
                         contentDescription = null,
                         modifier = Modifier.size(24.dp),
-                        tint = if (isSelected) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
+                        tint = contentColor,
                     )
                 }
                 Text(
                     text = label,
                     style = MaterialTheme.typography.titleMedium,
-                    color = if (isSelected) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = contentColor,
                 )
             }
         }

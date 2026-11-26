@@ -179,10 +179,10 @@ import com.metrolist.android.playback.SongDownloadManager
 import com.metrolist.android.playback.isRunnable
 import com.metrolist.android.playback.resolveIncomingPlaybackSong
 import com.metrolist.android.playback.voiceSearchRequest
-import com.metrolist.android.ui.ahu.AhuNavTabs
-import com.metrolist.android.ui.ahu.AhuPanes
 import com.metrolist.android.ui.ahu.AHU_PANES_WIDTH_FRACTION
 import com.metrolist.android.ui.ahu.AHU_THREE_PANE_MIN_WIDTH_DP
+import com.metrolist.android.ui.ahu.AhuNavTabs
+import com.metrolist.android.ui.ahu.AhuPanes
 import com.metrolist.android.ui.ahu.LocalAhuHeaderNav
 import com.metrolist.android.ui.component.BottomSheetMenu
 import com.metrolist.android.ui.component.FloatingTopAppBar
@@ -848,7 +848,8 @@ fun MetrolistApp(
         val shouldHideMiniPlayerForIme = isLandscape && isImeVisible
         // AHU: in wide, non-split windows the mini player and player sheet give way to a queue pane and a player pane.
         val ahuScreenWidthDp = LocalConfiguration.current.screenWidthDp
-        val ahuThreePane = Ahu.ENABLED && hasMedia && ahuScreenWidthDp >= AHU_THREE_PANE_MIN_WIDTH_DP && !LocalIsInPipMode.current && !useDesktopUi
+        val ahuThreePane =
+            Ahu.ENABLED && hasMedia && ahuScreenWidthDp >= AHU_THREE_PANE_MIN_WIDTH_DP && !LocalIsInPipMode.current && !useDesktopUi
         val ahuPanesWidth = if (ahuThreePane) (ahuScreenWidthDp * AHU_PANES_WIDTH_FRACTION).dp else 0.dp
         val shouldShowMiniPlayer = hasMedia && !ahuThreePane
         val immersiveContent = remember { mutableStateOf(false) }
@@ -1483,8 +1484,7 @@ fun MetrolistApp(
                                             } else {
                                                 Modifier
                                             },
-                                        )
-                                        .windowInsetsPadding(horizontalSystemBars.only(WindowInsetsSides.Horizontal))
+                                        ).windowInsetsPadding(horizontalSystemBars.only(WindowInsetsSides.Horizontal))
                                         .focusProperties {
                                             onEnter = { if (isPlayerExpandedOrExpanding) cancelFocusChange() }
                                         }.focusGroup()
@@ -1534,41 +1534,41 @@ fun MetrolistApp(
                                         topBar = {
                                             if (shouldShowTopBar || showAhuTabs) {
                                                 val topBarTitle: @Composable () -> Unit = {
-                                                  if (showAhuTabs) {
-                                                    AhuNavTabs(
-                                                        screens = visibleNavigationItems(),
-                                                        selected = navigationState.currentRoute,
-                                                        onSelect = { screen ->
-                                                            val scrollToTop =
-                                                                navigationState.topLevelRoute == screen &&
-                                                                    (screen == Screen.Home || screen == Screen.Library)
-                                                            navigator.navigate(screen)
-                                                            if (scrollToTop) requestScrollToTop(screen)
-                                                        },
-                                                    )
-                                                  } else {
-                                                    AppTitleWithUpdateWarning(
-                                                        title =
-                                                            when (navigationState.topLevelRoute) {
-                                                                Screen.Home -> {
-                                                                    stringResource(Res.string.home)
-                                                                }
-
-                                                                Screen.Library -> {
-                                                                    stringResource(Res.string.filter_library)
-                                                                }
-
-                                                                Screen.EasterEgg -> {
-                                                                    stringResource(Res.string.mysterious_fourth_tab)
-                                                                }
-
-                                                                else -> {
-                                                                    ""
-                                                                }
+                                                    if (showAhuTabs) {
+                                                        AhuNavTabs(
+                                                            screens = visibleNavigationItems(),
+                                                            selected = navigationState.currentRoute,
+                                                            onSelect = { screen ->
+                                                                val scrollToTop =
+                                                                    navigationState.topLevelRoute == screen &&
+                                                                        (screen == Screen.Home || screen == Screen.Library)
+                                                                navigator.navigate(screen)
+                                                                if (scrollToTop) requestScrollToTop(screen)
                                                             },
-                                                        showWarning = hasPendingUpdate && navigationState.topLevelRoute == Screen.Home,
-                                                    )
-                                                  }
+                                                        )
+                                                    } else {
+                                                        AppTitleWithUpdateWarning(
+                                                            title =
+                                                                when (navigationState.topLevelRoute) {
+                                                                    Screen.Home -> {
+                                                                        stringResource(Res.string.home)
+                                                                    }
+
+                                                                    Screen.Library -> {
+                                                                        stringResource(Res.string.filter_library)
+                                                                    }
+
+                                                                    Screen.EasterEgg -> {
+                                                                        stringResource(Res.string.mysterious_fourth_tab)
+                                                                    }
+
+                                                                    else -> {
+                                                                        ""
+                                                                    }
+                                                                },
+                                                            showWarning = hasPendingUpdate && navigationState.topLevelRoute == Screen.Home,
+                                                        )
+                                                    }
                                                 }
                                                 val topBarSubtitle: @Composable () -> Unit = {
                                                     if (navigationState.topLevelRoute == Screen.Home &&
@@ -1636,7 +1636,9 @@ fun MetrolistApp(
                                                             )
                                                         }
                                                     }
-                                                    if (!Ahu.ENABLED && Settings.shared.listenTogetherEnabled && Screen.ListenTogether !in railScreens) {
+                                                    if (!Ahu.ENABLED && Settings.shared.listenTogetherEnabled &&
+                                                        Screen.ListenTogether !in railScreens
+                                                    ) {
                                                         TopBarIconButton(
                                                             floating = useFloatingTopBar,
                                                             onClick = { navigator.navigate(Screen.ListenTogether) },
@@ -1888,143 +1890,145 @@ fun MetrolistApp(
                             )
                         }
 
-                        if (!ahuThreePane) BottomSheet(
-                            state = playerBottomSheetState,
-                            modifier =
-                                Modifier
-                                    .fillMaxSize()
-                                    .drawWithContent {
-                                        val bottomInset =
-                                            if (navigationConsumesSpace && playerBottomSheetState.progress <= 0f) {
-                                                navigationBottomInset.toPx()
-                                            } else {
-                                                0f
+                        if (!ahuThreePane) {
+                            BottomSheet(
+                                state = playerBottomSheetState,
+                                modifier =
+                                    Modifier
+                                        .fillMaxSize()
+                                        .drawWithContent {
+                                            val bottomInset =
+                                                if (navigationConsumesSpace && playerBottomSheetState.progress <= 0f) {
+                                                    navigationBottomInset.toPx()
+                                                } else {
+                                                    0f
+                                                }
+                                            clipRect(bottom = (size.height - bottomInset).coerceAtLeast(0f)) {
+                                                this@drawWithContent.drawContent()
                                             }
-                                        clipRect(bottom = (size.height - bottomInset).coerceAtLeast(0f)) {
-                                            this@drawWithContent.drawContent()
-                                        }
-                                    }.then(
-                                        if (!isAndroidTv ||
-                                            (isLandscape && (Settings.shared.immersivePlayer || playerBottomSheetState.progress > 0f))
-                                        ) {
-                                            Modifier
-                                        } else {
-                                            Modifier.windowInsetsPadding(horizontalSystemBars.only(WindowInsetsSides.Horizontal))
-                                        },
-                                    ).zIndex(
-                                        if (playerBottomSheetState.isDismissed || !shouldShowMiniPlayer || immersiveContent.value) {
-                                            -1f
-                                        } else {
-                                            1f
-                                        },
-                                    ),
-                            collapsedHeaderHeight = miniPlayerHeight,
-                            background = {
-                                if (hasMedia && !playerBottomSheetState.isCollapsed) {
-                                    Box(
-                                        modifier =
-                                            Modifier
-                                                .fillMaxSize()
-                                                .drawBehind {
-                                                    if (!playerBackgroundOpaque || !playerBottomSheetState.isSettledExpanded) {
-                                                        drawRect(Color.Black.copy(alpha = 0.5f))
-                                                    }
-                                                },
-                                    )
-                                }
-                            },
-                            prepareDismissal = {
-                                val stopDismissedRequest = playerConnection.prepareDismissal()
-                                val onComplete: () -> Unit = {
-                                    hapticManager.perform(HapticEvent.CONFIRM)
-                                    stopDismissedRequest()
-                                }
-                                onComplete
-                            },
-                            isCollapsedContentClickable = false,
-                            isExpandable = true,
-                            isDraggableWhenCollapsed = true,
-                            preserveContentWhenCollapsed = true,
-                            morphCollapsedContainer = true,
-                            collapsedContent = {
-                                if (shouldRenderMiniPlayer) {
-                                    MiniPlayer(
-                                        useDesktopLayout = useDesktopMiniPlayer,
-                                        onExpand = {
-                                            focusManager.clearFocus(force = true)
-                                            keyboardController?.hide()
-                                            focusPlayPauseOnPlayerExpand = false
-                                            playerBottomSheetState.expandSoft()
-                                        },
-                                        onDpadExpand = {
-                                            focusManager.clearFocus(force = true)
-                                            keyboardController?.hide()
-                                            focusPlayPauseOnPlayerExpand = true
-                                            playerBottomSheetState.expandSoft()
-                                        },
-                                        bottomSheetState = playerBottomSheetState,
-                                        cardFocusRequester = miniPlayerFocusRequester,
-                                        modifier =
-                                            Modifier
-                                                .windowInsetsPadding(horizontalSystemBars.only(WindowInsetsSides.Horizontal))
-                                                .semantics {
-                                                    customActions =
-                                                        listOf(
-                                                            CustomAccessibilityAction(stopPlaybackLabel) {
-                                                                playerBottomSheetState.dismiss(playerConnection.prepareDismissal())
-                                                                true
-                                                            },
-                                                        )
-                                                }.onPreviewKeyEvent { event ->
-                                                    if (isAndroidTv && event.key == Key.DirectionUp) {
-                                                        event.type == KeyEventType.KeyUp ||
-                                                            contentFocusRequester.requestFocus(FocusDirection.Up)
-                                                    } else {
-                                                        false
-                                                    }
-                                                }.layout { measurable, constraints ->
-                                                    val start = miniPlayerRailPadding().roundToPx()
-                                                    val child = measurable.measure(constraints.offset(horizontal = -start))
-                                                    layout(child.width + start, child.height) { child.placeRelative(start, 0) }
-                                                },
-                                    )
-                                }
-                            },
-                        ) {
-                            val playerLifecycleState by lifecycleOwner.lifecycle.currentStateAsState()
-                            PlayerScreen(
-                                isScreenVisible = playerLifecycleState.isAtLeast(Lifecycle.State.STARTED),
-                                viewModel = playerViewModel,
-                                bottomSheetState = playerBottomSheetState,
-                                requestPlayPauseFocus = focusPlayPauseOnPlayerExpand,
-                                onPlayPauseFocusRequested = { focusPlayPauseOnPlayerExpand = false },
-                                onLyricsVisibleChange = { lyricsVisible = it },
-                                onClose = {
-                                    playerBottomSheetState.collapseSoft()
-                                    if (usesDirectionalNavigation) {
-                                        coroutineScope.launch {
-                                            delay(250.milliseconds)
-                                            runCatching { miniPlayerFocusRequester.requestFocus() }
-                                        }
+                                        }.then(
+                                            if (!isAndroidTv ||
+                                                (isLandscape && (Settings.shared.immersivePlayer || playerBottomSheetState.progress > 0f))
+                                            ) {
+                                                Modifier
+                                            } else {
+                                                Modifier.windowInsetsPadding(horizontalSystemBars.only(WindowInsetsSides.Horizontal))
+                                            },
+                                        ).zIndex(
+                                            if (playerBottomSheetState.isDismissed || !shouldShowMiniPlayer || immersiveContent.value) {
+                                                -1f
+                                            } else {
+                                                1f
+                                            },
+                                        ),
+                                collapsedHeaderHeight = miniPlayerHeight,
+                                background = {
+                                    if (hasMedia && !playerBottomSheetState.isCollapsed) {
+                                        Box(
+                                            modifier =
+                                                Modifier
+                                                    .fillMaxSize()
+                                                    .drawBehind {
+                                                        if (!playerBackgroundOpaque || !playerBottomSheetState.isSettledExpanded) {
+                                                            drawRect(Color.Black.copy(alpha = 0.5f))
+                                                        }
+                                                    },
+                                        )
                                     }
                                 },
-                                onNavigateToAlbum = { albumId ->
-                                    playerBottomSheetState.collapseSoft()
-                                    navigator.navigate(Screen.Album(albumId))
+                                prepareDismissal = {
+                                    val stopDismissedRequest = playerConnection.prepareDismissal()
+                                    val onComplete: () -> Unit = {
+                                        hapticManager.perform(HapticEvent.CONFIRM)
+                                        stopDismissedRequest()
+                                    }
+                                    onComplete
                                 },
-                                onNavigateToArtist = { artistId ->
-                                    playerBottomSheetState.collapseSoft()
-                                    navigator.navigate(Screen.Artist(artistId))
+                                isCollapsedContentClickable = false,
+                                isExpandable = true,
+                                isDraggableWhenCollapsed = true,
+                                preserveContentWhenCollapsed = true,
+                                morphCollapsedContainer = true,
+                                collapsedContent = {
+                                    if (shouldRenderMiniPlayer) {
+                                        MiniPlayer(
+                                            useDesktopLayout = useDesktopMiniPlayer,
+                                            onExpand = {
+                                                focusManager.clearFocus(force = true)
+                                                keyboardController?.hide()
+                                                focusPlayPauseOnPlayerExpand = false
+                                                playerBottomSheetState.expandSoft()
+                                            },
+                                            onDpadExpand = {
+                                                focusManager.clearFocus(force = true)
+                                                keyboardController?.hide()
+                                                focusPlayPauseOnPlayerExpand = true
+                                                playerBottomSheetState.expandSoft()
+                                            },
+                                            bottomSheetState = playerBottomSheetState,
+                                            cardFocusRequester = miniPlayerFocusRequester,
+                                            modifier =
+                                                Modifier
+                                                    .windowInsetsPadding(horizontalSystemBars.only(WindowInsetsSides.Horizontal))
+                                                    .semantics {
+                                                        customActions =
+                                                            listOf(
+                                                                CustomAccessibilityAction(stopPlaybackLabel) {
+                                                                    playerBottomSheetState.dismiss(playerConnection.prepareDismissal())
+                                                                    true
+                                                                },
+                                                            )
+                                                    }.onPreviewKeyEvent { event ->
+                                                        if (isAndroidTv && event.key == Key.DirectionUp) {
+                                                            event.type == KeyEventType.KeyUp ||
+                                                                contentFocusRequester.requestFocus(FocusDirection.Up)
+                                                        } else {
+                                                            false
+                                                        }
+                                                    }.layout { measurable, constraints ->
+                                                        val start = miniPlayerRailPadding().roundToPx()
+                                                        val child = measurable.measure(constraints.offset(horizontal = -start))
+                                                        layout(child.width + start, child.height) { child.placeRelative(start, 0) }
+                                                    },
+                                        )
+                                    }
                                 },
-                                onNavigateToListenTogether = {
-                                    playerBottomSheetState.collapseSoft()
-                                    navigator.navigate(Screen.ListenTogether)
-                                },
-                                onNavigateToIntegrations = {
-                                    playerBottomSheetState.collapseSoft()
-                                    navigator.navigate(Screen.Integrations)
-                                },
-                            )
+                            ) {
+                                val playerLifecycleState by lifecycleOwner.lifecycle.currentStateAsState()
+                                PlayerScreen(
+                                    isScreenVisible = playerLifecycleState.isAtLeast(Lifecycle.State.STARTED),
+                                    viewModel = playerViewModel,
+                                    bottomSheetState = playerBottomSheetState,
+                                    requestPlayPauseFocus = focusPlayPauseOnPlayerExpand,
+                                    onPlayPauseFocusRequested = { focusPlayPauseOnPlayerExpand = false },
+                                    onLyricsVisibleChange = { lyricsVisible = it },
+                                    onClose = {
+                                        playerBottomSheetState.collapseSoft()
+                                        if (usesDirectionalNavigation) {
+                                            coroutineScope.launch {
+                                                delay(250.milliseconds)
+                                                runCatching { miniPlayerFocusRequester.requestFocus() }
+                                            }
+                                        }
+                                    },
+                                    onNavigateToAlbum = { albumId ->
+                                        playerBottomSheetState.collapseSoft()
+                                        navigator.navigate(Screen.Album(albumId))
+                                    },
+                                    onNavigateToArtist = { artistId ->
+                                        playerBottomSheetState.collapseSoft()
+                                        navigator.navigate(Screen.Artist(artistId))
+                                    },
+                                    onNavigateToListenTogether = {
+                                        playerBottomSheetState.collapseSoft()
+                                        navigator.navigate(Screen.ListenTogether)
+                                    },
+                                    onNavigateToIntegrations = {
+                                        playerBottomSheetState.collapseSoft()
+                                        navigator.navigate(Screen.Integrations)
+                                    },
+                                )
+                            }
                         }
                     }
 

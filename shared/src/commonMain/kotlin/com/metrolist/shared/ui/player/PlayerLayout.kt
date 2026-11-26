@@ -915,7 +915,14 @@ internal fun LandscapePlayerContent(
         val primaryControlSize = if (compactHeight) 64.dp else 104.dp
         val horizontalPadding = if (compactHeight) 16.dp else LandscapePlayerHorizontalPadding
         val verticalPadding = if (compactHeight) 8.dp else LandscapePlayerVerticalPadding
-        val topButtonSize = if (Ahu.ENABLED) Ahu.MIN_TOUCH_DP.dp else if (compactHeight) 36.dp else 40.dp
+        val topButtonSize =
+            if (Ahu.ENABLED) {
+                Ahu.MIN_TOUCH_DP.dp
+            } else if (compactHeight) {
+                36.dp
+            } else {
+                40.dp
+            }
         // Phones keep cast and the audio/video switch in the player menu; only TV has room for the switch on top.
         val showTopVideoSwitch = showVideoButton && isTv
         // Only the TV audio/video switcher and the classic header sit above the controls.
@@ -943,8 +950,15 @@ internal fun LandscapePlayerContent(
                     ),
                 modifier =
                     Modifier
-                        .size(if (Ahu.ENABLED) Ahu.MIN_TOUCH_DP.dp else if (compactHeight) 36.dp else 40.dp)
-                        .tvFocusHighlight(CircleShape, bringIntoView = false)
+                        .size(
+                            if (Ahu.ENABLED) {
+                                Ahu.MIN_TOUCH_DP.dp
+                            } else if (compactHeight) {
+                                36.dp
+                            } else {
+                                40.dp
+                            },
+                        ).tvFocusHighlight(CircleShape, bringIntoView = false)
                         .navigationPopupSource()
                         .playerControlBlend(),
             ) {
@@ -1000,7 +1014,15 @@ internal fun LandscapePlayerContent(
                             Modifier
                                 .fillMaxWidth()
                                 .padding(vertical = if (compactHeight) 6.dp else 12.dp)
-                                .height(if (Ahu.ENABLED) Ahu.MIN_TOUCH_DP.dp else if (compactHeight) 44.dp else 48.dp),
+                                .height(
+                                    if (Ahu.ENABLED) {
+                                        Ahu.MIN_TOUCH_DP.dp
+                                    } else if (compactHeight) {
+                                        44.dp
+                                    } else {
+                                        48.dp
+                                    },
+                                ),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
@@ -1052,7 +1074,14 @@ internal fun LandscapePlayerContent(
                                     ?.takeIf { sleepTimerState.isActive }
                                     ?.let(::formatSleepTimerRemaining),
                             sleepTimerContentDescription = sleepTimerContentDescription(sleepTimerState),
-                            touchTarget = if (Ahu.ENABLED) Ahu.MIN_TOUCH_DP.dp else if (compactHeight) 36.dp else 40.dp,
+                            touchTarget =
+                                if (Ahu.ENABLED) {
+                                    Ahu.MIN_TOUCH_DP.dp
+                                } else if (compactHeight) {
+                                    36.dp
+                                } else {
+                                    40.dp
+                                },
                         )
 
                         overflowButton()
