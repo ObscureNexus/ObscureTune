@@ -96,6 +96,7 @@ import com.metrolist.shared.settings.FontOption
 import com.metrolist.shared.state.GlobalYouTube
 import com.metrolist.shared.state.applyContentRegion
 import com.metrolist.shared.state.contentCountryCodes
+import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.settings.PlayerLyricsSettingsPreview
 import com.metrolist.shared.ui.settings.SettingsChangeEffect
 import com.metrolist.shared.ui.settings.SettingsChoice
@@ -338,7 +339,7 @@ fun SettingsScreen(
             add(SettingsPageId.PLAYER_ARTWORK)
             add(SettingsPageId.MINI_PLAYER_STYLE)
             add(SettingsPageId.LYRICS_SOURCES)
-            add(SettingsPageId.LYRICS_AI_TRANSLATION)
+            if (!Ahu.ENABLED) add(SettingsPageId.LYRICS_AI_TRANSLATION)
             add(SettingsPageId.LYRICS_ROMANIZATION)
             add(SettingsPageId.HIDDEN_HOME_ITEMS)
             add(SettingsPageId.HIDDEN_LIBRARY_ITEMS)
@@ -356,7 +357,7 @@ fun SettingsScreen(
                 add(SettingsPageId.DEVTOOLS)
                 add(SettingsPageId.PLAYBACK_BENCHMARK)
             }
-            add(SettingsPageId.ANDROID_AUTO)
+            if (!Ahu.ENABLED) add(SettingsPageId.ANDROID_AUTO)
         }
 
     fun openSupportedLinks() {
