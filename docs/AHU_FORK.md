@@ -76,7 +76,8 @@ Neuer Eintrag „Carbon“ bei Theme mode (`ThemeMode.CARBON`, `Ahu.carbon`), Ak
 - Farben: Gray 100 (`#161616`, Ebenen `#262626`, `#393939`, `#525252`), Blau `#4589FF` nur für die Hauptaktion (Play, Seekbar, Akzenttexte), Auswahl und Sekundärtasten in Grau (`carbonColorScheme`).
 - Formen: alle Radien 0 (`CarbonShapes`, `ComponentShapes` als Getter), dazu Play-/Skip-Tasten, Toggle-Tasten, aktuelle Warteschlangenzeile.
 - Schrift: IBM Plex Sans (OFL, siehe `docs/THIRD_PARTY_FONTS.md`) mit der Carbon-Skala (`carbonTypography`), ohne den Faktor 1,2 des Mutagen-Themes.
-- Noch nicht umgesetzt: Linien statt Kacheln mit Lücken in Listen, engere Abstände, die übrigen rund 300 fest verdrahteten Rundungen (Chips, Schloss-Taste, Cover), Trefferflächen sind unverändert mindestens 56 dp. Der Standard-Slider bleibt (Upstream-Regel). Nicht gemessen, ob mehr Inhalt auf den Bildschirm passt.
+- Listen: flache Zeilen mit 1-dp-Linie (`ahuRowDivider`), Höhe 56 dp statt 64 dp, Cover 40 dp, kein Abstand und kein Seitenrand in Bibliothek/Home-Regalen und Warteschlange. Auf 1280×720: Warteschlange etwa 11 statt 9 Zeilen, Home-Regal 5 statt 4 (nach Screenshots gezählt). Trefferfläche der Zeile bleibt die ganze Zeile.
+- Noch nicht umgesetzt: Einstellungen und Menüs (noch Kacheln), engere Abstände dort, die übrigen rund 300 fest verdrahteten Rundungen (Chips, Schloss-Taste, Cover), Trefferflächen sind unverändert mindestens 56 dp. Der Standard-Slider bleibt (Upstream-Regel). Nicht gemessen, ob mehr Inhalt auf den Bildschirm passt.
 
 Entscheidung: Nur die Verbindung zu YouTube Music muss mit Upstream kompatibel bleiben; für den Rest darf der Fork abweichen und sich bei neuen Upstream-Funktionen nur inspirieren lassen. Das macht einen späteren tieferen Carbon-Umbau möglich.
 

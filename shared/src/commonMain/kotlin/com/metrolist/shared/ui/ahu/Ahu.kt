@@ -30,6 +30,12 @@ object Ahu {
     /** Width from which collection headers put the cover beside the title; lower than upstream so narrow panes stay compact. */
     const val MEDIUM_HEADER_MIN_WIDTH_DP = 400
 
+    /** List row height: Carbon rows are denser because lines replace the gaps between tiles. */
+    val listRowDp: Int get() = if (carbon) 56 else LIST_ROW_DP
+
+    /** Artwork slot in list rows. */
+    val listArtworkDp: Int get() = if (carbon) 40 else 56
+
     /** Items shown per home shelf before the shelf header leads to the full list. */
     const val HOME_SHELF_ITEMS = 5
 

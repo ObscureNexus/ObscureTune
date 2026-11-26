@@ -158,6 +158,7 @@ import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.AhuQueueSyncButton
+import com.metrolist.shared.ui.ahu.ahuRowDivider
 import com.metrolist.shared.ui.components.ChipShelf
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
 import com.metrolist.shared.ui.components.PlayerMenuAction
@@ -193,8 +194,8 @@ import org.jetbrains.compose.resources.stringResource
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
 
-private val queueHorizontalInset = 12.dp
-private val queueItemGap = 4.dp
+private val queueHorizontalInset get() = if (Ahu.carbon) 0.dp else 12.dp
+private val queueItemGap get() = if (Ahu.carbon) 0.dp else 4.dp
 private val queueItemShape get() = RoundedCornerShape(if (Ahu.carbon) 0.dp else 12.dp)
 
 sealed class QueueEvent {
@@ -1406,6 +1407,8 @@ private fun TrackItem(
                     isMoving
                 ) {
                     MaterialTheme.colorScheme.primaryContainer
+                } else if (Ahu.carbon) {
+                    Color.Transparent
                 } else {
                     MaterialTheme.colorScheme.surfaceContainer
                 },
@@ -1425,7 +1428,8 @@ private fun TrackItem(
         modifier =
             modifier
                 .fillMaxWidth()
-                .heightIn(min = 60.dp)
+                .heightIn(min = if (Ahu.carbon) 56.dp else 60.dp)
+                .ahuRowDivider()
                 .tvFocusHighlight(shape)
                 .currentSongSemantics(isActive, isPlaying)
                 .cursorContextMenu(contextMenu)
@@ -1441,7 +1445,7 @@ private fun TrackItem(
                 },
     ) {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 8.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = if (Ahu.carbon) 4.dp else 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             AnimatedVisibility(

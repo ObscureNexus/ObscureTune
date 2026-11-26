@@ -53,6 +53,6 @@ fun <T> uiEnhanced(
     enhanced: T,
 ): T = if (Settings.shared.uiEnhancements) enhanced else legacy
 
-fun gridCellShape(): RoundedCornerShape = RoundedCornerShape(uiEnhanced(ThumbnailCornerRadius, 12.dp))
+fun gridCellShape(): RoundedCornerShape = RoundedCornerShape(r(uiEnhanced(ThumbnailCornerRadius, 12.dp)))
 
 fun gridCellInset(): Dp = uiEnhanced(1.dp, 4.dp)

@@ -113,6 +113,7 @@ import com.metrolist.shared.settings.displayName
 import com.metrolist.shared.settings.displayTitle
 import com.metrolist.shared.state.SongMetadataState
 import com.metrolist.shared.ui.ahu.Ahu
+import com.metrolist.shared.ui.ahu.ahuRowDivider
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.menu.artworkMenuActions
@@ -786,11 +787,12 @@ fun YTListItem(
         modifier =
             modifier
                 .fillMaxWidth()
-                .heightIn(min = if (Ahu.active) Ahu.LIST_ROW_DP.dp else 48.dp)
+                .heightIn(min = if (Ahu.active) Ahu.listRowDp.dp else 48.dp)
                 .alpha(if (itemEnabled) 1f else 0.38f)
-                .clip(if (currentSong) CircleShape else gridCellShape())
+                .clip(if (currentSong && !Ahu.carbon) CircleShape else gridCellShape())
                 .background(colors.container)
-                .focusOutline(if (currentSong) CircleShape else gridCellShape())
+                .ahuRowDivider()
+                .focusOutline(if (currentSong && !Ahu.carbon) CircleShape else gridCellShape())
                 .currentSongSemantics(currentSong, isPlaying)
                 .then(if (pageArtwork != null) Modifier.navigationPageSource(pageArtwork.token) else Modifier)
                 .combinedClickable(
@@ -819,7 +821,7 @@ fun YTListItem(
             modifier =
                 Modifier
                     .then(pageArtwork?.modifier(uiEnhanced(ThumbnailCornerRadius, 12.dp)) ?: Modifier)
-                    .squareArtworkSlot(if (Ahu.active) 56.dp else 48.dp, if (currentSong) 1f else item.thumbnailAspectRatio)
+                    .squareArtworkSlot(if (Ahu.active) Ahu.listArtworkDp.dp else 48.dp, if (currentSong) 1f else item.thumbnailAspectRatio)
                     .graphicsLayer { rotationZ = artworkRotation }
                     .clip(shape)
                     .background(MaterialTheme.colorScheme.secondaryContainer),
@@ -1135,13 +1137,18 @@ fun ListCard(
     isPlaying: Boolean = false,
 ) {
     Row(
-        Modifier.fillMaxWidth().height(if (Ahu.active) Ahu.LIST_ROW_DP.dp else 48.dp),
+        Modifier.fillMaxWidth().height(if (Ahu.active) Ahu.listRowDp.dp else 48.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Artwork(
             thumbnail,
             icon,
-            modifier = Modifier.squareArtworkSlot(if (Ahu.active) 56.dp else 48.dp, artworkAspectRatio).then(artworkModifier),
+            modifier =
+                Modifier
+                    .squareArtworkSlot(
+                        if (Ahu.active) Ahu.listArtworkDp.dp else 48.dp,
+                        artworkAspectRatio,
+                    ).then(artworkModifier),
             iconSize = 24.dp,
             cover = cover,
             localArtwork = localArtwork,
