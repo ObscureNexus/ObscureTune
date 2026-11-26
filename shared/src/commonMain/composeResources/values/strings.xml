@@ -498,8 +498,7 @@
     <string name="ui_profile_auto">Automatic (by screen size)</string>
     <string name="ui_profile_standard">Standard</string>
     <string name="ui_profile_drive">Large screen / car</string>
-    <string name="drive_mutagen_theme">Mutagen colors</string>
-    <string name="drive_mutagen_theme_description">Fixed dark palette with high contrast in the large-screen layout</string>
+    <string name="theme_mode_mutagen_ooze">Mutagen Ooze</string>
     <string name="show_advanced_features">Show all features</string>
     <string name="show_advanced_features_description">Statistics, integrations, Listen Together and other extras hidden in the large-screen layout</string>
     <string name="ahu_queue_empty">Queue is empty. Press play to continue.</string>

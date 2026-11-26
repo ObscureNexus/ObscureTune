@@ -9,6 +9,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
 import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.settings.ThemeMode
 import com.metrolist.shared.settings.UiProfile
 
 /**
@@ -57,7 +58,7 @@ object Ahu {
     val hideExtras: Boolean
         get() = active && !Settings.shared.showAdvancedFeatures
 
-    /** True when the fixed Mutagen palette replaces the upstream colors. */
+    /** True when the user picked the Mutagen Ooze theme: fixed dark palette instead of the upstream colors. */
     val mutagenTheme: Boolean
-        get() = active && Settings.shared.driveMutagenTheme
+        get() = Settings.shared.themeMode == ThemeMode.MUTAGEN_OOZE
 }

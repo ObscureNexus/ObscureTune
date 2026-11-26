@@ -434,7 +434,7 @@ fun MetrolistApp(
 
     Settings.shared.systemInDarkTheme = isSystemInDarkTheme()
     val darkTheme = Settings.shared.getCurrentThemeIsDark()
-    val pureBlack = !Ahu.mutagenTheme && Settings.shared.isPureBlackTheme(darkTheme)
+    val pureBlack = Settings.shared.isPureBlackTheme(darkTheme)
 
     val coroutineScope = rememberCoroutineScope()
     LaunchedEffect(authManager) {
@@ -472,7 +472,7 @@ fun MetrolistApp(
             .value
             .takeIf { songArtworkColorsEnabled }
     MetrolistTheme(
-        darkTheme = darkTheme || Ahu.mutagenTheme,
+        darkTheme = darkTheme,
         dynamicColor = materialYouEnabled && hasDynamicColorSdk && artworkSeedColor == null,
         themeColor =
             resolveThemeSeedColor(

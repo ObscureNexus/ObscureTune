@@ -14,6 +14,7 @@ import android.widget.RemoteViews
 import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
+import com.metrolist.android.ui.theme.ahuColorScheme
 import com.metrolist.android.ui.theme.systemDynamicColorScheme
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.ThemeMode
@@ -113,6 +114,11 @@ internal fun resolveWidgetColorSchemes(
         ThemeMode.DARK, ThemeMode.PURE_BLACK -> {
             val dark = buildScheme(isDark = true)
             WidgetColorSchemes(light = dark, dark = dark)
+        }
+
+        ThemeMode.MUTAGEN_OOZE -> {
+            val mutagen = ahuColorScheme()
+            WidgetColorSchemes(light = mutagen, dark = mutagen)
         }
 
         ThemeMode.AUTO -> {

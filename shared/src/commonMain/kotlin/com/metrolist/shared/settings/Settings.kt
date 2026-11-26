@@ -343,9 +343,8 @@ class Settings(
     var materialYouEnabled by preference(true)
     var uiEnhancements by preference(true)
     var dynamicTheme by preference(true)
-    var themeMode by preference(ThemeMode.AUTO)
+    var themeMode by preference(ThemeMode.MUTAGEN_OOZE)
     var uiProfile by preference(UiProfile.AUTO)
-    var driveMutagenTheme by preference(true)
     var showAdvancedFeatures by preference(false)
     var autoPureBlack by preference(AutoPureBlackKey, false)
     var selectedThemeColor by preference(0L)
@@ -1376,7 +1375,7 @@ class Settings(
     fun getCurrentThemeIsDark(): Boolean =
         when (themeMode) {
             ThemeMode.LIGHT -> false
-            ThemeMode.DARK, ThemeMode.PURE_BLACK -> true
+            ThemeMode.DARK, ThemeMode.PURE_BLACK, ThemeMode.MUTAGEN_OOZE -> true
             ThemeMode.AUTO -> systemInDarkTheme
         }
 

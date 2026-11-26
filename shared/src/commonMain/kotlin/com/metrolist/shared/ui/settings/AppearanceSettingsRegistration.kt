@@ -67,6 +67,11 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                 stringResource(Res.string.pure_black),
                 preview = { ThemeModePreview(ThemeMode.PURE_BLACK) },
             ),
+            SettingsChoice(
+                ThemeMode.MUTAGEN_OOZE.name,
+                stringResource(Res.string.theme_mode_mutagen_ooze),
+                preview = { ThemeModePreview(ThemeMode.MUTAGEN_OOZE) },
+            ),
         )
     val selectedThemeMode = settings.themeMode
     val paletteChoices =
@@ -190,12 +195,6 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     selectedChoiceId = settings.uiProfile.name,
                     description = stringResource(Res.string.ui_profile_description),
                 ) { settings.uiProfile = UiProfile.valueOf(it) }
-                switch(
-                    id = "driveMutagenTheme",
-                    title = stringResource(Res.string.drive_mutagen_theme),
-                    description = stringResource(Res.string.drive_mutagen_theme_description),
-                    checked = settings.driveMutagenTheme,
-                ) { settings.driveMutagenTheme = it }
                 switch(
                     id = "showAdvancedFeatures",
                     title = stringResource(Res.string.show_advanced_features),
