@@ -949,6 +949,9 @@ private fun QueueSectionHeading(text: String) {
     )
 }
 
+/** Reorder handle slot; the large-screen profile uses the full touch target. */
+private val reorderHandleSize get() = if (Ahu.active) Ahu.MIN_TOUCH_DP.dp else 36.dp
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun QueueSheetDragHandle(modifier: Modifier = Modifier) {
@@ -1456,11 +1459,11 @@ private fun TrackItem(
                             onMoveDown = onMoveDown,
                             onMoveToTop = onMoveToTop,
                             onMoveToBottom = onMoveToBottom,
-                            modifier = Modifier.size(36.dp),
+                            modifier = Modifier.size(reorderHandleSize),
                             dragHandleModifier = if (LocalIsTv.current) Modifier else dragHandleModifier,
                         )
                     } else {
-                        Spacer(modifier = Modifier.size(36.dp))
+                        Spacer(modifier = Modifier.size(reorderHandleSize))
                     }
                     Spacer(modifier = Modifier.width(6.dp))
                 }

@@ -38,7 +38,7 @@ Ideen teils aus den YouTube-Morphe-Patches, bewertet für Musik im Auto. Standar
 | Song-Cache standardmäßig an | umgesetzt | Bereits gespielte Titel bleiben bei Funkverlust verfügbar (Standardwert `songCacheEnabled` von aus auf an, Fork-Abweichung). |
 | Sleep-Timer-Taste im Player-Bereich | umgesetzt | Die schwebende Queue-Leiste (mit Sleep-Timer) entfällt in der Drei-Spalten-Ansicht. Reihe unter der Seekbar: −N s, Like, Shuffle, Repeat, Sleep-Timer, +N s. |
 | Spultasten −/+ N s im Player-Bereich | umgesetzt | Nutzt die vorhandene Einstellung `seekDurationSeconds`. Ersetzt Doppeltipp, der beim Fahren fehleranfällig ist. |
-| Breitere Ziehgriffe in der Warteschlange | geplant | Touchziele ≥ 56 dp. |
+| Breitere Ziehgriffe in der Warteschlange | umgesetzt | Touchziele ≥ 56 dp. |
 | Home-Regale: Größe und Typen | geplant | Die festen Werte aus `AhuHome.kt` werden Einstellungen. |
 | Entfernen ohne Rückfrage | geplant | Mit „Rückgängig“-Hinweis statt Bestätigungsdialog. |
 | Größere Touch-Fläche der Seekbar | geplant | Standard-Slider bleibt unverändert (Upstream-Regel), nur die unsichtbare Zielfläche wächst. |
