@@ -280,10 +280,11 @@ fun SongListItem(
         modifier =
             modifier
                 .fillMaxWidth()
-                .heightIn(min = 56.dp)
+                .heightIn(min = if (Ahu.active) Ahu.listRowDp.dp else 56.dp)
                 .alpha(if (enabled) 1f else 0.38f)
-                .clip(if (isCurrent) AhuCircle else gridCellShape())
+                .clip(if (isCurrent && !Ahu.carbon) AhuCircle else gridCellShape())
                 .background(colors.container)
+                .ahuRowDivider()
                 .focusOutline(if (isCurrent) AhuCircle else gridCellShape())
                 .currentSongSemantics(isCurrent, isPlaying)
                 .combinedClickable(
@@ -1140,7 +1141,7 @@ fun ListCard(
     isPlaying: Boolean = false,
 ) {
     Row(
-        Modifier.fillMaxWidth().height(if (Ahu.active) Ahu.listRowDp.dp else 48.dp),
+        Modifier.fillMaxWidth().height(if (Ahu.active) Ahu.listRowDp.dp else 48.dp).ahuRowDivider(),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Artwork(

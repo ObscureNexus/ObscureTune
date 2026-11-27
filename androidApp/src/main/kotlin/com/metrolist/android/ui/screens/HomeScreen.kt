@@ -389,7 +389,7 @@ fun HomeScreen(
             homeContent()
         }
 
-        if (!isTv && (!Ahu.active || Legacy.recognition)) {
+        if (!isTv && !Ahu.active) {
             AnimatedVisibility(
                 visible = (LocalIsTv.current || showFloatingActions),
                 enter = fadeIn() + slideInVertically { it / 2 },

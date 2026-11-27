@@ -126,6 +126,8 @@ import com.metrolist.shared.settings.displayTitle
 import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
+import com.metrolist.shared.ui.ahu.ahuHeading
+import com.metrolist.shared.ui.ahu.ahuHeadingColor
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.ahu.ahuRowDivider
@@ -575,8 +577,8 @@ private fun RecentSectionTitle(
     ) {
         Text(
             text = title,
-            style = MaterialTheme.typography.headlineMediumEmphasized,
-            color = MaterialTheme.colorScheme.primary,
+            style = ahuHeading(MaterialTheme.typography.headlineMediumEmphasized),
+            color = ahuHeadingColor(MaterialTheme.colorScheme.primary),
             modifier = Modifier.weight(1f),
         )
         if (clearing) {
@@ -720,8 +722,8 @@ private fun SearchSuggestionsList(
                 Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
                     Text(
                         text = text.suggestions,
-                        style = MaterialTheme.typography.headlineMediumEmphasized,
-                        color = MaterialTheme.colorScheme.primary,
+                        style = ahuHeading(MaterialTheme.typography.headlineMediumEmphasized),
+                        color = ahuHeadingColor(MaterialTheme.colorScheme.primary),
                         modifier =
                             Modifier
                                 .widthIn(
@@ -751,8 +753,8 @@ private fun SearchSuggestionsList(
                 Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
                     Text(
                         text = text.recommended,
-                        style = MaterialTheme.typography.headlineMediumEmphasized,
-                        color = MaterialTheme.colorScheme.primary,
+                        style = ahuHeading(MaterialTheme.typography.headlineMediumEmphasized),
+                        color = ahuHeadingColor(MaterialTheme.colorScheme.primary),
                         modifier =
                             Modifier
                                 .widthIn(
@@ -2111,8 +2113,8 @@ private fun SectionHeader(
     modifier: Modifier = Modifier,
     isWide: Boolean = false,
 ) {
-    val titleStyle = MaterialTheme.typography.headlineMediumEmphasized
-    val rowHeight = 64.dp
+    val titleStyle = ahuHeading(MaterialTheme.typography.headlineMediumEmphasized)
+    val rowHeight = if (Ahu.carbon) 44.dp else 64.dp
 
     Row(
         modifier =
@@ -2125,7 +2127,7 @@ private fun SectionHeader(
         Text(
             text = title,
             style = titleStyle,
-            color = MaterialTheme.colorScheme.primary,
+            color = ahuHeadingColor(MaterialTheme.colorScheme.primary),
             maxLines = 1,
         )
     }

@@ -35,6 +35,7 @@ import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.see_all
 import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.ahuRounded
+import com.metrolist.shared.ui.ahu.ahuRowDivider
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.utils.artistArtworkShape
@@ -89,7 +90,7 @@ fun SectionTitle(
 ) {
     val titleStyle =
         when {
-            Ahu.carbon -> MaterialTheme.typography.titleLarge
+            Ahu.carbon -> MaterialTheme.typography.titleMedium
             isWide -> MaterialTheme.typography.headlineMediumEmphasized
             else -> MaterialTheme.typography.headlineSmallEmphasized
         }
@@ -107,6 +108,7 @@ fun SectionTitle(
             modifier
                 .fillMaxWidth()
                 .heightIn(min = rowHeight)
+                .ahuRowDivider()
                 .then(
                     if (onClick != null) {
                         Modifier.clip(ahuRounded(if (Ahu.carbon) 0.dp else 12.dp)).clickable(
@@ -139,11 +141,11 @@ fun SectionTitle(
             if (label != null) {
                 Text(
                     text = label,
-                    style = MaterialTheme.typography.titleSmall,
+                    style = if (Ahu.carbon) MaterialTheme.typography.labelSmall else MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Medium,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
-                    color = MaterialTheme.colorScheme.onSurface,
+                    color = if (Ahu.carbon) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
                 )
             }
 
@@ -152,7 +154,7 @@ fun SectionTitle(
                 style = titleStyle,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
-                color = MaterialTheme.colorScheme.primary,
+                color = if (Ahu.carbon) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.primary,
             )
         }
 
@@ -199,6 +201,19 @@ private fun SectionActionButton(
     onClick: (() -> Unit)? = null,
     isWide: Boolean = false,
 ) {
+    if (Ahu.carbon) {
+        // Carbon: a plain icon in a touch-sized box instead of a filled accent block.
+        val tapModifier = if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier
+        Box(modifier = Modifier.size(Ahu.MIN_TOUCH_DP.dp).then(tapModifier), contentAlignment = Alignment.Center) {
+            Icon(
+                imageVector = icon,
+                contentDescription = contentDescription,
+                tint = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.size(24.dp),
+            )
+        }
+        return
+    }
     val boxSize = if (isWide) 56.dp else 48.dp
     val surfaceSize = Modifier.size(40.dp, 32.dp)
     val iconSize = 20.dp

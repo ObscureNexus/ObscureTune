@@ -13,8 +13,10 @@ import com.metrolist.shared.generated.resources.listen_together
 import com.metrolist.shared.generated.resources.refetch
 import com.metrolist.shared.generated.resources.refetch_desc
 import com.metrolist.shared.generated.resources.remove_from_queue
+import com.metrolist.shared.generated.resources.share
 import com.metrolist.shared.model.ArtistTiny
 import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.components.PlayerMenuAction
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import org.jetbrains.compose.resources.stringResource
@@ -59,7 +61,7 @@ fun queueMediaMenuModel(
                             onDismiss()
                         }
                     },
-                onShare = onShare,
+                onShare = onShare.takeUnless { Ahu.active },
                 onAltShare = onAltShare,
             ),
         actionGroups =
@@ -97,6 +99,10 @@ fun queueMediaMenuModel(
                             stringResource(Res.string.details_desc),
                             onClick = it,
                         )
+                    },
+                    // Large-screen profile: sharing is a regular list entry, not a main button.
+                    onShare?.takeIf { Ahu.active }?.let {
+                        action(MetrolistIcons.Outlined.Share, stringResource(Res.string.share), onDismiss, it, onLongClick = onAltShare)
                     },
                 ),
             ),

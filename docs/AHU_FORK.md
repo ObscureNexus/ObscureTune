@@ -165,3 +165,10 @@ not tested with a real metered/unmetered switch.
 - Menüregel: Löschen/Entfernen-Aktionen stehen zuletzt und in Rot (`ahuOrdered`, `isDestructive`; Erkennung über den Titeltext der Aktion, nur im AHU-Profil).
 - Skeleton: die Startseite zeigt beim Laden flache Listenzeilen statt Kachel-Platzhaltern.
 - Tabellarische Ziffern (`tnum`) in allen Carbon-Textstilen.
+
+## Linke Spalte im Carbon-Look
+
+- Regalköpfe (`SectionTitle`): Überschrift in `onSurface` (titleMedium) statt großer Akzentschrift, Trennlinie darunter, kleine Beschriftung darüber; der Chevron ist ein schlichtes Symbol statt eines blauen Blocks. Suche („Recent searches“) und Browse-Abschnitte nutzen dieselbe Überschrift (`ahuHeading`).
+- Die schwebenden Tasten (Mischen, Erkennung) der Startseite entfallen im AHU-Profil; die Musikerkennung (Legacy) sitzt als Symbol in der Kopfzeile.
+- Bibliothek- und Song-Listenzeilen (`ListCard`, `SongListItem`) haben die Trennlinie und die Zeilenhöhe der übrigen Listen.
+- Teilen steht auch im Warteschlangen-Menü in der Liste, nicht mehr als Hauptknopf (`QueueMediaMenuModel`).

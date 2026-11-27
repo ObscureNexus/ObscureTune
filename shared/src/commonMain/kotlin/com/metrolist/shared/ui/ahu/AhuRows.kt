@@ -75,3 +75,12 @@ fun AhuListSkeleton(
         }
     }
 }
+
+/** Section headings are one compact style in Carbon instead of large accent-coloured headlines. */
+@Composable
+fun ahuHeading(default: androidx.compose.ui.text.TextStyle): androidx.compose.ui.text.TextStyle =
+    if (Ahu.carbon) MaterialTheme.typography.titleMedium else default
+
+@Composable
+fun ahuHeadingColor(default: androidx.compose.ui.graphics.Color): androidx.compose.ui.graphics.Color =
+    if (Ahu.carbon) MaterialTheme.colorScheme.onSurface else default

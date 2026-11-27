@@ -287,6 +287,7 @@ import com.metrolist.shared.generated.resources.mysterious_fourth_tab_descriptio
 import com.metrolist.shared.generated.resources.offline_mode
 import com.metrolist.shared.generated.resources.play
 import com.metrolist.shared.generated.resources.profile
+import com.metrolist.shared.generated.resources.recognize_music
 import com.metrolist.shared.generated.resources.search
 import com.metrolist.shared.generated.resources.update_pending
 import com.metrolist.shared.generated.resources.updates_action
@@ -1617,6 +1618,18 @@ fun MetrolistApp(
                                                             Icon(
                                                                 MetrolistIcons.Outlined.Settings,
                                                                 contentDescription = stringResource(Res.string.devtools_title),
+                                                                modifier = Modifier.size(24.dp),
+                                                            )
+                                                        }
+                                                    }
+                                                    if (Ahu.active && Legacy.recognition) {
+                                                        TopBarIconButton(
+                                                            floating = useFloatingTopBar,
+                                                            onClick = { navigator.navigate(Screen.Recognition) },
+                                                        ) {
+                                                            Icon(
+                                                                MetrolistIcons.Outlined.AudioCapture,
+                                                                contentDescription = stringResource(Res.string.recognize_music),
                                                                 modifier = Modifier.size(24.dp),
                                                             )
                                                         }

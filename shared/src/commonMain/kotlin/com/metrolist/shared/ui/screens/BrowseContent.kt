@@ -70,6 +70,8 @@ import com.metrolist.shared.model.canonicalHomeItemId
 import com.metrolist.shared.model.homeSectionLayout
 import com.metrolist.shared.model.toSongItem
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
+import com.metrolist.shared.ui.ahu.ahuHeading
+import com.metrolist.shared.ui.ahu.ahuHeadingColor
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
@@ -277,8 +279,8 @@ fun BrowseContent(
                                 item(key = "section_${sectionIndex}_title", span = { GridItemSpan(maxLineSpan) }) {
                                     Text(
                                         section.title,
-                                        style = MaterialTheme.typography.headlineSmallEmphasized,
-                                        color = MaterialTheme.colorScheme.primary,
+                                        style = ahuHeading(MaterialTheme.typography.headlineSmallEmphasized),
+                                        color = ahuHeadingColor(MaterialTheme.colorScheme.primary),
                                         modifier =
                                             Modifier
                                                 .padding(
