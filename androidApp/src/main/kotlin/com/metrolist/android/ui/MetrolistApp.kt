@@ -869,7 +869,7 @@ fun MetrolistApp(
         val ahuSidePanelWidth: Dp? =
             when {
                 !Ahu.active || useDesktopUi || ahuScreenWidthDp < AHU_THREE_PANE_MIN_WIDTH_DP -> null
-                ahuThreePane -> (ahuScreenWidthDp - ahuPanesWidth.value).dp
+                ahuThreePane -> maxOf((ahuScreenWidthDp - ahuPanesWidth.value).toInt(), AHU_SIDE_MENU_MAX_WIDTH_DP).dp
                 else -> minOf(AHU_SIDE_MENU_MAX_WIDTH_DP, ahuScreenWidthDp).dp
             }
         val immersiveContent = remember { mutableStateOf(false) }

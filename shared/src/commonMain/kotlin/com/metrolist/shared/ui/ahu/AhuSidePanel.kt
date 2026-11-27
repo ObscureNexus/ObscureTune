@@ -10,14 +10,9 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -30,10 +25,12 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 /**
- * Width of the start-edge panel that replaces bottom sheets, or null for regular bottom sheets. Set by the app
+ * Width of the centred panel that replaces bottom sheets, or null for regular bottom sheets. Set by the app
  * shell while the large-screen layout is wide enough: a sheet at the bottom is far from the content it belongs to
- * on a wide touch screen, so menus open as a panel over the left column instead.
+ * on a wide touch screen, so menus open as a panel in the middle of the window instead of covering the left column.
  */
+private const val PANEL_HEIGHT_FRACTION = 0.9f
+
 val LocalAhuSidePanelWidth = staticCompositionLocalOf<Dp?> { null }
 
 /**
@@ -52,10 +49,14 @@ fun BoxScope.AhuSidePanel(
     Surface(
         modifier =
             modifier
-                .align(Alignment.CenterStart)
+                .align(Alignment.Center)
                 .width(width)
-                .fillMaxHeight()
-                .graphicsLayer { translationX = -(1f - visibleFraction) * size.width }
+                .fillMaxHeight(PANEL_HEIGHT_FRACTION)
+                .graphicsLayer {
+                    alpha = visibleFraction
+                    scaleX = 0.96f + 0.04f * visibleFraction
+                    scaleY = 0.96f + 0.04f * visibleFraction
+                }
                 // Taps on the panel must not reach the dismissing scrim behind it.
                 .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = {}),
         color = containerColor,
@@ -64,7 +65,6 @@ fun BoxScope.AhuSidePanel(
         Column(
             modifier =
                 Modifier
-                    .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Vertical + WindowInsetsSides.Start))
                     .padding(horizontal = 16.dp, vertical = 12.dp),
             content = content,
         )

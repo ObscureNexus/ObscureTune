@@ -13,9 +13,11 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.FilledTonalIconToggleButton
 import androidx.compose.material3.Icon
@@ -44,15 +46,19 @@ import com.metrolist.shared.generated.resources.collapse
 import com.metrolist.shared.generated.resources.menu_seek_backward
 import com.metrolist.shared.generated.resources.menu_seek_forward
 import com.metrolist.shared.generated.resources.more_options
+import com.metrolist.shared.generated.resources.next
 import com.metrolist.shared.generated.resources.pause
 import com.metrolist.shared.generated.resources.play
+import com.metrolist.shared.generated.resources.previous
 import com.metrolist.shared.generated.resources.repeat
 import com.metrolist.shared.generated.resources.shuffle
 import com.metrolist.shared.generated.resources.sleep_timer
+import com.metrolist.shared.generated.resources.volume_boost
 import com.metrolist.shared.playback.LocalPlayerSession
 import com.metrolist.shared.playback.SleepTimerState
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.ahu.ahuRounded
+import com.metrolist.shared.ui.components.ContainedLoadingIndicator
 import com.metrolist.shared.ui.components.PlayerPrimaryControls
 import com.metrolist.shared.ui.components.SleepTimerDialog
 import com.metrolist.shared.ui.components.TempoPitchControls
@@ -83,13 +89,8 @@ fun AhuPlayerPane(
     val uiState by viewModel.uiState.collectAsState()
     val isLoading by viewModel.isPlaybackLoading.collectAsState()
     val song = uiState.currentSong ?: return
-    val session = LocalPlayerSession.current
-    val sleepTimerState by session?.sleepTimerState?.collectAsState() ?: remember { mutableStateOf(SleepTimerState()) }
-    var showSleepTimer by remember { mutableStateOf(false) }
     var showAudio by remember { mutableStateOf(false) }
-    var showEqualizer by remember { mutableStateOf(false) }
     val seekSeconds = Settings.shared.seekDurationSeconds
-    val speed by viewModel.playbackSpeed.collectAsState()
 
     Column(
         modifier = modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = if (compact) 8.dp else 16.dp),
@@ -167,73 +168,96 @@ fun AhuPlayerPane(
                 )
             }
         }
-        PlayerProgressSlider(
+        AhuSeekFrame(
             viewModel = viewModel,
             duration = uiState.duration,
-            isPlaying = uiState.isPlaying,
-            textBackgroundColor = MaterialTheme.colorScheme.onSurface,
-            canSeek = true,
-            isCasting = false,
             songId = song.id,
             isLive = uiState.isResourceLive,
         )
-        PlayerPrimaryControls(
-            isPlaying = uiState.isPlaying,
-            isLoading = isLoading,
-            playText = stringResource(Res.string.play),
-            pauseText = stringResource(Res.string.pause),
-            onSkipPrevious = viewModel::previous,
-            onTogglePlay = viewModel::togglePlayPause,
-            onSkipNext = viewModel::next,
-            buttonHeight = if (compact) 64.dp else 72.dp,
-            showLabels = false,
-        )
+        // Left grid: previous over rewind. Centre: play at twice the height of the lower buttons. Right grid: next over forward.
+        Row(
+            modifier = Modifier.fillMaxWidth().height((Ahu.MIN_TOUCH_DP * 2).dp),
+            horizontalArrangement = Arrangement.spacedBy(AHU_GAP),
+        ) {
+            Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(AHU_GAP)) {
+                AhuIconCell(
+                    icon = MetrolistIcons.Rounded.SkipPrevious,
+                    description = stringResource(Res.string.previous),
+                    onClick = viewModel::previous,
+                    modifier = Modifier.weight(1f).fillMaxWidth(),
+                )
+                AhuSeekButton(
+                    seconds = seekSeconds,
+                    forward = false,
+                    description = stringResource(Res.string.menu_seek_backward),
+                    onClick = { viewModel.seekBy(-seekSeconds * MILLIS_PER_SECOND) },
+                    modifier = Modifier.weight(1f).fillMaxWidth(),
+                )
+            }
+            FilledIconButton(
+                onClick = viewModel::togglePlayPause,
+                shape = if (Ahu.carbon) RectangleShape else IconButtonDefaults.filledShape,
+                modifier = Modifier.weight(1.6f).fillMaxHeight(),
+            ) {
+                if (isLoading) {
+                    ContainedLoadingIndicator(Modifier.size(32.dp))
+                } else {
+                    Icon(
+                        if (uiState.isPlaying) MetrolistIcons.Rounded.Pause else MetrolistIcons.Rounded.PlayArrow,
+                        contentDescription = stringResource(if (uiState.isPlaying) Res.string.pause else Res.string.play),
+                        modifier = Modifier.size(48.dp),
+                    )
+                }
+            }
+            Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(AHU_GAP)) {
+                AhuIconCell(
+                    icon = MetrolistIcons.Rounded.SkipNext,
+                    description = stringResource(Res.string.next),
+                    onClick = viewModel::next,
+                    modifier = Modifier.weight(1f).fillMaxWidth(),
+                )
+                AhuSeekButton(
+                    seconds = seekSeconds,
+                    forward = true,
+                    description = stringResource(Res.string.menu_seek_forward),
+                    onClick = { viewModel.seekBy(seekSeconds * MILLIS_PER_SECOND) },
+                    modifier = Modifier.weight(1f).fillMaxWidth(),
+                )
+            }
+        }
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
+            horizontalArrangement = Arrangement.spacedBy(AHU_GAP),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            AhuSeekButton(
-                seconds = seekSeconds,
-                forward = false,
-                description = stringResource(Res.string.menu_seek_backward),
-                onClick = { viewModel.seekBy(-seekSeconds * MILLIS_PER_SECOND) },
-            )
+            val cell = Modifier.weight(1f).height(Ahu.MIN_TOUCH_DP.dp)
             AhuToggle(
                 checked = uiState.isLiked,
                 onCheckedChange = { viewModel.toggleLike() },
                 description = stringResource(Res.string.action_like),
                 icon = if (uiState.isLiked) MetrolistIcons.Default.Favorite else MetrolistIcons.Outlined.FavoriteBorder,
+                modifier = cell,
             )
             AhuToggle(
                 checked = uiState.isShuffleOn,
                 onCheckedChange = { viewModel.toggleShuffle() },
                 description = stringResource(Res.string.shuffle),
                 icon = MetrolistIcons.Rounded.Shuffle,
+                modifier = cell,
             )
             AhuToggle(
                 checked = uiState.repeatMode != REPEAT_OFF,
                 onCheckedChange = { viewModel.toggleRepeat() },
                 description = stringResource(Res.string.repeat),
                 icon = if (uiState.repeatMode == REPEAT_ONE) MetrolistIcons.Rounded.RepeatOne else MetrolistIcons.Rounded.Repeat,
+                modifier = cell,
             )
             AhuToggle(
-                checked = sleepTimerState.isActive,
-                onCheckedChange = { showSleepTimer = true },
-                description = stringResource(Res.string.sleep_timer),
-                icon = MetrolistIcons.Outlined.Bedtime,
-            )
-            AhuToggle(
-                checked = Settings.shared.audioNormalization || Settings.shared.audioBoostDb > 0f || Settings.shared.equalizerEnabled,
+                checked = Settings.shared.audioBoostDb > 0f,
                 onCheckedChange = { showAudio = true },
-                description = stringResource(Res.string.ahu_audio),
-                icon = MetrolistIcons.Outlined.Equalizer,
-            )
-            AhuSeekButton(
-                seconds = seekSeconds,
-                forward = true,
-                description = stringResource(Res.string.menu_seek_forward),
-                onClick = { viewModel.seekBy(seekSeconds * MILLIS_PER_SECOND) },
+                description = stringResource(Res.string.volume_boost),
+                icon = MetrolistIcons.AutoMirrored.Filled.VolumeUp,
+                modifier = cell,
             )
         }
         if (compact) {
@@ -247,37 +271,10 @@ fun AhuPlayerPane(
             )
         }
     }
-    if (showAudio) {
-        AhuAudioSheet(
-            onDismiss = { showAudio = false },
-            onOpenEqualizer = {
-                showAudio = false
-                showEqualizer = true
-            },
-        )
-    }
-    if (showEqualizer) {
-        MetroEqSheet(onDismiss = { showEqualizer = false }, varispeed = Settings.shared.varispeed) { onBack ->
-            TempoPitchControls(
-                speed = speed,
-                pitch = 1f,
-                onSpeedChange = { session?.setPlaybackSpeed(it) },
-                onPitchChange = null,
-                varispeed = Settings.shared.varispeed,
-                onDone = onBack,
-            )
-        }
-    }
-    if (showSleepTimer) {
-        SleepTimerDialog(
-            state = sleepTimerState,
-            onDismiss = { showSleepTimer = false },
-            onStart = { durationMs, fadeOut, finishCurrentSong -> session?.startSleepTimer(durationMs, fadeOut, finishCurrentSong) },
-            onStopAfterCurrentSong = { fadeOut -> session?.stopAfterCurrentSong(fadeOut) },
-            onCancelTimer = { session?.cancelSleepTimer() },
-        )
-    }
+    if (showAudio) AhuAudioSheet(onDismiss = { showAudio = false })
 }
+
+private val AHU_GAP = 8.dp
 
 @Composable
 private fun AhuToggle(
@@ -285,12 +282,29 @@ private fun AhuToggle(
     onCheckedChange: (Boolean) -> Unit,
     description: String,
     icon: ImageVector,
+    modifier: Modifier = Modifier,
 ) {
     FilledTonalIconToggleButton(
         checked = checked,
         onCheckedChange = onCheckedChange,
         shape = if (Ahu.carbon) RectangleShape else IconButtonDefaults.filledShape,
-        modifier = Modifier.size(Ahu.MIN_TOUCH_DP.dp),
+        modifier = modifier,
+    ) {
+        Icon(icon, contentDescription = description, modifier = Modifier.size(28.dp))
+    }
+}
+
+@Composable
+private fun AhuIconCell(
+    icon: ImageVector,
+    description: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    FilledTonalIconButton(
+        onClick = onClick,
+        shape = if (Ahu.carbon) RectangleShape else IconButtonDefaults.filledShape,
+        modifier = modifier,
     ) {
         Icon(icon, contentDescription = description, modifier = Modifier.size(28.dp))
     }
@@ -302,11 +316,12 @@ private fun AhuSeekButton(
     forward: Boolean,
     description: String,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     FilledTonalIconButton(
         onClick = onClick,
         shape = if (Ahu.carbon) RectangleShape else IconButtonDefaults.filledShape,
-        modifier = Modifier.size(Ahu.MIN_TOUCH_DP.dp),
+        modifier = modifier,
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Icon(
