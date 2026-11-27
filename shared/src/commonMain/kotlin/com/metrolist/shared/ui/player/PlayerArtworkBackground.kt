@@ -59,6 +59,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Outline
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.graphicsLayer
@@ -79,6 +80,7 @@ import coil3.request.SuccessResult
 import coil3.size.Scale
 import com.metrolist.shared.api.artwork.YouTubeCanvasClip
 import com.metrolist.shared.settings.PlayerBackgroundStyle
+import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.components.BlurredArtworkBackground
 import com.metrolist.shared.ui.components.LiquidBackground
 import com.metrolist.shared.ui.components.LocalVisualWorkActive
@@ -1070,6 +1072,7 @@ internal fun Shape.asStaticShape(): Shape =
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun staticConnectedLeadingButtonShapes(): ToggleButtonShapes {
+    if (Ahu.carbon) return ButtonGroupDefaults.connectedLeadingButtonShapes(RectangleShape, RectangleShape, RectangleShape)
     val shape = ButtonGroupDefaults.connectedLeadingButtonShape.asStaticShape()
     val pressShape = ButtonGroupDefaults.connectedLeadingButtonPressShape.asStaticShape()
     return ButtonGroupDefaults.connectedLeadingButtonShapes(
@@ -1082,6 +1085,7 @@ internal fun staticConnectedLeadingButtonShapes(): ToggleButtonShapes {
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun staticConnectedTrailingButtonShapes(): ToggleButtonShapes {
+    if (Ahu.carbon) return ButtonGroupDefaults.connectedTrailingButtonShapes(RectangleShape, RectangleShape, RectangleShape)
     val shape = ButtonGroupDefaults.connectedTrailingButtonShape.asStaticShape()
     val pressShape = ButtonGroupDefaults.connectedTrailingButtonPressShape.asStaticShape()
     return ButtonGroupDefaults.connectedTrailingButtonShapes(

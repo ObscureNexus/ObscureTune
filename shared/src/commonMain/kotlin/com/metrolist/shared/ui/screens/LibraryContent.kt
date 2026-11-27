@@ -31,6 +31,7 @@ import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ButtonGroup
@@ -43,6 +44,7 @@ import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SplitButtonDefaults
 import androidx.compose.material3.SplitButtonLayout
+import androidx.compose.material3.SplitButtonShapes
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -63,6 +65,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
@@ -733,6 +736,14 @@ private fun LibraryHeader(
                                                 bottomEnd = 4.dp,
                                             ),
                                         ).menuAnchorSemantics(sortExpanded),
+                                shapes =
+                                    if (Ahu.carbon) {
+                                        SplitButtonShapes(RectangleShape, RectangleShape, RectangleShape)
+                                    } else {
+                                        SplitButtonDefaults.leadingButtonShapesFor(
+                                            SplitButtonDefaults.MediumContainerHeight,
+                                        )
+                                    },
                             ) {
                                 Text(
                                     text = text.sortLabels.getValue(sortType),
@@ -770,7 +781,14 @@ private fun LibraryHeader(
                                                 bottomEnd = 24.dp,
                                             ),
                                         ),
-                                shapes = SplitButtonDefaults.trailingButtonShapesFor(SplitButtonDefaults.MediumContainerHeight),
+                                shapes =
+                                    if (Ahu.carbon) {
+                                        SplitButtonShapes(RectangleShape, RectangleShape, RectangleShape)
+                                    } else {
+                                        SplitButtonDefaults.trailingButtonShapesFor(
+                                            SplitButtonDefaults.MediumContainerHeight,
+                                        )
+                                    },
                             ) {
                                 val rotation by animateFloatAsState(
                                     if (ascending) {
