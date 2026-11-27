@@ -35,7 +35,6 @@ import com.metrolist.shared.generated.resources.ahu_audio_player_volume
 import com.metrolist.shared.generated.resources.ahu_audio_system_volume
 import com.metrolist.shared.generated.resources.equalizer
 import com.metrolist.shared.generated.resources.volume_boost
-import com.metrolist.shared.generated.resources.volume_boost_description
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.components.ModalBottomSheet
 import com.metrolist.shared.ui.equalizer.MetroEqScreen
@@ -105,11 +104,6 @@ fun AhuAudioSheet(
                 }
             }
             VolumeRow(stringResource(Res.string.volume_boost), "+${boost.roundToInt()} dB") {
-                Text(
-                    stringResource(Res.string.volume_boost_description),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
                 AhuSlider(
                     value = boost,
                     onValueChange = { EqualizerProfiles.setPreamp(it.roundToInt().toDouble()) },
