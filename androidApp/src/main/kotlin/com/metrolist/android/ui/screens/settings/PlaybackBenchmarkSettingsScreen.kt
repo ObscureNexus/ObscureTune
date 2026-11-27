@@ -94,7 +94,9 @@ import com.metrolist.shared.generated.resources.devtools_playback_benchmark_star
 import com.metrolist.shared.generated.resources.devtools_playback_benchmark_title
 import com.metrolist.shared.generated.resources.devtools_playback_sabr_clients
 import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.settings.ClientAccessLabel
 import com.metrolist.shared.ui.settings.ClientCapabilityChips
@@ -367,7 +369,7 @@ private fun BenchmarkClientGroup(
     }
 }
 
-private val BenchmarkCardShape = RoundedCornerShape(28.dp)
+private val BenchmarkCardShape = ahuRounded(28.dp)
 
 private fun groupedRowShape(
     isFirst: Boolean,
@@ -375,7 +377,7 @@ private fun groupedRowShape(
 ): RoundedCornerShape {
     val outer = 28.dp
     val inner = 8.dp
-    return RoundedCornerShape(
+    return ahuRounded(
         topStart = if (isFirst) outer else inner,
         topEnd = if (isFirst) outer else inner,
         bottomStart = if (isLast) outer else inner,
@@ -539,7 +541,7 @@ private fun BenchmarkRunCard(
                 }
             }
             Surface(
-                shape = RoundedCornerShape(20.dp),
+                shape = ahuRounded(20.dp),
                 color = MaterialTheme.colorScheme.surfaceContainerHigh,
             ) {
                 Row(
@@ -628,7 +630,7 @@ private fun BenchmarkResultRow(
         horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Box(
-            modifier = Modifier.size(32.dp).clip(CircleShape).background(badgeContainer),
+            modifier = Modifier.size(32.dp).clip(AhuCircle).background(badgeContainer),
             contentAlignment = Alignment.Center,
         ) {
             Icon(

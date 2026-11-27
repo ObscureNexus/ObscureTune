@@ -69,6 +69,7 @@ import com.metrolist.shared.generated.resources.statistics_chart_less
 import com.metrolist.shared.generated.resources.statistics_chart_listens
 import com.metrolist.shared.generated.resources.statistics_chart_more
 import com.metrolist.shared.generated.resources.statistics_chart_range
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.screens.StatisticsPeriod
 import com.metrolist.shared.ui.utils.carouselScroll
 import com.metrolist.shared.utils.isDesktop
@@ -203,7 +204,7 @@ internal fun ActivityHeatmap(
                             )
                         }
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Box(Modifier.size(16.dp).clip(RoundedCornerShape(5.dp)).background(activityColor(index, buckets.lastIndex)))
+                        Box(Modifier.size(16.dp).clip(ahuRounded(5.dp)).background(activityColor(index, buckets.lastIndex)))
                         Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }

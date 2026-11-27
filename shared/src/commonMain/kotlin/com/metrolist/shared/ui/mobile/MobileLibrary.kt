@@ -114,6 +114,7 @@ import com.metrolist.shared.state.SongMetadataState
 import com.metrolist.shared.storage.isAvailableDownload
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.AddSongSheetContent
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.CollectionFilterBar
@@ -372,7 +373,7 @@ internal fun MobileLibrary(
                             ytItem,
                             onSwipeFeedback,
                             enabled = !guestPlaybackLocked && !ytItem.isUnavailable,
-                            shape = RoundedCornerShape(ThumbnailCornerRadius),
+                            shape = ahuRounded(ThumbnailCornerRadius),
                             content = libraryItemContent,
                         )
                     } else {

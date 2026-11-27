@@ -34,6 +34,7 @@ import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.add_to_favorites
 import com.metrolist.shared.generated.resources.remove_from_favorites
+import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.tv.tvFocusHighlight
 import org.jetbrains.compose.resources.stringResource
@@ -63,7 +64,7 @@ fun PlaylistHeaderActions(
             ToggleButton(
                 checked = isFavorite,
                 onCheckedChange = { onFavorite() },
-                modifier = Modifier.height(buttonHeight).width(48.dp).tvFocusHighlight(CircleShape),
+                modifier = Modifier.height(buttonHeight).width(48.dp).tvFocusHighlight(AhuCircle),
                 shapes = ToggleButtonDefaults.shapesFor(buttonHeight).withStaticCorners(),
                 contentPadding = PaddingValues(0.dp),
             ) {

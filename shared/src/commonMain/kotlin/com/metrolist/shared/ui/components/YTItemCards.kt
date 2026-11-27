@@ -113,7 +113,9 @@ import com.metrolist.shared.settings.displayName
 import com.metrolist.shared.settings.displayTitle
 import com.metrolist.shared.state.SongMetadataState
 import com.metrolist.shared.ui.ahu.Ahu
+import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.ahu.ahuRowDivider
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.icons.MetrolistIcons
@@ -280,9 +282,9 @@ fun SongListItem(
                 .fillMaxWidth()
                 .heightIn(min = 56.dp)
                 .alpha(if (enabled) 1f else 0.38f)
-                .clip(if (isCurrent) CircleShape else gridCellShape())
+                .clip(if (isCurrent) AhuCircle else gridCellShape())
                 .background(colors.container)
-                .focusOutline(if (isCurrent) CircleShape else gridCellShape())
+                .focusOutline(if (isCurrent) AhuCircle else gridCellShape())
                 .currentSongSemantics(isCurrent, isPlaying)
                 .combinedClickable(
                     onClick = {
@@ -502,8 +504,8 @@ fun YTGridItem(
         imageShape
             ?: when (item) {
                 is ArtistItem -> artistArtworkShape(item.id)
-                is PodcastItem -> CircleShape
-                else -> RoundedCornerShape(uiEnhanced(ThumbnailCornerRadius, 12.dp))
+                is PodcastItem -> AhuCircle
+                else -> ahuRounded(uiEnhanced(ThumbnailCornerRadius, 12.dp))
             }
 
     Column(
@@ -790,10 +792,10 @@ fun YTListItem(
                 .fillMaxWidth()
                 .heightIn(min = if (Ahu.active) Ahu.listRowDp.dp else 48.dp)
                 .alpha(if (itemEnabled) 1f else 0.38f)
-                .clip(if (currentSong && !Ahu.carbon) CircleShape else gridCellShape())
+                .clip(if (currentSong && !Ahu.carbon) AhuCircle else gridCellShape())
                 .background(colors.container)
                 .ahuRowDivider()
-                .focusOutline(if (currentSong && !Ahu.carbon) CircleShape else gridCellShape())
+                .focusOutline(if (currentSong && !Ahu.carbon) AhuCircle else gridCellShape())
                 .currentSongSemantics(currentSong, isPlaying)
                 .then(if (pageArtwork != null) Modifier.navigationPageSource(pageArtwork.token) else Modifier)
                 .combinedClickable(
@@ -1083,7 +1085,7 @@ fun GridCard(
                 localArtwork = localArtwork,
                 iconSize = 56.dp,
                 cornerRadius = uiEnhanced(ThumbnailCornerRadius, 12.dp),
-                shape = artistId?.let { artistArtworkShape(it) } ?: RoundedCornerShape(uiEnhanced(ThumbnailCornerRadius, 12.dp)),
+                shape = artistId?.let { artistArtworkShape(it) } ?: ahuRounded(uiEnhanced(ThumbnailCornerRadius, 12.dp)),
                 iconModifier = iconModifier,
                 overlay = artworkOverlay,
                 isPlaylistArtwork = isPlaylistArtwork,
@@ -1192,7 +1194,7 @@ fun Artwork(
     modifier: Modifier,
     iconSize: Dp,
     cornerRadius: Dp,
-    shape: Shape = RoundedCornerShape(cornerRadius),
+    shape: Shape = ahuRounded(cornerRadius),
     iconModifier: Modifier = Modifier,
     cover: DrawableResource? = null,
     localArtwork: List<String>? = null,
@@ -1249,4 +1251,4 @@ fun Artwork(
 
 @Composable
 fun carouselArtworkShape(item: YTItem): Shape =
-    if (item is ArtistItem) artistArtworkShape(item.id) else RoundedCornerShape(CarouselItemCornerRadius)
+    if (item is ArtistItem) artistArtworkShape(item.id) else ahuRounded(CarouselItemCornerRadius)

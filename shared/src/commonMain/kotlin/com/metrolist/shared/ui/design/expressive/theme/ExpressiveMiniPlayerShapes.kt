@@ -10,12 +10,13 @@ package com.metrolist.shared.ui.design.expressive.theme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Shapes
 import androidx.compose.ui.unit.dp
+import com.metrolist.shared.ui.ahu.ahuRounded
 
 val ExpressiveMiniPlayerShapes =
     Shapes(
-        small = RoundedCornerShape(8.dp),
-        medium = RoundedCornerShape(16.dp),
-        large = RoundedCornerShape(24.dp),
+        small = ahuRounded(8.dp),
+        medium = ahuRounded(16.dp),
+        large = ahuRounded(24.dp),
     )
 
 object ExpressiveMiniPlayerShapeCache {

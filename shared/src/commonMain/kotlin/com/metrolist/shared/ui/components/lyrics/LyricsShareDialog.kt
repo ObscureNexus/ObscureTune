@@ -91,6 +91,7 @@ import com.metrolist.shared.generated.resources.share_as_text
 import com.metrolist.shared.generated.resources.text_color
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
 import com.metrolist.shared.ui.components.Dialog
 import com.metrolist.shared.ui.components.ExpressiveFilterChip
@@ -265,7 +266,7 @@ fun LyricsShareDialog(
                     .fillMaxWidth()
                     .heightIn(max = 880.dp)
                     .fillMaxHeight(0.9f),
-            shape = RoundedCornerShape(24.dp),
+            shape = ahuRounded(24.dp),
             color = if (useStoryLayout) MaterialTheme.colorScheme.surfaceContainerHigh else MaterialTheme.colorScheme.surface,
         ) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -498,7 +499,7 @@ private fun LyricsColorSwatches(
                     .semantics { contentDescription = description }
                     .selectable(selected = color == selected, enabled = enabled, role = Role.RadioButton, onClick = { onSelect(color) })
                     .padding(3.dp)
-                    .background(color, RoundedCornerShape(8.dp))
+                    .background(color, ahuRounded(8.dp))
                     .border(
                         2.dp,
                         if (color ==
@@ -508,7 +509,7 @@ private fun LyricsColorSwatches(
                         } else {
                             MaterialTheme.colorScheme.outline
                         },
-                        RoundedCornerShape(8.dp),
+                        ahuRounded(8.dp),
                     ),
             )
         }

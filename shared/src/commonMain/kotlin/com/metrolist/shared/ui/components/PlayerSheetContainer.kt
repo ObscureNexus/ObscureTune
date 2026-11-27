@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.design.expressive.theme.ExpressiveMiniPlayerShape
 import com.metrolist.shared.ui.utils.settled
 
@@ -54,7 +55,7 @@ internal data class PlayerSheetContainerStyle(
             val smoothing = EXPRESSIVE_SHAPE_SMOOTHNESS_PERCENT * (1f - clamped / EXPRESSIVE_SHAPE_MAX_PROGRESS)
             ExpressiveMiniPlayerShape(radius, smoothnessPercent = smoothing.toInt())
         } else {
-            RoundedCornerShape(radius)
+            ahuRounded(radius)
         }
     }
 }

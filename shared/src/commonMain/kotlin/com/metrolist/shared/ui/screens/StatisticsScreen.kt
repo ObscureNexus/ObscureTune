@@ -130,8 +130,10 @@ import com.metrolist.shared.generated.resources.statistics_plays
 import com.metrolist.shared.generated.resources.statistics_plays_label
 import com.metrolist.shared.generated.resources.statistics_time
 import com.metrolist.shared.generated.resources.wrapped
+import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.ExpressiveFilterChip
 import com.metrolist.shared.ui.components.HeaderPlaybackButtons
 import com.metrolist.shared.ui.components.LoadingScreen
@@ -377,7 +379,7 @@ fun StatisticsScreen(
                                                     Modifier
                                                         .fillMaxWidth()
                                                         .height(ButtonDefaults.MediumContainerHeight)
-                                                        .tvFocusHighlight(CircleShape),
+                                                        .tvFocusHighlight(AhuCircle),
                                                 shapes = ahuButtonShapes(),
                                             ) {
                                                 Icon(MetrolistIcons.Rounded.Shuffle, null)
@@ -481,7 +483,7 @@ fun StatisticsScreen(
 
 @Composable
 private fun BackButton(onBack: () -> Unit) {
-    IconButton(onClick = onBack, modifier = Modifier.tvFocusHighlight(CircleShape), shapes = ahuIconButtonShapes()) {
+    IconButton(onClick = onBack, modifier = Modifier.tvFocusHighlight(AhuCircle), shapes = ahuIconButtonShapes()) {
         Icon(MetrolistIcons.AutoMirrored.Filled.ArrowBack, stringResource(Res.string.back))
     }
 }
@@ -544,7 +546,7 @@ private fun PeriodButtons(
             DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
                 StatisticsPeriodMode.entries.forEach { mode ->
                     DropdownMenuItem(
-                        modifier = Modifier.tvFocusHighlight(RoundedCornerShape(4.dp)),
+                        modifier = Modifier.tvFocusHighlight(ahuRounded(4.dp)),
                         text = {
                             Text(
                                 stringResource(
@@ -564,7 +566,7 @@ private fun PeriodButtons(
                         },
                     )
                 }
-                DropdownMenuItem(modifier = Modifier.tvFocusHighlight(RoundedCornerShape(4.dp)), text = {
+                DropdownMenuItem(modifier = Modifier.tvFocusHighlight(ahuRounded(4.dp)), text = {
                     Text(stringResource(Res.string.statistics_choose_dates))
                 }, onClick = {
                     expanded = false
@@ -884,7 +886,7 @@ internal fun statisticsArtworkShape(
             else -> MaterialShapes.Cookie12Sided
         }.toPolygonShape()
     } else {
-        RoundedCornerShape(CarouselItemCornerRadius)
+        ahuRounded(CarouselItemCornerRadius)
     }
 
 @Composable

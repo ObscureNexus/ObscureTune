@@ -31,6 +31,7 @@ import com.metrolist.android.ui.icon
 import com.metrolist.android.ui.iconFilled
 import com.metrolist.android.ui.labelRes
 import com.metrolist.shared.ui.ahu.Ahu
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.navigation.Screen
 import org.jetbrains.compose.resources.stringResource
 
@@ -64,7 +65,7 @@ internal fun AhuNavTabs(
                 modifier =
                     Modifier
                         .heightIn(min = Ahu.MIN_TOUCH_DP.dp)
-                        .clip(RoundedCornerShape(8.dp))
+                        .clip(ahuRounded(8.dp))
                         .background(if (isSelected) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent)
                         .clickable { onSelect(screen) }
                         .semantics {

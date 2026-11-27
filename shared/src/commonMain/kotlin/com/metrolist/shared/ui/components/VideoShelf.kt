@@ -29,6 +29,7 @@ import com.metrolist.shared.generated.resources.more_options
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.YTItem
 import com.metrolist.shared.ui.LocalIsTv
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.utils.carouselScroll
 import org.jetbrains.compose.resources.stringResource
 
@@ -63,7 +64,7 @@ fun VideoShelf(
             modifier
                 .fillMaxWidth()
                 .padding(contentPadding)
-                .clip(RoundedCornerShape(CarouselItemCornerRadius))
+                .clip(ahuRounded(CarouselItemCornerRadius))
                 .carouselScroll(state, carouselFling),
     ) { index ->
         if (index == items.size) {
@@ -85,7 +86,7 @@ fun VideoShelf(
                 onAlbumClick = onAlbumClick.takeIf { enabled },
                 fillWidth = true,
                 artworkAspectRatio = 16f / 9f,
-                artworkModifier = Modifier.maskClip(RoundedCornerShape(CarouselItemCornerRadius)),
+                artworkModifier = Modifier.maskClip(ahuRounded(CarouselItemCornerRadius)),
                 carouselItemDrawInfo = carouselItemDrawInfo,
                 isCurrent = playback.isCurrent,
                 isPlaying = playback.isPlaying,

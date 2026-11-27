@@ -43,6 +43,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.contentDescription
@@ -59,8 +60,11 @@ import com.metrolist.shared.generated.resources.playlist_direction_descending
 import com.metrolist.shared.model.CollectionSort
 import com.metrolist.shared.model.SortDirection
 import com.metrolist.shared.model.allowsReordering
+import com.metrolist.shared.ui.ahu.Ahu
+import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.menu.ExpressiveSelectionMenu
 import com.metrolist.shared.ui.menu.trackPressPosition
@@ -138,7 +142,7 @@ fun CollectionFilterBar(
     ) {
         if (showSearch) {
             Surface(
-                shape = SearchBarDefaults.inputFieldShape,
+                shape = if (Ahu.carbon) RectangleShape else SearchBarDefaults.inputFieldShape,
                 content = {
                     SearchBarDefaults.InputField(
                         textFieldState = textFieldState,
@@ -199,7 +203,7 @@ fun CollectionFilterBar(
                             modifier =
                                 Modifier
                                     .tvFocusHighlight(
-                                        RoundedCornerShape(
+                                        ahuRounded(
                                             topStart = 24.dp,
                                             bottomStart = 24.dp,
                                             topEnd = 4.dp,
@@ -235,14 +239,14 @@ fun CollectionFilterBar(
                             modifier =
                                 Modifier
                                     .tvFocusHighlight(
-                                        RoundedCornerShape(
+                                        ahuRounded(
                                             topStart = 4.dp,
                                             bottomStart = 4.dp,
                                             topEnd = 24.dp,
                                             bottomEnd = 24.dp,
                                         ),
                                     ).clip(
-                                        RoundedCornerShape(
+                                        ahuRounded(
                                             topStart = 4.dp,
                                             bottomStart = 4.dp,
                                             topEnd = 24.dp,
@@ -289,7 +293,7 @@ fun CollectionFilterBar(
                 FilledTonalButton(
                     onClick = { onReorderModeChange(!reorderMode) },
                     enabled = reorderMode || effectiveSort?.allowsReordering() == true,
-                    modifier = Modifier.tvFocusHighlight(CircleShape).semantics { selected = reorderMode },
+                    modifier = Modifier.tvFocusHighlight(AhuCircle).semantics { selected = reorderMode },
                     colors =
                         ButtonDefaults.filledTonalButtonColors(
                             containerColor =
@@ -311,7 +315,7 @@ fun CollectionFilterBar(
                 }
             }
             if (onClear != null) {
-                TextButton(onClick = onClear, modifier = Modifier.tvFocusHighlight(CircleShape), shapes = ahuButtonShapes()) {
+                TextButton(onClick = onClear, modifier = Modifier.tvFocusHighlight(AhuCircle), shapes = ahuButtonShapes()) {
                     Text(
                         text = text.clear ?: "",
                         color = MaterialTheme.colorScheme.error,

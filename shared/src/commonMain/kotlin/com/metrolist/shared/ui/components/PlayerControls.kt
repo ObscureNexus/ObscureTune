@@ -90,6 +90,7 @@ import com.metrolist.shared.settings.PlayerBackgroundStyle
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.ahu.Ahu
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.haptics.HapticEvent
 import com.metrolist.shared.ui.haptics.rememberMetrolistHaptics
 import com.metrolist.shared.ui.icons.MetrolistIcons
@@ -215,16 +216,16 @@ fun PlayerPrimaryControls(
         } else {
             160.dp
         }
-    val sideShape = RoundedCornerShape(if (Ahu.carbon) 0.dp else effectiveSideButtonHeight / 2)
+    val sideShape = ahuRounded(if (Ahu.carbon) 0.dp else effectiveSideButtonHeight / 2)
     val playShape =
         if (Ahu.carbon) {
-            RoundedCornerShape(0.dp)
+            ahuRounded(0.dp)
         } else if (useRoundedRect) {
-            RoundedCornerShape(16.dp)
+            ahuRounded(16.dp)
         } else if (isCompact) {
-            if (isPlaying) RoundedCornerShape(14.dp) else RoundedCornerShape(28.dp)
+            if (isPlaying) ahuRounded(14.dp) else ahuRounded(28.dp)
         } else {
-            if (isPlaying) RoundedCornerShape(20.dp) else RoundedCornerShape(48.dp)
+            if (isPlaying) ahuRounded(20.dp) else ahuRounded(48.dp)
         }
     val iconSize = if (isCompact) 20.dp else 24.dp
     val loadingText = stringResource(Res.string.loading)
@@ -568,7 +569,7 @@ fun PlayerLikeShareButtons(
                                 .size(width = buttonWidth, height = groupHeight)
                                 .animateWidth(likeInteractionSource, 12.dp)
                                 .tvFocusHighlight(
-                                    if (isTv) RoundedCornerShape(50) else ButtonGroupDefaults.connectedTrailingButtonShape,
+                                    if (isTv) ahuRounded(50) else ButtonGroupDefaults.connectedTrailingButtonShape,
                                     scale = 1f,
                                     color = if (isLiked) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.primary,
                                 ).semantics { contentDescription = likeDesc },

@@ -94,6 +94,7 @@ import com.metrolist.shared.generated.resources.youtube_music
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.settings.displayName
 import com.metrolist.shared.state.GlobalYouTubeRepository
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.Scrollbar
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.components.loadingShimmer
@@ -355,7 +356,7 @@ private fun SongDetailsHeader(
             modifier =
                 Modifier
                     .size(64.dp)
-                    .clip(RoundedCornerShape(14.dp))
+                    .clip(ahuRounded(14.dp))
                     .background(MaterialTheme.colorScheme.surfaceVariant),
         ) {
             if (thumbnail != null) {
@@ -422,7 +423,7 @@ private fun SongDetailsSection(
                                 .width(120.dp)
                                 .height(16.dp)
                                 .loadingShimmer()
-                                .background(MaterialTheme.colorScheme.surfaceContainerHighest, RoundedCornerShape(4.dp)),
+                                .background(MaterialTheme.colorScheme.surfaceContainerHighest, ahuRounded(4.dp)),
                         )
                     } else {
                         Text(value, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)

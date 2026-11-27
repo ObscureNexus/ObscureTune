@@ -77,6 +77,7 @@ import com.metrolist.shared.settings.getAutomotivePinnedPlaylists
 import com.metrolist.shared.settings.setAutomotivePinnedPlaylists
 import com.metrolist.shared.state.GlobalYouTubeRepository
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.PopupVisibility
 import com.metrolist.shared.ui.components.libraryArtwork
@@ -291,10 +292,10 @@ private fun PinnedPlaylistDialog(
                                 modifier =
                                     Modifier
                                         .fillMaxWidth()
-                                        .tvFocusHighlight(RoundedCornerShape(12.dp))
-                                        .clip(RoundedCornerShape(12.dp))
+                                        .tvFocusHighlight(ahuRounded(12.dp))
+                                        .clip(ahuRounded(12.dp))
                                         .clickable(enabled = enabled) { onToggle(playlist) },
-                                shape = RoundedCornerShape(12.dp),
+                                shape = ahuRounded(12.dp),
                                 color = if (checked) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surface,
                             ) {
                                 Row(
@@ -342,7 +343,7 @@ private fun PinnedPlaylistDialog(
         confirmButton = {
             TextButton(
                 onClick = onSave,
-                modifier = Modifier.tvFocusHighlight(RoundedCornerShape(100.dp)),
+                modifier = Modifier.tvFocusHighlight(ahuRounded(100.dp)),
                 shapes = ahuButtonShapes(),
             ) {
                 Text(stringResource(Res.string.save))
@@ -351,7 +352,7 @@ private fun PinnedPlaylistDialog(
         dismissButton = {
             TextButton(
                 onClick = onDismiss,
-                modifier = Modifier.tvFocusHighlight(RoundedCornerShape(100.dp)),
+                modifier = Modifier.tvFocusHighlight(ahuRounded(100.dp)),
                 shapes = ahuButtonShapes(),
             ) {
                 Text(stringResource(Res.string.cancel))

@@ -144,6 +144,8 @@ import com.metrolist.shared.settings.PlayerType
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.ahu.Ahu
+import com.metrolist.shared.ui.ahu.AhuCircle
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.CrossfadeArtwork
 import com.metrolist.shared.ui.components.PlayerConnectedButtonGroup
 import com.metrolist.shared.ui.components.PlayerLikeShareButtons
@@ -439,11 +441,11 @@ internal fun TabletPlayerContent(
                                             modifier =
                                                 Modifier
                                                     .requiredSize(artworkSize)
-                                                    .clip(RoundedCornerShape(PlayerArtworkCornerRadius)),
+                                                    .clip(ahuRounded(PlayerArtworkCornerRadius)),
                                             contentScale = ContentScale.Crop,
                                         )
                                         artworkOverlay(
-                                            Modifier.requiredSize(artworkSize).clip(RoundedCornerShape(PlayerArtworkCornerRadius)),
+                                            Modifier.requiredSize(artworkSize).clip(ahuRounded(PlayerArtworkCornerRadius)),
                                         )
                                     }
                                     SeekFeedbackOverlay(
@@ -493,7 +495,7 @@ internal fun TabletPlayerContent(
                                 modifier =
                                     Modifier
                                         .fillMaxWidth()
-                                        .clip(RoundedCornerShape(10.dp))
+                                        .clip(ahuRounded(10.dp))
                                         .padding(vertical = 4.dp),
                             )
 
@@ -767,13 +769,13 @@ private fun LandscapePlayerCollapseButton(
 ) {
     FilledIconButton(
         onClick = onClick,
-        shapes = IconButtonDefaults.shapes(shape = CircleShape),
+        shapes = IconButtonDefaults.shapes(shape = AhuCircle),
         colors =
             IconButtonDefaults.filledIconButtonColors(
                 containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
                 contentColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
             ),
-        modifier = modifier.size(buttonSize).tvFocusHighlight(CircleShape).playerControlBlend(),
+        modifier = modifier.size(buttonSize).tvFocusHighlight(AhuCircle).playerControlBlend(),
     ) {
         Icon(
             imageVector = MetrolistIcons.Default.Close,
@@ -792,7 +794,7 @@ private fun LandscapePlayerCastButton(
 ) {
     FilledIconButton(
         onClick = onClick,
-        shapes = IconButtonDefaults.shapes(shape = CircleShape),
+        shapes = IconButtonDefaults.shapes(shape = AhuCircle),
         colors =
             IconButtonDefaults.filledIconButtonColors(
                 containerColor =
@@ -812,7 +814,7 @@ private fun LandscapePlayerCastButton(
             modifier
                 .size(buttonSize)
                 .tvFocusHighlight(
-                    CircleShape,
+                    AhuCircle,
                     color = if (isCasting) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.primary,
                 ).playerControlBlend(),
     ) {
@@ -942,7 +944,7 @@ internal fun LandscapePlayerContent(
                     hapticManager.perform(HapticEvent.PRESS)
                     onShowPlayerMenu()
                 },
-                shapes = IconButtonDefaults.shapes(shape = CircleShape),
+                shapes = IconButtonDefaults.shapes(shape = AhuCircle),
                 colors =
                     IconButtonDefaults.filledIconButtonColors(
                         containerColor = MaterialTheme.colorScheme.secondaryContainer,
@@ -958,7 +960,7 @@ internal fun LandscapePlayerContent(
                             } else {
                                 40.dp
                             },
-                        ).tvFocusHighlight(CircleShape, bringIntoView = false)
+                        ).tvFocusHighlight(AhuCircle, bringIntoView = false)
                         .navigationPopupSource()
                         .playerControlBlend(),
             ) {
@@ -1297,11 +1299,11 @@ internal fun LandscapePlayerContent(
                                             modifier =
                                                 Modifier
                                                     .requiredSize(artworkSize)
-                                                    .clip(RoundedCornerShape(PlayerArtworkCornerRadius)),
+                                                    .clip(ahuRounded(PlayerArtworkCornerRadius)),
                                             contentScale = ContentScale.Crop,
                                         )
                                         artworkOverlay(
-                                            Modifier.requiredSize(artworkSize).clip(RoundedCornerShape(PlayerArtworkCornerRadius)),
+                                            Modifier.requiredSize(artworkSize).clip(ahuRounded(PlayerArtworkCornerRadius)),
                                         )
                                     }
                                     SeekFeedbackOverlay(
@@ -1368,7 +1370,7 @@ internal fun LandscapePlayerContent(
                                             modifier =
                                                 Modifier
                                                     .size(48.dp)
-                                                    .clip(if (isTv) RoundedCornerShape(8.dp) else ComponentShapes.SmallThumbnailShape),
+                                                    .clip(if (isTv) ahuRounded(8.dp) else ComponentShapes.SmallThumbnailShape),
                                             contentScale = ContentScale.Crop,
                                         )
                                         Spacer(modifier = Modifier.width(12.dp))
@@ -1420,7 +1422,7 @@ internal fun LandscapePlayerContent(
                                         color = controlsColor.copy(alpha = 0.9f),
                                         modifier =
                                             Modifier
-                                                .clip(RoundedCornerShape(10.dp))
+                                                .clip(ahuRounded(10.dp))
                                                 .padding(vertical = 4.dp),
                                     )
                                 }
@@ -1645,7 +1647,7 @@ private fun PlayerActionButtons(
                     hapticManager.perform(HapticEvent.PRESS)
                     onShowLyricsMenu()
                 },
-                shape = CircleShape,
+                shape = AhuCircle,
             ) {
                 Icon(
                     MetrolistIcons.Default.MoreHoriz,

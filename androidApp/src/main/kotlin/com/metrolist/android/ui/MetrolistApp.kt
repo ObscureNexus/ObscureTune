@@ -323,6 +323,7 @@ import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.TokenLoginScreen
 import com.metrolist.shared.ui.YouTubeSyncSnackbar
 import com.metrolist.shared.ui.ahu.Ahu
+import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.Legacy
 import com.metrolist.shared.ui.ahu.LocalAhuSidePanelWidth
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
@@ -1042,7 +1043,7 @@ fun MetrolistApp(
                                     buttonModifier
                                 }
                             ).tvFocusHighlight(
-                                CircleShape,
+                                AhuCircle,
                                 scale = 1.08f,
                                 bringIntoView = false,
                             ).navigationPopupSource(),
@@ -1614,7 +1615,7 @@ fun MetrolistApp(
                                                             onClick = { navigator.navigate(Screen.History) },
                                                             modifier =
                                                                 Modifier.tvFocusHighlight(
-                                                                    CircleShape,
+                                                                    AhuCircle,
                                                                     scale = 1.08f,
                                                                     bringIntoView = false,
                                                                 ),
@@ -1645,7 +1646,7 @@ fun MetrolistApp(
                                                             onClick = { navigator.navigate(Screen.Devtools) },
                                                             modifier =
                                                                 Modifier.tvFocusHighlight(
-                                                                    CircleShape,
+                                                                    AhuCircle,
                                                                     scale = 1.08f,
                                                                     bringIntoView = false,
                                                                 ),
@@ -1665,7 +1666,7 @@ fun MetrolistApp(
                                                             onClick = { navigator.navigate(Screen.ListenTogether) },
                                                             modifier =
                                                                 Modifier.tvFocusHighlight(
-                                                                    CircleShape,
+                                                                    AhuCircle,
                                                                     scale = 1.08f,
                                                                     bringIntoView = false,
                                                                 ),
@@ -2223,7 +2224,7 @@ private fun TopBarProfileAvatar(
                 Modifier
                     .align(Alignment.Center)
                     .size(24.dp)
-                    .clip(CircleShape)
+                    .clip(AhuCircle)
                     .background(MaterialTheme.colorScheme.surfaceContainer),
             contentAlignment = Alignment.Center,
         ) {
@@ -2257,7 +2258,7 @@ private fun TopBarProfileAvatar(
                         avatarReady = true
                     },
                     onError = { avatarReady = true },
-                    modifier = Modifier.fillMaxSize().clip(CircleShape),
+                    modifier = Modifier.fillMaxSize().clip(AhuCircle),
                 )
             } else {
                 Icon(
@@ -2274,7 +2275,7 @@ private fun TopBarProfileAvatar(
                     Modifier
                         .size(14.dp)
                         .align(Alignment.TopEnd)
-                        .background(MaterialTheme.colorScheme.error, CircleShape),
+                        .background(MaterialTheme.colorScheme.error, AhuCircle),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(

@@ -73,6 +73,8 @@ import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.displayName
 import com.metrolist.shared.settings.displayTitle
 import com.metrolist.shared.state.SongLikeState
+import com.metrolist.shared.ui.ahu.AhuCircle
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.AlbumPlayButton
 import com.metrolist.shared.ui.components.AutoPlaylistThumbnail
 import com.metrolist.shared.ui.components.CollectionPreviews
@@ -285,8 +287,8 @@ fun YtGridItem(
         imageShape
             ?: when (item) {
                 is ArtistItem -> artistArtworkShape(item.id)
-                is PodcastItem -> CircleShape
-                else -> RoundedCornerShape(uiEnhanced(ThumbnailCornerRadius, 4.dp))
+                is PodcastItem -> AhuCircle
+                else -> ahuRounded(uiEnhanced(ThumbnailCornerRadius, 4.dp))
             }
 
     Column(

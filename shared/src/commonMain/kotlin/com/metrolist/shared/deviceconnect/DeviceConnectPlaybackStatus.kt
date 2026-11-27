@@ -38,6 +38,7 @@ import com.metrolist.shared.generated.resources.device_connect_unshareable_queue
 import com.metrolist.shared.generated.resources.listen_together_blocked_by_host
 import com.metrolist.shared.generated.resources.listen_together_error
 import com.metrolist.shared.generated.resources.unavailable
+import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import org.jetbrains.compose.resources.stringResource
 
@@ -59,7 +60,7 @@ fun DeviceConnectDeviceTypeIcon(
         }
     Surface(
         modifier = modifier.size(40.dp),
-        shape = CircleShape,
+        shape = AhuCircle,
         color = containerColor,
         contentColor = tint,
     ) {

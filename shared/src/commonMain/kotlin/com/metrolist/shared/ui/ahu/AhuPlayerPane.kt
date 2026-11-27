@@ -52,6 +52,7 @@ import com.metrolist.shared.generated.resources.sleep_timer
 import com.metrolist.shared.playback.LocalPlayerSession
 import com.metrolist.shared.playback.SleepTimerState
 import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.PlayerPrimaryControls
 import com.metrolist.shared.ui.components.SleepTimerDialog
 import com.metrolist.shared.ui.components.TempoPitchControls
@@ -109,7 +110,7 @@ fun AhuPlayerPane(
                 AsyncImage(
                     url = song.displayThumbnail,
                     contentDescription = null,
-                    modifier = Modifier.size(Ahu.MIN_TOUCH_DP.dp).clip(RoundedCornerShape(if (Ahu.carbon) 0.dp else 8.dp)),
+                    modifier = Modifier.size(Ahu.MIN_TOUCH_DP.dp).clip(ahuRounded(if (Ahu.carbon) 0.dp else 8.dp)),
                 )
                 Column(Modifier.weight(1f)) {
                     Text(
@@ -146,7 +147,7 @@ fun AhuPlayerPane(
                         Modifier
                             .fillMaxHeight()
                             .aspectRatio(1f, matchHeightConstraintsFirst = true)
-                            .clip(RoundedCornerShape(if (Ahu.carbon) 0.dp else 8.dp)),
+                            .clip(ahuRounded(if (Ahu.carbon) 0.dp else 8.dp)),
                 )
             }
             Column {

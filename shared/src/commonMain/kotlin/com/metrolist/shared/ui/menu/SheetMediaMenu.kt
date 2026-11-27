@@ -38,6 +38,8 @@ import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.explicit
 import com.metrolist.shared.generated.resources.show_less
 import com.metrolist.shared.generated.resources.show_more
+import com.metrolist.shared.ui.ahu.AhuCircle
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.ahu.ahuToggleableShapes
 import com.metrolist.shared.ui.components.AutoPlaylistThumbnail
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
@@ -123,7 +125,7 @@ fun ExpressiveMediaMenuHeader(
         horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         if (thumbnail.isAutoPlaylistIcon()) {
-            AutoPlaylistThumbnail(thumbnail, Modifier.size(64.dp), RoundedCornerShape(8.dp))
+            AutoPlaylistThumbnail(thumbnail, Modifier.size(64.dp), ahuRounded(8.dp))
         } else if (thumbnail != null) {
             AsyncImage(
                 url = thumbnail,
@@ -131,7 +133,7 @@ fun ExpressiveMediaMenuHeader(
                 modifier =
                     Modifier
                         .squareArtworkSlot(if (artistId != null) 80.dp else 64.dp, thumbnailAspectRatio)
-                        .clip(if (artistId != null) artistArtworkShape(artistId) else RoundedCornerShape(8.dp)),
+                        .clip(if (artistId != null) artistArtworkShape(artistId) else ahuRounded(8.dp)),
                 contentScale = ContentScale.Crop,
             )
         } else if (fallbackIcon != null) {
@@ -139,7 +141,7 @@ fun ExpressiveMediaMenuHeader(
                 modifier =
                     Modifier
                         .size(64.dp)
-                        .clip(RoundedCornerShape(16.dp))
+                        .clip(ahuRounded(16.dp))
                         .background(MaterialTheme.colorScheme.secondaryContainer),
                 contentAlignment = Alignment.Center,
             ) {
@@ -207,7 +209,7 @@ fun ExpressiveMediaMenuHeader(
                             FilledTonalIconToggleButton(
                                 checked = action.isChecked,
                                 onCheckedChange = { action.onClick() },
-                                modifier = Modifier.size(56.dp).tvFocusHighlight(CircleShape),
+                                modifier = Modifier.size(56.dp).tvFocusHighlight(AhuCircle),
                                 shapes = ahuToggleableShapes(),
                                 colors =
                                     IconButtonDefaults.filledTonalIconToggleButtonColors(
@@ -231,8 +233,8 @@ fun ExpressiveMediaMenuHeader(
                         action.isPrimary -> {
                             FilledIconButton(
                                 onClick = action.onClick,
-                                modifier = Modifier.size(56.dp).tvFocusHighlight(RoundedCornerShape(16.dp)),
-                                shapes = IconButtonDefaults.shapes(shape = RoundedCornerShape(16.dp)),
+                                modifier = Modifier.size(56.dp).tvFocusHighlight(ahuRounded(16.dp)),
+                                shapes = IconButtonDefaults.shapes(shape = ahuRounded(16.dp)),
                             ) {
                                 if (action.isLoading) {
                                     ContainedLoadingIndicator(Modifier.size(32.dp), label = action.contentDescription)
@@ -249,8 +251,8 @@ fun ExpressiveMediaMenuHeader(
                         else -> {
                             FilledTonalIconButton(
                                 onClick = action.onClick,
-                                modifier = Modifier.size(56.dp).tvFocusHighlight(RoundedCornerShape(16.dp)),
-                                shapes = IconButtonDefaults.shapes(shape = RoundedCornerShape(16.dp)),
+                                modifier = Modifier.size(56.dp).tvFocusHighlight(ahuRounded(16.dp)),
+                                shapes = IconButtonDefaults.shapes(shape = ahuRounded(16.dp)),
                             ) {
                                 if (action.isLoading) {
                                     ContainedLoadingIndicator(Modifier.size(28.dp), label = action.contentDescription)

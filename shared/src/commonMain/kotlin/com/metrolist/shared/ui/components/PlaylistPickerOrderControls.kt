@@ -47,6 +47,7 @@ import com.metrolist.shared.generated.resources.sort_options
 import com.metrolist.shared.model.PlaylistPickerSort
 import com.metrolist.shared.model.SortDirection
 import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.menu.ExpressiveSelectionMenu
 import com.metrolist.shared.ui.menu.trackPressPosition
@@ -89,7 +90,7 @@ fun PlaylistPickerOrderControls(modifier: Modifier = Modifier) {
                             Modifier
                                 .focusRequester(leadingFocusRequester)
                                 .tvFocusHighlight(
-                                    RoundedCornerShape(topStart = 24.dp, bottomStart = 24.dp, topEnd = 4.dp, bottomEnd = 4.dp),
+                                    ahuRounded(topStart = 24.dp, bottomStart = 24.dp, topEnd = 4.dp, bottomEnd = 4.dp),
                                 ).menuAnchorSemantics(menuExpanded)
                                 .semantics {
                                     contentDescription =
@@ -113,9 +114,9 @@ fun PlaylistPickerOrderControls(modifier: Modifier = Modifier) {
                             Modifier
                                 .focusRequester(trailingFocusRequester)
                                 .tvFocusHighlight(
-                                    RoundedCornerShape(topStart = 4.dp, bottomStart = 4.dp, topEnd = 24.dp, bottomEnd = 24.dp),
+                                    ahuRounded(topStart = 4.dp, bottomStart = 4.dp, topEnd = 24.dp, bottomEnd = 24.dp),
                                 ).clip(
-                                    RoundedCornerShape(
+                                    ahuRounded(
                                         topStart = 4.dp,
                                         bottomStart = 4.dp,
                                         topEnd = 24.dp,

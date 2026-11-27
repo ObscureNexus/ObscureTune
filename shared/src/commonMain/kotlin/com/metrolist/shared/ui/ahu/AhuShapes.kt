@@ -5,6 +5,9 @@
 
 package com.metrolist.shared.ui.ahu
 
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.CornerSize
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ButtonShapes
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -13,6 +16,9 @@ import androidx.compose.material3.IconButtonShapes
 import androidx.compose.material3.IconToggleButtonShapes
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 
 /**
  * Material buttons set their own corner shapes and ignore the theme's [androidx.compose.material3.Shapes].
@@ -35,3 +41,26 @@ fun ahuToggleableShapes(): IconToggleButtonShapes =
     } else {
         IconButtonDefaults.toggleableShapes()
     }
+
+/** Drop-in for [RoundedCornerShape] that is square in the Carbon theme. */
+fun ahuRounded(size: Dp): RoundedCornerShape = RoundedCornerShape(if (Ahu.carbon) 0.dp else size)
+
+fun ahuRounded(percent: Int): RoundedCornerShape = RoundedCornerShape(if (Ahu.carbon) 0 else percent)
+
+fun ahuRounded(size: CornerSize): RoundedCornerShape = if (Ahu.carbon) RoundedCornerShape(0.dp) else RoundedCornerShape(size)
+
+fun ahuRounded(
+    topStart: Dp = 0.dp,
+    topEnd: Dp = 0.dp,
+    bottomEnd: Dp = 0.dp,
+    bottomStart: Dp = 0.dp,
+): RoundedCornerShape =
+    if (Ahu.carbon) {
+        RoundedCornerShape(0.dp)
+    } else {
+        RoundedCornerShape(topStart = topStart, topEnd = topEnd, bottomEnd = bottomEnd, bottomStart = bottomStart)
+    }
+
+/** [androidx.compose.foundation.shape.CircleShape], or a square in the Carbon theme. */
+val AhuCircle: Shape
+    get() = if (Ahu.carbon) RectangleShape else CircleShape

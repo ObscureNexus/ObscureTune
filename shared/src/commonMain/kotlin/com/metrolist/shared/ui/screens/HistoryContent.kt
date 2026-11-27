@@ -102,6 +102,7 @@ import com.metrolist.shared.model.SortDirection
 import com.metrolist.shared.model.groupHistory
 import com.metrolist.shared.model.historyEntryTimeText
 import com.metrolist.shared.model.toggleDisplayedHistorySelection
+import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.components.AlertDialog
@@ -241,7 +242,7 @@ fun HistoryContent(
             ) {
                 IconButton(
                     onClick = onNavigateBack,
-                    modifier = Modifier.tvFocusHighlight(CircleShape),
+                    modifier = Modifier.tvFocusHighlight(AhuCircle),
                     shapes = ahuIconButtonShapes(),
                 ) {
                     Icon(

@@ -59,6 +59,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -81,7 +82,10 @@ import com.metrolist.shared.model.SearchFilter
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.YTItem
 import com.metrolist.shared.ui.LocalIsTv
+import com.metrolist.shared.ui.ahu.Ahu
+import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.tv.tvFocusHighlight
 import com.metrolist.shared.viewmodels.SearchViewModel
@@ -278,7 +282,7 @@ fun SearchBar(
                     containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
                 )
             Surface(
-                shape = SearchBarDefaults.inputFieldShape,
+                shape = if (Ahu.carbon) RectangleShape else SearchBarDefaults.inputFieldShape,
                 content = {
                     SearchBarDefaults.InputField(
                         textFieldState = textFieldState,
@@ -343,7 +347,7 @@ fun SearchBar(
                     Modifier
                         .fillMaxWidth()
                         .height(barHeight)
-                        .background(MaterialTheme.colorScheme.surfaceContainerHigh, CircleShape),
+                        .background(MaterialTheme.colorScheme.surfaceContainerHigh, if (Ahu.carbon) RectangleShape else AhuCircle),
                 contentAlignment = Alignment.Center,
             ) {
                 Row(
@@ -354,7 +358,7 @@ fun SearchBar(
                     if (isQuerySubmitted) {
                         IconButton(
                             onClick = onBack,
-                            modifier = Modifier.size(barHeight).tvFocusHighlight(CircleShape, scale = 1f),
+                            modifier = Modifier.size(barHeight).tvFocusHighlight(AhuCircle, scale = 1f),
                             shapes = ahuIconButtonShapes(),
                         ) {
                             Icon(
@@ -449,7 +453,7 @@ fun SearchBar(
                     if (query.isNotEmpty()) {
                         IconButton(
                             onClick = onClear,
-                            modifier = Modifier.size(barHeight).tvFocusHighlight(CircleShape, scale = 1f),
+                            modifier = Modifier.size(barHeight).tvFocusHighlight(AhuCircle, scale = 1f),
                             shapes = ahuIconButtonShapes(),
                         ) {
                             Icon(
@@ -462,7 +466,7 @@ fun SearchBar(
                     } else if (onMicrophoneClick != null) {
                         IconButton(
                             onClick = onMicrophoneClick,
-                            modifier = Modifier.size(barHeight).tvFocusHighlight(CircleShape, scale = 1f),
+                            modifier = Modifier.size(barHeight).tvFocusHighlight(AhuCircle, scale = 1f),
                             shapes = ahuIconButtonShapes(),
                         ) {
                             Icon(
@@ -484,8 +488,8 @@ fun SearchBar(
             modifier =
                 Modifier
                     .width(maxWidth)
-                    .background(MaterialTheme.colorScheme.surfaceContainerHigh, RoundedCornerShape(16.dp))
-                    .border(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f), RoundedCornerShape(16.dp)),
+                    .background(MaterialTheme.colorScheme.surfaceContainerHigh, ahuRounded(16.dp))
+                    .border(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f), ahuRounded(16.dp)),
         ) {
             Column(modifier = Modifier.padding(vertical = 4.dp)) {
                 history.forEach { historyItem ->

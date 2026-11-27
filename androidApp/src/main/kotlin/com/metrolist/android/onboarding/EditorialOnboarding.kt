@@ -53,6 +53,7 @@ import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.state.GlobalYouTube
 import com.metrolist.shared.state.GlobalYouTubeRepository
 import com.metrolist.shared.ui.LocalIsTv
+import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
 import com.metrolist.shared.ui.icons.MetrolistIcons
@@ -225,7 +226,7 @@ private fun OnboardingAccountAvatar(
         }
     Box(Modifier.size(54.dp)) {
         Surface(
-            shape = CircleShape,
+            shape = AhuCircle,
             color = MaterialTheme.colorScheme.surfaceContainerHighest,
             modifier = Modifier.size(50.dp).align(Alignment.Center),
         ) {
@@ -243,7 +244,7 @@ private fun OnboardingAccountAvatar(
             }
         }
         Surface(
-            shape = CircleShape,
+            shape = AhuCircle,
             color = if (migrated) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondaryContainer,
             contentColor = if (migrated) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSecondaryContainer,
             modifier = Modifier.size(21.dp).align(Alignment.BottomEnd),

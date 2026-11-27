@@ -144,7 +144,9 @@ import com.metrolist.shared.state.rememberArtistSubscription
 import com.metrolist.shared.state.toggleArtistSubscription
 import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.ahu.Ahu
+import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.BlurredArtworkBackground
 import com.metrolist.shared.ui.components.BottomSheetState
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
@@ -705,11 +707,11 @@ internal fun MiniPlayerCard(
                     translationX = dragOffset.value.x
                     scaleX = animatedScale.value
                     scaleY = animatedScale.value
-                }.clip(RoundedCornerShape(cornerRadius))
+                }.clip(ahuRounded(cornerRadius))
                 .then(if (!isTv && focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
                 .focusProperties { canFocus = !isTv }
                 .testTag("mini_player_card")
-                .focusOutline(RoundedCornerShape(cornerRadius), borderWidth = 4.dp)
+                .focusOutline(ahuRounded(cornerRadius), borderWidth = 4.dp)
                 .semantics { selected = isFocused }
                 .onPreviewKeyEvent { event ->
                     if (isFocused && event.type == KeyEventType.KeyUp && (event.key == Key.Enter || event.key == Key.DirectionCenter)) {
@@ -970,7 +972,7 @@ private fun MiniPlayerContent(
                         progress = artworkCrossfadeProgress,
                         contentDescription = null,
                         contentScale = ContentScale.Crop,
-                        modifier = Modifier.size(48.dp).clip(RoundedCornerShape(8.dp)),
+                        modifier = Modifier.size(48.dp).clip(ahuRounded(8.dp)),
                         animate = active,
                     )
                 }
@@ -1181,7 +1183,7 @@ private fun VintageMiniPlayerContent(
             modifier =
                 Modifier
                     .size(44.dp)
-                    .clip(RoundedCornerShape(8.dp)),
+                    .clip(ahuRounded(8.dp)),
         ) {
             if (showVideo) {
                 MusicVideoSurface(
@@ -1238,7 +1240,7 @@ private fun VintageMiniPlayerContent(
 
         IconButton(
             onClick = onTogglePlayPause,
-            modifier = Modifier.then(AhuTouchSize).testTag("mini_player_play").tvFocusHighlight(CircleShape, scale = 1f),
+            modifier = Modifier.then(AhuTouchSize).testTag("mini_player_play").tvFocusHighlight(AhuCircle, scale = 1f),
             shapes = ahuIconButtonShapes(),
         ) {
             if (isPlaybackLoading) {
@@ -1281,7 +1283,7 @@ private fun VintageMiniPlayerContent(
                     containerColor = MaterialTheme.colorScheme.secondaryContainer,
                     contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
                 ),
-            modifier = Modifier.then(AhuTouchSize).testTag("mini_player_skip_next").tvFocusHighlight(CircleShape, scale = 1f),
+            modifier = Modifier.then(AhuTouchSize).testTag("mini_player_skip_next").tvFocusHighlight(AhuCircle, scale = 1f),
             shapes = ahuIconButtonShapes(),
         ) {
             Icon(
@@ -1359,9 +1361,9 @@ private fun PlayButtonWithProgress(
             modifier =
                 Modifier
                     .size(40.dp)
-                    .clip(CircleShape)
+                    .clip(AhuCircle)
                     .testTag("mini_player_play")
-                    .tvFocusHighlight(CircleShape, scale = 1.08f, borderWidth = 4.dp)
+                    .tvFocusHighlight(AhuCircle, scale = 1.08f, borderWidth = 4.dp)
                     .semantics { contentDescription = actionLabel }
                     .clickable(role = Role.Button, onClick = onClick),
         ) {
@@ -1386,7 +1388,7 @@ private fun PlayButtonWithProgress(
 
             if (isLoading) {
                 Box(
-                    modifier = Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.4f), CircleShape),
+                    modifier = Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.4f), AhuCircle),
                 )
                 ContainedLoadingIndicator(Modifier.size(32.dp))
             } else if (isListenTogetherGuest || !isPlaying) {
@@ -1394,7 +1396,7 @@ private fun PlayButtonWithProgress(
                     modifier =
                         Modifier
                             .fillMaxSize()
-                            .background(Color.Black.copy(alpha = 0.4f), CircleShape),
+                            .background(Color.Black.copy(alpha = 0.4f), AhuCircle),
                 )
                 Icon(
                     imageVector =

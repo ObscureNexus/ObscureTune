@@ -42,6 +42,7 @@ import com.metrolist.shared.generated.resources.wrapped_home_body
 import com.metrolist.shared.generated.resources.wrapped_home_card_dismissed
 import com.metrolist.shared.generated.resources.wrapped_home_title
 import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.utils.toPolygonShape
 import kotlinx.datetime.LocalDate
@@ -107,7 +108,7 @@ private fun WrappedHomeCardContent(
     Surface(
         onClick = onClick,
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
-        shape = RoundedCornerShape(28.dp),
+        shape = ahuRounded(28.dp),
         color = container,
         contentColor = content,
     ) {

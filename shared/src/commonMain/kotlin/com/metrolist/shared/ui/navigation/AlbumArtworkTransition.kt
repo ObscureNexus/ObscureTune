@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.model.AlbumItem
 import com.metrolist.shared.model.YTItem
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.CollectionPreviews
 import kotlin.math.abs
 import kotlin.uuid.Uuid
@@ -139,7 +140,7 @@ fun Modifier.albumArtworkTransition(
     if (source == null || scope == null || visibility == null || overlay == null ||
         !rememberNavigationMotion().enabled
     ) {
-        return clip(RoundedCornerShape(cornerRadius))
+        return clip(ahuRounded(cornerRadius))
     }
     val key = albumArtworkKey(albumId, source)
     DisposableEffect(containers, key, role, route) {
@@ -166,7 +167,7 @@ fun Modifier.albumArtworkTransition(
             Modifier
         }
     if (containers?.elementPattern != NavigationPattern.Expressive) {
-        return then(visibilityModifier).clip(RoundedCornerShape(cornerRadius))
+        return then(visibilityModifier).clip(ahuRounded(cornerRadius))
     }
     val other = if (role == AlbumArtworkRole.Card) AlbumArtworkRole.Header else AlbumArtworkRole.Card
     DisposableEffect(overlay, key, role, cornerRadius) {
@@ -185,9 +186,9 @@ fun Modifier.albumArtworkTransition(
     overlayClip.cornerRadius = { radius.value }
     return then(visibilityModifier)
         .onPlaced { overlayClip.element = it }
-        .expressiveNavigationElement(key, RoundedCornerShape(cornerRadius), overlayClip)
+        .expressiveNavigationElement(key, ahuRounded(cornerRadius), overlayClip)
         .graphicsLayer {
-            shape = RoundedCornerShape(radius.value)
+            shape = ahuRounded(radius.value)
             this.clip = true
         }
 }

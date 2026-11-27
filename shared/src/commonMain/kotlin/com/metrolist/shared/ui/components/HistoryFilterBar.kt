@@ -39,6 +39,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.style.TextOverflow
@@ -51,7 +52,9 @@ import com.metrolist.shared.generated.resources.playlist_direction_ascending
 import com.metrolist.shared.generated.resources.playlist_direction_descending
 import com.metrolist.shared.model.HistorySortMode
 import com.metrolist.shared.model.SortDirection
+import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.menu.ExpressiveSelectionMenu
 import com.metrolist.shared.ui.menu.trackPressPosition
@@ -112,7 +115,7 @@ fun HistoryFilterBar(
     ) {
         if (showSearch) {
             Surface(
-                shape = SearchBarDefaults.inputFieldShape,
+                shape = if (Ahu.carbon) RectangleShape else SearchBarDefaults.inputFieldShape,
                 content = {
                     SearchBarDefaults.InputField(
                         textFieldState = textFieldState,
@@ -163,7 +166,7 @@ fun HistoryFilterBar(
                                 modifier =
                                     Modifier
                                         .tvFocusHighlight(
-                                            RoundedCornerShape(
+                                            ahuRounded(
                                                 topStart = 24.dp,
                                                 bottomStart = 24.dp,
                                                 topEnd = 4.dp,
@@ -197,14 +200,14 @@ fun HistoryFilterBar(
                                 modifier =
                                     Modifier
                                         .tvFocusHighlight(
-                                            RoundedCornerShape(
+                                            ahuRounded(
                                                 topStart = 4.dp,
                                                 bottomStart = 4.dp,
                                                 topEnd = 24.dp,
                                                 bottomEnd = 24.dp,
                                             ),
                                         ).clip(
-                                            RoundedCornerShape(
+                                            ahuRounded(
                                                 topStart = 4.dp,
                                                 bottomStart = 4.dp,
                                                 topEnd = 24.dp,

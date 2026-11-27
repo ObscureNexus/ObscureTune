@@ -10,6 +10,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.metrolist.shared.ui.ahu.AhuCircle
+import com.metrolist.shared.ui.ahu.ahuRounded
 
 @Composable
 fun GroupedListItem(
@@ -34,9 +36,9 @@ fun GroupedListItem(
             modifier = Modifier.fillMaxWidth(),
             shape =
                 if (isCurrent) {
-                    CircleShape
+                    AhuCircle
                 } else {
-                    RoundedCornerShape(
+                    ahuRounded(
                         topStart = topRadius,
                         topEnd = topRadius,
                         bottomStart = bottomRadius,

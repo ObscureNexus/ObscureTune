@@ -82,6 +82,7 @@ import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.withDownloadsPlayable
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.state.SongLikeState
+import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.components.CollectionLoadingPlaceholder
@@ -269,7 +270,7 @@ fun AlbumScreen(
                     navigationIcon = {
                         IconButton(
                             onClick = onBackClick,
-                            modifier = Modifier.tvFocusHighlight(CircleShape),
+                            modifier = Modifier.tvFocusHighlight(AhuCircle),
                             shapes = ahuIconButtonShapes(),
                         ) {
                             Icon(
@@ -280,7 +281,7 @@ fun AlbumScreen(
                     },
                     actions = {
                         IconButton(
-                            modifier = Modifier.tvFocusHighlight(CircleShape).navigationPopupSource(),
+                            modifier = Modifier.tvFocusHighlight(AhuCircle).navigationPopupSource(),
                             onClick = { showMenu = true },
                             shapes = ahuIconButtonShapes(),
                         ) {

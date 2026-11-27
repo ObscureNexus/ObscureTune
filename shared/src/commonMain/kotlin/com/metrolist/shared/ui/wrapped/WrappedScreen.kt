@@ -156,7 +156,9 @@ import com.metrolist.shared.generated.resources.wrapped_year
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.state.GlobalYouTube
+import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.ahu.ahuToggleableShapes
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
 import com.metrolist.shared.ui.icons.MetrolistIcons
@@ -554,7 +556,7 @@ private fun WrappedReport(
                     items(chapters, key = { it.name }, span = {
                         GridItemSpan(if (it == WrappedChapter.COVER || it == WrappedChapter.SUMMARY) maxLineSpan else 1)
                     }) { chapter ->
-                        Surface(shape = RoundedCornerShape(32.dp), color = Color.Transparent) {
+                        Surface(shape = ahuRounded(32.dp), color = Color.Transparent) {
                             Box {
                                 WrappedBackdrop(listOf(chapter), { 0f }, false, Modifier.matchParentSize())
                                 WrappedChapterContent(
@@ -1117,7 +1119,7 @@ private fun BoxScope.WrappedRecordSleeve(
                 },
             contentAlignment = Alignment.Center,
         ) {
-            WrappedArtwork(item, Modifier.size(disc * 0.36f), CircleShape)
+            WrappedArtwork(item, Modifier.size(disc * 0.36f), AhuCircle)
         }
         WrappedArtwork(
             item,
@@ -1132,7 +1134,7 @@ private fun BoxScope.WrappedRecordSleeve(
                     rotationZ = -3f - 20f * (1f - v)
                     alpha = (v * 3f).coerceIn(0f, 1f)
                 },
-            RoundedCornerShape(6.dp),
+            ahuRounded(6.dp),
         )
     }
 }
@@ -1240,7 +1242,7 @@ private fun WrappedRankings(
                 WrappedArtwork(
                     item,
                     Modifier.size(52.dp),
-                    if (item.circularArtwork) statisticsArtworkShape(item, startRank + index - 1) else RoundedCornerShape(10.dp),
+                    if (item.circularArtwork) statisticsArtworkShape(item, startRank + index - 1) else ahuRounded(10.dp),
                 )
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(

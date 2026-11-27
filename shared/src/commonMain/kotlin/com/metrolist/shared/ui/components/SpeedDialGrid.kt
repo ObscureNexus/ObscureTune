@@ -111,6 +111,8 @@ import com.metrolist.shared.model.displayThumbnailUrl
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.state.GlobalYouTubeRepository
 import com.metrolist.shared.state.SongMetadataState
+import com.metrolist.shared.ui.ahu.AhuCircle
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.haptics.HapticEvent
 import com.metrolist.shared.ui.haptics.rememberMetrolistHaptics
@@ -391,11 +393,11 @@ fun SpeedDialGridItem(
     rollHighlight: Float = 0f,
 ) {
     val displayItem = if (item is PlaylistItem) localizedBuiltinPlaylist(item) else item
-    val shape = RoundedCornerShape(uiEnhanced(ThumbnailCornerRadius, 12.dp))
+    val shape = ahuRounded(uiEnhanced(ThumbnailCornerRadius, 12.dp))
     val artworkShape =
         when (item) {
             is ArtistItem -> artistArtworkShape(item.id)
-            is PodcastItem -> CircleShape
+            is PodcastItem -> AhuCircle
             else -> shape
         }
     val profileContentDescription =

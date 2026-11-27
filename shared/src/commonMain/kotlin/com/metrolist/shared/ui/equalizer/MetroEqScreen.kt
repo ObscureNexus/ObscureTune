@@ -152,8 +152,10 @@ import com.metrolist.shared.generated.resources.search
 import com.metrolist.shared.generated.resources.settings_filter_q_summary
 import com.metrolist.shared.generated.resources.wizard_multiple_variants
 import com.metrolist.shared.generated.resources.wizard_no_models
+import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
 import com.metrolist.shared.ui.components.ExpressiveFilterChip
@@ -294,7 +296,7 @@ private fun ProfilesPage(
     ) {
         Surface(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-            shape = RoundedCornerShape(20.dp),
+            shape = ahuRounded(20.dp),
             color = MaterialTheme.colorScheme.surfaceContainer,
         ) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -398,7 +400,7 @@ private fun ProfilesPage(
         PreampControl(meter.gainReductionDb)
         Surface(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-            shape = RoundedCornerShape(20.dp),
+            shape = ahuRounded(20.dp),
             color = MaterialTheme.colorScheme.surfaceContainer,
         ) {
             Row(
@@ -727,7 +729,7 @@ private fun EqualizerGraph(
 
     Surface(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-        shape = RoundedCornerShape(20.dp),
+        shape = ahuRounded(20.dp),
         color = backgroundColor,
     ) {
         Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -1062,7 +1064,7 @@ private fun PreampControl(reduction: Float) {
     preampSliderState.value = preamp
     Surface(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-        shape = RoundedCornerShape(20.dp),
+        shape = ahuRounded(20.dp),
         color = MaterialTheme.colorScheme.surfaceContainer,
     ) {
         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -1177,7 +1179,7 @@ private fun AutoEqPage(
                             }
                         }
                     },
-                shape = CircleShape,
+                shape = AhuCircle,
                 colors =
                     TextFieldDefaults.colors(
                         focusedIndicatorColor = Color.Transparent,

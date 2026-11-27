@@ -76,7 +76,9 @@ import com.metrolist.shared.model.LyricsProvider
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.SliderStyle
 import com.metrolist.shared.settings.ThemeMode
+import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.ExpressiveSwitch
 import com.metrolist.shared.ui.components.ReorderMenu
 import com.metrolist.shared.ui.components.focusOutline
@@ -367,7 +369,7 @@ internal fun ThemeModePreview(
     mode: ThemeMode,
     modifier: Modifier = Modifier,
 ) {
-    val shape = RoundedCornerShape(8.dp)
+    val shape = ahuRounded(8.dp)
     val light = Color(0xFFF4F1EC)
     val dark = Color(0xFF292725)
     Row(modifier.width(72.dp).height(32.dp).clip(shape)) {
@@ -500,9 +502,9 @@ internal fun ThemeSeedColorSetting(
                             }.border(
                                 width = if (isSelected) 3.dp else 1.dp,
                                 color = if (isSelected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.outlineVariant,
-                                shape = CircleShape,
+                                shape = AhuCircle,
                             ),
-                    shape = CircleShape,
+                    shape = AhuCircle,
                     color = scheme.surfaceContainerHighest,
                     onClick = {
                         hex = color.toHexRgb()
@@ -607,9 +609,9 @@ fun SettingsMainSwitch(
             modifier
                 .fillMaxWidth()
                 .height(height)
-                .clip(CircleShape)
+                .clip(AhuCircle)
                 .background(if (checked) colors.primaryContainer else colors.settingsRowContainerColor())
-                .focusOutline(CircleShape)
+                .focusOutline(AhuCircle)
                 .toggleable(
                     value = checked,
                     enabled = enabled,

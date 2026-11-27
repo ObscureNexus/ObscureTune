@@ -39,6 +39,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.db.MusicDatabase
@@ -56,6 +57,7 @@ import com.metrolist.shared.model.SearchFilter
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.state.GlobalYouTubeRepository
+import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.icons.MetrolistIcons
@@ -150,7 +152,7 @@ fun AddSongSheetContent(
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 // Keep inline search editable; the collapsed SearchBar disables the keyboard.
                 Surface(
-                    shape = SearchBarDefaults.inputFieldShape,
+                    shape = if (Ahu.carbon) RectangleShape else SearchBarDefaults.inputFieldShape,
                     content = {
                         SearchBarDefaults.InputField(
                             textFieldState = textFieldState,

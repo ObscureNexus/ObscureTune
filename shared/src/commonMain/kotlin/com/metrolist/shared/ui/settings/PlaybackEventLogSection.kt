@@ -42,6 +42,7 @@ import com.metrolist.shared.generated.resources.devtools_playback_log_count
 import com.metrolist.shared.generated.resources.devtools_playback_log_title
 import com.metrolist.shared.generated.resources.share
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.utils.DragScrollableColumn
 import com.metrolist.shared.youtube.playback.PlaybackEventLog
@@ -83,7 +84,7 @@ fun PlaybackEventLogSection(
         )
         Surface(
             modifier = Modifier.padding(horizontal = 16.dp),
-            shape = RoundedCornerShape(20.dp),
+            shape = ahuRounded(20.dp),
             color = Color.Black,
         ) {
             Text(
@@ -140,7 +141,7 @@ fun PlaybackEventLogSection(
         statusMessage?.let { Text(it, modifier = Modifier.padding(horizontal = 16.dp)) }
         Surface(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-            shape = RoundedCornerShape(20.dp),
+            shape = ahuRounded(20.dp),
             color = Color.Black,
         ) {
             DragScrollableColumn(

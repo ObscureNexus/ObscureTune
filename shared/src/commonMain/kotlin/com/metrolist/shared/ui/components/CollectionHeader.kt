@@ -28,7 +28,9 @@ import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.go_back
 import com.metrolist.shared.generated.resources.more_options
+import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.navigation.navigationPopupSource
 import com.metrolist.shared.ui.theme.uiEnhanced
@@ -48,9 +50,9 @@ internal fun mediumCollectionArtworkSize(
         contentHeight.coerceAtLeast(0.dp) * 0.4f,
     )
 
-fun collectionCoverShape(): RoundedCornerShape = RoundedCornerShape(uiEnhanced(8.dp, 28.dp))
+fun collectionCoverShape(): RoundedCornerShape = ahuRounded(uiEnhanced(8.dp, 28.dp))
 
-fun collectionInfoCardShape(): RoundedCornerShape = RoundedCornerShape(uiEnhanced(8.dp, 20.dp))
+fun collectionInfoCardShape(): RoundedCornerShape = ahuRounded(uiEnhanced(8.dp, 20.dp))
 
 @Composable
 internal fun CollectionHeader(
@@ -112,7 +114,7 @@ fun DetailBackButton(
 ) {
     IconButton(
         onClick = onBackClick,
-        modifier = modifier.padding(start = 8.dp, top = 8.dp).tvFocusHighlight(CircleShape),
+        modifier = modifier.padding(start = 8.dp, top = 8.dp).tvFocusHighlight(AhuCircle),
         shapes = ahuIconButtonShapes(),
     ) {
         Icon(
@@ -153,7 +155,7 @@ fun CollectionHeaderNavigation(
                                 .align(
                                     Alignment.TopEnd,
                                 ).padding(end = 8.dp, top = 8.dp)
-                                .tvFocusHighlight(CircleShape)
+                                .tvFocusHighlight(AhuCircle)
                                 .navigationPopupSource(),
                         shapes = ahuIconButtonShapes(),
                     ) {

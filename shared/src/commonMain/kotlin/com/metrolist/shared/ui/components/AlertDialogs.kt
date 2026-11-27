@@ -12,6 +12,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.window.DialogProperties
+import com.metrolist.shared.ui.ahu.AhuCircle
 import androidx.compose.material3.AlertDialog as MaterialAlertDialog
 import androidx.compose.material3.BasicAlertDialog as MaterialBasicAlertDialog
 
@@ -57,7 +58,7 @@ fun AlertDialog(
     // Material buttons only draw a faint focus layer; outline the focused action for remotes and keyboards.
     val action = { slot: @Composable () -> Unit ->
         @Composable {
-            Box(if (outlineActions) Modifier.focusOutline(CircleShape) else Modifier) { WithDensity(density, slot) }
+            Box(if (outlineActions) Modifier.focusOutline(AhuCircle) else Modifier) { WithDensity(density, slot) }
         }
     }
     MaterialAlertDialog(

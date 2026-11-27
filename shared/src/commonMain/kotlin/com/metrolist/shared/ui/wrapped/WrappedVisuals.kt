@@ -93,6 +93,8 @@ import androidx.graphics.shapes.RoundedPolygon
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.wrapped_flex
 import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.ui.ahu.AhuCircle
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.haptics.HapticEvent
 import com.metrolist.shared.ui.haptics.rememberMetrolistHaptics
@@ -713,7 +715,7 @@ internal fun WrappedSticker(
                 scaleY = scaleX
                 rotationZ = tilt - 6f * (1f - v)
                 alpha = (v * 4f).coerceIn(0f, 1f)
-            }.background(palette.sticker, RoundedCornerShape(8.dp))
+            }.background(palette.sticker, ahuRounded(8.dp))
             .padding(horizontal = 14.dp, vertical = 6.dp),
         color = palette.onSticker,
         style = wrappedLabelStyle(),
@@ -740,7 +742,7 @@ internal fun WrappedPills(
                     .graphicsLayer {
                         scaleX = reveal.value
                         scaleY = reveal.value
-                    }.background(palette.pill, CircleShape)
+                    }.background(palette.pill, AhuCircle)
                     .padding(horizontal = 16.dp, vertical = 10.dp),
                 color = palette.onPill,
                 style = wrappedNumberStyle(),

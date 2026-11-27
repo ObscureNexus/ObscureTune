@@ -41,6 +41,7 @@ import com.metrolist.shared.model.PlaylistItem
 import com.metrolist.shared.model.canEdit
 import com.metrolist.shared.playlist.PlaylistPartiallyUpdatedException
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.AlertDialog
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -202,7 +203,7 @@ internal fun MobilePlaylistEditDialog(editor: MobilePlaylistEditor) {
                                 fallback = painterResource(Res.drawable.logo),
                                 error = painterResource(Res.drawable.logo),
                                 contentScale = ContentScale.Crop,
-                                modifier = Modifier.size(72.dp).clip(RoundedCornerShape(12.dp)),
+                                modifier = Modifier.size(72.dp).clip(ahuRounded(12.dp)),
                             )
                             Column {
                                 TextButton(onClick = editor::chooseCover, enabled = !editor.busy, shapes = ahuButtonShapes()) {

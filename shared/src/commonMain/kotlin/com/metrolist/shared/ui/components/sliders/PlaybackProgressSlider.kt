@@ -48,6 +48,7 @@ import androidx.compose.ui.unit.dp
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.SliderStyle
 import com.metrolist.shared.ui.LocalIsTv
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.playback.retainPlaybackKeyFocus
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
@@ -98,7 +99,7 @@ fun PlaybackProgressSlider(
                     modifier
                         .retainPlaybackKeyFocus()
                         .fillMaxWidth()
-                        .then(if (isTv && focused) Modifier.border(3.dp, focusColor, RoundedCornerShape(8.dp)) else Modifier),
+                        .then(if (isTv && focused) Modifier.border(3.dp, focusColor, ahuRounded(8.dp)) else Modifier),
                 enabled = enabled,
                 onValueChange = onValueChange,
                 onValueChangeFinished = onValueChangeFinished,
@@ -113,7 +114,7 @@ fun PlaybackProgressSlider(
                     modifier
                         .retainPlaybackKeyFocus()
                         .fillMaxWidth()
-                        .then(if (isTv && focused) Modifier.border(3.dp, focusColor, RoundedCornerShape(8.dp)) else Modifier),
+                        .then(if (isTv && focused) Modifier.border(3.dp, focusColor, ahuRounded(8.dp)) else Modifier),
                 enabled = enabled,
                 onValueChange = onValueChange,
                 onValueChangeFinished = onValueChangeFinished,

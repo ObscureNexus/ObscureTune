@@ -159,8 +159,10 @@ import com.metrolist.shared.settings.displayName
 import com.metrolist.shared.settings.displayTitle
 import com.metrolist.shared.state.SongMetadataState
 import com.metrolist.shared.ui.ahu.Ahu
+import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.BlurredArtworkBackground
 import com.metrolist.shared.ui.components.CollectionPreviews
 import com.metrolist.shared.ui.components.ExpandableText
@@ -649,7 +651,7 @@ private fun ArtistScreenContent(
 @Composable
 private fun ArtistPlaceholderBlock(
     modifier: Modifier,
-    shape: Shape = RoundedCornerShape(4.dp),
+    shape: Shape = ahuRounded(4.dp),
 ) {
     Spacer(modifier.clip(shape).background(MaterialTheme.colorScheme.surfaceContainerHigh))
 }
@@ -699,7 +701,7 @@ private fun ArtistLoadingSections(
                     color = MaterialTheme.colorScheme.surfaceContainer,
                 ) {
                     Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                        ArtistPlaceholderBlock(Modifier.size(imageSize), RoundedCornerShape(uiEnhanced(6.dp, 12.dp)))
+                        ArtistPlaceholderBlock(Modifier.size(imageSize), ahuRounded(uiEnhanced(6.dp, 12.dp)))
                         Column(Modifier.height(imageSize).weight(1f)) {
                             ArtistPlaceholderText(
                                 if (isSpacious) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.titleLarge,
@@ -708,7 +710,7 @@ private fun ArtistLoadingSections(
                             Spacer(Modifier.weight(1f))
                             ArtistPlaceholderBlock(
                                 Modifier.align(if (isWide) Alignment.Start else Alignment.End).size(width = 88.dp, height = 40.dp),
-                                CircleShape,
+                                AhuCircle,
                             )
                         }
                     }
@@ -734,7 +736,7 @@ private fun ArtistLoadingSections(
                                 ArtistPlaceholderText(MaterialTheme.typography.bodySmall, fraction = 0.45f)
                             }
                             Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
-                                ArtistPlaceholderBlock(Modifier.size(24.dp), CircleShape)
+                                ArtistPlaceholderBlock(Modifier.size(24.dp), AhuCircle)
                             }
                         }
                     }
@@ -1139,7 +1141,7 @@ private fun ArtistActionRow(
                         horizontalArrangement = Arrangement.spacedBy(widths.spacing),
                     ) {
                         if (showSubscribe) {
-                            ArtistPlaceholderBlock(Modifier.width(widths.subscribeWidth).height(rowHeight), CircleShape)
+                            ArtistPlaceholderBlock(Modifier.width(widths.subscribeWidth).height(rowHeight), AhuCircle)
                             Spacer(Modifier.width(widths.separation))
                         }
                         ArtistPlaceholderBlock(Modifier.width(widths.radioWidth).height(rowHeight), MaterialTheme.shapes.small)
@@ -1409,7 +1411,7 @@ private fun ArtistSectionContent(
                 Modifier
                     .fillMaxWidth()
                     .padding(horizontal = horizontalPadding)
-                    .clip(RoundedCornerShape(CarouselItemCornerRadius))
+                    .clip(ahuRounded(CarouselItemCornerRadius))
                     .carouselScroll(carouselState, carouselFling),
         ) { index ->
             if (index == items.size) {
@@ -1505,7 +1507,7 @@ private fun ArtistSectionContent(
                 Modifier
                     .fillMaxWidth()
                     .padding(horizontal = horizontalPadding)
-                    .clip(RoundedCornerShape(CarouselItemCornerRadius))
+                    .clip(ahuRounded(CarouselItemCornerRadius))
                     .carouselScroll(carouselState, carouselFling),
         ) { index ->
             if (index == items.size) {
@@ -1632,14 +1634,14 @@ private fun ArtistSongListItem(
     val colors = animateCurrentSongColors(isCurrent)
     val contentColor = colors.content
     val subtitleColor = colors.subtitle
-    val artworkShape = animatedCurrentSongArtworkShape(isCurrent, RoundedCornerShape(4.dp))
+    val artworkShape = animatedCurrentSongArtworkShape(isCurrent, ahuRounded(4.dp))
     val artworkRotation by rememberCurrentSongArtworkRotation(isCurrent, isPlaying)
     Row(
         modifier =
             Modifier
                 .fillMaxWidth()
                 .heightIn(min = 56.dp)
-                .clip(if (isCurrent) CircleShape else RoundedCornerShape(8.dp))
+                .clip(if (isCurrent) AhuCircle else ahuRounded(8.dp))
                 .background(colors.container)
                 .currentSongSemantics(isCurrent, isPlaying)
                 .clickable(onClick = onClick)
@@ -1777,7 +1779,7 @@ private fun ArtistAboutCard(
             Surface(
                 onClick = onClick,
                 modifier = artistCardModifier(isWide).navigationPageSource(),
-                shape = RoundedCornerShape(28.dp),
+                shape = ahuRounded(28.dp),
                 color = if (photoUrl.isNullOrBlank()) MaterialTheme.colorScheme.surfaceContainer else Color.Transparent,
             ) {
                 Box(contentAlignment = Alignment.BottomStart) {
@@ -1786,7 +1788,7 @@ private fun ArtistAboutCard(
                         ArtistAboutPhoto(
                             url = photoUrl,
                             gradient = { gradient },
-                            modifier = Modifier.artistPhotoNavTransition(photoUrl, RoundedCornerShape(28.dp)).fillMaxWidth().height(420.dp),
+                            modifier = Modifier.artistPhotoNavTransition(photoUrl, ahuRounded(28.dp)).fillMaxWidth().height(420.dp),
                             alignment = BiasAlignment(0f, -0.44f),
                         )
                     }
@@ -1859,7 +1861,7 @@ private fun ArtistAbout(
     Surface(
         onClick = { descriptionExpanded = !descriptionExpanded },
         modifier = modifier,
-        shape = RoundedCornerShape(16.dp),
+        shape = ahuRounded(16.dp),
         color = cardColor,
         contentColor = contentColor,
     ) {

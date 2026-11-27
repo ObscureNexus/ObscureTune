@@ -193,8 +193,10 @@ import com.metrolist.shared.ui.LocalIsInPipMode
 import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.LocalPlayerImmersiveMode
 import com.metrolist.shared.ui.ahu.Ahu
+import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.AhuPlayerPane
 import com.metrolist.shared.ui.ahu.Legacy
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.BlurredArtworkBackground
 import com.metrolist.shared.ui.components.BottomSheet
 import com.metrolist.shared.ui.components.BottomSheetState
@@ -311,7 +313,7 @@ internal fun Modifier.artworkSeekGestures(
     onSeek: (Long) -> Unit,
 ): Modifier {
     if (!seekEnabled && onTap != null) {
-        return focusOutline(RoundedCornerShape(PlayerArtworkCornerRadius)).clickable(
+        return focusOutline(ahuRounded(PlayerArtworkCornerRadius)).clickable(
             interactionSource = null,
             indication = null,
             onClickLabel = tapLabel,
@@ -325,7 +327,7 @@ internal fun Modifier.artworkSeekGestures(
     var skipMultiplier by remember { mutableStateOf(1) }
     var lastTapMark by remember { mutableStateOf<TimeMark?>(null) }
     return this
-        .focusOutline(RoundedCornerShape(PlayerArtworkCornerRadius))
+        .focusOutline(ahuRounded(PlayerArtworkCornerRadius))
         .semantics {
             if (onTap != null) {
                 role = Role.Button
@@ -859,7 +861,7 @@ fun PlayerScreen(
             }
         }
 
-    val albumArtShape = RoundedCornerShape(PlayerArtworkCornerRadius)
+    val albumArtShape = ahuRounded(PlayerArtworkCornerRadius)
     val smallAlbumArtShape = if (isTv) albumArtShape else ComponentShapes.SmallThumbnailShape
     val albumArtBoundsTransform =
         remember(allowArtworkExpansion) {
@@ -1703,7 +1705,7 @@ fun PlayerScreen(
                                                             hapticManager.perform(HapticEvent.PRESS)
                                                             onClose()
                                                         },
-                                                        shapes = IconButtonDefaults.shapes(shape = CircleShape),
+                                                        shapes = IconButtonDefaults.shapes(shape = AhuCircle),
                                                         colors =
                                                             IconButtonDefaults.filledIconButtonColors(
                                                                 containerColor = MaterialTheme.colorScheme.surfaceVariant,
@@ -1735,7 +1737,7 @@ fun PlayerScreen(
                                                                     hapticManager.perform(HapticEvent.PRESS)
                                                                     openCastDialog()
                                                                 },
-                                                                shapes = IconButtonDefaults.shapes(shape = CircleShape),
+                                                                shapes = IconButtonDefaults.shapes(shape = AhuCircle),
                                                                 colors =
                                                                     IconButtonDefaults.filledIconButtonColors(
                                                                         containerColor =

@@ -138,8 +138,10 @@ import com.metrolist.shared.state.SongLikeState
 import com.metrolist.shared.state.UploadNotificationState
 import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.ahu.Ahu
+import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.Legacy
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.ChipShelf
 import com.metrolist.shared.ui.components.FabMenuPopup
@@ -732,7 +734,7 @@ fun LibraryScreen(
                             leadingContent = { Icon(MetrolistIcons.Filled.VisibilityOff, contentDescription = null) },
                             modifier =
                                 Modifier
-                                    .tvFocusHighlight(RoundedCornerShape(12.dp))
+                                    .tvFocusHighlight(ahuRounded(12.dp))
                                     .clickable {
                                         hideFromLibrary()
                                         menuItem = null
@@ -1010,12 +1012,12 @@ private fun PlaylistNameDialog(
             TextButton(
                 enabled = value.isNotBlank(),
                 onClick = onConfirm,
-                modifier = Modifier.tvFocusHighlight(CircleShape),
+                modifier = Modifier.tvFocusHighlight(AhuCircle),
                 shapes = ahuButtonShapes(),
             ) { Text(confirmLabel) }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss, modifier = Modifier.tvFocusHighlight(CircleShape), shapes = ahuButtonShapes()) {
+            TextButton(onClick = onDismiss, modifier = Modifier.tvFocusHighlight(AhuCircle), shapes = ahuButtonShapes()) {
                 Text(stringResource(Res.string.cancel))
             }
         },

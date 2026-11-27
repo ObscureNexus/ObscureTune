@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.loading
+import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.components.expressiveEntrance
 import com.metrolist.shared.ui.components.loadingShimmer
 import org.jetbrains.compose.resources.stringResource
@@ -69,7 +70,7 @@ internal fun LyricsLoadingPlaceholder(
                     .wrapContentWidth(alignment)
                     .fillMaxWidth(width)
                     .height(lineHeight * 0.62f)
-                    .clip(CircleShape)
+                    .clip(AhuCircle)
                     .background(textColor.copy(alpha = if (index == 0) 0.34f else 0.16f)),
             )
         }

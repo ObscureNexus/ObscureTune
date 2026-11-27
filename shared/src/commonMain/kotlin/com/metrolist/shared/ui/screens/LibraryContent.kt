@@ -125,8 +125,10 @@ import com.metrolist.shared.settings.displayTitle
 import com.metrolist.shared.settings.moveLibraryItems
 import com.metrolist.shared.settings.orderLibraryItems
 import com.metrolist.shared.ui.ahu.Ahu
+import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.ChipShelf
 import com.metrolist.shared.ui.components.CollectionPreviews
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
@@ -729,7 +731,7 @@ private fun LibraryHeader(
                                 modifier =
                                     Modifier
                                         .tvFocusHighlight(
-                                            RoundedCornerShape(
+                                            ahuRounded(
                                                 topStart = 24.dp,
                                                 bottomStart = 24.dp,
                                                 topEnd = 4.dp,
@@ -767,14 +769,14 @@ private fun LibraryHeader(
                                 modifier =
                                     Modifier
                                         .tvFocusHighlight(
-                                            RoundedCornerShape(
+                                            ahuRounded(
                                                 topStart = 4.dp,
                                                 bottomStart = 4.dp,
                                                 topEnd = 24.dp,
                                                 bottomEnd = 24.dp,
                                             ),
                                         ).clip(
-                                            RoundedCornerShape(
+                                            ahuRounded(
                                                 topStart = 4.dp,
                                                 bottomStart = 4.dp,
                                                 topEnd = 24.dp,
@@ -829,7 +831,7 @@ private fun LibraryHeader(
                 }
                 FilledTonalIconButton(
                     onClick = onSearchToggle,
-                    modifier = Modifier.size(40.dp).tvFocusHighlight(CircleShape),
+                    modifier = Modifier.size(40.dp).tvFocusHighlight(AhuCircle),
                     colors =
                         IconButtonDefaults.filledTonalIconButtonColors(
                             containerColor =
@@ -857,7 +859,7 @@ private fun LibraryHeader(
                 Box(Modifier.trackPressPosition { gridSizeMenuOffset = it.round() }) {
                     FilledTonalIconButton(
                         onClick = { gridSizeExpanded = true },
-                        modifier = Modifier.size(40.dp).tvFocusHighlight(CircleShape).menuAnchorSemantics(gridSizeExpanded),
+                        modifier = Modifier.size(40.dp).tvFocusHighlight(AhuCircle).menuAnchorSemantics(gridSizeExpanded),
                         shapes = ahuIconButtonShapes(),
                     ) {
                         Icon(MetrolistIcons.Outlined.Tune, contentDescription = stringResource(Res.string.display_density))
@@ -978,7 +980,7 @@ private fun AutoPlaylistBadge(
 ) {
     Surface(
         modifier = modifier,
-        shape = RoundedCornerShape(50),
+        shape = ahuRounded(50),
         color = MaterialTheme.colorScheme.primaryContainer,
         contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
     ) {

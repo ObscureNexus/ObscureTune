@@ -216,6 +216,7 @@ import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.spotifyimport.SpotifyImportManager
 import com.metrolist.shared.state.GlobalYouTubeRepository
 import com.metrolist.shared.tidalimport.TidalImportManager
+import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.ExpressiveFilterChip
@@ -1305,12 +1306,12 @@ fun BackupRestoreScreen(onNavigateBack: () -> Unit) {
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        TextButton(onClick = onBack, modifier = Modifier.tvFocusHighlight(CircleShape), shapes = ahuButtonShapes()) {
+                        TextButton(onClick = onBack, modifier = Modifier.tvFocusHighlight(AhuCircle), shapes = ahuButtonShapes()) {
                             Text(stringResource(Res.string.back))
                         }
                         Spacer(Modifier.weight(1f))
                         Button(
-                            modifier = Modifier.tvFocusHighlight(CircleShape),
+                            modifier = Modifier.tvFocusHighlight(AhuCircle),
                             enabled =
 
                                 selectedDestinationPlaylist != null ||

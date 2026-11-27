@@ -21,6 +21,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.navigation.LocalUseDesktopUi
 import com.metrolist.shared.ui.navigation.blockInput
 
@@ -105,7 +106,7 @@ fun AccountPopupDialog(
                                     .padding(16.dp)
                                     .widthIn(max = AccountPopupMaxWidth)
                                     .fillMaxWidth(),
-                            shape = RoundedCornerShape(28.dp),
+                            shape = ahuRounded(28.dp),
                             color = MaterialTheme.colorScheme.surface,
                         ) {
                             AccountMenuContent(

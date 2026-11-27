@@ -115,6 +115,7 @@ import com.metrolist.shared.generated.resources.crash_upload_failed
 import com.metrolist.shared.generated.resources.crash_uploading
 import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
 import com.metrolist.shared.ui.crash.CrashLogsScreen
 import com.metrolist.shared.ui.crash.CrashScreenshotHint
@@ -369,7 +370,7 @@ private fun CrashScreen(
                 modifier =
                     Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(16.dp))
+                        .clip(ahuRounded(16.dp))
                         .background(MaterialTheme.colorScheme.surfaceContainerHighest)
                         .padding(16.dp),
             ) {

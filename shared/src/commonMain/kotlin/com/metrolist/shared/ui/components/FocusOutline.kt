@@ -34,6 +34,7 @@ import androidx.compose.ui.node.invalidateDraw
 import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.theme.contrastRatio
 import kotlinx.coroutines.launch
 
@@ -61,7 +62,7 @@ fun FocusOutlineProvider(
 
 @Composable
 fun Modifier.focusOutline(
-    shape: Shape = RoundedCornerShape(12.dp),
+    shape: Shape = ahuRounded(12.dp),
     color: Color = MaterialTheme.colorScheme.primary,
     borderWidth: Dp = 3.dp,
     focused: Boolean? = null,
@@ -119,7 +120,7 @@ private class FocusOutlineIndicationNode(
     DrawModifierNode {
     private val focusInteractions = mutableSetOf<FocusInteraction.Focus>()
     private val pressInteractions = mutableSetOf<PressInteraction.Press>()
-    private val shape = RoundedCornerShape(12.dp)
+    private val shape = ahuRounded(12.dp)
 
     override fun onAttach() {
         coroutineScope.launch {

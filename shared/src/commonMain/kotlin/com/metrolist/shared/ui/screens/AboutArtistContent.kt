@@ -113,6 +113,7 @@ import com.metrolist.shared.generated.resources.total_views
 import com.metrolist.shared.model.ArtistItem
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.ExpandableText
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.components.loadingShimmer
@@ -386,7 +387,7 @@ fun AboutArtistContent(
                         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                             Spacer(Modifier.width(100.dp).height(28.dp).background(color, MaterialTheme.shapes.small))
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                repeat(3) { Spacer(Modifier.weight(1f).height(36.dp).background(color, RoundedCornerShape(100.dp))) }
+                                repeat(3) { Spacer(Modifier.weight(1f).height(36.dp).background(color, ahuRounded(100.dp))) }
                             }
                         }
                         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -441,7 +442,7 @@ fun AboutArtistContent(
                         Spacer(Modifier.height(12.dp))
                         LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             items(data.tags) { tag ->
-                                Surface(shape = RoundedCornerShape(100.dp), color = MaterialTheme.colorScheme.secondaryContainer) {
+                                Surface(shape = ahuRounded(100.dp), color = MaterialTheme.colorScheme.secondaryContainer) {
                                     Text(
                                         tag,
                                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
@@ -640,7 +641,7 @@ private fun LastfmHintCard(
     val lastfmUrl = LastFM.artistPageUrl(artistName)
 
     Surface(
-        shape = RoundedCornerShape(16.dp),
+        shape = ahuRounded(16.dp),
         color = MaterialTheme.colorScheme.surfaceVariant,
         modifier = Modifier.fillMaxWidth(),
     ) {

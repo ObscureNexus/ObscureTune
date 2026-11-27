@@ -55,6 +55,7 @@ import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.enter_fullscreen
 import com.metrolist.shared.generated.resources.enter_pip
 import com.metrolist.shared.ui.LocalIsInPipMode
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import org.jetbrains.compose.resources.stringResource
@@ -218,7 +219,7 @@ fun MusicVideoSurface(
 
     if (effectivePlayer == null) return
 
-    val shape = if (useSurfaceView) null else RoundedCornerShape(cornerRadius)
+    val shape = if (useSurfaceView) null else ahuRounded(cornerRadius)
     val targetLayoutId =
         if (useSurfaceView) {
             R.layout.music_video_fullscreen_player_view
@@ -327,7 +328,7 @@ fun MusicVideoSurface(
                                 contentColor = Color.White,
                             ),
                         modifier = Modifier.size(40.dp, 32.dp),
-                        shapes = IconButtonDefaults.shapes(shape = RoundedCornerShape(16.dp)),
+                        shapes = IconButtonDefaults.shapes(shape = ahuRounded(16.dp)),
                     ) {
                         Icon(
                             imageVector = MetrolistIcons.Filled.PictureInPicture,
@@ -346,7 +347,7 @@ fun MusicVideoSurface(
                                 contentColor = Color.White,
                             ),
                         modifier = Modifier.size(40.dp, 32.dp),
-                        shapes = IconButtonDefaults.shapes(shape = RoundedCornerShape(16.dp)),
+                        shapes = IconButtonDefaults.shapes(shape = ahuRounded(16.dp)),
                     ) {
                         Icon(
                             imageVector = MetrolistIcons.Default.Fullscreen,

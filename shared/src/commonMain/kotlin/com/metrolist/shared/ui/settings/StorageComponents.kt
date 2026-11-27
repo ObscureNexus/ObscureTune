@@ -59,6 +59,7 @@ import com.metrolist.shared.generated.resources.storage_in_total
 import com.metrolist.shared.storage.storageUsageFraction
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.haptics.rememberMetrolistHaptics
 import com.metrolist.shared.ui.icons.MetrolistIcons
@@ -94,7 +95,7 @@ fun StorageSummary(
                 Modifier
                     .width(220.dp)
                     .height(64.dp)
-                    .clip(RoundedCornerShape(4.dp))
+                    .clip(ahuRounded(4.dp))
                     .background(MaterialTheme.colorScheme.surfaceContainerHigh)
                     .semantics { contentDescription = calculating },
             )
@@ -135,7 +136,7 @@ fun StorageSummary(
             val stopColor = MaterialTheme.colorScheme.primary
             LinearProgressIndicator(
                 progress = { storageUsageFraction(usedBytes, totalBytes) },
-                modifier = Modifier.fillMaxWidth().height(40.dp).clip(RoundedCornerShape(12.dp)),
+                modifier = Modifier.fillMaxWidth().height(40.dp).clip(ahuRounded(12.dp)),
                 color = MaterialTheme.colorScheme.primary,
                 trackColor = MaterialTheme.colorScheme.secondaryContainer,
                 strokeCap = StrokeCap.Butt,
@@ -178,7 +179,7 @@ private fun StorageTile(
 ) {
     val haptics = rememberMetrolistHaptics()
     val shape =
-        RoundedCornerShape(
+        ahuRounded(
             topStart = if (isFirst) 24.dp else 4.dp,
             topEnd = if (isFirst) 24.dp else 4.dp,
             bottomStart = if (isLast) 24.dp else 4.dp,
@@ -324,6 +325,6 @@ fun StorageConfirmationDialog(
             ) { Text(stringResource(Res.string.cancel)) }
         },
         containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-        shape = RoundedCornerShape(24.dp),
+        shape = ahuRounded(24.dp),
     )
 }

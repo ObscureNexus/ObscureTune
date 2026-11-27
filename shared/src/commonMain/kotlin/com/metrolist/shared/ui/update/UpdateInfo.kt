@@ -17,6 +17,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.updates_version
+import com.metrolist.shared.ui.ahu.ahuRounded
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -33,7 +34,7 @@ fun UpdateInfo(
             value = version,
             containerColor = MaterialTheme.colorScheme.primaryContainer,
             contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-            shape = RoundedCornerShape(topStart = outer, topEnd = outer, bottomStart = inner, bottomEnd = inner),
+            shape = ahuRounded(topStart = outer, topEnd = outer, bottomStart = inner, bottomEnd = inner),
             modifier = Modifier.fillMaxWidth(),
         )
         Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -44,7 +45,7 @@ fun UpdateInfo(
                     containerColor = MaterialTheme.colorScheme.secondaryContainer,
                     contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
                     shape =
-                        RoundedCornerShape(
+                        ahuRounded(
                             topStart = inner,
                             topEnd = inner,
                             bottomStart = if (index == 0) outer else inner,

@@ -122,8 +122,10 @@ import com.metrolist.shared.generated.resources.next
 import com.metrolist.shared.generated.resources.previous
 import com.metrolist.shared.generated.resources.saved
 import com.metrolist.shared.generated.resources.share
+import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.BlurredArtworkBackground
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
 import com.metrolist.shared.ui.components.images.ImageLoadingPlaceholder
@@ -619,7 +621,7 @@ private fun PhotoDetailsSheet(
     val scrollState = remember(photo.url) { ScrollState(0) }
 
     Surface(
-        shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
+        shape = ahuRounded(topStart = 28.dp, topEnd = 28.dp),
         color = MaterialTheme.colorScheme.surfaceContainer,
         modifier = Modifier.fillMaxWidth(),
     ) {
@@ -636,7 +638,7 @@ private fun PhotoDetailsSheet(
                         ) { profileUrl?.let { runCatching { uriHandler.openUri(it) } } },
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Surface(shape = CircleShape, color = MaterialTheme.colorScheme.secondaryContainer, modifier = Modifier.size(40.dp)) {
+                    Surface(shape = AhuCircle, color = MaterialTheme.colorScheme.secondaryContainer, modifier = Modifier.size(40.dp)) {
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
                                 if (details?.authorName != null) MetrolistIcons.Outlined.Person else MetrolistIcons.Outlined.Image,

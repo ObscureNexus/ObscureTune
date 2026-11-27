@@ -95,7 +95,9 @@ import com.metrolist.shared.model.previewThumbnailUrl
 import com.metrolist.shared.settings.MiniPlayerType
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.displayName
+import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.design.expressive.components.ExpressiveMiniPlayer
 import com.metrolist.shared.ui.haptics.rememberMetrolistHaptics
@@ -343,7 +345,7 @@ fun MiniPlayer(
                                             )
                                         }
                                     }
-                                }.clip(if (isVideoSong) RoundedCornerShape(6.dp) else CircleShape)
+                                }.clip(if (isVideoSong) ahuRounded(6.dp) else AhuCircle)
                                 .semantics { contentDescription = playbackAction }
                                 .clickable(enabled = playbackEnabled, role = Role.Button, onClick = {
                                     haptics.toggle(!isPlaying)
@@ -355,9 +357,9 @@ fun MiniPlayer(
                             contentDescription = null,
                             modifier =
                                 if (isVideoSong) {
-                                    Modifier.size(38.dp).clip(RoundedCornerShape(6.dp))
+                                    Modifier.size(38.dp).clip(ahuRounded(6.dp))
                                 } else {
-                                    Modifier.size(38.dp).clip(CircleShape)
+                                    Modifier.size(38.dp).clip(AhuCircle)
                                 },
                             contentScale = ContentScale.Crop,
                         )
@@ -373,9 +375,9 @@ fun MiniPlayer(
                                 modifier =
                                     (
                                         if (isVideoSong) {
-                                            Modifier.size(38.dp).clip(RoundedCornerShape(6.dp))
+                                            Modifier.size(38.dp).clip(ahuRounded(6.dp))
                                         } else {
-                                            Modifier.size(38.dp).clip(CircleShape)
+                                            Modifier.size(38.dp).clip(AhuCircle)
                                         }
                                     ).background(Color.Black.copy(alpha = 0.35f)),
                                 contentAlignment = Alignment.Center,
@@ -441,7 +443,7 @@ fun MiniPlayer(
                     AsyncImage(
                         url = song.previewThumbnailUrl,
                         contentDescription = null,
-                        modifier = Modifier.size(44.dp).clip(RoundedCornerShape(4.dp)),
+                        modifier = Modifier.size(44.dp).clip(ahuRounded(4.dp)),
                         contentScale = ContentScale.Crop,
                     )
 

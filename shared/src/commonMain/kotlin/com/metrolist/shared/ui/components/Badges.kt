@@ -44,6 +44,7 @@ import com.metrolist.shared.model.YTItem
 import com.metrolist.shared.model.isLive
 import com.metrolist.shared.state.SongLikeState
 import com.metrolist.shared.state.SongMetadataState
+import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.icons.SongStatusIcons
 import org.jetbrains.compose.resources.stringResource
@@ -224,7 +225,7 @@ fun SongStatusBadges(
 fun SpeedDialPinBadge(modifier: Modifier = Modifier) {
     Surface(
         modifier = modifier.size(24.dp),
-        shape = CircleShape,
+        shape = AhuCircle,
         color = MaterialTheme.colorScheme.surface.copy(alpha = 0.9f),
         contentColor = MaterialTheme.colorScheme.primary,
         shadowElevation = 2.dp,

@@ -93,6 +93,7 @@ import androidx.compose.ui.window.PopupPositionProvider
 import androidx.compose.ui.window.PopupProperties
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.more_options
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.AutoPlaylistThumbnail
 import com.metrolist.shared.ui.components.PlayerMenuAction
 import com.metrolist.shared.ui.components.PlayerMenuActionIcon
@@ -471,7 +472,7 @@ private fun MediaContextMenuHeader(
                     Modifier
                         .fillMaxWidth()
                         .aspectRatio(thumbnailAspectRatio)
-                        .clip(RoundedCornerShape(12.dp))
+                        .clip(ahuRounded(12.dp))
                         .background(MaterialTheme.colorScheme.surfaceContainerHighest),
                 contentAlignment = Alignment.Center,
             ) {
@@ -544,11 +545,11 @@ private fun ExpressiveMenuPrimaryActions(actions: List<PlayerMenuAction>) {
                     }
 
                     index == 0 -> {
-                        RoundedCornerShape(topStart = 20.dp, bottomStart = 20.dp, topEnd = 5.dp, bottomEnd = 5.dp)
+                        ahuRounded(topStart = 20.dp, bottomStart = 20.dp, topEnd = 5.dp, bottomEnd = 5.dp)
                     }
 
                     index == visibleActions.lastIndex -> {
-                        RoundedCornerShape(
+                        ahuRounded(
                             topStart = 5.dp,
                             bottomStart = 5.dp,
                             topEnd = 20.dp,
@@ -557,7 +558,7 @@ private fun ExpressiveMenuPrimaryActions(actions: List<PlayerMenuAction>) {
                     }
 
                     else -> {
-                        RoundedCornerShape(5.dp)
+                        ahuRounded(5.dp)
                     }
                 }
             Surface(

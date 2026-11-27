@@ -35,6 +35,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.unit.dp
+import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 
 private val FloatingBarElementSize = 48.dp
@@ -45,8 +46,8 @@ private val FloatingBarElementShadow = 4.dp
 fun Modifier.floatingBarCircle(): Modifier =
     this
         .size(FloatingBarElementSize)
-        .shadow(FloatingBarElementShadow, CircleShape)
-        .background(MaterialTheme.colorScheme.surfaceContainerHigh, CircleShape)
+        .shadow(FloatingBarElementShadow, AhuCircle)
+        .background(MaterialTheme.colorScheme.surfaceContainerHigh, AhuCircle)
 
 /**
  * Icon button used by the top bar. Renders as a plain [IconButton] in the classic top bar,
@@ -65,8 +66,8 @@ fun TopBarIconButton(
             modifier =
                 modifier
                     .size(FloatingBarElementSize)
-                    .shadow(FloatingBarElementShadow, CircleShape),
-            shape = CircleShape,
+                    .shadow(FloatingBarElementShadow, AhuCircle),
+            shape = AhuCircle,
             colors =
                 IconButtonDefaults.filledTonalIconButtonColors(
                     containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
@@ -106,7 +107,7 @@ fun FloatingTopAppBar(
     ) {
         Surface(
             modifier = Modifier.weight(1f).height(FloatingBarElementSize),
-            shape = CircleShape,
+            shape = AhuCircle,
             color = MaterialTheme.colorScheme.surfaceContainerHigh,
             contentColor = MaterialTheme.colorScheme.onSurface,
             shadowElevation = FloatingBarElementShadow,

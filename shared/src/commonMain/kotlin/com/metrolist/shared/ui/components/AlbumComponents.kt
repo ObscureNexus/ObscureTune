@@ -34,6 +34,7 @@ import com.metrolist.shared.generated.resources.n_song
 import com.metrolist.shared.model.AlbumItem
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.albumTotalDuration
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.menu.artistLinksText
 import com.metrolist.shared.ui.navigation.AlbumArtworkRole
@@ -154,7 +155,7 @@ fun OtherVersionItem(
             modifier
                 .width(thumbnailSize)
                 .navigationPageSource()
-                .clip(RoundedCornerShape(8.dp))
+                .clip(ahuRounded(8.dp))
                 .clickable {
                     artworkSource.select()
                 },

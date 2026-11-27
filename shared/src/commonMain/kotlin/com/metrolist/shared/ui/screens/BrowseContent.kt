@@ -71,6 +71,7 @@ import com.metrolist.shared.model.homeSectionLayout
 import com.metrolist.shared.model.toSongItem
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
 import com.metrolist.shared.ui.components.GenreCard
 import com.metrolist.shared.ui.components.SectionTitle
@@ -197,7 +198,7 @@ fun BrowseContent(
                                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(horizontal = 8.dp, vertical = 4.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
-                                ImageLoadingPlaceholder(Modifier.size(48.dp).clip(RoundedCornerShape(4.dp)))
+                                ImageLoadingPlaceholder(Modifier.size(48.dp).clip(ahuRounded(4.dp)))
                                 Spacer(Modifier.width(12.dp))
                                 Column(Modifier.weight(1f)) {
                                     val density = LocalDensity.current
@@ -223,7 +224,7 @@ fun BrowseContent(
                             }
                             items(12) {
                                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    ImageLoadingPlaceholder(Modifier.fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(4.dp)))
+                                    ImageLoadingPlaceholder(Modifier.fillMaxWidth().aspectRatio(1f).clip(ahuRounded(4.dp)))
                                     ImageLoadingPlaceholder(Modifier.fillMaxWidth(0.8f).height(16.dp))
                                     ImageLoadingPlaceholder(Modifier.fillMaxWidth(0.5f).height(12.dp))
                                 }
@@ -306,7 +307,7 @@ fun BrowseContent(
                                                 title = item.title,
                                                 onClick = { onItemClick(item, songs) },
                                                 shape =
-                                                    RoundedCornerShape(
+                                                    ahuRounded(
                                                         topStart = if (row == 0 && column == 0) 12.dp else 5.dp,
                                                         topEnd = if (row == 0 && column == items.lastIndex) 12.dp else 5.dp,
                                                         bottomStart = if (lastRow && column == 0) 12.dp else 5.dp,

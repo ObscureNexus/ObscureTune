@@ -69,8 +69,10 @@ import com.metrolist.shared.generated.resources.no_other_devices_nearby
 import com.metrolist.shared.generated.resources.none
 import com.metrolist.shared.generated.resources.scrobble_connecting
 import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.utils.toPolygonShape
 import com.metrolist.shared.ui.utils.verticalScrollWithDrag
@@ -337,7 +339,7 @@ private fun ConnectedDeviceRow(
         enabled = enabled,
         color = MaterialTheme.colorScheme.surfaceContainerLowest,
         shape =
-            RoundedCornerShape(
+            ahuRounded(
                 topStart = if (index == 0) 20.dp else 5.dp,
                 topEnd = if (index == 0) 20.dp else 5.dp,
                 bottomStart = if (index == count - 1) 20.dp else 5.dp,
@@ -350,7 +352,7 @@ private fun ConnectedDeviceRow(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Box(
-                Modifier.size(40.dp).background(MaterialTheme.colorScheme.secondaryContainer, CircleShape),
+                Modifier.size(40.dp).background(MaterialTheme.colorScheme.secondaryContainer, AhuCircle),
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(icon, null, tint = MaterialTheme.colorScheme.onSecondaryContainer)

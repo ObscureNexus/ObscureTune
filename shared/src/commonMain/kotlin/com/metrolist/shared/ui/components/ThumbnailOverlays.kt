@@ -55,6 +55,7 @@ import com.metrolist.shared.generated.resources.queue_current_paused
 import com.metrolist.shared.generated.resources.queue_current_playing
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.ahu.Ahu
+import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.theme.rememberReducedMotion
 import com.metrolist.shared.ui.utils.settled
@@ -231,7 +232,7 @@ fun BoxScope.SongThumbnailPlayingIndicator(
                     Modifier
                         .align(Alignment.BottomEnd)
                         .size(24.dp)
-                        .clip(CircleShape)
+                        .clip(AhuCircle)
                         .background(MaterialTheme.colorScheme.primaryContainer),
                 contentAlignment = Alignment.Center,
             ) {
@@ -289,7 +290,7 @@ private fun OverlayPlayBadge(
         modifier =
             Modifier
                 .size(36.dp)
-                .clip(CircleShape)
+                .clip(AhuCircle)
                 .background(Color.Black.copy(alpha = OVERLAY_SCRIM_ALPHA))
                 .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier),
     ) {

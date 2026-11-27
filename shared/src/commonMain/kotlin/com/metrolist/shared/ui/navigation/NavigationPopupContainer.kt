@@ -20,6 +20,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.unit.toSize
+import com.metrolist.shared.ui.ahu.AhuCircle
 
 internal data class NavigationPopupOrigin(
     val source: NavigationPopupSource,
@@ -59,7 +60,7 @@ class PopupSourceResetHandler(
 }
 
 @Composable
-fun Modifier.navigationPopupSource(shape: Shape = CircleShape): Modifier {
+fun Modifier.navigationPopupSource(shape: Shape = AhuCircle): Modifier {
     val state = LocalNavigationContainerState.current ?: return this
     val source = remember { NavigationPopupSource() }
 

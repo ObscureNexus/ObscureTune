@@ -43,6 +43,8 @@ import com.metrolist.shared.constants.thumbnailHeight
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.loading
 import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.ui.ahu.AhuCircle
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.theme.uiEnhanced
 import org.jetbrains.compose.resources.stringResource
 
@@ -65,7 +67,7 @@ fun HomeLoadingPlaceholder(
         val isWide = maxWidth > 840.dp
         val horizontalPadding = if (isWide) 24.dp else 16.dp
         val tile = currentGridThumbnailHeight()
-        val tileShape = RoundedCornerShape(uiEnhanced(ThumbnailCornerRadius, 12.dp))
+        val tileShape = ahuRounded(uiEnhanced(ThumbnailCornerRadius, 12.dp))
         val availableWidth = maxWidth.coerceAtMost(1400.dp) - horizontalPadding * 2
         val speedDial = speedDialLayout(availableWidth, Settings.shared.gridItemSize)
         val landscapeTile = (if (isWide) 170.dp else 136.dp) * (Settings.shared.gridItemSize.thumbnailHeight / GridThumbnailHeight)
@@ -91,7 +93,7 @@ fun HomeLoadingPlaceholder(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                ChipWidths.forEach { width -> SkeletonBlock(Modifier.width(width).height(32.dp), CircleShape) }
+                ChipWidths.forEach { width -> SkeletonBlock(Modifier.width(width).height(32.dp), AhuCircle) }
             }
 
             Column(Modifier.padding(horizontal = horizontalPadding).padding(bottom = if (isWide) 24.dp else 16.dp).clipToBounds()) {
@@ -134,7 +136,7 @@ fun HomeLoadingPlaceholder(
 @Composable
 private fun ShelfTitlePlaceholder(isWide: Boolean) {
     Column(Modifier.height(if (isWide) 60.dp else 50.dp), verticalArrangement = Arrangement.Center) {
-        SkeletonBlock(Modifier.width(168.dp).height(22.dp), RoundedCornerShape(8.dp))
+        SkeletonBlock(Modifier.width(168.dp).height(22.dp), ahuRounded(8.dp))
     }
 }
 
@@ -146,8 +148,8 @@ private fun CarouselItemPlaceholder(
     Column(Modifier.width(size), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         SkeletonBlock(Modifier.fillMaxWidth().aspectRatio(1f), shape)
         Spacer(Modifier.height(2.dp))
-        SkeletonBlock(Modifier.fillMaxWidth(0.85f).height(14.dp), CircleShape)
-        SkeletonBlock(Modifier.fillMaxWidth(0.55f).height(12.dp), CircleShape)
+        SkeletonBlock(Modifier.fillMaxWidth(0.85f).height(14.dp), AhuCircle)
+        SkeletonBlock(Modifier.fillMaxWidth(0.55f).height(12.dp), AhuCircle)
     }
 }
 

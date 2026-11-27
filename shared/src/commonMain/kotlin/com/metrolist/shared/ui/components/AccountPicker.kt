@@ -23,6 +23,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.metrolist.innertubex.models.response.AccountsListResponse
+import com.metrolist.shared.ui.ahu.AhuCircle
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.images.AsyncImage
 
 @Composable
@@ -55,7 +57,7 @@ private fun AccountPickerItem(
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(12.dp),
+        shape = ahuRounded(12.dp),
         colors =
             CardDefaults.cardColors(
                 containerColor =
@@ -78,8 +80,8 @@ private fun AccountPickerItem(
             if (account.thumbnailUrl != null) {
                 AsyncImage(
                     url = account.thumbnailUrl,
-                    modifier = Modifier.size(40.dp).clip(CircleShape),
-                    shape = CircleShape,
+                    modifier = Modifier.size(40.dp).clip(AhuCircle),
+                    shape = AhuCircle,
                 )
             } else {
                 Spacer(Modifier.size(40.dp))

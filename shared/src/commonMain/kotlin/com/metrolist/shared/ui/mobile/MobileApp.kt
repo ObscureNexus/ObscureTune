@@ -196,8 +196,10 @@ import com.metrolist.shared.storage.isAvailableCachedAudio
 import com.metrolist.shared.storage.isAvailableDownload
 import com.metrolist.shared.ui.TokenLoginScreen
 import com.metrolist.shared.ui.YouTubeSyncSnackbar
+import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.AccountPopupDialog
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.BottomSheet
@@ -914,7 +916,7 @@ fun MobileApp(
                                             if (authManager.isLoggedIn && authManager.accountThumbnail.isNotBlank()) {
                                                 AsyncImage(
                                                     url = authManager.accountThumbnail,
-                                                    modifier = Modifier.size(32.dp).clip(CircleShape),
+                                                    modifier = Modifier.size(32.dp).clip(AhuCircle),
                                                     contentDescription = stringResource(Res.string.account),
                                                 )
                                             } else {
@@ -1166,7 +1168,7 @@ fun MobileApp(
                                                     val songs = homeState.loadedHomeSongs().filter(isHomeItemEnabled)
                                                     playbackController.shuffleQueue(songs)
                                                 },
-                                                shape = RoundedCornerShape(16.dp),
+                                                shape = ahuRounded(16.dp),
                                             ) {
                                                 Icon(
                                                     MetrolistIcons.Rounded.Shuffle,

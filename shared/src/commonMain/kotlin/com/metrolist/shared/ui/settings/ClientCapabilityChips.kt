@@ -31,6 +31,7 @@ import com.metrolist.shared.generated.resources.devtools_capability_normal
 import com.metrolist.shared.generated.resources.devtools_capability_passed
 import com.metrolist.shared.generated.resources.devtools_capability_unavailable
 import com.metrolist.shared.generated.resources.devtools_capability_untested
+import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import org.jetbrains.compose.resources.stringResource
 
@@ -58,7 +59,7 @@ fun CapabilityChip(
     modifier: Modifier = Modifier,
 ) {
     val (container, content) = support.chipColors()
-    Surface(modifier = modifier, shape = CircleShape, color = container, contentColor = content) {
+    Surface(modifier = modifier, shape = AhuCircle, color = container, contentColor = content) {
         Row(
             modifier = Modifier.padding(start = 10.dp, end = 12.dp, top = 6.dp, bottom = 6.dp),
             verticalAlignment = Alignment.CenterVertically,

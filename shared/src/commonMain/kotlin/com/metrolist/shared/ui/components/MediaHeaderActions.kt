@@ -78,7 +78,9 @@ import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.clear_search
 import com.metrolist.shared.generated.resources.search_songs
 import com.metrolist.shared.ui.LocalIsTv
+import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.playback.retainPlaybackKeyFocus
 import com.metrolist.shared.ui.tv.tvFocusHighlight
@@ -133,7 +135,7 @@ fun InlineSearchRow(
                     if (onSearchToggle != null) {
                         FilledTonalIconButton(
                             onClick = onSearchToggle,
-                            modifier = Modifier.focusRequester(searchButtonFocus).tvFocusHighlight(CircleShape),
+                            modifier = Modifier.focusRequester(searchButtonFocus).tvFocusHighlight(AhuCircle),
                             shapes = ahuIconButtonShapes(),
                         ) {
                             Icon(MetrolistIcons.Default.Search, stringResource(Res.string.search_songs))
@@ -157,7 +159,7 @@ fun InlineSearchRow(
                     shrinkTowards = Alignment.End,
                     targetWidth = { buttonWidth },
                 ) + fadeOut(MaterialTheme.motionScheme.fastEffectsSpec()),
-            modifier = Modifier.clip(RoundedCornerShape(100.dp)),
+            modifier = Modifier.clip(ahuRounded(100.dp)),
         ) {
             val focusRequester = remember { FocusRequester() }
             val bringIntoViewRequester = remember { BringIntoViewRequester() }
@@ -273,7 +275,7 @@ fun CompactSearchBar(
 
     Surface(
         modifier = modifier.height(46.dp),
-        shape = RoundedCornerShape(100.dp),
+        shape = ahuRounded(100.dp),
         color = MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.85f),
     ) {
         Row(

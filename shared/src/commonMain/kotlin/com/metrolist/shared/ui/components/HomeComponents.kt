@@ -34,6 +34,7 @@ import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.see_all
 import com.metrolist.shared.ui.ahu.Ahu
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.utils.artistArtworkShape
@@ -96,7 +97,7 @@ fun SectionTitle(
                 .heightIn(min = rowHeight)
                 .then(
                     if (onClick != null) {
-                        Modifier.clip(RoundedCornerShape(if (Ahu.carbon) 0.dp else 12.dp)).clickable(
+                        Modifier.clip(ahuRounded(if (Ahu.carbon) 0.dp else 12.dp)).clickable(
                             role = Role.Button,
                             onClickLabel = seeAllLabel ?: stringResource(Res.string.see_all),
                             onClick = onClick,
@@ -115,7 +116,7 @@ fun SectionTitle(
                     Modifier
                         .size(48.dp)
                         .clip(
-                            if (isArtistEndpoint) artistArtworkShape(artworkSeed) else RoundedCornerShape(4.dp),
+                            if (isArtistEndpoint) artistArtworkShape(artworkSeed) else ahuRounded(4.dp),
                         ),
                 contentScale = ContentScale.Crop,
             )
@@ -207,7 +208,7 @@ private fun SectionActionButton(
         if (onClick != null) {
             Surface(
                 modifier = surfaceSize,
-                shape = RoundedCornerShape(if (Ahu.carbon) 0.dp else 100.dp),
+                shape = ahuRounded(if (Ahu.carbon) 0.dp else 100.dp),
                 color = MaterialTheme.colorScheme.primary,
                 onClick = onClick,
                 content = content,
@@ -215,7 +216,7 @@ private fun SectionActionButton(
         } else {
             Surface(
                 modifier = surfaceSize,
-                shape = RoundedCornerShape(if (Ahu.carbon) 0.dp else 100.dp),
+                shape = ahuRounded(if (Ahu.carbon) 0.dp else 100.dp),
                 color = MaterialTheme.colorScheme.primary,
                 content = content,
             )

@@ -16,6 +16,7 @@ import com.metrolist.shared.generated.resources.close
 import com.metrolist.shared.generated.resources.edit_playlist_cover
 import com.metrolist.shared.generated.resources.playlist_cover_update_failed
 import com.metrolist.shared.generated.resources.remove_custom_image
+import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.theme.MdSpacing
 import com.metrolist.shared.ui.tv.tvFocusHighlight
@@ -39,7 +40,7 @@ fun CollectionCoverDialog(
                 TextButton(
                     onClick = onChoose,
                     enabled = !busy,
-                    modifier = Modifier.tvFocusHighlight(CircleShape),
+                    modifier = Modifier.tvFocusHighlight(AhuCircle),
                     shapes = ahuButtonShapes(),
                 ) {
                     Text(stringResource(Res.string.choose_cover_image))
@@ -48,7 +49,7 @@ fun CollectionCoverDialog(
                     TextButton(
                         onClick = onRemove,
                         enabled = !busy,
-                        modifier = Modifier.tvFocusHighlight(CircleShape),
+                        modifier = Modifier.tvFocusHighlight(AhuCircle),
                         shapes = ahuButtonShapes(),
                     ) {
                         Text(stringResource(Res.string.remove_custom_image))

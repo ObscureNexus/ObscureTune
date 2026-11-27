@@ -60,9 +60,11 @@ import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.loading
 import com.metrolist.shared.ui.LocalIsTv
+import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.Legacy
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.haptics.rememberMetrolistHaptics
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.navigation.navigationPopupSource
@@ -122,7 +124,7 @@ fun VintageClassicControls(
             IconButton(
                 onClick = onToggleRepeat,
                 colors = iconColors,
-                modifier = Modifier.size(48.dp).tvFocusHighlight(CircleShape).alpha(if (repeatMode == 0) 0.5f else 1f),
+                modifier = Modifier.size(48.dp).tvFocusHighlight(AhuCircle).alpha(if (repeatMode == 0) 0.5f else 1f),
                 shapes = ahuIconButtonShapes(),
             ) {
                 Icon(
@@ -138,7 +140,7 @@ fun VintageClassicControls(
                 onClick = { onSkipPrevious?.invoke() },
                 enabled = onSkipPrevious != null,
                 colors = iconColors,
-                modifier = Modifier.size(48.dp).tvFocusHighlight(CircleShape),
+                modifier = Modifier.size(48.dp).tvFocusHighlight(AhuCircle),
                 shapes = ahuIconButtonShapes(),
             ) {
                 Icon(
@@ -157,9 +159,9 @@ fun VintageClassicControls(
             modifier =
                 Modifier
                     .size(buttonSize)
-                    .clip(RoundedCornerShape(playPauseRoundness))
+                    .clip(ahuRounded(playPauseRoundness))
                     .background(buttonColor)
-                    .tvFocusHighlight(RoundedCornerShape(playPauseRoundness), color = onButtonColor)
+                    .tvFocusHighlight(ahuRounded(playPauseRoundness), color = onButtonColor)
                     .then(
                         if (playPauseFocusRequester != null) Modifier.focusRequester(playPauseFocusRequester) else Modifier,
                     ).semantics { contentDescription = playPauseDescription }
@@ -191,7 +193,7 @@ fun VintageClassicControls(
                 onClick = { onSkipNext?.invoke() },
                 enabled = onSkipNext != null,
                 colors = iconColors,
-                modifier = Modifier.size(48.dp).tvFocusHighlight(CircleShape),
+                modifier = Modifier.size(48.dp).tvFocusHighlight(AhuCircle),
                 shapes = ahuIconButtonShapes(),
             ) {
                 Icon(
@@ -209,7 +211,7 @@ fun VintageClassicControls(
                     IconButtonDefaults.iconButtonColors(
                         contentColor = if (isLiked) MaterialTheme.colorScheme.error else contentColor,
                     ),
-                modifier = Modifier.size(48.dp).tvFocusHighlight(CircleShape),
+                modifier = Modifier.size(48.dp).tvFocusHighlight(AhuCircle),
                 shapes = ahuIconButtonShapes(),
             ) {
                 Icon(
@@ -294,9 +296,9 @@ private fun VintageCircleButton(
             Modifier
                 .size(40.dp)
                 .navigationPopupSource()
-                .clip(RoundedCornerShape(24.dp))
+                .clip(ahuRounded(24.dp))
                 .background(buttonColor)
-                .tvFocusHighlight(CircleShape, color = onButtonColor)
+                .tvFocusHighlight(AhuCircle, color = onButtonColor)
                 .semantics { contentDescription = description }
                 .navigationPopupSource()
                 .clickable(role = Role.Button, onClick = onClick),
@@ -438,7 +440,7 @@ private fun VintageBottomBarItem(
                     horizontal = if (spec.showLabels) spec.itemPadding else 6.dp,
                     vertical = 8.dp,
                 ),
-            modifier = modifier.tvFocusHighlight(CircleShape),
+            modifier = modifier.tvFocusHighlight(AhuCircle),
             shapes = ahuButtonShapes(),
         ) {
             Icon(imageVector = icon, contentDescription = null, modifier = Modifier.size(VintageBottomBarIconSize))
@@ -459,7 +461,7 @@ private fun VintageBottomBarItem(
                     contentColor = contentColor,
                     disabledContentColor = contentColor.copy(alpha = 0.38f),
                 ),
-            modifier = modifier.tvFocusHighlight(CircleShape),
+            modifier = modifier.tvFocusHighlight(AhuCircle),
             shapes = ahuIconButtonShapes(),
         ) {
             Icon(imageVector = icon, contentDescription = label, modifier = Modifier.size(24.dp))
@@ -479,7 +481,7 @@ fun VintageAudioVideoModeSwitcher(
     onVideoClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val capsuleShape = RoundedCornerShape(50)
+    val capsuleShape = ahuRounded(50)
     val trackColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
     val selectedColor = contentColor
     val selectedIconColor = vintageOnButtonColor(contentColor)
@@ -533,7 +535,7 @@ private fun VintageAudioVideoModeItem(
     modifier: Modifier,
     onClick: () -> Unit,
 ) {
-    val shape = RoundedCornerShape(50)
+    val shape = ahuRounded(50)
     val iconTint = if (selected) selectedContentColor else contentColor
     Box(
         modifier =

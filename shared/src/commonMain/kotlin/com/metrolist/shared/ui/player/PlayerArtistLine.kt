@@ -54,6 +54,7 @@ import com.metrolist.shared.generated.resources.unknown_artist
 import com.metrolist.shared.generated.resources.view_artist
 import com.metrolist.shared.model.ArtistTiny
 import com.metrolist.shared.settings.displayName
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.CollectionPreviews
 import com.metrolist.shared.ui.components.LocalVisualWorkActive
 import com.metrolist.shared.ui.components.animateMarquee
@@ -212,7 +213,7 @@ fun PlayerArtistLine(
                                                             }
                                                         artistBounds[index] = IntRect(start, 0, start + it.size.width, it.size.height)
                                                     }
-                                                }.focusedPlayerBorder(RoundedCornerShape(10.dp))
+                                                }.focusedPlayerBorder(ahuRounded(10.dp))
                                                 .clickable(role = Role.Button, onClickLabel = viewArtistLabel) {
                                                     CollectionPreviews.record(artist)
                                                     onNavigateToArtist(id)

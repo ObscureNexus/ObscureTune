@@ -29,6 +29,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.haptics.HapticEvent
 import com.metrolist.shared.ui.haptics.rememberMetrolistHaptics
 import com.metrolist.shared.ui.tv.tvFocusHighlight
@@ -55,7 +56,7 @@ fun Material3CardsGroup(
         headerContent?.let { header ->
             Card(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(24.dp),
+                shape = ahuRounded(24.dp),
                 colors =
                     CardDefaults.cardColors(
                         containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f),
@@ -77,15 +78,15 @@ fun Material3CardsGroup(
                 val shape =
                     when {
                         items.size == 1 -> {
-                            RoundedCornerShape(24.dp)
+                            ahuRounded(24.dp)
                         }
 
                         index == 0 -> {
-                            RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp, bottomStart = 6.dp, bottomEnd = 6.dp)
+                            ahuRounded(topStart = 24.dp, topEnd = 24.dp, bottomStart = 6.dp, bottomEnd = 6.dp)
                         }
 
                         index == items.size - 1 -> {
-                            RoundedCornerShape(
+                            ahuRounded(
                                 topStart = 6.dp,
                                 topEnd = 6.dp,
                                 bottomStart = 24.dp,
@@ -94,7 +95,7 @@ fun Material3CardsGroup(
                         }
 
                         else -> {
-                            RoundedCornerShape(6.dp)
+                            ahuRounded(6.dp)
                         }
                     }
 
@@ -125,7 +126,7 @@ private fun Material3CardItemRow(item: Material3CardItem) {
         modifier =
             Modifier
                 .fillMaxWidth()
-                .tvFocusHighlight(RoundedCornerShape(16.dp))
+                .tvFocusHighlight(ahuRounded(16.dp))
                 .clickable(
                     enabled = item.enabled && item.onClick != null,
                     onClick = {

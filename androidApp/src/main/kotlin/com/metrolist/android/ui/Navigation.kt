@@ -46,6 +46,7 @@ import com.metrolist.shared.generated.resources.settings
 import com.metrolist.shared.generated.resources.statistics
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.LocalIsTv
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.haptics.HapticEvent
 import com.metrolist.shared.ui.haptics.rememberMetrolistHaptics
 import com.metrolist.shared.ui.icons.MetrolistIcons
@@ -222,7 +223,7 @@ fun MetrolistNavigationScaffold(
             searchLongPressModifier(screen)
                 .focusProperties { canFocus = navigationVisible }
                 .tvFocusHighlight(
-                    shape = RoundedCornerShape(16.dp),
+                    shape = ahuRounded(16.dp),
                     scale = 1.04f,
                     bringIntoView = false,
                 ).then(

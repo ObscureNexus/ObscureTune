@@ -253,8 +253,10 @@ import com.metrolist.shared.listentogether.network.RoomState
 import com.metrolist.shared.listentogether.network.TrackInfo
 import com.metrolist.shared.listentogether.network.UserInfo
 import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.Dialog
 import com.metrolist.shared.ui.components.PopupVisibility
@@ -277,8 +279,8 @@ import com.metrolist.shared.utils.ShareUrls
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
-private val ButtonRadius = RoundedCornerShape(100.dp)
-private val GroupShape = RoundedCornerShape(20.dp)
+private val ButtonRadius = ahuRounded(100.dp)
+private val GroupShape = ahuRounded(20.dp)
 private val ListenTogetherScreenPadding = 16.dp
 private const val ROOM_CODE_LENGTH = 8
 private val CompactWidth = 360.dp
@@ -1083,7 +1085,7 @@ private fun ExpressiveButton(
 ) {
     Button(
         onClick = onClick,
-        modifier = modifier.heightIn(min = ButtonDefaults.MediumContainerHeight).tvFocusHighlight(CircleShape),
+        modifier = modifier.heightIn(min = ButtonDefaults.MediumContainerHeight).tvFocusHighlight(AhuCircle),
         enabled = enabled,
         shapes = ahuButtonShapes(),
         colors = colors,
@@ -1102,7 +1104,7 @@ private fun ExpressiveOutlinedButton(
 ) {
     OutlinedButton(
         onClick = onClick,
-        modifier = modifier.heightIn(min = 48.dp).tvFocusHighlight(CircleShape),
+        modifier = modifier.heightIn(min = 48.dp).tvFocusHighlight(AhuCircle),
         enabled = enabled,
         shapes = ahuButtonShapes(),
     ) {
@@ -1178,7 +1180,7 @@ private fun UsernameRow(
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Surface(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(24.dp),
+            shape = ahuRounded(24.dp),
             color = MaterialTheme.colorScheme.surfaceContainer,
         ) {
             Row(
@@ -1190,7 +1192,7 @@ private fun UsernameRow(
                     modifier =
                         Modifier
                             .size(44.dp)
-                            .clip(CircleShape)
+                            .clip(AhuCircle)
                             .background(MaterialTheme.colorScheme.primaryContainer),
                     contentAlignment = Alignment.Center,
                 ) {
@@ -1221,7 +1223,7 @@ private fun UsernameRow(
                 }
                 OutlinedButton(
                     onClick = onEdit,
-                    modifier = Modifier.heightIn(min = ButtonDefaults.MinHeight).tvFocusHighlight(CircleShape),
+                    modifier = Modifier.heightIn(min = ButtonDefaults.MinHeight).tvFocusHighlight(AhuCircle),
                     shapes = ahuButtonShapes(),
                     contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
                 ) {
@@ -1287,7 +1289,7 @@ private fun HostJoinTabs(
         modifier =
             Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(32.dp))
+                .clip(ahuRounded(32.dp))
                 .background(MaterialTheme.colorScheme.surfaceContainer)
                 .padding(4.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -1334,7 +1336,7 @@ private fun ExpressiveTab(
             modifier
                 .heightIn(
                     min = ButtonDefaults.MediumContainerHeight,
-                ).tvFocusHighlight(CircleShape)
+                ).tvFocusHighlight(AhuCircle)
                 .clip(ToggleButtonDefaults.shape),
     ) {
         Text(
@@ -1444,10 +1446,10 @@ private fun RoomCodeInput(
                                         Modifier
                                             .weight(1f)
                                             .height(cellHeight)
-                                            .clip(RoundedCornerShape(14.dp))
+                                            .clip(ahuRounded(14.dp))
                                             .background(
                                                 if (isActive) MaterialTheme.colorScheme.surfaceContainerHigh else Color.Transparent,
-                                            ).border(if (isActive) 2.dp else 1.dp, borderColor, RoundedCornerShape(14.dp)),
+                                            ).border(if (isActive) 2.dp else 1.dp, borderColor, ahuRounded(14.dp)),
                                     contentAlignment = Alignment.Center,
                                 ) {
                                     Text(
@@ -1534,7 +1536,7 @@ private fun ListenTogetherRoomScreen(
                 shapes = ahuIconButtonShapes(),
                 modifier =
                     Modifier
-                        .tvFocusHighlight(CircleShape)
+                        .tvFocusHighlight(AhuCircle)
                         .pointerInput(Unit) {
                             awaitPointerEventScope {
                                 while (true) {
@@ -1740,7 +1742,7 @@ private fun NowPlayingCard(
     val progress = if (track.duration > 0) (positionMs.toFloat() / track.duration).coerceIn(0f, 1f) else 0f
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(28.dp),
+        shape = ahuRounded(28.dp),
         color = MaterialTheme.colorScheme.surfaceContainer,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
     ) {
@@ -1773,7 +1775,7 @@ private fun NowPlayingCard(
                     Modifier
                         .fillMaxWidth()
                         .height(6.dp)
-                        .clip(CircleShape)
+                        .clip(AhuCircle)
                         .background(MaterialTheme.colorScheme.outlineVariant),
             ) {
                 Box(
@@ -1781,7 +1783,7 @@ private fun NowPlayingCard(
                         Modifier
                             .fillMaxWidth(progress)
                             .fillMaxHeight()
-                            .clip(CircleShape)
+                            .clip(AhuCircle)
                             .background(MaterialTheme.colorScheme.primary),
                 )
             }
@@ -1833,7 +1835,7 @@ private fun ListenTogetherScaffold(
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
     val navigationIcon: @Composable () -> Unit = {
         if (onNavigateBack != null) {
-            IconButton(onClick = onNavigateBack, modifier = Modifier.tvFocusHighlight(CircleShape), shapes = ahuIconButtonShapes()) {
+            IconButton(onClick = onNavigateBack, modifier = Modifier.tvFocusHighlight(AhuCircle), shapes = ahuIconButtonShapes()) {
                 Icon(MetrolistIcons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.back))
             }
         }
@@ -1897,7 +1899,7 @@ private fun RoomCodeCard(
 ) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(28.dp),
+        shape = ahuRounded(28.dp),
         color = MaterialTheme.colorScheme.surfaceContainer,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
     ) {
@@ -1940,7 +1942,7 @@ private fun ConnectedUsersCard(
     val scrollState = rememberScrollState()
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(24.dp),
+        shape = ahuRounded(24.dp),
         color = MaterialTheme.colorScheme.surfaceContainerLowest,
     ) {
         Row(
@@ -1988,14 +1990,14 @@ private fun ConnectedUserAvatar(
             modifier =
                 Modifier
                     .widthIn(min = 64.dp, max = 80.dp)
-                    .clip(RoundedCornerShape(16.dp))
+                    .clip(ahuRounded(16.dp))
                     .clickable(enabled = hasMenu) { menuExpanded = true },
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             Box(modifier = Modifier.size(64.dp)) {
                 Box(
-                    modifier = Modifier.fillMaxSize().clip(CircleShape).background(containerColor),
+                    modifier = Modifier.fillMaxSize().clip(AhuCircle).background(containerColor),
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
@@ -2041,7 +2043,7 @@ private fun ConnectedUserAvatar(
         DropdownMenu(
             expanded = menuExpanded,
             onDismissRequest = { menuExpanded = false },
-            shape = RoundedCornerShape(20.dp),
+            shape = ahuRounded(20.dp),
             containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
         ) {
             Text(
@@ -2085,10 +2087,10 @@ private fun HostCrownBadge(modifier: Modifier = Modifier) {
         modifier =
             modifier
                 .size(24.dp)
-                .clip(CircleShape)
+                .clip(AhuCircle)
                 .background(ringColor)
                 .padding(2.dp)
-                .clip(CircleShape)
+                .clip(AhuCircle)
                 .background(chipColor),
         contentAlignment = Alignment.Center,
     ) {
@@ -2164,7 +2166,7 @@ private fun PendingActionRow(
         Surface(
             modifier = Modifier.weight(1f).fillMaxHeight(),
             shape =
-                RoundedCornerShape(
+                ahuRounded(
                     topStart = PendingOuterRadius,
                     bottomStart = PendingOuterRadius,
                     topEnd = PendingInnerRadius,
@@ -2199,7 +2201,7 @@ private fun PendingActionRow(
             contentDescription = stringResource(Res.string.approve),
             containerColor = MaterialTheme.colorScheme.secondaryContainer,
             contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-            shape = RoundedCornerShape(PendingInnerRadius),
+            shape = ahuRounded(PendingInnerRadius),
         )
         PendingActionButton(
             enabled = enabled,
@@ -2209,7 +2211,7 @@ private fun PendingActionRow(
             containerColor = MaterialTheme.colorScheme.errorContainer,
             contentColor = MaterialTheme.colorScheme.onErrorContainer,
             shape =
-                RoundedCornerShape(
+                ahuRounded(
                     topStart = PendingInnerRadius,
                     bottomStart = PendingInnerRadius,
                     topEnd = PendingOuterRadius,
@@ -2246,7 +2248,7 @@ private fun PendingActionButton(
 @Composable
 private fun AvatarLetter(text: String) {
     Box(
-        modifier = Modifier.size(44.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primaryContainer),
+        modifier = Modifier.size(44.dp).clip(AhuCircle).background(MaterialTheme.colorScheme.primaryContainer),
         contentAlignment = Alignment.Center,
     ) {
         Text(
@@ -2264,7 +2266,7 @@ private fun AvatarLetter(text: String) {
 @Composable
 private fun TrackThumb(trackInfo: TrackInfo) {
     Box(
-        modifier = Modifier.size(44.dp).clip(RoundedCornerShape(8.dp)).background(MaterialTheme.colorScheme.surfaceVariant),
+        modifier = Modifier.size(44.dp).clip(ahuRounded(8.dp)).background(MaterialTheme.colorScheme.surfaceVariant),
         contentAlignment = Alignment.Center,
     ) {
         Text(
@@ -2344,7 +2346,7 @@ private fun ListenTogetherTextDialog(
     Dialog(onDismissRequest = onDismiss) {
         Surface(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(28.dp),
+            shape = ahuRounded(28.dp),
             color = MaterialTheme.colorScheme.surfaceContainerHigh,
         ) {
             Column(

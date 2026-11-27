@@ -157,8 +157,10 @@ import com.metrolist.shared.playback.SleepTimerState
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.ahu.Ahu
+import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.AhuQueueSyncButton
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.ahu.ahuRowDivider
 import com.metrolist.shared.ui.ahu.ahuToggleableShapes
 import com.metrolist.shared.ui.components.ChipShelf
@@ -198,7 +200,7 @@ import sh.calvin.reorderable.rememberReorderableLazyListState
 
 private val queueHorizontalInset get() = if (Ahu.carbon) 0.dp else 12.dp
 private val queueItemGap get() = if (Ahu.carbon) 0.dp else 4.dp
-private val queueItemShape get() = RoundedCornerShape(if (Ahu.carbon) 0.dp else 12.dp)
+private val queueItemShape get() = ahuRounded(if (Ahu.carbon) 0.dp else 12.dp)
 
 sealed class QueueEvent {
     data class PlayTrack(
@@ -545,7 +547,7 @@ fun QueueScreen(
                     playlist = state.playlist,
                     shape =
                         if (isDesktopPanel) {
-                            RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp, bottomStart = 12.dp, bottomEnd = 12.dp)
+                            ahuRounded(topStart = 16.dp, topEnd = 16.dp, bottomStart = 12.dp, bottomEnd = 12.dp)
                         } else {
                             queueItemShape
                         },
@@ -573,7 +575,7 @@ fun QueueScreen(
                                     tvMenuEntryKey = null
                                     tvMenuOpen = true
                                 },
-                                modifier = Modifier.tvFocusHighlight(CircleShape).navigationPopupSource(),
+                                modifier = Modifier.tvFocusHighlight(AhuCircle).navigationPopupSource(),
                                 shapes = ahuIconButtonShapes(),
                             ) {
                                 Icon(MetrolistIcons.Rounded.MoreVert, stringResource(Res.string.more_options))
@@ -982,7 +984,7 @@ private fun QueueBottomToolbar(
     ) {
         Surface(
             modifier = Modifier.width(176.dp).height(72.dp),
-            shape = RoundedCornerShape(36.dp),
+            shape = ahuRounded(36.dp),
             color = MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.85f),
         ) {
             Row(
@@ -997,7 +999,7 @@ private fun QueueBottomToolbar(
                                 action.onClick()
                             },
                             enabled = action.enabled,
-                            modifier = Modifier.size(48.dp).tvFocusHighlight(CircleShape, scale = 1f).navigationPopupSource(),
+                            modifier = Modifier.size(48.dp).tvFocusHighlight(AhuCircle, scale = 1f).navigationPopupSource(),
                             shapes = ahuIconButtonShapes(),
                         ) {
                             Icon(action.icon, contentDescription = action.title, tint = MaterialTheme.colorScheme.onSurface)
@@ -1009,7 +1011,7 @@ private fun QueueBottomToolbar(
                             hapticManager.perform(HapticEvent.PRESS)
                             onEvent(QueueEvent.ToggleSleepTimer)
                         },
-                        modifier = Modifier.size(48.dp).tvFocusHighlight(CircleShape, scale = 1f),
+                        modifier = Modifier.size(48.dp).tvFocusHighlight(AhuCircle, scale = 1f),
                         shapes = ahuIconButtonShapes(),
                     ) {
                         Icon(
@@ -1023,7 +1025,7 @@ private fun QueueBottomToolbar(
                             hapticManager.perform(HapticEvent.PRESS)
                             onEvent(QueueEvent.ToggleShuffle)
                         },
-                        modifier = Modifier.size(48.dp).tvFocusHighlight(CircleShape, scale = 1f),
+                        modifier = Modifier.size(48.dp).tvFocusHighlight(AhuCircle, scale = 1f),
                         shapes = ahuIconButtonShapes(),
                     ) {
                         Icon(
@@ -1037,7 +1039,7 @@ private fun QueueBottomToolbar(
                             hapticManager.perform(HapticEvent.PRESS)
                             onEvent(QueueEvent.CycleRepeat)
                         },
-                        modifier = Modifier.size(48.dp).tvFocusHighlight(CircleShape, scale = 1f),
+                        modifier = Modifier.size(48.dp).tvFocusHighlight(AhuCircle, scale = 1f),
                         shapes = ahuIconButtonShapes(),
                     ) {
                         Icon(
@@ -1062,8 +1064,8 @@ private fun QueueBottomToolbar(
             Box {
                 Surface(
                     onClick = { selectionMenuOpen = true },
-                    modifier = Modifier.size(56.dp).tvFocusHighlight(RoundedCornerShape(16.dp), scale = 1f).navigationPopupSource(),
-                    shape = RoundedCornerShape(16.dp),
+                    modifier = Modifier.size(56.dp).tvFocusHighlight(ahuRounded(16.dp), scale = 1f).navigationPopupSource(),
+                    shape = ahuRounded(16.dp),
                     color = MaterialTheme.colorScheme.tertiaryFixedDim.copy(alpha = 0.85f),
                     contentColor = MaterialTheme.colorScheme.onTertiaryFixedVariant,
                 ) {
@@ -1089,8 +1091,8 @@ private fun QueueBottomToolbar(
         } else if (showCollapse) {
             Surface(
                 onClick = { onEvent(QueueEvent.Dismiss) },
-                modifier = Modifier.size(56.dp).tvFocusHighlight(RoundedCornerShape(16.dp), scale = 1f),
-                shape = RoundedCornerShape(16.dp),
+                modifier = Modifier.size(56.dp).tvFocusHighlight(ahuRounded(16.dp), scale = 1f),
+                shape = ahuRounded(16.dp),
                 color = MaterialTheme.colorScheme.tertiaryFixedDim.copy(alpha = 0.85f),
                 contentColor = MaterialTheme.colorScheme.onTertiaryFixedVariant,
             ) {
@@ -1196,7 +1198,7 @@ private fun PlaylistHeader(
                 }
                 if (selectedCount > 0) {
                     Surface(
-                        shape = RoundedCornerShape(100.dp),
+                        shape = ahuRounded(100.dp),
                         color = MaterialTheme.colorScheme.secondaryContainer,
                     ) {
                         IconButton(
@@ -1365,7 +1367,7 @@ private fun TrackItem(
             label = "queueCurrentShape",
         ).value.coerceIn(0f, 1f).let { if (Ahu.carbon) 0f else it }
     val shape =
-        RoundedCornerShape(
+        ahuRounded(
             object : CornerSize {
                 override fun toPx(
                     shapeSize: Size,
@@ -1378,7 +1380,7 @@ private fun TrackItem(
                     )
             },
         )
-    val artworkShape = animatedCurrentSongArtworkShape(isActive, RoundedCornerShape(if (Ahu.carbon) 0.dp else 6.dp))
+    val artworkShape = animatedCurrentSongArtworkShape(isActive, ahuRounded(if (Ahu.carbon) 0.dp else 6.dp))
     val motionScale = rememberCoroutineScope().coroutineContext[MotionDurationScale]?.scaleFactor ?: 1f
     val motionEnabled = isActive && motionScale > 0f && !rememberReducedMotion()
     val artworkRotation by rememberArtworkShapeRotation(spinning = isPlaying, motionEnabled = motionEnabled)

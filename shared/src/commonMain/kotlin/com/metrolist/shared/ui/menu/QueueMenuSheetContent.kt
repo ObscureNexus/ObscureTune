@@ -46,6 +46,7 @@ import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.action_like
 import com.metrolist.shared.generated.resources.unlike
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.PlayerMenuAction
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.icons.MetrolistIcons
@@ -121,7 +122,7 @@ private fun QueueMenuHeader(
                 modifier =
                     Modifier
                         .size(56.dp)
-                        .clip(RoundedCornerShape(uiEnhanced(4.dp, 8.dp))),
+                        .clip(ahuRounded(uiEnhanced(4.dp, 8.dp))),
                 contentScale = ContentScale.Crop,
             )
         }
@@ -177,7 +178,7 @@ private fun QueueMenuActionButton(
     modifier: Modifier = Modifier,
     onLongClick: (() -> Unit)? = null,
 ) {
-    val shape = RoundedCornerShape(20.dp)
+    val shape = ahuRounded(20.dp)
     Surface(
         shape = shape,
         color = MaterialTheme.colorScheme.secondaryContainer,

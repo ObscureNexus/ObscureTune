@@ -180,8 +180,10 @@ import com.metrolist.shared.recognition.RecognitionStatus
 import com.metrolist.shared.recognition.toSongItem
 import com.metrolist.shared.state.SongLikeState
 import com.metrolist.shared.ui.LocalIsTv
+import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.HistoryEntryGroupPosition
 import com.metrolist.shared.ui.components.sliders.rememberWavePhase
@@ -492,7 +494,7 @@ fun RecognitionHistoryContent(
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Surface(
                 modifier = Modifier.weight(1f).height(56.dp),
-                shape = RoundedCornerShape(28.dp),
+                shape = ahuRounded(28.dp),
                 color = MaterialTheme.colorScheme.surfaceContainerHigh,
                 tonalElevation = 0.dp,
             ) {
@@ -589,9 +591,9 @@ private fun RecognitionHistoryRow(
     val shape =
         when (groupPosition) {
             HistoryEntryGroupPosition.SINGLE -> ComponentShapes.MenuGroupShape
-            HistoryEntryGroupPosition.FIRST -> RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp, bottomStart = 5.dp, bottomEnd = 5.dp)
-            HistoryEntryGroupPosition.MIDDLE -> RoundedCornerShape(5.dp)
-            HistoryEntryGroupPosition.LAST -> RoundedCornerShape(topStart = 5.dp, topEnd = 5.dp, bottomStart = 20.dp, bottomEnd = 20.dp)
+            HistoryEntryGroupPosition.FIRST -> ahuRounded(topStart = 20.dp, topEnd = 20.dp, bottomStart = 5.dp, bottomEnd = 5.dp)
+            HistoryEntryGroupPosition.MIDDLE -> ahuRounded(5.dp)
+            HistoryEntryGroupPosition.LAST -> ahuRounded(topStart = 5.dp, topEnd = 5.dp, bottomStart = 20.dp, bottomEnd = 20.dp)
         }
 
     Surface(
@@ -843,7 +845,7 @@ private fun RecognitionHero(
                             .then(
                                 if (kind == HeroKind.Capture) {
                                     Modifier
-                                        .tvFocusHighlight(CircleShape)
+                                        .tvFocusHighlight(AhuCircle)
                                         .semantics { contentDescription = captureLabel }
                                         .clickable(role = Role.Button, onClickLabel = captureLabel, onClick = onCapture)
                                 } else {
@@ -942,7 +944,7 @@ private fun RecognitionCaptureFooter(
                 Spacer(Modifier.height(24.dp))
                 FilledTonalButton(
                     onClick = onCancel,
-                    modifier = Modifier.tvFocusHighlight(RoundedCornerShape(100.dp)),
+                    modifier = Modifier.tvFocusHighlight(ahuRounded(100.dp)),
                     shapes = ahuButtonShapes(),
                 ) {
                     Icon(
@@ -1070,7 +1072,7 @@ private fun RecognitionSuccessState(
         modifier = Modifier.padding(horizontal = 8.dp),
     ) {
         Surface(
-            shape = RoundedCornerShape(8.dp),
+            shape = ahuRounded(8.dp),
             color = MaterialTheme.colorScheme.secondaryContainer,
             contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
         ) {
@@ -1095,7 +1097,7 @@ private fun RecognitionSuccessState(
 
         Card(
             modifier = Modifier.size(200.dp),
-            shape = RoundedCornerShape(28.dp),
+            shape = ahuRounded(28.dp),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
         ) {
             AsyncImage(
@@ -1430,7 +1432,7 @@ private fun RecognitionMessageContent(
             Spacer(Modifier.height(24.dp))
             Button(
                 onClick = onRetry,
-                modifier = Modifier.tvFocusHighlight(RoundedCornerShape(100.dp)),
+                modifier = Modifier.tvFocusHighlight(ahuRounded(100.dp)),
                 shapes = ahuButtonShapes(),
             ) {
                 Icon(

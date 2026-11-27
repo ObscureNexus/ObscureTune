@@ -19,6 +19,7 @@ import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.devtools_switch_description
 import com.metrolist.shared.generated.resources.devtools_title
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.ExpressiveSwitch
 import com.metrolist.shared.ui.haptics.rememberMetrolistHaptics
 import org.jetbrains.compose.resources.stringResource
@@ -33,7 +34,7 @@ fun DevtoolsEnabledSwitch(
     val haptics = rememberMetrolistHaptics()
     Surface(
         modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
-        shape = RoundedCornerShape(20.dp),
+        shape = ahuRounded(20.dp),
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
     ) {
         Row(

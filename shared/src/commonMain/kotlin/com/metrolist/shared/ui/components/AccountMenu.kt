@@ -82,9 +82,11 @@ import com.metrolist.shared.generated.resources.menu_history
 import com.metrolist.shared.generated.resources.settings
 import com.metrolist.shared.generated.resources.statistics
 import com.metrolist.shared.generated.resources.switch_youtube_channel
+import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.Legacy
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.icons.MetrolistIcons
@@ -174,7 +176,7 @@ fun AccountMenu(
                 Modifier
                     .width(menuWidth)
                     .heightIn(max = maxMenuHeight),
-            shape = RoundedCornerShape(28.dp),
+            shape = ahuRounded(28.dp),
             color = MaterialTheme.colorScheme.surfaceContainerLow,
         ) {
             AccountMenuContent(
@@ -556,7 +558,7 @@ private fun AccountMenuHero(
             IconButton(
                 onClick = onLogout,
                 enabled = !isLoggingOut,
-                modifier = Modifier.size(48.dp).then(focusModifier(CircleShape)).navigationPopupSource(),
+                modifier = Modifier.size(48.dp).then(focusModifier(AhuCircle)).navigationPopupSource(),
                 colors = IconButtonDefaults.iconButtonColors(contentColor = colorScheme.error),
                 shapes = ahuIconButtonShapes(),
             ) {

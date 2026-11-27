@@ -128,6 +128,7 @@ import com.metrolist.shared.settings.PlayerBackgroundStyle
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.zoomedLyricsTextSize
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
 import com.metrolist.shared.ui.components.expressiveEntrance
 import com.metrolist.shared.ui.components.lyrics.words.FixedMotionDurationScale
@@ -1662,7 +1663,7 @@ fun LyricsView(
         if (isSelectionMode) {
             Surface(
                 modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(12.dp),
-                shape = RoundedCornerShape(24.dp),
+                shape = ahuRounded(24.dp),
                 color = MaterialTheme.colorScheme.surfaceContainerHigh,
                 shadowElevation = 6.dp,
             ) {
@@ -1716,7 +1717,7 @@ fun LyricsView(
                     pendingSeekLineIndex = null
                     isAutoScrollEnabled = true
                 },
-                shapes = ButtonDefaults.shapes(shape = RoundedCornerShape(24.dp)),
+                shapes = ButtonDefaults.shapes(shape = ahuRounded(24.dp)),
             ) {
                 Icon(
                     imageVector = MetrolistIcons.Default.Sync,

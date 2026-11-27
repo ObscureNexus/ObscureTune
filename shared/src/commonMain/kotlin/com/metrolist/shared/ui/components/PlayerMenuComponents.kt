@@ -36,6 +36,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.ui.ahu.Ahu
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.navigation.navigationPopupSource
 import com.metrolist.shared.ui.tv.tvFocusHighlight
 
@@ -208,7 +209,7 @@ private fun menuCorner(
 ): Shape =
     when {
         Ahu.carbon -> RectangleShape
-        first == last -> RoundedCornerShape(first)
-        vertical -> RoundedCornerShape(topStart = first, topEnd = first, bottomStart = last, bottomEnd = last)
-        else -> RoundedCornerShape(topStart = first, bottomStart = first, topEnd = last, bottomEnd = last)
+        first == last -> ahuRounded(first)
+        vertical -> ahuRounded(topStart = first, topEnd = first, bottomStart = last, bottomEnd = last)
+        else -> ahuRounded(topStart = first, bottomStart = first, topEnd = last, bottomEnd = last)
     }

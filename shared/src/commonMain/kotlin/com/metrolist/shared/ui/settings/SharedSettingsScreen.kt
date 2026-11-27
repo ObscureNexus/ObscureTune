@@ -110,6 +110,7 @@ import com.metrolist.shared.generated.resources.*
 import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.ExpressiveSwitch
 import com.metrolist.shared.ui.components.RefreshIndicator
 import com.metrolist.shared.ui.components.SwipeBackLayout
@@ -280,7 +281,7 @@ internal fun SharedSettingsRegistryScreen(
                     }
                     Surface(
                         modifier = Modifier.fillMaxWidth().weight(1f),
-                        shape = RoundedCornerShape(if (Ahu.carbon) 0.dp else 28.dp),
+                        shape = ahuRounded(if (Ahu.carbon) 0.dp else 28.dp),
                         color = MaterialTheme.colorScheme.surfaceContainerLow,
                     ) {
                         PredictiveNavigationContent(
@@ -1388,7 +1389,7 @@ internal fun connectedShape(
 ) = if (Ahu.carbon) {
     RectangleShape
 } else {
-    RoundedCornerShape(
+    ahuRounded(
         topStart = if (first) outer else inner,
         topEnd = if (first) outer else inner,
         bottomStart = if (last) outer else inner,

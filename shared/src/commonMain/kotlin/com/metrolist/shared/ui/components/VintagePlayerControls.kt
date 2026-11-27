@@ -50,6 +50,7 @@ import com.metrolist.shared.generated.resources.loading
 import com.metrolist.shared.generated.resources.repeat
 import com.metrolist.shared.generated.resources.shuffle
 import com.metrolist.shared.model.RepeatMode
+import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.ahu.ahuToggleableShapes
 import com.metrolist.shared.ui.haptics.HapticEvent
@@ -152,7 +153,7 @@ fun VintagePlayerControls(
                             contentColor = sideButtonColor.copy(alpha = 0.6f),
                             checkedContentColor = MaterialTheme.colorScheme.primary,
                         ),
-                    modifier = Modifier.tvFocusHighlight(CircleShape),
+                    modifier = Modifier.tvFocusHighlight(AhuCircle),
                     shapes = ahuToggleableShapes(),
                 ) {
                     Icon(
@@ -167,7 +168,7 @@ fun VintagePlayerControls(
                 onClick = { onSkipPrevious?.invoke() },
                 enabled = enabled && onSkipPrevious != null,
                 colors = IconButtonDefaults.iconButtonColors(contentColor = sideButtonColor),
-                modifier = primaryButtonModifier.size(buttonSize).tvFocusHighlight(CircleShape),
+                modifier = primaryButtonModifier.size(buttonSize).tvFocusHighlight(AhuCircle),
                 shapes = ahuIconButtonShapes(),
             ) {
                 Icon(
@@ -186,7 +187,7 @@ fun VintagePlayerControls(
                     primaryButtonModifier
                         .size(playButtonSize)
                         .scale(scale.value)
-                        .tvFocusHighlight(CircleShape)
+                        .tvFocusHighlight(AhuCircle)
                         .then(
                             if (playPauseFocusRequester != null) Modifier.focusRequester(playPauseFocusRequester) else Modifier,
                         ),
@@ -218,7 +219,7 @@ fun VintagePlayerControls(
                 onClick = { onSkipNext?.invoke() },
                 enabled = enabled && onSkipNext != null,
                 colors = IconButtonDefaults.iconButtonColors(contentColor = sideButtonColor),
-                modifier = primaryButtonModifier.size(buttonSize).tvFocusHighlight(CircleShape),
+                modifier = primaryButtonModifier.size(buttonSize).tvFocusHighlight(AhuCircle),
                 shapes = ahuIconButtonShapes(),
             ) {
                 Icon(
@@ -242,7 +243,7 @@ fun VintagePlayerControls(
                                     sideButtonColor.copy(alpha = 0.6f)
                                 },
                         ),
-                    modifier = Modifier.tvFocusHighlight(CircleShape).semantics { stateDescription = repeatDescription },
+                    modifier = Modifier.tvFocusHighlight(AhuCircle).semantics { stateDescription = repeatDescription },
                     shapes = ahuIconButtonShapes(),
                 ) {
                     Icon(

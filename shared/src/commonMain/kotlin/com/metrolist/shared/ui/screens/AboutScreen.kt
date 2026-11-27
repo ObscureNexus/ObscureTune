@@ -86,6 +86,7 @@ import com.metrolist.shared.generated.resources.play
 import com.metrolist.shared.generated.resources.stands_with_palestine
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.utils.toPolygonShape
@@ -301,7 +302,7 @@ private fun AppHeaderCard(
     onLogoClick: () -> Unit,
 ) {
     Card(
-        shape = RoundedCornerShape(28.dp),
+        shape = ahuRounded(28.dp),
         colors = CardDefaults.cardColors(containerColor = colorScheme.surfaceContainer),
         modifier = Modifier.fillMaxWidth(),
     ) {
@@ -315,7 +316,7 @@ private fun AppHeaderCard(
         ) {
             Surface(
                 onClick = onLogoClick,
-                shape = RoundedCornerShape(28.dp),
+                shape = ahuRounded(28.dp),
                 color = colorScheme.primaryContainer,
                 modifier = Modifier.size(112.dp),
             ) {
@@ -395,7 +396,7 @@ private fun InfoBadge(
     containerColor: Color,
     contentColor: Color,
 ) {
-    Surface(shape = RoundedCornerShape(20.dp), color = containerColor, contentColor = contentColor) {
+    Surface(shape = ahuRounded(20.dp), color = containerColor, contentColor = contentColor) {
         Text(
             text = label,
             style = MaterialTheme.typography.labelLarge,
@@ -451,7 +452,7 @@ private fun CollaboratorsList(
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             contributors.forEachIndexed { index, contributor ->
                 val shape =
-                    RoundedCornerShape(
+                    ahuRounded(
                         topStart = if (index == 0) 20.dp else 5.dp,
                         topEnd = if (index == 0) 20.dp else 5.dp,
                         bottomStart = if (index == contributors.lastIndex) 20.dp else 5.dp,

@@ -105,6 +105,7 @@ import com.metrolist.shared.model.PodcastPage
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
 import com.metrolist.shared.ui.components.EpisodePlayedIndicator
@@ -343,7 +344,7 @@ private fun PodcastLoadingPlaceholder(modifier: Modifier = Modifier) {
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-            Spacer(Modifier.size(96.dp).clip(RoundedCornerShape(16.dp)).background(color))
+            Spacer(Modifier.size(96.dp).clip(ahuRounded(16.dp)).background(color))
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Spacer(Modifier.fillMaxWidth().height(24.dp).background(color))
                 Spacer(Modifier.fillMaxWidth(0.6f).height(16.dp).background(color))
@@ -353,7 +354,7 @@ private fun PodcastLoadingPlaceholder(modifier: Modifier = Modifier) {
             Modifier
                 .fillMaxWidth()
                 .height(48.dp)
-                .clip(RoundedCornerShape(16.dp))
+                .clip(ahuRounded(16.dp))
                 .background(color),
         )
         repeat(6) {
@@ -361,7 +362,7 @@ private fun PodcastLoadingPlaceholder(modifier: Modifier = Modifier) {
                 Modifier
                     .fillMaxWidth()
                     .height(100.dp)
-                    .clip(RoundedCornerShape(12.dp))
+                    .clip(ahuRounded(12.dp))
                     .background(color),
             )
         }
@@ -491,7 +492,7 @@ private fun PodcastArtwork(
         url = page.podcast.thumbnail,
         contentDescription = null,
         contentScale = ContentScale.Crop,
-        modifier = modifier.clip(RoundedCornerShape(uiEnhanced(8.dp, 16.dp))),
+        modifier = modifier.clip(ahuRounded(uiEnhanced(8.dp, 16.dp))),
     )
 }
 
@@ -675,7 +676,7 @@ private fun EpisodeDetailsBody(
     modifier: Modifier = Modifier,
 ) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(RoundedCornerShape(12.dp)), contentAlignment = Alignment.Center) {
+        Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(ahuRounded(12.dp)), contentAlignment = Alignment.Center) {
             AsyncImage(
                 url = episode.thumbnail,
                 contentDescription = null,

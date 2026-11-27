@@ -93,6 +93,7 @@ import com.metrolist.shared.state.SongLikeState
 import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.AccountPickerList
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
@@ -651,12 +652,12 @@ fun LoginScreen(
                         Row {
                             TextButton(
                                 onClick = onNavigateToTokenLogin,
-                                modifier = Modifier.tvFocusHighlight(RoundedCornerShape(100.dp)),
+                                modifier = Modifier.tvFocusHighlight(ahuRounded(100.dp)),
                                 shapes = ahuButtonShapes(),
                             ) { Text(stringResource(Res.string.token_login)) }
                             TextButton(
                                 onClick = onNavigateBack,
-                                modifier = Modifier.tvFocusHighlight(RoundedCornerShape(100.dp)),
+                                modifier = Modifier.tvFocusHighlight(ahuRounded(100.dp)),
                                 shapes = ahuButtonShapes(),
                             ) { Text(stringResource(Res.string.cancel)) }
                         }
@@ -666,7 +667,7 @@ fun LoginScreen(
                             onClick = { tvWarningAccepted = true },
                             modifier =
                                 Modifier.tvFocusHighlight(
-                                    RoundedCornerShape(100.dp),
+                                    ahuRounded(100.dp),
                                 ),
                             shapes = ahuButtonShapes(),
                         ) { Text(stringResource(Res.string.continue_action)) }

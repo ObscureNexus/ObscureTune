@@ -48,6 +48,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.components.focusOutline
 
 val LocalFloatingNavBar = compositionLocalOf { false }
@@ -120,7 +121,7 @@ private fun <T> FloatingNavigationBar(
     ) {
         Surface(
             modifier = Modifier.wrapContentWidth().height(FloatingBarHeight),
-            shape = CircleShape,
+            shape = AhuCircle,
             color = MaterialTheme.colorScheme.surfaceContainer,
             contentColor = MaterialTheme.colorScheme.onSurface,
             shadowElevation = FloatingBarShadow,
@@ -154,7 +155,7 @@ private fun <T> FloatingNavigationBar(
             Surface(
                 onClick = { onSelect(separateItem.key) },
                 modifier = Modifier.size(FloatingBarHeight).then(itemModifier(separateItem.key)),
-                shape = CircleShape,
+                shape = AhuCircle,
                 color = container,
                 contentColor = content,
                 shadowElevation = FloatingBarShadow,
@@ -189,9 +190,9 @@ private fun <T> FloatingNavigationItem(
         modifier =
             modifier
                 .height(FloatingItemHeight)
-                .clip(CircleShape)
+                .clip(AhuCircle)
                 .background(indicator)
-                .focusOutline(CircleShape)
+                .focusOutline(AhuCircle)
                 .selectable(
                     selected = selected,
                     onClick = onClick,

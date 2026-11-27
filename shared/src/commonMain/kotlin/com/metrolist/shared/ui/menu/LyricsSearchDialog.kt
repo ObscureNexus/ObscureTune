@@ -64,6 +64,7 @@ import com.metrolist.shared.generated.resources.search_online
 import com.metrolist.shared.generated.resources.search_online_short
 import com.metrolist.shared.generated.resources.song_title
 import com.metrolist.shared.ui.LocalIsTv
+import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.components.AlertDialog
@@ -223,7 +224,7 @@ private fun LyricsSearchOnlineActions(
                 OutlinedIconButton(
                     onClick = onCancel,
                     shapes = ahuIconButtonShapes(),
-                    modifier = Modifier.size(ButtonDefaults.MinHeight).tvFocusHighlight(CircleShape),
+                    modifier = Modifier.size(ButtonDefaults.MinHeight).tvFocusHighlight(AhuCircle),
                 ) {
                     Icon(MetrolistIcons.Outlined.Close, contentDescription = cancelLabel)
                 }
@@ -232,7 +233,7 @@ private fun LyricsSearchOnlineActions(
                     onClick = onCancel,
                     shapes = ahuButtonShapes(),
                     contentPadding = LyricsSearchActionPadding,
-                    modifier = Modifier.tvFocusHighlight(CircleShape),
+                    modifier = Modifier.tvFocusHighlight(AhuCircle),
                 ) {
                     Text(cancelLabel, maxLines = 1)
                 }

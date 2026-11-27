@@ -124,8 +124,10 @@ import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.displayName
 import com.metrolist.shared.settings.displayTitle
 import com.metrolist.shared.ui.ahu.Ahu
+import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.ahu.ahuRowDivider
 import com.metrolist.shared.ui.components.AlbumPlayButton
 import com.metrolist.shared.ui.components.AlertDialog
@@ -502,7 +504,7 @@ private fun SearchEmptyState(
                                         Modifier
                                             .fillMaxWidth()
                                             .heightIn(min = 60.dp)
-                                            .clip(RoundedCornerShape(ComponentShapes.SearchItemCornerRadius))
+                                            .clip(ahuRounded(ComponentShapes.SearchItemCornerRadius))
                                             .combinedClickable(
                                                 onClick = { onHistoryItemClick(historyItem) },
                                                 onLongClickLabel = text.removeRecentSearchAction,
@@ -607,12 +609,12 @@ private fun ConfirmDeleteDialog(
         title = { Text(title) },
         text = { Text(text) },
         confirmButton = {
-            TextButton(onClick = onConfirm, modifier = Modifier.tvFocusHighlight(CircleShape), shapes = ahuButtonShapes()) {
+            TextButton(onClick = onConfirm, modifier = Modifier.tvFocusHighlight(AhuCircle), shapes = ahuButtonShapes()) {
                 Text(textData.delete)
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss, modifier = Modifier.tvFocusHighlight(CircleShape), shapes = ahuButtonShapes()) {
+            TextButton(onClick = onDismiss, modifier = Modifier.tvFocusHighlight(AhuCircle), shapes = ahuButtonShapes()) {
                 Text(textData.cancel)
             }
         },
@@ -818,7 +820,7 @@ private fun SearchSuggestionRow(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Surface(
-                shape = RoundedCornerShape(if (Ahu.carbon) 0.dp else 100.dp),
+                shape = ahuRounded(if (Ahu.carbon) 0.dp else 100.dp),
                 color = MaterialTheme.colorScheme.secondaryContainer,
                 modifier = Modifier.size(32.dp),
             ) {
@@ -865,7 +867,7 @@ private fun SearchRecommendationRow(
     val artworkShape =
         when (item) {
             is ArtistItem -> artistArtworkShape(item.id)
-            is PodcastItem -> RoundedCornerShape(100.dp)
+            is PodcastItem -> ahuRounded(100.dp)
             else -> ComponentShapes.ThumbnailShape
         }
 
@@ -934,11 +936,11 @@ private fun searchListItemShape(
 ): RoundedCornerShape =
     when {
         itemCount == 1 -> {
-            RoundedCornerShape(ComponentShapes.SearchExteriorCornerRadius)
+            ahuRounded(ComponentShapes.SearchExteriorCornerRadius)
         }
 
         index == 0 -> {
-            RoundedCornerShape(
+            ahuRounded(
                 topStart = ComponentShapes.SearchExteriorCornerRadius,
                 topEnd = ComponentShapes.SearchExteriorCornerRadius,
                 bottomStart = ComponentShapes.SearchItemCornerRadius,
@@ -947,7 +949,7 @@ private fun searchListItemShape(
         }
 
         index == itemCount - 1 -> {
-            RoundedCornerShape(
+            ahuRounded(
                 topStart = ComponentShapes.SearchItemCornerRadius,
                 topEnd = ComponentShapes.SearchItemCornerRadius,
                 bottomStart = ComponentShapes.SearchExteriorCornerRadius,
@@ -956,7 +958,7 @@ private fun searchListItemShape(
         }
 
         else -> {
-            RoundedCornerShape(ComponentShapes.SearchItemCornerRadius)
+            ahuRounded(ComponentShapes.SearchItemCornerRadius)
         }
     }
 
@@ -1226,7 +1228,7 @@ private fun TopResultCard(
             Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 8.dp),
-        shape = RoundedCornerShape(12.dp),
+        shape = ahuRounded(12.dp),
         color = MaterialTheme.colorScheme.surfaceBright,
     ) {
         Box(modifier = Modifier.fillMaxWidth()) {
@@ -1275,7 +1277,7 @@ private fun TopResultCard(
                                 Modifier
                                     .weight(0.45f)
                                     .fillMaxHeight()
-                                    .clip(RoundedCornerShape(uiEnhanced(6.dp, 12.dp)))
+                                    .clip(ahuRounded(uiEnhanced(6.dp, 12.dp)))
                                     .clickable {
                                         CollectionPreviews.record(mainItem)
                                         onItemClick(mainItem)
@@ -1326,7 +1328,7 @@ private fun TopResultCard(
                                             Modifier
                                                 .weight(1f)
                                                 .height(48.dp),
-                                        shape = CircleShape,
+                                        shape = AhuCircle,
                                         color = MaterialTheme.colorScheme.primary,
                                         contentColor = MaterialTheme.colorScheme.onPrimary,
                                     ) {
@@ -1354,7 +1356,7 @@ private fun TopResultCard(
                                             Modifier
                                                 .weight(1f)
                                                 .height(48.dp),
-                                        shape = CircleShape,
+                                        shape = AhuCircle,
                                         color = MaterialTheme.colorScheme.surfaceVariant,
                                         contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                                         border =
@@ -1427,7 +1429,7 @@ private fun TopResultCard(
                                     Modifier
                                         .fillMaxWidth()
                                         .heightIn(min = 72.dp)
-                                        .clip(RoundedCornerShape(12.dp))
+                                        .clip(ahuRounded(12.dp))
                                         .clickable {
                                             CollectionPreviews.record(mainItem)
                                             onItemClick(mainItem)
@@ -1511,7 +1513,7 @@ private fun TopResultCard(
                                     modifier =
                                         Modifier
                                             .fillMaxWidth()
-                                            .clip(RoundedCornerShape(12.dp))
+                                            .clip(ahuRounded(12.dp))
                                             .clickable { onItemClick(mainItem) }
                                             .onSecondaryClick { onItemLongClick(mainItem) }
                                             .padding(horizontal = 8.dp, vertical = 16.dp),
@@ -1520,7 +1522,7 @@ private fun TopResultCard(
                                         modifier =
                                             Modifier
                                                 .size(if (isWide) 120.dp else 80.dp)
-                                                .clip(RoundedCornerShape(uiEnhanced(6.dp, 12.dp)))
+                                                .clip(ahuRounded(uiEnhanced(6.dp, 12.dp)))
                                                 .background(MaterialTheme.colorScheme.secondaryContainer),
                                         contentAlignment = Alignment.Center,
                                     ) {
@@ -1537,7 +1539,7 @@ private fun TopResultCard(
                                             SongThumbnailPlayingIndicator(
                                                 isActive = mainItem.id == currentSongId && !Settings.shared.uiEnhancements,
                                                 isPlaying = isPlaying,
-                                                shape = RoundedCornerShape(6.dp),
+                                                shape = ahuRounded(6.dp),
                                             )
                                         }
                                         if (mainItem is AlbumItem && onAlbumPlay != null) {
@@ -1625,7 +1627,7 @@ private fun TopResultCard(
                                                 onClick = onPlay,
                                                 enabled = podcastActions?.isLoading != true,
                                                 modifier = Modifier.height(40.dp),
-                                                shape = RoundedCornerShape(100.dp),
+                                                shape = ahuRounded(100.dp),
                                                 color = MaterialTheme.colorScheme.primary,
                                                 contentColor = MaterialTheme.colorScheme.onPrimary,
                                             ) {
@@ -1648,7 +1650,7 @@ private fun TopResultCard(
                                                 onClick = onSave,
                                                 enabled = canSave,
                                                 modifier = Modifier.height(40.dp),
-                                                shape = RoundedCornerShape(100.dp),
+                                                shape = ahuRounded(100.dp),
                                                 color = MaterialTheme.colorScheme.surfaceVariant,
                                                 contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                                                 border =
@@ -1698,7 +1700,7 @@ private fun TopResultCard(
                                         onClick = onPlay,
                                         enabled = podcastActions?.isLoading != true,
                                         modifier = Modifier.height(36.dp).weight(1f),
-                                        shape = RoundedCornerShape(100.dp),
+                                        shape = ahuRounded(100.dp),
                                         color = MaterialTheme.colorScheme.primary,
                                         contentColor = MaterialTheme.colorScheme.onPrimary,
                                     ) {
@@ -1716,7 +1718,7 @@ private fun TopResultCard(
                                         onClick = onSave,
                                         enabled = canSave,
                                         modifier = Modifier.height(36.dp).weight(1f),
-                                        shape = RoundedCornerShape(100.dp),
+                                        shape = ahuRounded(100.dp),
                                         color = MaterialTheme.colorScheme.surfaceVariant,
                                         contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                                         border =
@@ -1766,7 +1768,7 @@ private fun TopResultItem(
             modifier
                 .fillMaxWidth()
                 .heightIn(min = 72.dp)
-                .clip(RoundedCornerShape(12.dp))
+                .clip(ahuRounded(12.dp))
                 .clickable(onClick = onClick)
                 .onSecondaryClick(onMenuClick)
                 .padding(horizontal = 8.dp, vertical = 8.dp),
@@ -1776,7 +1778,7 @@ private fun TopResultItem(
             modifier =
                 Modifier
                     .squareArtworkSlot(56.dp, item.thumbnailAspectRatio)
-                    .clip(RoundedCornerShape(uiEnhanced(6.dp, 12.dp)))
+                    .clip(ahuRounded(uiEnhanced(6.dp, 12.dp)))
                     .background(MaterialTheme.colorScheme.secondaryContainer),
             contentAlignment = Alignment.Center,
         ) {
@@ -1794,7 +1796,7 @@ private fun TopResultItem(
                 SongThumbnailPlayingIndicator(
                     isActive = isCurrentSong,
                     isPlaying = isPlaying,
-                    shape = RoundedCornerShape(6.dp),
+                    shape = ahuRounded(6.dp),
                 )
             }
         }
@@ -2067,7 +2069,7 @@ private fun SearchResultItemPlaceholder() {
             modifier =
                 Modifier
                     .size(width = 4.dp, height = 28.dp)
-                    .clip(RoundedCornerShape(100.dp))
+                    .clip(ahuRounded(100.dp))
                     .background(MaterialTheme.colorScheme.surfaceVariant),
         )
     }

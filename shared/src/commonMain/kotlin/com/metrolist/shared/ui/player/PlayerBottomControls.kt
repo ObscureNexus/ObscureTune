@@ -70,7 +70,9 @@ import com.metrolist.shared.model.isVideoType
 import com.metrolist.shared.playback.LocalPlayerSession
 import com.metrolist.shared.playback.SleepTimerState
 import com.metrolist.shared.ui.LocalIsTv
+import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.PlayerConnectedButtonGroup
 import com.metrolist.shared.ui.components.focusOutline
 import com.metrolist.shared.ui.components.formatSleepTimerRemaining
@@ -151,7 +153,7 @@ internal fun PlayerBottomControls(
                         Modifier
                             .width(36.dp)
                             .height(4.dp)
-                            .clip(RoundedCornerShape(2.dp))
+                            .clip(ahuRounded(2.dp))
                             .background(MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f)),
                 )
             } else {
@@ -262,11 +264,11 @@ internal fun PlayerBottomControls(
                         hapticManager.perform(HapticEvent.PRESS)
                         onShowPlayerMenu()
                     },
-                    shapes = IconButtonDefaults.shapes(shape = CircleShape),
+                    shapes = IconButtonDefaults.shapes(shape = AhuCircle),
                     modifier =
                         Modifier
                             .size(touchTarget)
-                            .focusedPlayerBorder(CircleShape)
+                            .focusedPlayerBorder(AhuCircle)
                             .navigationPopupSource()
                             .playerControlBlend(),
                     colors =

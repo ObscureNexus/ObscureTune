@@ -31,12 +31,13 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.metrolist.shared.ui.LocalIsTv
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.focusOutline
 import kotlinx.coroutines.launch
 
 @Composable
 fun Modifier.tvFocusHighlight(
-    shape: Shape = RoundedCornerShape(12.dp),
+    shape: Shape = ahuRounded(12.dp),
     scale: Float = 1f,
     bringIntoView: Boolean = true,
     borderWidth: Dp = 3.dp,
@@ -79,7 +80,7 @@ fun RequestTvFocus(
 @Composable
 fun Modifier.tvVerticalScrollFocus(
     scrollState: ScrollState,
-    shape: Shape = RoundedCornerShape(12.dp),
+    shape: Shape = ahuRounded(12.dp),
     scrollStep: Dp = 180.dp,
 ): Modifier {
     if (!LocalIsTv.current) return this
@@ -106,7 +107,7 @@ fun Modifier.tvVerticalScrollFocus(
 @Composable
 fun Modifier.tvHorizontalScrollFocus(
     scrollState: ScrollState,
-    shape: Shape = RoundedCornerShape(12.dp),
+    shape: Shape = ahuRounded(12.dp),
     scrollStep: Dp = 180.dp,
 ): Modifier {
     if (!LocalIsTv.current) return this

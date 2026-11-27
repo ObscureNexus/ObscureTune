@@ -27,6 +27,7 @@ import com.metrolist.shared.generated.resources.move_to_bottom
 import com.metrolist.shared.generated.resources.move_to_top
 import com.metrolist.shared.generated.resources.move_up
 import com.metrolist.shared.generated.resources.playlist_reorder
+import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.menu.groupedMenuItemShapes
@@ -48,7 +49,7 @@ internal fun ReorderMenu(
     Box(modifier) {
         IconButton(
             onClick = { expanded = true },
-            modifier = Modifier.tvFocusHighlight(CircleShape).then(dragHandleModifier),
+            modifier = Modifier.tvFocusHighlight(AhuCircle).then(dragHandleModifier),
             shapes = ahuIconButtonShapes(),
             colors =
                 if (onArtwork) {

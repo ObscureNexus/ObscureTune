@@ -164,6 +164,7 @@ import com.metrolist.shared.settings.displayName
 import com.metrolist.shared.state.GlobalYouTubeRepository
 import com.metrolist.shared.state.SongLikeState
 import com.metrolist.shared.state.SongMetadataState
+import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.components.AlertDialog
@@ -746,7 +747,7 @@ fun AutoPlaylistScreen(
                     navigationIcon = {
                         IconButton(
                             onClick = onBackClick,
-                            modifier = Modifier.tvFocusHighlight(CircleShape),
+                            modifier = Modifier.tvFocusHighlight(AhuCircle),
                             shapes = ahuIconButtonShapes(),
                         ) {
                             Icon(MetrolistIcons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.back))
@@ -755,7 +756,7 @@ fun AutoPlaylistScreen(
                     actions = {
                         IconButton(
                             onClick = { editingCover = currentType },
-                            modifier = Modifier.tvFocusHighlight(CircleShape),
+                            modifier = Modifier.tvFocusHighlight(AhuCircle),
                             shapes = ahuIconButtonShapes(),
                         ) {
                             Icon(MetrolistIcons.Outlined.Edit, contentDescription = stringResource(Res.string.edit_playlist_cover))
@@ -770,7 +771,7 @@ fun AutoPlaylistScreen(
                         if (currentType != "liked") {
                             IconButton(
                                 onClick = { showCollectionMenu = true },
-                                modifier = Modifier.tvFocusHighlight(CircleShape),
+                                modifier = Modifier.tvFocusHighlight(AhuCircle),
                                 shapes = ahuIconButtonShapes(),
                             ) {
                                 Icon(MetrolistIcons.Default.MoreVert, stringResource(Res.string.more_actions))
@@ -778,7 +779,7 @@ fun AutoPlaylistScreen(
                         }
                         if (action != null) {
                             IconButton(
-                                modifier = Modifier.tvFocusHighlight(CircleShape).navigationPopupSource(),
+                                modifier = Modifier.tvFocusHighlight(AhuCircle).navigationPopupSource(),
                                 onClick = action,
                                 shapes = ahuIconButtonShapes(),
                             ) {

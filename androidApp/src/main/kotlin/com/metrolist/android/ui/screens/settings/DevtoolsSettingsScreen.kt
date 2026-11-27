@@ -64,6 +64,7 @@ import com.metrolist.shared.generated.resources.disable
 import com.metrolist.shared.generated.resources.settings_crash_reports_summary
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.PopupVisibility
 import com.metrolist.shared.ui.icons.MetrolistIcons
@@ -191,7 +192,7 @@ fun DevtoolsSettingsScreen(
     }
 }
 
-private val CardShape = RoundedCornerShape(20.dp)
+private val CardShape = ahuRounded(20.dp)
 
 @Composable
 private fun DevtoolsMasterCard(onTurnOff: () -> Unit) {
@@ -297,7 +298,7 @@ private fun ClientOptionRow(
     val outer = 20.dp
     val inner = 5.dp
     val shape =
-        RoundedCornerShape(
+        ahuRounded(
             topStart = if (isFirst) outer else inner,
             topEnd = if (isFirst) outer else inner,
             bottomStart = if (isLast) outer else inner,

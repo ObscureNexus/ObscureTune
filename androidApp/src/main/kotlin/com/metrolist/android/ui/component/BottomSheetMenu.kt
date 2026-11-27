@@ -57,6 +57,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.LocalPlayerImmersiveMode
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.ModalBottomSheet
 import com.metrolist.shared.ui.components.PopupVisibility
 import com.metrolist.shared.ui.theme.ComponentShapes
@@ -110,7 +111,7 @@ fun AdaptiveModalBottomSheet(
                 Modifier
                     .padding(vertical = 12.dp)
                     .size(width = 40.dp, height = 4.dp)
-                    .clip(RoundedCornerShape(2.dp))
+                    .clip(ahuRounded(2.dp))
                     .background(MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f)),
         )
     },
@@ -213,7 +214,7 @@ fun AnimatedBottomSheet(
                 Modifier
                     .padding(vertical = 12.dp)
                     .size(width = 40.dp, height = 4.dp)
-                    .clip(RoundedCornerShape(2.dp))
+                    .clip(ahuRounded(2.dp))
                     .background(MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f)),
         )
     },

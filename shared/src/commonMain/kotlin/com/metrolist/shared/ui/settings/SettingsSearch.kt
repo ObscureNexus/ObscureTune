@@ -76,6 +76,7 @@ import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.*
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.LocalIsTv
+import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.components.focusOutline
 import com.metrolist.shared.ui.icons.MetrolistIcons
@@ -115,8 +116,8 @@ internal fun SettingsSearchField(
             modifier
                 .fillMaxWidth()
                 .height(56.dp)
-                .focusOutline(CircleShape, focused = isFocused),
-        shape = CircleShape,
+                .focusOutline(AhuCircle, focused = isFocused),
+        shape = AhuCircle,
         color = MaterialTheme.colorScheme.surfaceContainerHighest,
     ) {
         Row(

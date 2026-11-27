@@ -48,7 +48,9 @@ import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.edit_playlist
 import com.metrolist.shared.model.PlaylistItem
+import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.playback.retainPlaybackKeyFocus
@@ -84,7 +86,7 @@ fun PlaylistHeader(
                 cover = cover ?: playlist?.let(::libraryCover),
                 previewThumbnail = previewThumbnail,
                 fallbackIcon = fallbackIcon,
-                modifier = artworkModifier.clip(RoundedCornerShape(cornerRadius)),
+                modifier = artworkModifier.clip(ahuRounded(cornerRadius)),
             )
         },
         actions = actions,
@@ -183,7 +185,7 @@ private fun PlaylistTitleAndDescription(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 playlist.authorThumbnail?.let { thumbnail ->
-                    AsyncImage(url = thumbnail, modifier = Modifier.size(24.dp).clip(CircleShape))
+                    AsyncImage(url = thumbnail, modifier = Modifier.size(24.dp).clip(AhuCircle))
                 }
                 Text(
                     text = author,
@@ -253,7 +255,7 @@ private fun ExpandablePlaylistTitle(
         modifier =
             modifier
                 .animateContentSize()
-                .focusOutline(RoundedCornerShape(8.dp))
+                .focusOutline(ahuRounded(8.dp))
                 .then(
                     if (canExpand || isExpanded) {
                         Modifier.clickable(

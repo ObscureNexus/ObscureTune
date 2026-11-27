@@ -142,8 +142,10 @@ import com.metrolist.shared.settings.SavedPlaylistSongSorting
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.state.SongLikeState
 import com.metrolist.shared.state.SongMetadataState
+import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.AddSongSheetContent
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.CollectionLoadingPlaceholder
@@ -649,7 +651,7 @@ fun PlaylistScreen(
                     navigationIcon = {
                         IconButton(
                             onClick = onBackClick,
-                            modifier = Modifier.tvFocusHighlight(CircleShape),
+                            modifier = Modifier.tvFocusHighlight(AhuCircle),
                             shapes = ahuIconButtonShapes(),
                         ) {
                             Icon(
@@ -660,7 +662,7 @@ fun PlaylistScreen(
                     },
                     actions = {
                         IconButton(
-                            modifier = Modifier.tvFocusHighlight(CircleShape).navigationPopupSource(),
+                            modifier = Modifier.tvFocusHighlight(AhuCircle).navigationPopupSource(),
                             onClick = { showMenu = true },
                             shapes = ahuIconButtonShapes(),
                         ) {
@@ -1081,7 +1083,7 @@ fun PlaylistScreen(
                                     modifier =
                                         Modifier
                                             .size(72.dp)
-                                            .clip(RoundedCornerShape(12.dp)),
+                                            .clip(ahuRounded(12.dp)),
                                 )
                             } else {
                                 Image(
@@ -1090,7 +1092,7 @@ fun PlaylistScreen(
                                     modifier =
                                         Modifier
                                             .size(72.dp)
-                                            .clip(RoundedCornerShape(12.dp)),
+                                            .clip(ahuRounded(12.dp)),
                                     contentScale = ContentScale.Crop,
                                 )
                             }
@@ -1098,7 +1100,7 @@ fun PlaylistScreen(
                                 TextButton(
                                     onClick = { launchCoverPicker() },
                                     enabled = coverReadJob == null,
-                                    modifier = Modifier.tvFocusHighlight(CircleShape),
+                                    modifier = Modifier.tvFocusHighlight(AhuCircle),
                                     shapes = ahuButtonShapes(),
                                 ) {
                                     Text(stringResource(Res.string.choose_from_library))
@@ -1106,7 +1108,7 @@ fun PlaylistScreen(
                                 if (stagedCoverUri != null || hasStagedCustom) {
                                     TextButton(
                                         onClick = { stageCoverRemoval() },
-                                        modifier = Modifier.tvFocusHighlight(CircleShape),
+                                        modifier = Modifier.tvFocusHighlight(AhuCircle),
                                         shapes = ahuButtonShapes(),
                                     ) {
                                         Text(stringResource(Res.string.remove_custom_image))
@@ -1306,7 +1308,7 @@ private fun AddSongResultRow(
     Surface(
         onClick = onClick,
         color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.7f),
-        shape = RoundedCornerShape(16.dp),
+        shape = ahuRounded(16.dp),
         modifier =
             Modifier
                 .fillMaxWidth()
@@ -1322,7 +1324,7 @@ private fun AddSongResultRow(
                 modifier =
                     Modifier
                         .size(44.dp)
-                        .clip(RoundedCornerShape(uiEnhanced(4.dp, 8.dp))),
+                        .clip(ahuRounded(uiEnhanced(4.dp, 8.dp))),
                 contentScale = ContentScale.Crop,
             )
             Spacer(Modifier.width(12.dp))

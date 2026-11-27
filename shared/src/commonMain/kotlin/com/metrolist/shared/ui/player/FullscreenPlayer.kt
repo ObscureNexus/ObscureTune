@@ -112,6 +112,7 @@ import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.LocalIsInPipMode
 import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.BlurredArtworkBackground
 import com.metrolist.shared.ui.components.PlayerConnectedButtonGroup
 import com.metrolist.shared.ui.components.PlayerLikeShareButtons
@@ -226,7 +227,7 @@ fun FullscreenPlayerContent(
                                     .fillMaxWidth()
                                     .aspectRatio(
                                         16 / 9f,
-                                    ).clip(RoundedCornerShape(uiEnhanced(16.dp, 24.dp)))
+                                    ).clip(ahuRounded(uiEnhanced(16.dp, 24.dp)))
                             } else {
                                 Modifier.fillMaxSize()
                             },
@@ -250,8 +251,8 @@ fun FullscreenPlayerContent(
                             Modifier
                                 .fillMaxWidth(if (isSplitScreen) 1f else 0.8f)
                                 .aspectRatio(1f)
-                                .clip(RoundedCornerShape(uiEnhanced(16.dp, 28.dp)))
-                                .shadow(24.dp, RoundedCornerShape(uiEnhanced(16.dp, 28.dp))),
+                                .clip(ahuRounded(uiEnhanced(16.dp, 28.dp)))
+                                .shadow(24.dp, ahuRounded(uiEnhanced(16.dp, 28.dp))),
                         contentScale = ContentScale.Crop,
                     )
                 }
@@ -308,7 +309,7 @@ fun FullscreenPlayerContent(
             ) {
                 Surface(
                     color = Color.Black.copy(alpha = 0.2f),
-                    shape = RoundedCornerShape(topStart = 32.dp, bottomStart = 32.dp),
+                    shape = ahuRounded(topStart = 32.dp, bottomStart = 32.dp),
                     modifier =
                         Modifier.fillMaxSize().padding(vertical = 32.dp).padding(end = 32.dp).graphicsLayer {
                             applySheetBackTransform(backProgress.value, 0f)

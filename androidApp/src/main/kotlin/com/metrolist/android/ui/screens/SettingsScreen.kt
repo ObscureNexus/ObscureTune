@@ -97,6 +97,7 @@ import com.metrolist.shared.state.GlobalYouTube
 import com.metrolist.shared.state.applyContentRegion
 import com.metrolist.shared.state.contentCountryCodes
 import com.metrolist.shared.ui.ahu.Ahu
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.settings.PlayerLyricsSettingsPreview
 import com.metrolist.shared.ui.settings.SettingsChangeEffect
 import com.metrolist.shared.ui.settings.SettingsChoice
@@ -182,7 +183,7 @@ fun SettingsScreen(
                 id = icon.name,
                 label = stringResource(icon.labelRes),
                 preview = {
-                    Box(Modifier.size(44.dp).clip(RoundedCornerShape(10.dp))) {
+                    Box(Modifier.size(44.dp).clip(ahuRounded(10.dp))) {
                         icon.previewBackgroundRes?.let { background ->
                             Image(painterResource(background), contentDescription = null, modifier = Modifier.matchParentSize())
                         }

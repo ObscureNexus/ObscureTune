@@ -100,7 +100,9 @@ import com.metrolist.shared.model.AlbumTiny
 import com.metrolist.shared.model.ArtistTiny
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.focusOutline
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.components.singleLineMarquee
@@ -305,7 +307,7 @@ internal fun DiscordAccountRow(
             AsyncImage(
                 url = avatarUrl,
                 contentDescription = null,
-                shape = CircleShape,
+                shape = AhuCircle,
                 modifier = Modifier.size(44.dp),
             )
         } else {
@@ -313,7 +315,7 @@ internal fun DiscordAccountRow(
                 modifier =
                     Modifier
                         .size(44.dp)
-                        .clip(CircleShape)
+                        .clip(AhuCircle)
                         .background(MaterialTheme.colorScheme.surfaceContainerHighest),
                 contentAlignment = Alignment.Center,
             ) {
@@ -370,9 +372,9 @@ internal fun DiscordPresenceCard(
             val headerModifier =
                 if (editMode) {
                     Modifier
-                        .clip(RoundedCornerShape(6.dp))
+                        .clip(ahuRounded(6.dp))
                         .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.08f))
-                        .focusOutline(RoundedCornerShape(6.dp))
+                        .focusOutline(ahuRounded(6.dp))
                         .clickable(enabled = enabled) { onEditField(DiscordEditTarget.ACTIVITY_NAME) }
                         .padding(horizontal = 8.dp, vertical = 4.dp)
                 } else {
@@ -410,7 +412,7 @@ internal fun DiscordPresenceCard(
                 onClick = { onToggleEditMode(!editMode) },
                 enabled = enabled,
                 interactionSource = editInteraction,
-                shape = CircleShape,
+                shape = AhuCircle,
                 color =
                     if (editMode) {
                         MaterialTheme.colorScheme.primary
@@ -443,7 +445,7 @@ internal fun DiscordPresenceCard(
                 AsyncImage(
                     url = playback.artworkUrl ?: activity.largeImage,
                     contentDescription = null,
-                    shape = RoundedCornerShape(12.dp),
+                    shape = ahuRounded(12.dp),
                     modifier = Modifier.size(96.dp),
                 )
                 Icon(
@@ -454,7 +456,7 @@ internal fun DiscordPresenceCard(
                         Modifier
                             .align(Alignment.BottomEnd)
                             .size(30.dp)
-                            .clip(CircleShape)
+                            .clip(AhuCircle)
                             .padding(5.dp),
                 )
             }
@@ -590,9 +592,9 @@ private fun DiscordEditableLine(
     Row(
         modifier =
             Modifier
-                .clip(RoundedCornerShape(6.dp))
+                .clip(ahuRounded(6.dp))
                 .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.08f))
-                .focusOutline(RoundedCornerShape(6.dp))
+                .focusOutline(ahuRounded(6.dp))
                 .clickable(enabled = enabled, onClick = onClick)
                 .padding(horizontal = 8.dp, vertical = 2.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -630,8 +632,8 @@ internal fun DiscordTemplateEditorRow(
             Modifier
                 .fillMaxWidth()
                 .heightIn(min = 72.dp)
-                .clip(RoundedCornerShape(12.dp))
-                .focusOutline(RoundedCornerShape(12.dp))
+                .clip(ahuRounded(12.dp))
+                .focusOutline(ahuRounded(12.dp))
                 .clickable(
                     enabled = enabled,
                     interactionSource = interactionSource,
@@ -881,7 +883,7 @@ private fun DiscordTemplateTextField(
                 modifier =
                     Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(12.dp))
+                        .clip(ahuRounded(12.dp))
                         .background(MaterialTheme.colorScheme.surfaceContainerHighest)
                         .padding(horizontal = 12.dp, vertical = 12.dp),
             ) {
@@ -915,7 +917,7 @@ private fun DiscordTemplateChips(
             Surface(
                 onClick = { onInsert(token) },
                 interactionSource = insertInteraction,
-                shape = CircleShape,
+                shape = AhuCircle,
                 color = MaterialTheme.colorScheme.surfaceContainerHighest,
                 contentColor = MaterialTheme.colorScheme.onSurface,
             ) {

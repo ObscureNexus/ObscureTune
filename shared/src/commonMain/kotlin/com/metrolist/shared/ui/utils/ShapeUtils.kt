@@ -31,6 +31,8 @@ import androidx.compose.ui.unit.dp
 import androidx.graphics.shapes.RoundedPolygon
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.ahu.Ahu
+import com.metrolist.shared.ui.ahu.AhuCircle
+import com.metrolist.shared.ui.ahu.ahuRounded
 
 fun CornerBasedShape.top(): CornerBasedShape = copy(bottomStart = CornerSize(0.dp), bottomEnd = CornerSize(0.dp))
 
@@ -46,7 +48,7 @@ fun segmentedGroupShape(
     val spec = MaterialTheme.motionScheme.fastSpatialSpec<Dp>()
     val top by animateDpAsState(if (isFirst || pressed) outer else inner, spec, label = "segmentTop")
     val bottom by animateDpAsState(if (isLast || pressed) outer else inner, spec, label = "segmentBottom")
-    return RoundedCornerShape(topStart = top, topEnd = top, bottomStart = bottom, bottomEnd = bottom)
+    return ahuRounded(topStart = top, topEnd = top, bottomStart = bottom, bottomEnd = bottom)
 }
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
@@ -66,7 +68,7 @@ private val artistArtworkPolygons =
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun artistArtworkShape(seed: String): Shape {
-    if (!Settings.shared.uiEnhancements) return CircleShape
+    if (!Settings.shared.uiEnhancements) return AhuCircle
     val hash = seed.hashCode() and Int.MAX_VALUE
     val startAngle = ((hash / artistArtworkPolygons.size) % 8) * 45
     val polygon = artistArtworkPolygons[hash % artistArtworkPolygons.size]

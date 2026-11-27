@@ -68,6 +68,7 @@ import com.metrolist.shared.api.lyrics.LyricsUtils
 import com.metrolist.shared.model.LyricsEntry
 import com.metrolist.shared.model.WordTimestamp
 import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.lyrics.words.FixedMotionDurationScale
 import com.metrolist.shared.ui.components.lyrics.words.LyricsAnimationStyle
 import com.metrolist.shared.ui.components.lyrics.words.WordLevelLyrics
@@ -961,8 +962,8 @@ internal fun InlineLyricsLine(
                         Modifier
                             .background(
                                 color = colorScheme.primary.copy(alpha = 0.15f),
-                                shape = RoundedCornerShape(12.dp),
-                            ).clip(RoundedCornerShape(12.dp))
+                                shape = ahuRounded(12.dp),
+                            ).clip(ahuRounded(12.dp))
                     } else {
                         Modifier
                     },

@@ -102,6 +102,7 @@ import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.displayName
 import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.ahu.toAhuShelves
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
 import com.metrolist.shared.ui.components.DesktopHorizontalScrollControls
@@ -765,7 +766,7 @@ private fun HomeCarouselShelf(
                 Modifier
                     .fillMaxWidth()
                     .padding(horizontal = if (isWide) 24.dp else 16.dp)
-                    .clip(RoundedCornerShape(CarouselItemCornerRadius))
+                    .clip(ahuRounded(CarouselItemCornerRadius))
                     .carouselScroll(state, carouselFling),
         ) { index ->
             val item = shelf.items[index]
@@ -1081,7 +1082,7 @@ private fun MoodsItem(
         title = item.title,
         onClick = { if (isItemEnabled(item)) onItemClick(item) },
         shape =
-            RoundedCornerShape(
+            ahuRounded(
                 topStart = if (index == 0) 12.dp else 5.dp,
                 topEnd = if (index == (count - 1) / 4 * 4) 12.dp else 5.dp,
                 bottomStart = if (index == minOf(3, count - 1)) 12.dp else 5.dp,

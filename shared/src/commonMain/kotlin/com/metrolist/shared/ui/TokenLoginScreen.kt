@@ -82,6 +82,7 @@ import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.state.GlobalInnerTube
 import com.metrolist.shared.state.SongLikeState
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.ExpressiveSwitch
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.tv.RequestTvFocus
@@ -425,7 +426,7 @@ fun TokenLoginScreen(
             ) {
                 if (!Settings.shared.tokenLoginWarningDismissed) {
                     Surface(
-                        shape = RoundedCornerShape(28.dp),
+                        shape = ahuRounded(28.dp),
                         color = MaterialTheme.colorScheme.errorContainer,
                         contentColor = MaterialTheme.colorScheme.onErrorContainer,
                     ) {
@@ -447,7 +448,7 @@ fun TokenLoginScreen(
                                     showTokenFocus.requestFocus()
                                 },
                                 modifier = Modifier.align(Alignment.End).tvFocusHighlight(),
-                                shapes = ButtonDefaults.shapes(shape = RoundedCornerShape(50)),
+                                shapes = ButtonDefaults.shapes(shape = ahuRounded(50)),
                                 colors =
                                     ButtonDefaults.buttonColors(
                                         containerColor = MaterialTheme.colorScheme.error,
@@ -467,7 +468,7 @@ fun TokenLoginScreen(
                 }
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     val switchShape =
-                        RoundedCornerShape(
+                        ahuRounded(
                             topStart = 24.dp,
                             topEnd = 24.dp,
                             bottomStart = if (showToken) 4.dp else 24.dp,
@@ -501,7 +502,7 @@ fun TokenLoginScreen(
                         }
                     }
                     if (showToken) {
-                        Surface(shape = RoundedCornerShape(4.dp), color = MaterialTheme.colorScheme.surfaceContainer) {
+                        Surface(shape = ahuRounded(4.dp), color = MaterialTheme.colorScheme.surfaceContainer) {
                             Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 TokenLoginTextField(
                                     value = tokenText,
@@ -575,7 +576,7 @@ fun TokenLoginScreen(
                             modifier = Modifier.fillMaxWidth().heightIn(min = 60.dp).tvFocusHighlight(),
                             shapes =
                                 ButtonDefaults.shapes(
-                                    shape = RoundedCornerShape(topStart = 4.dp, topEnd = 4.dp, bottomStart = 24.dp, bottomEnd = 24.dp),
+                                    shape = ahuRounded(topStart = 4.dp, topEnd = 4.dp, bottomStart = 24.dp, bottomEnd = 24.dp),
                                 ),
                             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 16.dp),
                         ) {
@@ -624,7 +625,7 @@ private fun TokenLoginTextField(
             ),
         minLines = 12,
         textStyle = MaterialTheme.typography.bodyLarge.copy(fontFamily = FontFamily.Monospace),
-        shape = RoundedCornerShape(8.dp),
+        shape = ahuRounded(8.dp),
         modifier =
             Modifier
                 .fillMaxWidth()

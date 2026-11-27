@@ -42,6 +42,7 @@ import com.metrolist.shared.generated.resources.delete
 import com.metrolist.shared.generated.resources.edit
 import com.metrolist.shared.generated.resources.more_options
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
+import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.menu.groupedMenuItemShapes
@@ -87,7 +88,7 @@ fun HistoryEntryRow(
             }
 
             HistoryEntryGroupPosition.FIRST -> {
-                RoundedCornerShape(
+                ahuRounded(
                     topStart = 20.dp,
                     topEnd = 20.dp,
                     bottomStart = 5.dp,
@@ -96,11 +97,11 @@ fun HistoryEntryRow(
             }
 
             HistoryEntryGroupPosition.MIDDLE -> {
-                RoundedCornerShape(5.dp)
+                ahuRounded(5.dp)
             }
 
             HistoryEntryGroupPosition.LAST -> {
-                RoundedCornerShape(topStart = 5.dp, topEnd = 5.dp, bottomStart = 20.dp, bottomEnd = 20.dp)
+                ahuRounded(topStart = 5.dp, topEnd = 5.dp, bottomStart = 20.dp, bottomEnd = 20.dp)
             }
         }
 
