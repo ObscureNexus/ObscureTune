@@ -957,8 +957,18 @@ private fun QueueSectionHeading(text: String) {
     )
 }
 
-/** Reorder handle slot; the large-screen profile uses the full touch target. */
-private val reorderHandleSize get() = if (Ahu.active) Ahu.MIN_TOUCH_DP.dp else 36.dp
+/**
+ * Reorder handle slot; the large-screen profile uses the full touch target. In the flat themes the row height is
+ * fixed, so the handle (and the checkbox) must fit inside it.
+ */
+private val reorderHandleSize get() =
+    if (Ahu.carbon) {
+        (Ahu.listRowDp - 8).dp
+    } else if (Ahu.active) {
+        Ahu.MIN_TOUCH_DP.dp
+    } else {
+        36.dp
+    }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -1434,7 +1444,7 @@ private fun TrackItem(
         modifier =
             modifier
                 .fillMaxWidth()
-                .heightIn(min = if (Ahu.carbon) Ahu.listRowDp.dp else 60.dp)
+                .then(if (Ahu.carbon) Modifier.height(Ahu.listRowDp.dp) else Modifier.heightIn(min = 60.dp))
                 .ahuRowDivider()
                 .tvFocusHighlight(shape)
                 .currentSongSemantics(isActive, isPlaying)

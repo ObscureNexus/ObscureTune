@@ -40,6 +40,7 @@ import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.ThemePaletteStyle
 import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.ahu.Ahu
+import com.metrolist.shared.ui.ahu.AhuThemes
 import com.metrolist.shared.ui.components.FocusOutlineProvider
 import com.metrolist.shared.ui.haptics.MetrolistHapticsProvider
 import com.metrolist.shared.ui.theme.CarbonShapes
@@ -121,9 +122,9 @@ fun MetrolistTheme(
     val mutagen = Ahu.mutagenTheme
     val carbon = Ahu.carbon
     val colorScheme =
-        remember(baseColorScheme, pureBlack, darkTheme, mutagen, carbon, Ahu.carbonLight) {
+        remember(baseColorScheme, pureBlack, darkTheme, mutagen, carbon, Settings.shared.themeMode) {
             if (carbon) {
-                carbonColorScheme(Ahu.carbonLight)
+                flatColorScheme(Settings.shared.themeMode)
             } else if (mutagen) {
                 ahuColorScheme()
             } else if (darkTheme && pureBlack) {
@@ -144,7 +145,14 @@ fun MetrolistTheme(
 
     MaterialExpressiveTheme(
         colorScheme = animatedColorScheme,
-        typography = if (carbon) carbonTypography() else getAppTypography().let { if (Ahu.active) it.ahuScaled() else it },
+        typography =
+            if (carbon) {
+                carbonTypography(AhuThemes.font(Settings.shared.themeMode))
+            } else {
+                getAppTypography().let {
+                    if (Ahu.active) it.ahuScaled() else it
+                }
+            },
         shapes = if (carbon) CarbonShapes else MetrolistShapes,
         motionScheme = motionScheme,
     ) {

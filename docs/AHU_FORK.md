@@ -172,3 +172,11 @@ not tested with a real metered/unmetered switch.
 - Die schwebenden Tasten (Mischen, Erkennung) der Startseite entfallen im AHU-Profil; die Musikerkennung (Legacy) sitzt als Symbol in der Kopfzeile.
 - Bibliothek- und Song-Listenzeilen (`ListCard`, `SongListItem`) haben die Trennlinie und die Zeilenhöhe der übrigen Listen.
 - Teilen steht auch im Warteschlangen-Menü in der Liste, nicht mehr als Hauptknopf (`QueueMediaMenuModel`).
+
+## Themes: Material entfernt, Retro-Themes, Schrift, Spiegelung
+
+- Die Material-Themes (Auto, Hell, Dunkel, Reines Schwarz) sind aus der Auswahl entfernt; gespeicherte Werte wandern beim Start nach Carbon oder Carbon Light (`Settings.migrateDeprecatedTheme`, die Enum-Einträge bleiben wegen Migration und Backups). Material You, Songfarben, Paletten und Seed-Farbe entfallen im Einstellungsdialog, weil jedes Theme eine feste Palette hat.
+- Neue flache Themes (`AhuThemes`, Token in `AhuTheme.kt`, alle wie Carbon eckig mit Linien): MS-DOS Editor, FakeDonald's, GameBoy Classic Light, Hacker Green (Matrix), Dagashi Light, E-Ink. Die Farben stammen aus den Theme-Dateien der Erweiterungen (MS-DOS Editor Theme, FakeDonald's, GameBoy Classic Theme, Showa Retro Dagashi, E-Ink) und für Matrix aus den Terminalfarben von Retro Terminal Themes (`#00ff41` auf Schwarz). Sie wurden auf die Material-Rollen abgebildet und sind nicht 1:1 die Editor-Optik.
+- Schrift: Schalter „Use the theme's own font" (Standard an). MS-DOS, GameBoy und Matrix nutzen die System-Monospace-Schrift, E-Ink eine Serifenschrift, die übrigen IBM Plex Sans. Die Originalschriften der Themes (DOS VGA 437, VT323) sind nicht eingebunden.
+- Schalter „Player on the left" (`ahuMirrorPanes`): Player links, Warteschlange in der Mitte, Inhalt rechts.
+- Warteschlange: Im flachen Theme ist die Zeilenhöhe fest (`listRowDp`); Ziehgriff und Checkbox passen hinein, die Zeilen springen beim Entsperren oder Auswählen nicht mehr.

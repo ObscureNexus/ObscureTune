@@ -860,6 +860,7 @@ fun MetrolistApp(
         val ahuScreenWidthDp = (LocalWindowInfo.current.containerSize.width / ahuDensity.density).toInt()
         val ahuThreePane =
             Ahu.active && hasMedia && ahuScreenWidthDp >= AHU_THREE_PANE_MIN_WIDTH_DP && !LocalIsInPipMode.current && !useDesktopUi
+        val ahuMirrored = ahuThreePane && Settings.shared.ahuMirrorPanes
         val ahuPanesWidth = if (ahuThreePane) ahuPanesWidthDp(ahuScreenWidthDp).dp else 0.dp
         val shouldShowMiniPlayer = hasMedia && !ahuThreePane
         // AHU: on a wide window, sheets and context menus open as a panel over the left column instead of at the bottom.
@@ -1462,8 +1463,10 @@ fun MetrolistApp(
                                 modifier =
                                     Modifier
                                         .fillMaxSize()
-                                        .padding(end = ahuPanesWidth)
-                                        .then(
+                                        .padding(
+                                            start = if (ahuMirrored) ahuPanesWidth else 0.dp,
+                                            end = if (ahuMirrored) 0.dp else ahuPanesWidth,
+                                        ).then(
                                             if (ahuThreePane) {
                                                 Modifier.windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom))
                                             } else {
@@ -1884,7 +1887,8 @@ fun MetrolistApp(
                         if (ahuThreePane) {
                             AhuPanes(
                                 viewModel = playerViewModel,
-                                modifier = Modifier.align(Alignment.TopEnd).width(ahuPanesWidth),
+                                mirrored = ahuMirrored,
+                                modifier = Modifier.align(if (ahuMirrored) Alignment.TopStart else Alignment.TopEnd).width(ahuPanesWidth),
                             )
                         }
 

@@ -8,6 +8,7 @@ package com.metrolist.android.ui.ahu
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -56,15 +57,10 @@ private const val PLAYER_PANE_WEIGHT = 1f
 internal fun AhuPanes(
     viewModel: PlayerViewModel,
     modifier: Modifier = Modifier,
+    mirrored: Boolean = false,
 ) {
-    Row(
-        modifier =
-            modifier
-                .fillMaxHeight()
-                .background(MaterialTheme.colorScheme.surfaceContainerLow)
-                .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Vertical + WindowInsetsSides.End)),
-    ) {
-        VerticalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+    val edge = if (mirrored) WindowInsetsSides.Start else WindowInsetsSides.End
+    val queuePane: @Composable RowScope.() -> Unit = {
         Box(Modifier.weight(QUEUE_PANE_WEIGHT).fillMaxHeight()) {
             val uiState by viewModel.uiState.collectAsState()
             if (uiState.queueItems.isEmpty()) {
@@ -85,9 +81,30 @@ internal fun AhuPanes(
                 )
             }
         }
-        VerticalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+    }
+    val playerPane: @Composable RowScope.() -> Unit = {
         Box(Modifier.weight(PLAYER_PANE_WEIGHT).fillMaxHeight()) {
             AhuPlayerPane(viewModel = viewModel)
+        }
+    }
+    Row(
+        modifier =
+            modifier
+                .fillMaxHeight()
+                .background(MaterialTheme.colorScheme.surfaceContainerLow)
+                .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Vertical + edge)),
+    ) {
+        // Mirrored: player on the left, queue in the middle, content on the right.
+        if (mirrored) {
+            playerPane()
+            VerticalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            queuePane()
+            VerticalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        } else {
+            VerticalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            queuePane()
+            VerticalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            playerPane()
         }
     }
 }

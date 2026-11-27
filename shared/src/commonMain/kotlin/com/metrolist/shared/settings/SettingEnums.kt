@@ -15,6 +15,12 @@ enum class ThemeMode {
     MUTAGEN_OOZE,
     CARBON,
     CARBON_LIGHT,
+    MS_DOS,
+    FAKEDONALDS,
+    GAMEBOY_LIGHT,
+    MATRIX,
+    DAGASHI_LIGHT,
+    E_INK,
 }
 
 enum class KeepScreenOnMode {

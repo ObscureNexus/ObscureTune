@@ -345,6 +345,8 @@ class Settings(
     var uiEnhancements by preference(true)
     var dynamicTheme by preference(true)
     var themeMode by preference(ThemeMode.MUTAGEN_OOZE)
+    var useThemeFont by preference(true)
+    var ahuMirrorPanes by preference(false)
     var uiProfile by preference(UiProfile.AUTO)
     var bufferAhead by preference(BufferAhead.LARGE)
     var listDensity by preference(ListDensity.STANDARD)
@@ -1385,10 +1387,26 @@ class Settings(
         blockedSongIds = updated.joinToString(",")
     }
 
+    /** The Material themes (Auto, Light, Dark, Pure black) are gone from the picker; stored choices move to the Carbon pair. */
+    fun migrateDeprecatedTheme() {
+        val target =
+            when (themeMode) {
+                ThemeMode.LIGHT -> ThemeMode.CARBON_LIGHT
+                ThemeMode.DARK, ThemeMode.PURE_BLACK -> ThemeMode.CARBON
+                ThemeMode.AUTO -> if (systemInDarkTheme) ThemeMode.CARBON else ThemeMode.CARBON_LIGHT
+                else -> return
+            }
+        themeMode = target
+    }
+
     fun getCurrentThemeIsDark(): Boolean =
         when (themeMode) {
-            ThemeMode.LIGHT, ThemeMode.CARBON_LIGHT -> false
-            ThemeMode.DARK, ThemeMode.PURE_BLACK, ThemeMode.MUTAGEN_OOZE, ThemeMode.CARBON -> true
+            ThemeMode.LIGHT, ThemeMode.CARBON_LIGHT, ThemeMode.GAMEBOY_LIGHT, ThemeMode.DAGASHI_LIGHT, ThemeMode.E_INK -> false
+
+            ThemeMode.DARK, ThemeMode.PURE_BLACK, ThemeMode.MUTAGEN_OOZE, ThemeMode.CARBON, ThemeMode.MS_DOS,
+            ThemeMode.FAKEDONALDS, ThemeMode.MATRIX,
+            -> true
+
             ThemeMode.AUTO -> systemInDarkTheme
         }
 

@@ -77,6 +77,7 @@ import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.SliderStyle
 import com.metrolist.shared.settings.ThemeMode
 import com.metrolist.shared.ui.ahu.AhuCircle
+import com.metrolist.shared.ui.ahu.AhuThemes
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.ExpressiveSwitch
@@ -391,14 +392,12 @@ internal fun ThemeModePreview(
                 Box(Modifier.fillMaxSize().background(Color.Black))
             }
 
-            ThemeMode.CARBON_LIGHT -> {
-                Box(Modifier.weight(3f).fillMaxHeight().background(Color(0xFFFFFFFF)))
-                Box(Modifier.weight(1f).fillMaxHeight().background(Color(0xFF0F62FE)))
-            }
-
-            ThemeMode.CARBON -> {
-                Box(Modifier.weight(3f).fillMaxHeight().background(Color(0xFF161616)))
-                Box(Modifier.weight(1f).fillMaxHeight().background(Color(0xFF0F62FE)))
+            ThemeMode.CARBON, ThemeMode.CARBON_LIGHT, ThemeMode.MS_DOS, ThemeMode.FAKEDONALDS, ThemeMode.GAMEBOY_LIGHT,
+            ThemeMode.MATRIX, ThemeMode.DAGASHI_LIGHT, ThemeMode.E_INK,
+            -> {
+                val spec = AhuThemes.of(mode)
+                Box(Modifier.weight(3f).fillMaxHeight().background(spec?.previewBackground ?: Color.Black))
+                Box(Modifier.weight(1f).fillMaxHeight().background(spec?.previewAccent ?: Color.White))
             }
 
             ThemeMode.MUTAGEN_OOZE -> {

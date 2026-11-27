@@ -16,6 +16,8 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.metrolist.android.R
+import com.metrolist.shared.settings.ThemeMode
+import com.metrolist.shared.ui.ahu.ThemeFont
 
 /** Mutagen Ooze palette tokens (see docs/TUI_HANDBUCH_MUTAGEN_OOZE.md). */
 internal object AhuPalette {
@@ -164,6 +166,123 @@ internal val CarbonWhite =
 /** Tokens of the Carbon theme for the chosen mode. */
 internal fun carbonTokens(light: Boolean): AhuTokens = if (light) CarbonWhite else CarbonGray100
 
+/** MS-DOS Editor Theme (IonicaBizau): blue screen, cyan selection, yellow cursor. */
+internal val MsDos =
+    AhuTokens(
+        dark = true,
+        background = Color(0xFF000084),
+        layer01 = Color(0xFF00009A),
+        layer02 = Color(0xFF0000B8),
+        layer03 = Color(0xFF2424D0),
+        borderStrong = Color(0xFFBBBBBB),
+        text = Color(0xFFFFFFFF),
+        textSecondary = Color(0xFFBBBBBB),
+        accent = Color(0xFF00A8AC),
+        onAccent = Color(0xFF000000),
+        accentAlt = Color(0xFFFFFF55),
+        error = Color(0xFFFF5555),
+    )
+
+/** FakeDonald's (Samuele Pignone): red screen, yellow accent. */
+internal val FakeDonalds =
+    AhuTokens(
+        dark = true,
+        background = Color(0xFFC31C2B),
+        layer01 = Color(0xFFA51525),
+        layer02 = Color(0xFF8C101F),
+        layer03 = Color(0xFF730B19),
+        borderStrong = Color(0xFFFDAF17),
+        text = Color(0xFFFFFFFF),
+        textSecondary = Color(0xFFFDAF17),
+        accent = Color(0xFFFDAF17),
+        onAccent = Color(0xFFC1192A),
+        accentAlt = Color(0xFFFFD27A),
+        error = Color(0xFFFFFFFF),
+    )
+
+/** GameBoy Classic Light (Sanchodelniglo): green LCD, grey console body, purple and magenta buttons. */
+internal val GameBoyLight =
+    AhuTokens(
+        dark = false,
+        background = Color(0xFFC0D297),
+        layer01 = Color(0xFFB4C68A),
+        layer02 = Color(0xFFC4BEBB),
+        layer03 = Color(0xFFAFA9A6),
+        borderStrong = Color(0xFF494786),
+        text = Color(0xFF0F380F),
+        textSecondary = Color(0xFF526525),
+        accent = Color(0xFF9A2257),
+        onAccent = Color(0xFFF8F8F2),
+        accentAlt = Color(0xFF494786),
+        error = Color(0xFFB3261E),
+    )
+
+/** Hacker Green (Matrix) from Retro Terminal Themes (Toqir Ahmad): #00ff41 on pure black. */
+internal val Matrix =
+    AhuTokens(
+        dark = true,
+        background = Color(0xFF000000),
+        layer01 = Color(0xFF04130A),
+        layer02 = Color(0xFF003B09),
+        layer03 = Color(0xFF008F11),
+        borderStrong = Color(0xFF008F11),
+        text = Color(0xFF00FF41),
+        textSecondary = Color(0xFF00B02D),
+        accent = Color(0xFF00FF41),
+        onAccent = Color(0xFF000000),
+        accentAlt = Color(0xFF66FF8C),
+        error = Color(0xFFFF5555),
+    )
+
+/** Showa Retro Dagashi (Light) (szktty): pale green paper, yellow and green candy-shop accents, blue buttons. */
+internal val DagashiLight =
+    AhuTokens(
+        dark = false,
+        background = Color(0xFFEDF6EC),
+        layer01 = Color(0xFFF1EEB4),
+        layer02 = Color(0xFFA6E2B7),
+        layer03 = Color(0xFFE3C97A),
+        borderStrong = Color(0xFFA93E09),
+        text = Color(0xFF333333),
+        textSecondary = Color(0xFF717171),
+        accent = Color(0xFF2C87C0),
+        onAccent = Color(0xFFFFFFFF),
+        accentAlt = Color(0xFF00B23C),
+        error = Color(0xFFA1260D),
+    )
+
+/** E-Ink (hui890514): black on white, no greys that an e-paper panel would dither. */
+internal val EInk =
+    AhuTokens(
+        dark = false,
+        background = Color(0xFFFFFFFF),
+        layer01 = Color(0xFFF0F0F0),
+        layer02 = Color(0xFFDDDDDD),
+        layer03 = Color(0xFFBBBBBB),
+        borderStrong = Color(0xFF000000),
+        text = Color(0xFF000000),
+        textSecondary = Color(0xFF333333),
+        accent = Color(0xFF000000),
+        onAccent = Color(0xFFFFFFFF),
+        accentAlt = Color(0xFF000000),
+        error = Color(0xFFB5200D),
+    )
+
+/** Tokens of any flat theme; Carbon for modes that are not one. */
+internal fun flatTokens(mode: ThemeMode): AhuTokens =
+    when (mode) {
+        ThemeMode.MS_DOS -> MsDos
+        ThemeMode.FAKEDONALDS -> FakeDonalds
+        ThemeMode.GAMEBOY_LIGHT -> GameBoyLight
+        ThemeMode.MATRIX -> Matrix
+        ThemeMode.DAGASHI_LIGHT -> DagashiLight
+        ThemeMode.E_INK -> EInk
+        ThemeMode.CARBON_LIGHT -> CarbonWhite
+        else -> CarbonGray100
+    }
+
+internal fun flatColorScheme(mode: ThemeMode): ColorScheme = flatTokens(mode).toColorScheme()
+
 internal fun AhuTokens.toColorScheme(): ColorScheme {
     val base = if (dark) darkColorScheme() else lightColorScheme()
     return base.copy(
@@ -218,12 +337,13 @@ private val PlexSans =
     )
 
 private fun carbonStyle(
+    family: FontFamily,
     size: Int,
     line: Int,
     weight: FontWeight = FontWeight.Normal,
     tracking: Float = 0f,
 ) = TextStyle(
-    fontFamily = PlexSans,
+    fontFamily = family,
     fontWeight = weight,
     fontSize = size.sp,
     lineHeight = line.sp,
@@ -233,21 +353,28 @@ private fun carbonStyle(
 )
 
 /** Carbon productive type scale on the Material roles; compact line heights, Plex Sans. */
-internal fun carbonTypography(): Typography =
-    Typography(
-        displayLarge = carbonStyle(54, 64),
-        displayMedium = carbonStyle(42, 50),
-        displaySmall = carbonStyle(32, 40),
-        headlineLarge = carbonStyle(32, 40),
-        headlineMedium = carbonStyle(28, 36),
-        headlineSmall = carbonStyle(24, 32),
-        titleLarge = carbonStyle(20, 28),
-        titleMedium = carbonStyle(16, 22, FontWeight.SemiBold),
-        titleSmall = carbonStyle(14, 18, FontWeight.SemiBold, 0.16f),
-        bodyLarge = carbonStyle(16, 22, tracking = 0f),
-        bodyMedium = carbonStyle(14, 18, tracking = 0.16f),
-        bodySmall = carbonStyle(12, 16, tracking = 0.32f),
-        labelLarge = carbonStyle(14, 18, FontWeight.Medium, 0.16f),
-        labelMedium = carbonStyle(12, 16, FontWeight.Medium, 0.32f),
-        labelSmall = carbonStyle(11, 14, FontWeight.Medium, 0.32f),
+internal fun carbonTypography(font: ThemeFont = ThemeFont.PLEX): Typography {
+    val family =
+        when (font) {
+            ThemeFont.PLEX -> PlexSans
+            ThemeFont.MONOSPACE -> FontFamily.Monospace
+            ThemeFont.SERIF -> FontFamily.Serif
+        }
+    return Typography(
+        displayLarge = carbonStyle(family, 54, 64),
+        displayMedium = carbonStyle(family, 42, 50),
+        displaySmall = carbonStyle(family, 32, 40),
+        headlineLarge = carbonStyle(family, 32, 40),
+        headlineMedium = carbonStyle(family, 28, 36),
+        headlineSmall = carbonStyle(family, 24, 32),
+        titleLarge = carbonStyle(family, 20, 28),
+        titleMedium = carbonStyle(family, 16, 22, FontWeight.SemiBold),
+        titleSmall = carbonStyle(family, 14, 18, FontWeight.SemiBold, 0.16f),
+        bodyLarge = carbonStyle(family, 16, 22, tracking = 0f),
+        bodyMedium = carbonStyle(family, 14, 18, tracking = 0.16f),
+        bodySmall = carbonStyle(family, 12, 16, tracking = 0.32f),
+        labelLarge = carbonStyle(family, 14, 18, FontWeight.Medium, 0.16f),
+        labelMedium = carbonStyle(family, 12, 16, FontWeight.Medium, 0.32f),
+        labelSmall = carbonStyle(family, 11, 14, FontWeight.Medium, 0.32f),
     )
+}

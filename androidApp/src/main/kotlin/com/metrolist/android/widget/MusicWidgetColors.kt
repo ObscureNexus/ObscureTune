@@ -15,7 +15,7 @@ import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import com.metrolist.android.ui.theme.ahuColorScheme
-import com.metrolist.android.ui.theme.carbonColorScheme
+import com.metrolist.android.ui.theme.flatColorScheme
 import com.metrolist.android.ui.theme.systemDynamicColorScheme
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.ThemeMode
@@ -117,8 +117,10 @@ internal fun resolveWidgetColorSchemes(
             WidgetColorSchemes(light = dark, dark = dark)
         }
 
-        ThemeMode.CARBON, ThemeMode.CARBON_LIGHT -> {
-            val carbon = carbonColorScheme(config.themeMode == ThemeMode.CARBON_LIGHT)
+        ThemeMode.CARBON, ThemeMode.CARBON_LIGHT, ThemeMode.MS_DOS, ThemeMode.FAKEDONALDS, ThemeMode.GAMEBOY_LIGHT,
+        ThemeMode.MATRIX, ThemeMode.DAGASHI_LIGHT, ThemeMode.E_INK,
+        -> {
+            val carbon = flatColorScheme(config.themeMode)
             WidgetColorSchemes(light = carbon, dark = carbon)
         }
 

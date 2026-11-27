@@ -40,6 +40,7 @@ import com.metrolist.shared.settings.isDesktopMac
 import com.metrolist.shared.settings.normalizeDefaultOpenTab
 import com.metrolist.shared.settings.updateDefaultOpenTab
 import com.metrolist.shared.ui.ahu.Ahu
+import com.metrolist.shared.ui.ahu.AhuThemes
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
@@ -51,6 +52,18 @@ private fun listDensityLabel(density: ListDensity) =
         ListDensity.COMPACT -> Res.string.list_density_compact
     }
 
+private fun themeLabel(mode: ThemeMode) =
+    when (mode) {
+        ThemeMode.CARBON_LIGHT -> Res.string.theme_mode_carbon_light
+        ThemeMode.MS_DOS -> Res.string.theme_mode_ms_dos
+        ThemeMode.FAKEDONALDS -> Res.string.theme_mode_fakedonalds
+        ThemeMode.GAMEBOY_LIGHT -> Res.string.theme_mode_gameboy_light
+        ThemeMode.MATRIX -> Res.string.theme_mode_matrix
+        ThemeMode.DAGASHI_LIGHT -> Res.string.theme_mode_dagashi_light
+        ThemeMode.E_INK -> Res.string.theme_mode_e_ink
+        else -> Res.string.theme_mode_carbon
+    }
+
 private val HomeShelfItemChoices = listOf(3, 5, 8, 12)
 
 @Composable
@@ -59,41 +72,18 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
     val themeChoices =
         listOf(
             SettingsChoice(
-                ThemeMode.AUTO.name,
-                stringResource(Res.string.audio_quality_auto),
-                preview = { ThemeModePreview(ThemeMode.AUTO) },
-            ),
-            SettingsChoice(
-                ThemeMode.LIGHT.name,
-                stringResource(Res.string.theme_mode_light),
-                preview = { ThemeModePreview(ThemeMode.LIGHT) },
-            ),
-            SettingsChoice(
-                ThemeMode.DARK.name,
-                stringResource(Res.string.theme_mode_dark),
-                preview = { ThemeModePreview(ThemeMode.DARK) },
-            ),
-            SettingsChoice(
-                ThemeMode.PURE_BLACK.name,
-                stringResource(Res.string.pure_black),
-                preview = { ThemeModePreview(ThemeMode.PURE_BLACK) },
-            ),
-            SettingsChoice(
                 ThemeMode.MUTAGEN_OOZE.name,
                 stringResource(Res.string.theme_mode_mutagen_ooze),
                 preview = { ThemeModePreview(ThemeMode.MUTAGEN_OOZE) },
             ),
-            SettingsChoice(
-                ThemeMode.CARBON.name,
-                stringResource(Res.string.theme_mode_carbon),
-                preview = { ThemeModePreview(ThemeMode.CARBON) },
-            ),
-            SettingsChoice(
-                ThemeMode.CARBON_LIGHT.name,
-                stringResource(Res.string.theme_mode_carbon_light),
-                preview = { ThemeModePreview(ThemeMode.CARBON_LIGHT) },
-            ),
-        )
+        ) +
+            AhuThemes.all.map { spec ->
+                SettingsChoice(
+                    spec.mode.name,
+                    stringResource(themeLabel(spec.mode)),
+                    preview = { ThemeModePreview(spec.mode) },
+                )
+            }
     val selectedThemeMode = settings.themeMode
     val paletteChoices =
         listOf(
@@ -118,11 +108,19 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
             choice(
                 id = "themeMode",
                 title = stringResource(Res.string.theme_mode),
-                valueLabel = themeChoices.first { it.id == selectedThemeMode.name }.label,
+                valueLabel = (themeChoices.firstOrNull { it.id == selectedThemeMode.name } ?: themeChoices.first()).label,
                 choices = themeChoices,
                 selectedChoiceId = selectedThemeMode.name,
             ) { id ->
                 settings.themeMode = ThemeMode.valueOf(id)
+            }
+            if (Ahu.carbon) {
+                switch(
+                    id = "useThemeFont",
+                    title = stringResource(Res.string.use_theme_font),
+                    description = stringResource(Res.string.use_theme_font_desc),
+                    checked = settings.useThemeFont,
+                ) { settings.useThemeFont = it }
             }
             val appIconChoices = host.hostChoices[SettingsHostChoice.APP_ICON].orEmpty()
             if (appIconChoices.isNotEmpty()) {
@@ -146,52 +144,57 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
             }
             // A fixed theme (Carbon, Mutagen Ooze) or Matugen on desktop sets the palette; the generated-color options then do nothing.
             val matugenActive = (host.platform == SettingsPlatform.DESKTOP && settings.matugenTheme) || Ahu.carbon || Ahu.mutagenTheme
-            switch(
-                id = "materialYou",
-                title = stringResource(Res.string.material_you),
-                description = stringResource(Res.string.material_you_description),
-                checked = settings.materialYouEnabled,
-                enabled = !matugenActive,
-            ) { settings.materialYouEnabled = it }
+            // Every theme is a fixed palette now; the generated-colour options only exist for the retired Material themes.
+            if (!matugenActive) {
+                switch(
+                    id = "materialYou",
+                    title = stringResource(Res.string.material_you),
+                    description = stringResource(Res.string.material_you_description),
+                    checked = settings.materialYouEnabled,
+                    enabled = !matugenActive,
+                ) { settings.materialYouEnabled = it }
+            }
             switch(
                 id = "uiEnhancements",
                 title = stringResource(Res.string.ui_enhancements),
                 description = stringResource(Res.string.ui_enhancements_description),
                 checked = settings.uiEnhancements,
             ) { settings.uiEnhancements = it }
-            if (!settings.materialYouEnabled && !matugenActive) {
-                custom(
-                    id = "themeColor",
-                    title = stringResource(Res.string.settings_theme_color),
-                    description = stringResource(Res.string.settings_theme_color_description),
-                ) {
-                    ThemeSeedColorSetting(
+            if (!matugenActive) {
+                if (!settings.materialYouEnabled && !matugenActive) {
+                    custom(
+                        id = "themeColor",
                         title = stringResource(Res.string.settings_theme_color),
                         description = stringResource(Res.string.settings_theme_color_description),
-                        selectedValue = settings.selectedThemeColor,
-                        onColorSelected = { color ->
-                            settings.selectedThemeColor = color
-                            host.onSeedColorSelected(color)
-                        },
-                    )
+                    ) {
+                        ThemeSeedColorSetting(
+                            title = stringResource(Res.string.settings_theme_color),
+                            description = stringResource(Res.string.settings_theme_color_description),
+                            selectedValue = settings.selectedThemeColor,
+                            onColorSelected = { color ->
+                                settings.selectedThemeColor = color
+                                host.onSeedColorSelected(color)
+                            },
+                        )
+                    }
                 }
+                switch(
+                    id = "dynamicTheme",
+                    title = stringResource(Res.string.song_artwork_colors),
+                    description = stringResource(Res.string.song_artwork_colors_description),
+                    checked = settings.dynamicTheme,
+                    enabled = settings.materialYouEnabled && !matugenActive,
+                ) { settings.dynamicTheme = it }
+                choice(
+                    id = "paletteStyle",
+                    title = stringResource(Res.string.theme_palette_style),
+                    valueLabel = selectedPalette,
+                    choices = paletteChoices,
+                    selectedChoiceId = settings.themePaletteStyle.name,
+                    description = stringResource(Res.string.settings_palette_style_summary),
+                    enabled = !matugenActive,
+                ) { settings.themePaletteStyle = ThemePaletteStyle.valueOf(it) }
             }
-            switch(
-                id = "dynamicTheme",
-                title = stringResource(Res.string.song_artwork_colors),
-                description = stringResource(Res.string.song_artwork_colors_description),
-                checked = settings.dynamicTheme,
-                enabled = settings.materialYouEnabled && !matugenActive,
-            ) { settings.dynamicTheme = it }
-            choice(
-                id = "paletteStyle",
-                title = stringResource(Res.string.theme_palette_style),
-                valueLabel = selectedPalette,
-                choices = paletteChoices,
-                selectedChoiceId = settings.themePaletteStyle.name,
-                description = stringResource(Res.string.settings_palette_style_summary),
-                enabled = !matugenActive,
-            ) { settings.themePaletteStyle = ThemePaletteStyle.valueOf(it) }
             if (SettingsPageId.FONTS in host.availablePages) {
                 navigation(
                     id = "fonts",
@@ -217,6 +220,12 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     selectedChoiceId = settings.uiProfile.name,
                     description = stringResource(Res.string.ui_profile_description),
                 ) { settings.uiProfile = UiProfile.valueOf(it) }
+                switch(
+                    id = "ahuMirrorPanes",
+                    title = stringResource(Res.string.ahu_mirror_panes),
+                    description = stringResource(Res.string.ahu_mirror_panes_desc),
+                    checked = settings.ahuMirrorPanes,
+                ) { settings.ahuMirrorPanes = it }
                 choice(
                     id = "listDensity",
                     title = stringResource(Res.string.list_density),

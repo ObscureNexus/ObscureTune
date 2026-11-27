@@ -31,6 +31,7 @@ object Legacy {
 
     /** Switches off the master switches of features that are disabled, so nothing of them runs. Idempotent. */
     fun sync() {
+        Settings.shared.migrateDeprecatedTheme()
         if (!Ahu.active) return
         val settings = Settings.shared
         if (!listenTogether) settings.listenTogetherEnabled = false

@@ -515,6 +515,16 @@
     <string name="theme_mode_mutagen_ooze">Mutagen Ooze</string>
     <string name="theme_mode_carbon">Carbon</string>
     <string name="theme_mode_carbon_light">Carbon Light</string>
+    <string name="theme_mode_ms_dos">MS-DOS Editor</string>
+    <string name="theme_mode_fakedonalds">FakeDonald's</string>
+    <string name="theme_mode_gameboy_light">GameBoy Classic Light</string>
+    <string name="theme_mode_matrix">Hacker Green (Matrix)</string>
+    <string name="theme_mode_dagashi_light">Dagashi Light</string>
+    <string name="theme_mode_e_ink">E-Ink</string>
+    <string name="ahu_mirror_panes">Player on the left</string>
+    <string name="ahu_mirror_panes_desc">Swap the sides: the player pane on the left, the start page and library on the right</string>
+    <string name="use_theme_font">Use the theme's own font</string>
+    <string name="use_theme_font_desc">Retro themes bring a monospace or serif typeface; switch off to keep IBM Plex Sans</string>
     <string name="show_advanced_features">Android Auto and AI translation</string>
     <string name="show_advanced_features_description">Hidden by default in the large-screen layout</string>
     <string name="about_fork_notice">This app is an independent fork of Metrolist and is not affiliated with the Metrolist project. Please do not send support requests for it to the original project.</string>
