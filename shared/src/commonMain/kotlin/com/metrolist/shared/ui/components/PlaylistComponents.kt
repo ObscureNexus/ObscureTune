@@ -48,6 +48,7 @@ import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.edit_playlist
 import com.metrolist.shared.model.PlaylistItem
+import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.ahu.ahuRounded
@@ -93,7 +94,7 @@ fun PlaylistHeader(
     ) {
         PlaylistTitleAndDescription(
             playlist,
-            MaterialTheme.typography.headlineMediumEmphasized,
+            if (Ahu.carbon) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.headlineMediumEmphasized,
             onEdit,
             songCountLabel,
             onAuthorClick,
@@ -189,7 +190,7 @@ private fun PlaylistTitleAndDescription(
                 }
                 Text(
                     text = author,
-                    style = MaterialTheme.typography.titleLarge,
+                    style = if (Ahu.carbon) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge,
                     color = MaterialTheme.colorScheme.primary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

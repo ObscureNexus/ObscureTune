@@ -193,3 +193,10 @@ not tested with a real metered/unmetered switch.
 - `PlayerConnection.playPlaylist` startet eine Playlist zuerst aus der lokalen Kopie in der Datenbank (`cachedRemotePlaylistSections`, nur wenn die Kopie vollständig ist) und fragt erst danach das Netz. Ohne Kopie läuft der bisherige Weg; danach wird die Kopie im Hintergrund angelegt.
 - Im Hintergrund aktualisiert `refreshStoredPlaylist` die Kopie. Der Zustand (`AhuPlaylistSync`, Schlüssel ist der Titel der Warteschlange) steuert das Symbol im Kopf der Warteschlange: aus der Kopie gestartet = ausgegraut und nicht bedienbar, Aktualisierung läuft = dreht sich, fertig = Akzentfarbe, Fehler = Fehlerfarbe.
 - Die laufende Warteschlange wird dabei nicht verändert; geänderte Titel stehen erst beim nächsten Start der Playlist drin. Die Playlist-Seite selbst lud schon vorher zuerst aus der Datenbank.
+
+## Player-Tabs, Related, Scrollbalken, Warteschlangen-Suche, Playlist-Seite
+
+- Player-Pane: Tabs Cover, Codecs und Related (`AhuPaneTabs`, gespeichert in `playerPaneTab`). Related (`AhuRelatedList`) zeigt die Songs, die YouTube zum laufenden Titel vorschlägt (`startRadio`, wie die Empfehlungen im Verlauf), als Liste; Tippen startet den Song, das Symbol rechts hängt ihn an die Warteschlange. Ergebnisse werden pro Sitzung zwischengespeichert. Die Info-Zeile unter dem Cover entfällt (nur im kompakten Layout bleibt sie, und ohne Stream-Daten wird nur „Wi-Fi“ nicht mehr angezeigt).
+- Codecs-Tab und Related haben einen Scrollbalken am rechten Rand, wenn mehr Inhalt da ist als sichtbar (`ahuScrollbar`).
+- Suchleiste unten in der Warteschlange (`AhuQueueSearchBar`, abschaltbar unter Aussehen: „Search bar in the queue“): unscharfe Suche wie ein Fuzzy-Finder, die Buchstaben müssen in der Reihenfolge, aber nicht direkt hintereinander vorkommen („bljn“ findet „Billie Jean“); mehrere Wörter müssen alle passen; beste Treffer zuerst. Während einer Suche ist die Reihenfolge nicht änderbar; Tippen auf einen Treffer spielt ihn und leert die Suche.
+- Playlist- und Albumseite in den flachen Themes: eckige Tasten „Shuffle“ und „Play all“, eckige Favoriten-Taste, Titel und Autor in den Schriften der übrigen Listen.

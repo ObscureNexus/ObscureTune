@@ -1,0 +1,132 @@
+/**
+ * Metrolist Project (C) 2026
+ * Licensed under GPL-3.0 | See git history for contributors
+ */
+
+package com.metrolist.shared.ui.ahu
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.unit.dp
+import com.metrolist.shared.generated.resources.Res
+import com.metrolist.shared.generated.resources.ahu_queue_search_hint
+import com.metrolist.shared.generated.resources.clear_search
+import com.metrolist.shared.ui.icons.MetrolistIcons
+import com.metrolist.shared.ui.player.QueueTrack
+import org.jetbrains.compose.resources.stringResource
+
+private const val SCORE_MATCH = 10
+private const val SCORE_CONSECUTIVE = 15
+private const val SCORE_WORD_START = 20
+private const val SCORE_GAP = -1
+
+/**
+ * Subsequence match like a fuzzy finder: the characters of [query] must appear in [text] in order, not
+ * necessarily next to each other. Consecutive hits and hits at the start of a word score higher.
+ * Returns null when [query] does not match.
+ */
+internal fun fuzzyScore(
+    query: String,
+    text: String,
+): Int? {
+    val q = query.trim().lowercase()
+    val t = text.lowercase()
+    if (q.isEmpty()) return 0
+    var score = 0
+    var from = 0
+    var previous = -2
+    for (c in q) {
+        val index = t.indexOf(c, from)
+        if (index < 0) return null
+        score += SCORE_MATCH
+        if (index == previous + 1) score += SCORE_CONSECUTIVE
+        if (index == 0 || !t[index - 1].isLetterOrDigit()) score += SCORE_WORD_START
+        score += SCORE_GAP * (index - from)
+        previous = index
+        from = index + 1
+    }
+    return score
+}
+
+/** The tracks that match every word of [query], best match first. */
+internal fun fuzzyRankTracks(
+    query: String,
+    tracks: List<QueueTrack>,
+): List<QueueTrack> {
+    val words = query.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }
+    if (words.isEmpty()) return tracks
+    return tracks
+        .mapNotNull { track ->
+            val text = "${track.title} ${track.artist}"
+            var total = 0
+            for (word in words) total += fuzzyScore(word, text) ?: return@mapNotNull null
+            track to total
+        }.sortedByDescending { it.second }
+        .map { it.first }
+}
+
+/** Search line at the bottom of the queue: flat field with a clear button. */
+@Composable
+fun AhuQueueSearchBar(
+    query: String,
+    onQueryChange: (String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .height(Ahu.MIN_TOUCH_DP.dp)
+                .background(MaterialTheme.colorScheme.surfaceContainer)
+                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RectangleShape),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(
+            MetrolistIcons.Outlined.Search,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(horizontal = AhuSpacing.M).size(20.dp),
+        )
+        Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
+            if (query.isEmpty()) {
+                Text(
+                    text = stringResource(Res.string.ahu_queue_search_hint),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            BasicTextField(
+                value = query,
+                onValueChange = onQueryChange,
+                singleLine = true,
+                textStyle = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSurface),
+                cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+        if (query.isNotEmpty()) {
+            IconButton(onClick = { onQueryChange("") }, modifier = Modifier.size(Ahu.MIN_TOUCH_DP.dp)) {
+                Icon(MetrolistIcons.Default.Clear, contentDescription = stringResource(Res.string.clear_search))
+            }
+        }
+    }
+}

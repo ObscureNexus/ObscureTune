@@ -24,17 +24,21 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.ToggleButtonDefaults
+import androidx.compose.material3.ToggleButtonShapes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.add_to_favorites
 import com.metrolist.shared.generated.resources.remove_from_favorites
+import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.AhuCircle
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.tv.tvFocusHighlight
 import org.jetbrains.compose.resources.stringResource
@@ -65,7 +69,12 @@ fun PlaylistHeaderActions(
                 checked = isFavorite,
                 onCheckedChange = { onFavorite() },
                 modifier = Modifier.height(buttonHeight).width(48.dp).tvFocusHighlight(AhuCircle),
-                shapes = ToggleButtonDefaults.shapesFor(buttonHeight).withStaticCorners(),
+                shapes =
+                    if (Ahu.carbon) {
+                        ToggleButtonShapes(RectangleShape, RectangleShape, RectangleShape)
+                    } else {
+                        ToggleButtonDefaults.shapesFor(buttonHeight).withStaticCorners()
+                    },
                 contentPadding = PaddingValues(0.dp),
             ) {
                 Icon(
@@ -124,7 +133,15 @@ internal fun HeaderPlaybackButtons(
                             .animateWidth(interactionSource, 12.dp)
                             .height(buttonHeight)
                             .tvFocusHighlight(shapes.shape)
-                    val buttonShapes = ButtonDefaults.shapes(shape = shapes.shape, pressedShape = shapes.pressedShape)
+                    val buttonShapes =
+                        if (Ahu.carbon) {
+                            ahuButtonShapes()
+                        } else {
+                            ButtonDefaults.shapes(
+                                shape = shapes.shape,
+                                pressedShape = shapes.pressedShape,
+                            )
+                        }
                     val content: @Composable RowScope.() -> Unit = {
                         Icon(icons[index], null, Modifier.size(20.dp))
                         Spacer(Modifier.width(8.dp))

@@ -41,6 +41,7 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -160,11 +161,13 @@ import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.AhuCircle
+import com.metrolist.shared.ui.ahu.AhuQueueSearchBar
 import com.metrolist.shared.ui.ahu.AhuQueueSyncButton
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.ahu.ahuRowDivider
 import com.metrolist.shared.ui.ahu.ahuToggleableShapes
+import com.metrolist.shared.ui.ahu.fuzzyRankTracks
 import com.metrolist.shared.ui.components.ChipShelf
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
 import com.metrolist.shared.ui.components.PlayerMenuAction
@@ -408,6 +411,7 @@ fun QueueScreen(
     val hapticManager = rememberMetrolistHaptics()
     val hasSelection = state.selectedEntryKeys.isNotEmpty()
     var draggingEntryKey by remember { mutableStateOf<Long?>(null) }
+    var searchQuery by remember { mutableStateOf("") }
     val isUnlocked = !Settings.shared.isQueueLocked
     val isTv = LocalIsTv.current
     val swipeToRemoveWhenLocked = !isDesktopPanel && !isTv && Settings.shared.swipeToRemoveFromQueue
@@ -436,6 +440,7 @@ fun QueueScreen(
         restoreFocusKey = focusedEntryKey
     }
     val canControlPlayback = state.canControlPlayback && !isListenTogetherGuest
+    val searchBarEnabled = Ahu.active && !isTv && Settings.shared.queueSearchBar
     val showReorderHandleSpace = !isTv && isUnlocked && canControlPlayback
     val navigationBarBottomPadding = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     val allTracks = remember(state.tracks, state.suggestedTracks) { state.tracks + state.suggestedTracks }
@@ -888,6 +893,35 @@ fun QueueScreen(
                             }
                         }
                     }
+                    if (searchQuery.isNotBlank()) {
+                        // Search results replace the list while a query is typed; reordering is off then.
+                        val results = remember(searchQuery, allTracks) { fuzzyRankTracks(searchQuery, allTracks) }
+                        Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
+                            LazyColumn(Modifier.fillMaxSize()) {
+                                items(results, key = { it.uniqueKey }) { track ->
+                                    val active = track.entryKey == state.currentEntryKey
+                                    TrackItem(
+                                        track = track,
+                                        isActive = active,
+                                        isPlaying = active && state.isPlaying,
+                                        currentDuration = state.currentDuration.takeIf { active },
+                                        trackIndex = track.queueIndex,
+                                        isSelected = false,
+                                        isReorderable = false,
+                                        showReorderHandleSpace = false,
+                                        onEvent = trackEvent,
+                                        onClick = {
+                                            onEvent(QueueEvent.PlayTrack(track.entryKey))
+                                            searchQuery = ""
+                                        },
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+                if (searchBarEnabled) {
+                    AhuQueueSearchBar(query = searchQuery, onQueryChange = { searchQuery = it })
                 }
             }
         }

@@ -7,7 +7,6 @@ package com.metrolist.shared.ui.ahu
 
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -16,8 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -36,8 +33,6 @@ import com.metrolist.shared.generated.resources.ahu_net_wifi
 import com.metrolist.shared.generated.resources.ahu_tech_boost
 import com.metrolist.shared.generated.resources.ahu_tech_buffer
 import com.metrolist.shared.generated.resources.ahu_tech_network
-import com.metrolist.shared.generated.resources.ahu_tech_show_cover
-import com.metrolist.shared.generated.resources.ahu_tech_show_info
 import com.metrolist.shared.generated.resources.bitrate
 import com.metrolist.shared.generated.resources.bitrate_value
 import com.metrolist.shared.generated.resources.client
@@ -50,7 +45,6 @@ import com.metrolist.shared.generated.resources.mime_type
 import com.metrolist.shared.generated.resources.sample_rate
 import com.metrolist.shared.generated.resources.sample_rate_value
 import com.metrolist.shared.settings.Settings
-import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.utils.formatLoudness
 import com.metrolist.shared.viewmodels.PlayerViewModel
 import com.metrolist.shared.youtube.playback.PlaybackNetworkStateStore
@@ -109,12 +103,14 @@ fun AhuTechPanel(
                     ),
             )
         }
+    val scroll = rememberScrollState()
     Column(
         modifier =
             modifier
                 .fillMaxSize()
                 .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RectangleShape)
-                .verticalScroll(rememberScrollState())
+                .ahuScrollbar(scroll)
+                .verticalScroll(scroll)
                 .padding(AhuSpacing.M),
         verticalArrangement = Arrangement.spacedBy(AhuSpacing.S),
     ) {
@@ -136,24 +132,6 @@ fun AhuTechPanel(
                     modifier = Modifier.weight(1.4f),
                 )
             }
-        }
-    }
-}
-
-/** Switch in the corner of the cover area: cover or technical information. */
-@Composable
-fun AhuTechToggle(
-    showTech: Boolean,
-    onToggle: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    Box(modifier) {
-        IconButton(onClick = onToggle, modifier = Modifier.size(Ahu.MIN_TOUCH_DP.dp)) {
-            Icon(
-                imageVector = if (showTech) MetrolistIcons.Outlined.Image else MetrolistIcons.Outlined.Info,
-                contentDescription = stringResource(if (showTech) Res.string.ahu_tech_show_cover else Res.string.ahu_tech_show_info),
-                tint = MaterialTheme.colorScheme.onSurface,
-            )
         }
     }
 }

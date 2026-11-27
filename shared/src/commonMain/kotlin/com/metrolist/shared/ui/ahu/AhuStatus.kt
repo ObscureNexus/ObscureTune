@@ -190,16 +190,20 @@ fun AhuStreamInfo(
             current?.sampleRate?.takeIf { it > 0 }?.let { add(stringResource(Res.string.sample_rate_value, it)) }
             if (buffered > position) add(stringResource(Res.string.ahu_info_buffer, clock(buffered - position)))
             if (boost > 0f) add(stringResource(Res.string.ahu_info_boost, boost.toInt()))
-            add(
-                stringResource(
-                    when {
-                        !network.connected -> Res.string.ahu_net_offline
-                        network.isCellular -> Res.string.ahu_net_mobile
-                        else -> Res.string.ahu_net_wifi
-                    },
-                ),
-            )
+            if (isNotEmpty()) {
+                add(
+                    stringResource(
+                        when {
+                            !network.connected -> Res.string.ahu_net_offline
+                            network.isCellular -> Res.string.ahu_net_mobile
+                            else -> Res.string.ahu_net_wifi
+                        },
+                    ),
+                )
+            }
         }
+    // Without stream facts (nothing playing yet) a bare "Wi-Fi" says nothing.
+    if (parts.isEmpty()) return
     Text(
         text = parts.joinToString("  ·  "),
         style = MaterialTheme.typography.labelMedium,

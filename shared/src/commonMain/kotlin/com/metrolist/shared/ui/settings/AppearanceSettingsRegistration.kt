@@ -215,6 +215,12 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     description = stringResource(Res.string.ui_profile_description),
                 ) { settings.uiProfile = UiProfile.valueOf(it) }
                 switch(
+                    id = "queueSearchBar",
+                    title = stringResource(Res.string.queue_search_bar),
+                    description = stringResource(Res.string.queue_search_bar_desc),
+                    checked = settings.queueSearchBar,
+                ) { settings.queueSearchBar = it }
+                switch(
                     id = "showStatusIcons",
                     title = stringResource(Res.string.show_status_icons),
                     description = stringResource(Res.string.show_status_icons_desc),

@@ -91,7 +91,7 @@ fun AhuPlayerPane(
     val isLoading by viewModel.isPlaybackLoading.collectAsState()
     val song = uiState.currentSong ?: return
     var showAudio by remember { mutableStateOf(false) }
-    val showTech = Settings.shared.playerShowTechInfo && !compact
+    val tab = runCatching { PlayerPaneTab.valueOf(Settings.shared.playerPaneTab) }.getOrDefault(PlayerPaneTab.COVER)
     val seekSeconds = Settings.shared.seekDurationSeconds
 
     Column(
@@ -148,25 +148,31 @@ fun AhuPlayerPane(
                 }
             }
         } else {
-            Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
-                if (showTech) {
-                    AhuTechPanel(viewModel, song.id, Modifier.padding(top = Ahu.MIN_TOUCH_DP.dp))
-                } else {
-                    AsyncImage(
-                        url = song.displayThumbnail,
-                        contentDescription = null,
-                        modifier =
-                            Modifier
-                                .fillMaxHeight()
-                                .aspectRatio(1f, matchHeightConstraintsFirst = true)
-                                .clip(ahuRounded(if (Ahu.carbon) 0.dp else 8.dp)),
-                    )
+            Column(Modifier.fillMaxWidth().weight(1f), verticalArrangement = Arrangement.spacedBy(AhuSpacing.S)) {
+                AhuPaneTabs(selected = tab, onSelect = { Settings.shared.playerPaneTab = it.name })
+                Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
+                    when (tab) {
+                        PlayerPaneTab.CODECS -> {
+                            AhuTechPanel(viewModel, song.id)
+                        }
+
+                        PlayerPaneTab.RELATED -> {
+                            AhuRelatedList(viewModel, song.id)
+                        }
+
+                        PlayerPaneTab.COVER -> {
+                            AsyncImage(
+                                url = song.displayThumbnail,
+                                contentDescription = null,
+                                modifier =
+                                    Modifier
+                                        .fillMaxHeight()
+                                        .aspectRatio(1f, matchHeightConstraintsFirst = true)
+                                        .clip(ahuRounded(if (Ahu.carbon) 0.dp else 8.dp)),
+                            )
+                        }
+                    }
                 }
-                AhuTechToggle(
-                    showTech = showTech,
-                    onToggle = { Settings.shared.playerShowTechInfo = !showTech },
-                    modifier = Modifier.align(Alignment.TopEnd),
-                )
             }
             Column {
                 Text(
@@ -186,7 +192,7 @@ fun AhuPlayerPane(
             }
         }
         AhuStatusBanners(viewModel)
-        if (!showTech || compact) AhuStreamInfo(viewModel, song.id)
+        if (compact) AhuStreamInfo(viewModel, song.id)
         AhuSeekFrame(
             viewModel = viewModel,
             duration = uiState.duration,
