@@ -114,9 +114,13 @@ import com.metrolist.shared.settings.displayTitle
 import com.metrolist.shared.state.SongMetadataState
 import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.AhuCircle
+import com.metrolist.shared.ui.ahu.AhuRowMenuModifier
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.ahu.ahuRowDivider
+import com.metrolist.shared.ui.ahu.ahuRowHeight
+import com.metrolist.shared.ui.ahu.ahuRowSubtitleStyle
+import com.metrolist.shared.ui.ahu.ahuRowTitleStyle
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.menu.artworkMenuActions
@@ -280,7 +284,7 @@ fun SongListItem(
         modifier =
             modifier
                 .fillMaxWidth()
-                .heightIn(min = if (Ahu.active) Ahu.listRowDp.dp else 56.dp)
+                .ahuRowHeight(56.dp)
                 .alpha(if (enabled) 1f else 0.38f)
                 .clip(if (isCurrent && !Ahu.carbon) AhuCircle else gridCellShape())
                 .background(colors.container)
@@ -297,7 +301,7 @@ fun SongListItem(
                     },
                     onLongClick = if (longClickEnabled) onLongClick ?: onShowMenu else null,
                 ).onSecondaryClick(onShowMenu)
-                .padding(horizontal = 8.dp, vertical = 8.dp),
+                .padding(horizontal = 8.dp, vertical = if (Ahu.carbon) 4.dp else 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         leadingContent?.let {
@@ -337,8 +341,16 @@ fun SongListItem(
             Box(
                 modifier =
                     Modifier
-                        .squareArtworkSlot(if (numberedArtwork) 36.dp else 48.dp, if (isCurrent) 1f else song.previewAspectRatio)
-                        .graphicsLayer { rotationZ = artworkRotation }
+                        .squareArtworkSlot(
+                            if (Ahu.carbon) {
+                                Ahu.listArtworkDp.dp
+                            } else if (numberedArtwork) {
+                                36.dp
+                            } else {
+                                48.dp
+                            },
+                            if (isCurrent) 1f else song.previewAspectRatio,
+                        ).graphicsLayer { rotationZ = artworkRotation }
                         .clip(artworkShape)
                         .background(MaterialTheme.colorScheme.secondaryContainer),
                 contentAlignment = Alignment.Center,
@@ -365,8 +377,15 @@ fun SongListItem(
             ListItemTitle(
                 text = effectiveSong.title,
                 isExplicit = isDesktop && effectiveSong.isExplicit,
-                style = MaterialTheme.typography.bodyLarge,
-                fontWeight = if (isCurrent) FontWeight.Bold else FontWeight.Medium,
+                style = ahuRowTitleStyle(MaterialTheme.typography.bodyLarge),
+                fontWeight =
+                    if (Ahu.carbon) {
+                        FontWeight.SemiBold
+                    } else if (isCurrent) {
+                        FontWeight.Bold
+                    } else {
+                        FontWeight.Medium
+                    },
                 color = contentColor,
             )
 
@@ -376,7 +395,7 @@ fun SongListItem(
                 ArtistSubtitle(
                     artists = effectiveSong.artists,
                     onArtistClick = onArtistClick,
-                    style = MaterialTheme.typography.bodySmall,
+                    style = ahuRowSubtitleStyle(MaterialTheme.typography.bodySmall),
                     modifier = Modifier.weight(1f, fill = false),
                     clickable = clickableMetadata,
                     color = subtitleColor,
@@ -384,12 +403,12 @@ fun SongListItem(
                 )
 
                 if (showAlbum && effectiveSong.album != null) {
-                    Text(text = " • ", style = MaterialTheme.typography.bodySmall, color = subtitleColor)
+                    Text(text = " • ", style = ahuRowSubtitleStyle(MaterialTheme.typography.bodySmall), color = subtitleColor)
                     MetadataLink(
                         text = effectiveSong.album.name,
                         id = effectiveSong.album.id,
                         onClick = onAlbumClick,
-                        style = MaterialTheme.typography.bodySmall,
+                        style = ahuRowSubtitleStyle(MaterialTheme.typography.bodySmall),
                         modifier = Modifier.weight(1f, fill = false),
                         enabled = clickableMetadata,
                         color = subtitleColor,
@@ -402,7 +421,7 @@ fun SongListItem(
                     val secs = it % 60
                     Text(
                         text = " • $mins:${secs.toString().padStart(2, '0')}",
-                        style = MaterialTheme.typography.bodySmall,
+                        style = ahuRowSubtitleStyle(MaterialTheme.typography.bodySmall),
                         color = subtitleColor,
                         maxLines = 1,
                         softWrap = false,
@@ -791,7 +810,7 @@ fun YTListItem(
         modifier =
             modifier
                 .fillMaxWidth()
-                .heightIn(min = if (Ahu.active) Ahu.listRowDp.dp else 48.dp)
+                .ahuRowHeight(48.dp)
                 .alpha(if (itemEnabled) 1f else 0.38f)
                 .clip(if (currentSong && !Ahu.carbon) AhuCircle else gridCellShape())
                 .background(colors.container)
@@ -857,14 +876,14 @@ fun YTListItem(
             }
         }
 
-        Spacer(modifier = Modifier.width(12.dp))
+        Spacer(modifier = Modifier.width(if (Ahu.carbon) 10.dp else 12.dp))
 
-        Column(modifier = Modifier.weight(1f)) {
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.Center) {
             ListItemTitle(
                 text = (item as? SongItem)?.let(SongMetadataState::apply)?.title ?: item.displayTitle,
                 isExplicit = isDesktop && (item as? SongItem)?.isExplicit == true,
-                style = MaterialTheme.typography.bodyMedium,
-                fontWeight = FontWeight.Medium,
+                style = ahuRowTitleStyle(MaterialTheme.typography.bodyMedium),
+                fontWeight = if (Ahu.carbon) FontWeight.SemiBold else FontWeight.Medium,
                 color = contentColor,
             )
 
@@ -874,7 +893,7 @@ fun YTListItem(
                 ItemStatusBadges((item as? SongItem)?.let(SongMetadataState::apply) ?: item, showExplicit = !isDesktop)
 
                 if (item is SongItem || item is AlbumItem) {
-                    val subtitleStyle = MaterialTheme.typography.labelSmall
+                    val subtitleStyle = ahuRowSubtitleStyle(MaterialTheme.typography.labelSmall)
                     if (item is SongItem) {
                         SongSubtitle(
                             SongMetadataState.apply(item),
@@ -952,7 +971,7 @@ fun YTListItem(
                     if (subtitle.isNotEmpty()) {
                         Text(
                             text = subtitle,
-                            style = MaterialTheme.typography.labelSmall,
+                            style = ahuRowSubtitleStyle(MaterialTheme.typography.labelSmall),
                             color = subtitleColor,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
@@ -966,11 +985,23 @@ fun YTListItem(
         if (trailingContent != null) {
             trailingContent()
         } else if (onShowMenu != null) {
-            IconButton(modifier = Modifier.navigationPopupSource(), onClick = onShowMenu, shapes = ahuIconButtonShapes()) {
+            IconButton(
+                modifier = (if (Ahu.carbon) AhuRowMenuModifier else Modifier).navigationPopupSource(),
+                onClick = onShowMenu,
+                shapes = ahuIconButtonShapes(),
+            ) {
                 Icon(
                     MetrolistIcons.Default.MoreVert,
                     contentDescription = stringResource(Res.string.more_options),
-                    tint = if (currentSong) contentColor else LocalContentColor.current,
+                    tint =
+                        if (currentSong) {
+                            contentColor
+                        } else if (Ahu.carbon) {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        } else {
+                            LocalContentColor.current
+                        },
+                    modifier = if (Ahu.carbon) Modifier.size(20.dp) else Modifier,
                 )
             }
         }
@@ -1164,12 +1195,12 @@ fun ListCard(
             isCurrent = isCurrent,
             isPlaying = isPlaying,
         )
-        Spacer(Modifier.width(12.dp))
-        Column(Modifier.weight(1f)) {
+        Spacer(Modifier.width(if (Ahu.carbon) 10.dp else 12.dp))
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.Center) {
             Text(
                 title,
-                style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 17.sp),
-                fontWeight = FontWeight.Medium,
+                style = ahuRowTitleStyle(MaterialTheme.typography.bodyMedium.copy(lineHeight = 17.sp)),
+                fontWeight = if (Ahu.carbon) FontWeight.SemiBold else FontWeight.Medium,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = titleModifier,
@@ -1177,7 +1208,7 @@ fun ListCard(
             if (subtitle.isNotEmpty()) {
                 Text(
                     subtitle,
-                    style = MaterialTheme.typography.labelSmall.copy(lineHeight = 12.sp),
+                    style = ahuRowSubtitleStyle(MaterialTheme.typography.labelSmall.copy(lineHeight = 12.sp)),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

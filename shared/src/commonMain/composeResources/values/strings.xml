@@ -521,6 +521,13 @@
     <string name="theme_mode_matrix">Hacker Green (Matrix)</string>
     <string name="theme_mode_dagashi_light">Dagashi Light</string>
     <string name="theme_mode_e_ink">E-Ink</string>
+    <string name="ahu_tech_buffer">Buffer ahead</string>
+    <string name="ahu_tech_boost">Boost</string>
+    <string name="ahu_tech_network">Network</string>
+    <string name="ahu_tech_show_info">Show technical information</string>
+    <string name="ahu_tech_show_cover">Show cover</string>
+    <string name="show_status_icons">Small status icons in lists</string>
+    <string name="show_status_icons_desc">Liked, saved, downloaded and explicit markers next to titles</string>
     <string name="ahu_mirror_panes">Player on the left</string>
     <string name="ahu_mirror_panes_desc">Swap the sides: the player pane on the left, the start page and library on the right</string>
     <string name="use_theme_font">Use the theme's own font</string>

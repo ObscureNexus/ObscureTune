@@ -1553,7 +1553,10 @@ private fun TrackItem(
                         modifier =
                             Modifier.height(
                                 if (table &&
-                                    !(track.isLiked || track.isExplicit || track.isSaved || track.isDownloaded)
+                                    (
+                                        !Settings.shared.showStatusIcons ||
+                                            !(track.isLiked || track.isExplicit || track.isSaved || track.isDownloaded)
+                                    )
                                 ) {
                                     0.dp
                                 } else {
@@ -1652,6 +1655,7 @@ private fun MetadataIcons(
     track: QueueTrack,
     modifier: Modifier = Modifier,
 ) {
+    if (!Settings.shared.showStatusIcons) return
     Row(
         modifier = modifier,
         verticalAlignment = Alignment.CenterVertically,

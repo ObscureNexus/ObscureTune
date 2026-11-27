@@ -42,6 +42,7 @@ import com.metrolist.shared.model.AlbumItem
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.YTItem
 import com.metrolist.shared.model.isLive
+import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.state.SongLikeState
 import com.metrolist.shared.state.SongMetadataState
 import com.metrolist.shared.ui.ahu.AhuCircle
@@ -53,6 +54,7 @@ val LocalDownloadedSongIds = compositionLocalOf<Set<String>> { emptySet() }
 
 @Composable
 fun ExplicitBadge(modifier: Modifier = Modifier) {
+    if (!Settings.shared.showStatusIcons) return
     Icon(
         imageVector = SongStatusIcons.Explicit,
         contentDescription = stringResource(Res.string.explicit),
@@ -67,6 +69,7 @@ fun ItemStatusBadges(
     isDownloaded: Boolean = false,
     showExplicit: Boolean = true,
 ) {
+    if (!Settings.shared.showStatusIcons) return
     val songId = (item as? SongItem)?.id
     val downloaded = isDownloaded || (songId != null && songId in LocalDownloadedSongIds.current)
     when (item) {
@@ -176,6 +179,7 @@ fun SongStatusBadges(
     isDownloaded: Boolean = false,
     showExplicit: Boolean = true,
 ) {
+    if (!Settings.shared.showStatusIcons) return
     val isLiked = SongLikeState.isLiked(song.id)
     val isInLibrary = SongMetadataState.isInLibrary(song)
     if (!isLiked && !isInLibrary && !isDownloaded && !(showExplicit && song.isExplicit) && !song.isNew &&

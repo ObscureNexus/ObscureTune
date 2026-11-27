@@ -54,6 +54,7 @@ private fun listDensityLabel(density: ListDensity) =
 
 private fun themeLabel(mode: ThemeMode) =
     when (mode) {
+        ThemeMode.MUTAGEN_OOZE -> Res.string.theme_mode_mutagen_ooze
         ThemeMode.CARBON_LIGHT -> Res.string.theme_mode_carbon_light
         ThemeMode.MS_DOS -> Res.string.theme_mode_ms_dos
         ThemeMode.FAKEDONALDS -> Res.string.theme_mode_fakedonalds
@@ -70,20 +71,13 @@ private val HomeShelfItemChoices = listOf(3, 5, 8, 12)
 internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSettingsHost) {
     val settings = Settings.shared
     val themeChoices =
-        listOf(
+        AhuThemes.all.map { spec ->
             SettingsChoice(
-                ThemeMode.MUTAGEN_OOZE.name,
-                stringResource(Res.string.theme_mode_mutagen_ooze),
-                preview = { ThemeModePreview(ThemeMode.MUTAGEN_OOZE) },
-            ),
-        ) +
-            AhuThemes.all.map { spec ->
-                SettingsChoice(
-                    spec.mode.name,
-                    stringResource(themeLabel(spec.mode)),
-                    preview = { ThemeModePreview(spec.mode) },
-                )
-            }
+                spec.mode.name,
+                stringResource(themeLabel(spec.mode)),
+                preview = { ThemeModePreview(spec.mode) },
+            )
+        }
     val selectedThemeMode = settings.themeMode
     val paletteChoices =
         listOf(
@@ -220,6 +214,12 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     selectedChoiceId = settings.uiProfile.name,
                     description = stringResource(Res.string.ui_profile_description),
                 ) { settings.uiProfile = UiProfile.valueOf(it) }
+                switch(
+                    id = "showStatusIcons",
+                    title = stringResource(Res.string.show_status_icons),
+                    description = stringResource(Res.string.show_status_icons_desc),
+                    checked = settings.showStatusIcons,
+                ) { settings.showStatusIcons = it }
                 switch(
                     id = "ahuMirrorPanes",
                     title = stringResource(Res.string.ahu_mirror_panes),

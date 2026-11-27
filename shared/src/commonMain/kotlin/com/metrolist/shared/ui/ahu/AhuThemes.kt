@@ -28,6 +28,7 @@ object AhuThemes {
     /** Themes in the order the picker lists them. */
     val all: List<AhuThemeSpec> =
         listOf(
+            AhuThemeSpec(ThemeMode.MUTAGEN_OOZE, false, ThemeFont.PLEX, Color(0xFF1D0038), Color(0xFF2AFF87)),
             AhuThemeSpec(ThemeMode.CARBON, false, ThemeFont.PLEX, Color(0xFF161616), Color(0xFF0F62FE)),
             AhuThemeSpec(ThemeMode.CARBON_LIGHT, true, ThemeFont.PLEX, Color(0xFFFFFFFF), Color(0xFF0F62FE)),
             AhuThemeSpec(ThemeMode.MS_DOS, false, ThemeFont.MONOSPACE, Color(0xFF000084), Color(0xFF00A8AC)),

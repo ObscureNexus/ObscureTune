@@ -101,6 +101,7 @@ import com.metrolist.shared.settings.LibraryFilterType
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.displayName
 import com.metrolist.shared.ui.LocalIsTv
+import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.ahu.toAhuShelves
@@ -234,7 +235,16 @@ fun HomeContent(
             state = listState,
             modifier = Modifier.fillMaxSize().nestedScroll(paginationScrollConnection).desktopArrowScroll(listState),
             contentPadding = contentPadding,
-            verticalArrangement = Arrangement.spacedBy(if (isWide) 16.dp else 8.dp),
+            verticalArrangement =
+                Arrangement.spacedBy(
+                    if (Ahu.carbon) {
+                        0.dp
+                    } else if (isWide) {
+                        16.dp
+                    } else {
+                        8.dp
+                    },
+                ),
         ) {
             header?.invoke(this)
 
@@ -485,7 +495,21 @@ fun LazyListScope.renderHomeShelves(
                         ).padding(bottom = if (index == shelf.items.lastIndex) 16.dp else 0.dp),
                     contentAlignment = Alignment.TopCenter,
                 ) {
-                    Box(Modifier.widthIn(max = 1400.dp).fillMaxWidth().padding(horizontal = if (isWide) 24.dp else 16.dp)) {
+                    Box(
+                        Modifier
+                            .widthIn(max = 1400.dp)
+                            .fillMaxWidth()
+                            .padding(
+                                horizontal =
+                                    if (Ahu.carbon) {
+                                        0.dp
+                                    } else if (isWide) {
+                                        24.dp
+                                    } else {
+                                        16.dp
+                                    },
+                            ),
+                    ) {
                         HomeListItem(
                             item,
                             onItemClick,
@@ -698,7 +722,18 @@ private fun HomeShelfHeader(
         thumbnailUrl = shelf.thumbnail,
         isArtistEndpoint = shelf.headerArtistId != null,
         artworkSeed = shelf.headerArtistId.orEmpty(),
-        modifier = Modifier.padding(horizontal = if (isWide) 24.dp else 16.dp),
+        modifier =
+            Modifier
+                .padding(
+                    horizontal =
+                        if (Ahu.carbon) {
+                            8.dp
+                        } else if (isWide) {
+                            24.dp
+                        } else {
+                            16.dp
+                        },
+                ).padding(top = if (Ahu.carbon) 12.dp else 0.dp),
         onClick =
             if (shelf.items.isNotEmpty() || shelf.headerAction == HomeShelfHeaderAction.BROWSE || isLibraryAlbums) {
                 when (shelf.headerNavigationAction(onLocalShelfClick != null)) {
@@ -735,7 +770,7 @@ private fun HomeShelfHeader(
             },
         isWide = isWide,
     )
-    Spacer(Modifier.height(10.dp))
+    Spacer(Modifier.height(if (Ahu.carbon) 0.dp else 10.dp))
 }
 
 @Composable
@@ -1116,8 +1151,27 @@ private fun HomeListShelf(
     isWide: Boolean = false,
 ) {
     Column(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = if (isWide) 24.dp else 16.dp),
-        verticalArrangement = Arrangement.spacedBy(if (isWide) 8.dp else 4.dp),
+        modifier =
+            Modifier.fillMaxWidth().padding(
+                horizontal =
+                    if (Ahu.carbon) {
+                        0.dp
+                    } else if (isWide) {
+                        24.dp
+                    } else {
+                        16.dp
+                    },
+            ),
+        verticalArrangement =
+            Arrangement.spacedBy(
+                if (Ahu.carbon) {
+                    0.dp
+                } else if (isWide) {
+                    8.dp
+                } else {
+                    4.dp
+                },
+            ),
     ) {
         shelf.items.forEach { item ->
             HomeListItem(

@@ -347,6 +347,8 @@ class Settings(
     var themeMode by preference(ThemeMode.MUTAGEN_OOZE)
     var useThemeFont by preference(true)
     var ahuMirrorPanes by preference(false)
+    var showStatusIcons by preference(true)
+    var playerShowTechInfo by preference(false)
     var uiProfile by preference(UiProfile.AUTO)
     var bufferAhead by preference(BufferAhead.LARGE)
     var listDensity by preference(ListDensity.STANDARD)

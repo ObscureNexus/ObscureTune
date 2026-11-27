@@ -180,3 +180,10 @@ not tested with a real metered/unmetered switch.
 - Schrift: Schalter „Use the theme's own font" (Standard an). MS-DOS, GameBoy und Matrix nutzen die System-Monospace-Schrift, E-Ink eine Serifenschrift, die übrigen IBM Plex Sans. Die Originalschriften der Themes (DOS VGA 437, VT323) sind nicht eingebunden.
 - Schalter „Player on the left" (`ahuMirrorPanes`): Player links, Warteschlange in der Mitte, Inhalt rechts.
 - Warteschlange: Im flachen Theme ist die Zeilenhöhe fest (`listRowDp`); Ziehgriff und Checkbox passen hinein, die Zeilen springen beim Entsperren oder Auswählen nicht mehr.
+
+## Mutagen flach, technische Anzeige, Status-Icons, Startseite wie Warteschlange
+
+- Mutagen Ooze ist jetzt ein flaches Theme wie die anderen (eckig, Linien, `MutagenOoze`-Token aus der alten Palette); es hing noch am Material-Aussehen.
+- Player: Symbol oben rechts im Coverbereich schaltet zwischen Cover und technischen Laufzeitdaten (`AhuTechPanel`: Codec, MIME, Bitrate, Abtastrate, itag, Client, Größe, Lautstärke, Puffer, Boost, Netz). Die Wahl wird gespeichert (`playerShowTechInfo`). Im kompakten Layout gibt es nur die Info-Zeile.
+- Schalter „Small status icons in lists“ (`showStatusIcons`, Aussehen): blendet Gefällt-mir-, Gespeichert-, Heruntergeladen- und Explicit-Symbole aus.
+- Listenzeilen der Startseite, Bibliothek und Songlisten folgen jetzt dem Aufbau der Warteschlange: feste Zeilenhöhe (`ahuRowHeight`), gleiche Titel- und Untertitelschrift (`ahuRowTitleStyle`, `ahuRowSubtitleStyle`), 40-dp-Menütaste, kein Abstand zwischen den Zeilen, Zeilen randlos.

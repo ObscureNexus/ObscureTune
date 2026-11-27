@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -23,6 +24,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.metrolist.shared.ui.components.loadingShimmer
 
 /** Carbon separates list rows with a one pixel line instead of gaps between tiles. */
@@ -84,3 +86,43 @@ fun ahuHeading(default: androidx.compose.ui.text.TextStyle): androidx.compose.ui
 @Composable
 fun ahuHeadingColor(default: androidx.compose.ui.graphics.Color): androidx.compose.ui.graphics.Color =
     if (Ahu.carbon) MaterialTheme.colorScheme.onSurface else default
+
+/** Row height of every list in the flat themes: fixed, so rows do not change size with their content. */
+@Composable
+fun Modifier.ahuRowHeight(fallbackMin: androidx.compose.ui.unit.Dp): Modifier =
+    if (Ahu.carbon) {
+        height(Ahu.listRowDp.dp)
+    } else {
+        heightIn(min = if (Ahu.active) Ahu.listRowDp.dp else fallbackMin)
+    }
+
+/** Title style of a list row; the queue's, so every list reads the same in the flat themes. */
+@Composable
+fun ahuRowTitleStyle(default: androidx.compose.ui.text.TextStyle): androidx.compose.ui.text.TextStyle =
+    if (Ahu.carbon) {
+        MaterialTheme.typography.titleMedium.copy(
+            fontSize = 15.sp,
+            fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
+            lineHeight = 20.sp,
+            letterSpacing = 0.15.sp,
+        )
+    } else {
+        default
+    }
+
+/** Subtitle style of a list row (artist, duration). */
+@Composable
+fun ahuRowSubtitleStyle(default: androidx.compose.ui.text.TextStyle): androidx.compose.ui.text.TextStyle =
+    if (Ahu.carbon) {
+        MaterialTheme.typography.bodyMedium.copy(
+            fontSize = 13.sp,
+            fontWeight = androidx.compose.ui.text.font.FontWeight.Medium,
+            lineHeight = 18.sp,
+            letterSpacing = 0.1.sp,
+        )
+    } else {
+        default
+    }
+
+/** Touch box of the row menu button in the flat themes (40 dp, like the queue). */
+val AhuRowMenuModifier: Modifier get() = Modifier.size(40.dp)

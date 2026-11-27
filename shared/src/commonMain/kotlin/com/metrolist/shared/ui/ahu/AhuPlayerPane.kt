@@ -91,6 +91,7 @@ fun AhuPlayerPane(
     val isLoading by viewModel.isPlaybackLoading.collectAsState()
     val song = uiState.currentSong ?: return
     var showAudio by remember { mutableStateOf(false) }
+    val showTech = Settings.shared.playerShowTechInfo && !compact
     val seekSeconds = Settings.shared.seekDurationSeconds
 
     Column(
@@ -148,14 +149,23 @@ fun AhuPlayerPane(
             }
         } else {
             Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
-                AsyncImage(
-                    url = song.displayThumbnail,
-                    contentDescription = null,
-                    modifier =
-                        Modifier
-                            .fillMaxHeight()
-                            .aspectRatio(1f, matchHeightConstraintsFirst = true)
-                            .clip(ahuRounded(if (Ahu.carbon) 0.dp else 8.dp)),
+                if (showTech) {
+                    AhuTechPanel(viewModel, song.id, Modifier.padding(top = Ahu.MIN_TOUCH_DP.dp))
+                } else {
+                    AsyncImage(
+                        url = song.displayThumbnail,
+                        contentDescription = null,
+                        modifier =
+                            Modifier
+                                .fillMaxHeight()
+                                .aspectRatio(1f, matchHeightConstraintsFirst = true)
+                                .clip(ahuRounded(if (Ahu.carbon) 0.dp else 8.dp)),
+                    )
+                }
+                AhuTechToggle(
+                    showTech = showTech,
+                    onToggle = { Settings.shared.playerShowTechInfo = !showTech },
+                    modifier = Modifier.align(Alignment.TopEnd),
                 )
             }
             Column {
@@ -176,7 +186,7 @@ fun AhuPlayerPane(
             }
         }
         AhuStatusBanners(viewModel)
-        AhuStreamInfo(viewModel, song.id)
+        if (!showTech || compact) AhuStreamInfo(viewModel, song.id)
         AhuSeekFrame(
             viewModel = viewModel,
             duration = uiState.duration,

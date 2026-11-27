@@ -268,9 +268,27 @@ internal val EInk =
         error = Color(0xFFB5200D),
     )
 
+/** Mutagen Ooze (docs/TUI_HANDBUCH_MUTAGEN_OOZE.md) as a flat theme: deep purple layers, green accent. */
+internal val MutagenOoze =
+    AhuTokens(
+        dark = true,
+        background = AhuPalette.bg,
+        layer01 = AhuPalette.surface,
+        layer02 = AhuPalette.menu,
+        layer03 = AhuPalette.active,
+        borderStrong = AhuPalette.border,
+        text = AhuPalette.fg,
+        textSecondary = AhuPalette.muted,
+        accent = AhuPalette.green,
+        onAccent = AhuPalette.deep,
+        accentAlt = AhuPalette.cyan,
+        error = AhuPalette.red,
+    )
+
 /** Tokens of any flat theme; Carbon for modes that are not one. */
 internal fun flatTokens(mode: ThemeMode): AhuTokens =
     when (mode) {
+        ThemeMode.MUTAGEN_OOZE -> MutagenOoze
         ThemeMode.MS_DOS -> MsDos
         ThemeMode.FAKEDONALDS -> FakeDonalds
         ThemeMode.GAMEBOY_LIGHT -> GameBoyLight
