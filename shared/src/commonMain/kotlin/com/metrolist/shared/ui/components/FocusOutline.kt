@@ -20,6 +20,7 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.drawscope.ContentDrawScope
@@ -34,6 +35,7 @@ import androidx.compose.ui.node.invalidateDraw
 import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.theme.contrastRatio
 import kotlinx.coroutines.launch
@@ -68,6 +70,8 @@ fun Modifier.focusOutline(
     focused: Boolean? = null,
 ): Modifier {
     val colors = MaterialTheme.colorScheme
+    val ringShape = if (Ahu.carbon) RectangleShape else shape
+    val ringWidth = if (Ahu.carbon) 2.dp else borderWidth
     val contrastColor =
         if (contrastRatio(color, colors.primary) > contrastRatio(color, colors.onPrimary)) {
             colors.primary
@@ -80,7 +84,7 @@ fun Modifier.focusOutline(
         .drawWithContent {
             drawContent()
             if ((focused ?: targetFocused) && inputModeManager.inputMode == InputMode.Keyboard) {
-                drawFocusOutline(shape, color, contrastColor, borderWidth)
+                drawFocusOutline(ringShape, color, contrastColor, ringWidth)
             }
         }
 }

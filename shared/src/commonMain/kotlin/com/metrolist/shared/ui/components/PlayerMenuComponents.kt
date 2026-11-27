@@ -18,6 +18,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -26,6 +27,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -37,6 +39,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.ahuRounded
+import com.metrolist.shared.ui.ahu.destructiveColor
+import com.metrolist.shared.ui.ahu.isDestructive
 import com.metrolist.shared.ui.navigation.navigationPopupSource
 import com.metrolist.shared.ui.tv.tvFocusHighlight
 
@@ -100,6 +104,7 @@ fun PlayerMenuActionGroup(
                     Column(Modifier.weight(1f)) {
                         Text(
                             text = action.title,
+                            color = if (action.isDestructive()) destructiveColor() else Color.Unspecified,
                             style = MaterialTheme.typography.titleMedium,
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
@@ -197,7 +202,12 @@ fun PlayerMenuActionIcon(
     if (action.isLoading) {
         ContainedLoadingIndicator(modifier)
     } else {
-        Icon(action.icon, contentDescription = null, modifier = modifier)
+        Icon(
+            action.icon,
+            contentDescription = null,
+            tint = if (action.isDestructive()) destructiveColor() else LocalContentColor.current,
+            modifier = modifier,
+        )
     }
 }
 

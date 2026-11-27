@@ -228,6 +228,8 @@ private fun carbonStyle(
     fontSize = size.sp,
     lineHeight = line.sp,
     letterSpacing = tracking.sp,
+    // Tabular figures keep times, sizes and percentages from shifting while they change.
+    fontFeatureSettings = "tnum",
 )
 
 /** Carbon productive type scale on the Material roles; compact line heights, Plex Sans. */

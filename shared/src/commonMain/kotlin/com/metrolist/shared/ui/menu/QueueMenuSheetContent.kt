@@ -46,6 +46,7 @@ import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.action_like
 import com.metrolist.shared.generated.resources.unlike
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
+import com.metrolist.shared.ui.ahu.ahuOrdered
 import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.PlayerMenuAction
 import com.metrolist.shared.ui.components.images.AsyncImage
@@ -61,6 +62,7 @@ fun QueueMenuSheetContent(
     onLike: (() -> Unit)?,
     actionGroup: @Composable (List<PlayerMenuAction>) -> Unit,
 ) {
+    val orderedGroups = model.actionGroups.ahuOrdered()
     LazyColumn(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
         contentPadding = PaddingValues(bottom = 32.dp),
@@ -87,7 +89,7 @@ fun QueueMenuSheetContent(
                 }
             }
         }
-        model.actionGroups.forEachIndexed { index, actions ->
+        orderedGroups.forEachIndexed { index, actions ->
             if (index == 0 || actions.isNotEmpty()) {
                 item {
                     Spacer(modifier = Modifier.height(16.dp))

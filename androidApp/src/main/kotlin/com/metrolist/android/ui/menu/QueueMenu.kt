@@ -16,12 +16,15 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.Color
 import com.metrolist.android.ui.component.Material3CardItem
 import com.metrolist.android.ui.component.Material3CardsGroup
 import com.metrolist.shared.db.MusicDatabase
 import com.metrolist.shared.model.ArtistTiny
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.ui.LocalIsTv
+import com.metrolist.shared.ui.ahu.destructiveColor
+import com.metrolist.shared.ui.ahu.isDestructive
 import com.metrolist.shared.ui.components.rememberModalSheetState
 import com.metrolist.shared.ui.menu.QueueMenuSheetContent
 import com.metrolist.shared.ui.menu.queueMediaMenuModel
@@ -106,7 +109,7 @@ fun QueueMenu(
                     actions.map { action ->
                         Material3CardItem(
                             icon = action.icon,
-                            title = { Text(action.title) },
+                            title = { Text(action.title, color = if (action.isDestructive()) destructiveColor() else Color.Unspecified) },
                             description = action.description?.let { description -> { Text(description) } },
                             enabled = action.enabled,
                             onClick = action.onClick,

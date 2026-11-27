@@ -25,6 +25,7 @@ import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -107,6 +108,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
@@ -1448,152 +1450,192 @@ private fun TrackItem(
                     selected = isSelected || isMoving
                 },
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = if (Ahu.carbon) 4.dp else 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            AnimatedVisibility(
-                visible = showReorderHandleSpace,
-                enter =
-                    fadeIn(MaterialTheme.motionScheme.defaultEffectsSpec()) +
-                        expandHorizontally(MaterialTheme.motionScheme.defaultSpatialSpec()),
-                exit =
-                    fadeOut(
-                        MaterialTheme.motionScheme.fastEffectsSpec(),
-                    ) + shrinkHorizontally(MaterialTheme.motionScheme.fastSpatialSpec()),
+        BoxWithConstraints {
+            // Wide Carbon rows read like a table: title, artist and time in their own columns.
+            val table = Ahu.carbon && maxWidth >= AHU_TABLE_MIN_WIDTH
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = if (Ahu.carbon) 4.dp else 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    if (isReorderable) {
-                        ReorderMenu(
-                            onMoveUp = onMoveUp,
-                            onMoveDown = onMoveDown,
-                            onMoveToTop = onMoveToTop,
-                            onMoveToBottom = onMoveToBottom,
-                            modifier = Modifier.size(reorderHandleSize),
-                            dragHandleModifier = if (LocalIsTv.current) Modifier else dragHandleModifier,
-                        )
-                    } else {
-                        Spacer(modifier = Modifier.size(reorderHandleSize))
+                AnimatedVisibility(
+                    visible = showReorderHandleSpace,
+                    enter =
+                        fadeIn(MaterialTheme.motionScheme.defaultEffectsSpec()) +
+                            expandHorizontally(MaterialTheme.motionScheme.defaultSpatialSpec()),
+                    exit =
+                        fadeOut(
+                            MaterialTheme.motionScheme.fastEffectsSpec(),
+                        ) + shrinkHorizontally(MaterialTheme.motionScheme.fastSpatialSpec()),
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        if (isReorderable) {
+                            ReorderMenu(
+                                onMoveUp = onMoveUp,
+                                onMoveDown = onMoveDown,
+                                onMoveToTop = onMoveToTop,
+                                onMoveToBottom = onMoveToBottom,
+                                modifier = Modifier.size(reorderHandleSize),
+                                dragHandleModifier = if (LocalIsTv.current) Modifier else dragHandleModifier,
+                            )
+                        } else {
+                            Spacer(modifier = Modifier.size(reorderHandleSize))
+                        }
+                        Spacer(modifier = Modifier.width(6.dp))
                     }
-                    Spacer(modifier = Modifier.width(6.dp))
                 }
-            }
 
-            Box(
-                modifier =
-                    Modifier
-                        .squareArtworkSlot(
-                            if (Ahu.carbon) Ahu.listArtworkDp.dp else 44.dp,
-                            if (isActive) 1f else track.thumbnailAspectRatio,
-                        ).graphicsLayer { rotationZ = artworkRotation }
-                        .clip(artworkShape)
-                        .background(MaterialTheme.colorScheme.surfaceContainerHighest),
-                contentAlignment = Alignment.Center,
-            ) {
                 Box(
                     modifier =
                         Modifier
-                            .fillMaxSize()
-                            .graphicsLayer { rotationZ = -artworkRotation },
+                            .squareArtworkSlot(
+                                if (Ahu.carbon) Ahu.listArtworkDp.dp else 44.dp,
+                                if (isActive) 1f else track.thumbnailAspectRatio,
+                            ).graphicsLayer { rotationZ = artworkRotation }
+                            .clip(artworkShape)
+                            .background(MaterialTheme.colorScheme.surfaceContainerHighest),
                     contentAlignment = Alignment.Center,
                 ) {
-                    if (track.thumbnailUrl != null) {
-                        AsyncImage(
-                            url = track.thumbnailUrl,
-                            contentDescription = null,
-                            modifier = Modifier.fillMaxSize(),
-                            contentScale = ContentScale.Crop,
-                        )
-                    } else {
-                        Icon(
-                            imageVector = MetrolistIcons.Rounded.MusicNote,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.size(24.dp),
+                    Box(
+                        modifier =
+                            Modifier
+                                .fillMaxSize()
+                                .graphicsLayer { rotationZ = -artworkRotation },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        if (track.thumbnailUrl != null) {
+                            AsyncImage(
+                                url = track.thumbnailUrl,
+                                contentDescription = null,
+                                modifier = Modifier.fillMaxSize(),
+                                contentScale = ContentScale.Crop,
+                            )
+                        } else {
+                            Icon(
+                                imageVector = MetrolistIcons.Rounded.MusicNote,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.size(24.dp),
+                            )
+                        }
+                    }
+                }
+
+                Spacer(modifier = Modifier.width(10.dp))
+
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.Center,
+                ) {
+                    Text(
+                        text = track.title,
+                        style =
+                            MaterialTheme.typography.titleMedium.copy(
+                                fontSize = 15.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                lineHeight = 20.sp,
+                                letterSpacing = 0.15.sp,
+                            ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        color = contentColor,
+                    )
+                    Row(
+                        modifier =
+                            Modifier.height(
+                                if (table &&
+                                    !(track.isLiked || track.isExplicit || track.isSaved || track.isDownloaded)
+                                ) {
+                                    0.dp
+                                } else {
+                                    18.dp
+                                },
+                            ),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        MetadataIcons(track = track)
+                        if (
+                            track.isLiked ||
+                            track.isExplicit ||
+                            track.isSaved ||
+                            track.isDownloaded
+                        ) {
+                            Spacer(modifier = Modifier.width(3.dp))
+                        }
+                        Text(
+                            text =
+                                if (table) {
+                                    ""
+                                } else {
+                                    listOf(track.artist, durationText)
+                                        .filter { it.isNotBlank() }
+                                        .joinToString(" \u00b7 ")
+                                },
+                            style =
+                                MaterialTheme.typography.bodyMedium.copy(
+                                    fontSize = 13.sp,
+                                    fontWeight = FontWeight.Medium,
+                                    lineHeight = 18.sp,
+                                    letterSpacing = 0.1.sp,
+                                ),
+                            color = secondaryContentColor,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                         )
                     }
                 }
-            }
 
-            Spacer(modifier = Modifier.width(10.dp))
-
-            Column(
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.Center,
-            ) {
-                Text(
-                    text = track.title,
-                    style =
-                        MaterialTheme.typography.titleMedium.copy(
-                            fontSize = 15.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            lineHeight = 20.sp,
-                            letterSpacing = 0.15.sp,
-                        ),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    color = contentColor,
-                )
-                Row(
-                    modifier = Modifier.height(18.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    MetadataIcons(track = track)
-                    if (
-                        track.isLiked ||
-                        track.isExplicit ||
-                        track.isSaved ||
-                        track.isDownloaded
-                    ) {
-                        Spacer(modifier = Modifier.width(3.dp))
-                    }
+                if (table) {
                     Text(
-                        text =
-                            listOf(track.artist, durationText)
-                                .filter { it.isNotBlank() }
-                                .joinToString(" \u00b7 "),
-                        style =
-                            MaterialTheme.typography.bodyMedium.copy(
-                                fontSize = 13.sp,
-                                fontWeight = FontWeight.Medium,
-                                lineHeight = 18.sp,
-                                letterSpacing = 0.1.sp,
-                            ),
+                        text = track.artist,
+                        style = MaterialTheme.typography.bodyMedium,
                         color = secondaryContentColor,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.width(AHU_TABLE_ARTIST_WIDTH).padding(horizontal = 8.dp),
+                    )
+                    Text(
+                        text = durationText,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = secondaryContentColor,
+                        maxLines = 1,
+                        textAlign = TextAlign.End,
+                        modifier = Modifier.width(AHU_TABLE_TIME_WIDTH).padding(end = 8.dp),
                     )
                 }
-            }
 
-            if (showSelectionCheckbox || isSelected) {
-                Box(
-                    modifier = Modifier.size(40.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Checkbox(checked = isSelected, onCheckedChange = null)
-                }
-            } else {
-                IconButton(
-                    onClick = {
-                        Logger.d("Haptics", "Trigger QueueScreen track menu click index=$trackIndex")
-                        hapticManager.perform(HapticEvent.PRESS)
-                        onEvent(QueueEvent.OpenTrackMenu(track.entryKey, contextMenu.offset))
-                    },
-                    modifier = Modifier.size(40.dp).navigationPopupSource(),
-                    shapes = ahuIconButtonShapes(),
-                ) {
-                    Icon(
-                        imageVector = MetrolistIcons.Rounded.MoreVert,
-                        contentDescription = stringResource(Res.string.more_options),
-                        tint = if (isActive || isSelected || isMoving) contentColor else MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(20.dp),
-                    )
+                if (showSelectionCheckbox || isSelected) {
+                    Box(
+                        modifier = Modifier.size(40.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Checkbox(checked = isSelected, onCheckedChange = null)
+                    }
+                } else {
+                    IconButton(
+                        onClick = {
+                            Logger.d("Haptics", "Trigger QueueScreen track menu click index=$trackIndex")
+                            hapticManager.perform(HapticEvent.PRESS)
+                            onEvent(QueueEvent.OpenTrackMenu(track.entryKey, contextMenu.offset))
+                        },
+                        modifier = Modifier.size(40.dp).navigationPopupSource(),
+                        shapes = ahuIconButtonShapes(),
+                    ) {
+                        Icon(
+                            imageVector = MetrolistIcons.Rounded.MoreVert,
+                            contentDescription = stringResource(Res.string.more_options),
+                            tint = if (isActive || isSelected || isMoving) contentColor else MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.size(20.dp),
+                        )
+                    }
                 }
             }
         }
     }
 }
+
+private val AHU_TABLE_MIN_WIDTH = 520.dp
+private val AHU_TABLE_ARTIST_WIDTH = 160.dp
+private val AHU_TABLE_TIME_WIDTH = 64.dp
 
 @Composable
 private fun MetadataIcons(

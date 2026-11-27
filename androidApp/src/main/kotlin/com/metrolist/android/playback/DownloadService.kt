@@ -12,6 +12,7 @@ import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import com.metrolist.android.App
 import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.ui.ahu.AhuStatus
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -86,9 +87,14 @@ class DownloadService : Service() {
     /** With "Wi-Fi only" on, queued downloads wait here until the active network is unmetered. */
     private suspend fun awaitAllowedNetwork(): Boolean {
         val connectivity = getSystemService(ConnectivityManager::class.java)
-        while (Settings.shared.downloadWifiOnly && isMetered(connectivity)) {
-            if (!serviceScope.isActive) return false
-            delay(NETWORK_POLL_MS)
+        try {
+            while (Settings.shared.downloadWifiOnly && isMetered(connectivity)) {
+                if (!serviceScope.isActive) return false
+                AhuStatus.downloadsWaitingForWifi.value = true
+                delay(NETWORK_POLL_MS)
+            }
+        } finally {
+            AhuStatus.downloadsWaitingForWifi.value = false
         }
         return true
     }

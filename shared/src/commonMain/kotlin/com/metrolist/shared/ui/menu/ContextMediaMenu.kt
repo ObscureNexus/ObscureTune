@@ -52,6 +52,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -93,7 +94,10 @@ import androidx.compose.ui.window.PopupPositionProvider
 import androidx.compose.ui.window.PopupProperties
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.more_options
+import com.metrolist.shared.ui.ahu.ahuOrdered
 import com.metrolist.shared.ui.ahu.ahuRounded
+import com.metrolist.shared.ui.ahu.destructiveColor
+import com.metrolist.shared.ui.ahu.isDestructive
 import com.metrolist.shared.ui.components.AutoPlaylistThumbnail
 import com.metrolist.shared.ui.components.PlayerMenuAction
 import com.metrolist.shared.ui.components.PlayerMenuActionIcon
@@ -379,7 +383,7 @@ fun MediaContextMenu(
             )
             ExpressiveMenuPrimaryActions(primaryActions)
 
-            val groups = actionGroups.filter { it.isNotEmpty() }
+            val groups = actionGroups.ahuOrdered().filter { it.isNotEmpty() }
             groups.forEachIndexed { groupIndex, actions ->
                 ExpressiveMenuActionGroup(actions, groupIndex, groups.size)
             }
@@ -626,7 +630,12 @@ fun ExpressiveMenuActionGroup(
                 onClick = action.onClick,
                 modifier = Modifier.fillMaxWidth().navigationPopupSource(),
                 text = {
-                    Text(action.title, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(
+                        action.title,
+                        color = if (action.isDestructive()) destructiveColor() else Color.Unspecified,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 },
                 supportingText =
                     action.description?.let { description ->

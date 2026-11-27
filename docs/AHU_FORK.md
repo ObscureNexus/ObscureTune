@@ -154,3 +154,14 @@ Setting `downloadWifiOnly` (Playback > Queue). `DownloadService` waits before ea
 download while the active network is metered (polls every 5 s) and continues once an
 unmetered network is available. The queue is not changed. Only built and installed,
 not tested with a real metered/unmetered switch.
+
+## Carbon: Informationsdichte (Status, Tabelle, Menüregeln)
+
+- Info-Zeile im Player (`AhuStreamInfo`): Codec, Bitrate, Abtastrate, Puffer voraus, Boost und Netz (Wi-Fi/Mobile/Offline). Werte kommen aus `PlaybackResource` und `PlaybackNetworkStateStore`; ohne laufenden Stream nur das Netz.
+- Inline-Banner statt Toasts (`AhuBanner`, `AhuStatusBanners`): Offline (Fehler), Puffer fast leer (Warnung), Downloads warten auf WLAN (Info, `AhuStatus.downloadsWaitingForWifi`, gesetzt vom `DownloadService`). Farben aus Carbons Support-Palette.
+- Fokus-Ring: im Carbon-Theme eckig und 2 dp (`focusOutline`), zusätzlich auf den Player-Tasten.
+- Spacing-Tokens `AhuSpacing` (2/4/8/12/16/24/32 dp), im Player-Bereich, Banner und Skeleton genutzt; ältere Stellen nutzen noch feste Werte.
+- Tabellenzeilen: ab 520 dp Breite zeigt die Warteschlange im Carbon-Theme Titel, Künstler und Zeit als Spalten (ohne Sortierung; die Reihenfolge ist die Wiedergabereihenfolge).
+- Menüregel: Löschen/Entfernen-Aktionen stehen zuletzt und in Rot (`ahuOrdered`, `isDestructive`; Erkennung über den Titeltext der Aktion, nur im AHU-Profil).
+- Skeleton: die Startseite zeigt beim Laden flache Listenzeilen statt Kachel-Platzhaltern.
+- Tabellarische Ziffern (`tnum`) in allen Carbon-Textstilen.

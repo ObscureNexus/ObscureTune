@@ -62,6 +62,7 @@ import com.metrolist.shared.ui.components.ContainedLoadingIndicator
 import com.metrolist.shared.ui.components.PlayerPrimaryControls
 import com.metrolist.shared.ui.components.SleepTimerDialog
 import com.metrolist.shared.ui.components.TempoPitchControls
+import com.metrolist.shared.ui.components.focusOutline
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.equalizer.MetroEqSheet
 import com.metrolist.shared.ui.icons.MetrolistIcons
@@ -94,8 +95,13 @@ fun AhuPlayerPane(
 
     Column(
         // No bottom padding: like the queue, the pane runs down to the system bar.
-        modifier = modifier.fillMaxSize().padding(start = 16.dp, end = 16.dp, top = if (compact) 8.dp else 12.dp),
-        verticalArrangement = Arrangement.spacedBy(if (compact) 8.dp else 12.dp),
+        modifier =
+            modifier.fillMaxSize().padding(
+                start = AhuSpacing.L,
+                end = AhuSpacing.L,
+                top = if (compact) AhuSpacing.S else AhuSpacing.M,
+            ),
+        verticalArrangement = Arrangement.spacedBy(if (compact) AhuSpacing.S else AhuSpacing.M),
     ) {
         if (compact) {
             // Split-screen: the cover shrinks into the header so the queue list gets the room.
@@ -169,6 +175,8 @@ fun AhuPlayerPane(
                 )
             }
         }
+        AhuStatusBanners(viewModel)
+        AhuStreamInfo(viewModel, song.id)
         AhuSeekFrame(
             viewModel = viewModel,
             duration = uiState.duration,
@@ -275,7 +283,7 @@ fun AhuPlayerPane(
     if (showAudio) AhuAudioSheet(onDismiss = { showAudio = false })
 }
 
-private val AHU_GAP = 8.dp
+private val AHU_GAP = AhuSpacing.S
 
 @Composable
 private fun AhuToggle(
@@ -289,7 +297,7 @@ private fun AhuToggle(
         checked = checked,
         onCheckedChange = onCheckedChange,
         shape = if (Ahu.carbon) RectangleShape else IconButtonDefaults.filledShape,
-        modifier = modifier,
+        modifier = modifier.focusOutline(if (Ahu.carbon) RectangleShape else IconButtonDefaults.filledShape),
     ) {
         Icon(icon, contentDescription = description, modifier = Modifier.size(28.dp))
     }
@@ -305,7 +313,7 @@ private fun AhuIconCell(
     FilledTonalIconButton(
         onClick = onClick,
         shape = if (Ahu.carbon) RectangleShape else IconButtonDefaults.filledShape,
-        modifier = modifier,
+        modifier = modifier.focusOutline(if (Ahu.carbon) RectangleShape else IconButtonDefaults.filledShape),
     ) {
         Icon(icon, contentDescription = description, modifier = Modifier.size(28.dp))
     }
@@ -322,7 +330,7 @@ private fun AhuSeekButton(
     FilledTonalIconButton(
         onClick = onClick,
         shape = if (Ahu.carbon) RectangleShape else IconButtonDefaults.filledShape,
-        modifier = modifier,
+        modifier = modifier.focusOutline(if (Ahu.carbon) RectangleShape else IconButtonDefaults.filledShape),
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Icon(

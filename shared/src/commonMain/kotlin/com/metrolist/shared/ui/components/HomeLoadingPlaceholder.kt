@@ -43,7 +43,9 @@ import com.metrolist.shared.constants.thumbnailHeight
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.loading
 import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.AhuCircle
+import com.metrolist.shared.ui.ahu.AhuListSkeleton
 import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.theme.uiEnhanced
 import org.jetbrains.compose.resources.stringResource
@@ -55,6 +57,10 @@ fun HomeLoadingPlaceholder(
     modifier: Modifier = Modifier,
     isLandscape: Boolean = false,
 ) {
+    if (Ahu.active) {
+        AhuListSkeleton(modifier)
+        return
+    }
     val label = stringResource(Res.string.loading)
     BoxWithConstraints(
         modifier =

@@ -39,6 +39,7 @@ import com.metrolist.shared.generated.resources.explicit
 import com.metrolist.shared.generated.resources.show_less
 import com.metrolist.shared.generated.resources.show_more
 import com.metrolist.shared.ui.ahu.AhuCircle
+import com.metrolist.shared.ui.ahu.ahuOrdered
 import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.ahu.ahuToggleableShapes
 import com.metrolist.shared.ui.components.AutoPlaylistThumbnail
@@ -95,7 +96,7 @@ fun MediaMenuSheetContent(model: MediaMenuModel) {
         actions = model.primaryActions,
         modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
     )
-    model.actionGroups.filter { it.isNotEmpty() }.forEach { actions ->
+    model.actionGroups.ahuOrdered().filter { it.isNotEmpty() }.forEach { actions ->
         PlayerMenuActionGroup(
             actions = actions,
             modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp),

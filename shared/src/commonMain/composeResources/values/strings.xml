@@ -528,6 +528,14 @@
     <string name="legacy_listentogether_desc">Listen with friends in a shared room</string>
     <string name="legacy_deviceconnect">Device Connect</string>
     <string name="legacy_deviceconnect_desc">Control playback from another device</string>
+    <string name="ahu_status_offline">Offline. Only downloaded and cached songs can play.</string>
+    <string name="ahu_status_buffer_low">Buffer almost empty. The connection is too slow for this song.</string>
+    <string name="ahu_status_wifi_wait">Downloads wait for Wi-Fi.</string>
+    <string name="ahu_info_buffer">Buffer %1$s</string>
+    <string name="ahu_info_boost">Boost +%1$d dB</string>
+    <string name="ahu_net_wifi">Wi-Fi</string>
+    <string name="ahu_net_mobile">Mobile</string>
+    <string name="ahu_net_offline">Offline</string>
     <string name="legacy_discord">Discord</string>
     <string name="legacy_discord_desc">Show what you play as your Discord activity</string>
     <string name="legacy_scrobbling">Scrobbling</string>
