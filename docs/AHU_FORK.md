@@ -251,3 +251,10 @@ Aussehen > „Large screens and cars“ und „Night and screen“, Player > „
 - Playlists zeigen ihre Größe als Zahl am rechten Rand; der Untertitel enthält nur noch den Autor.
 - Erste Zeile der Liste: die zuletzt gespielte Warteschlange mit laufendem Titel; Tippen schaltet Wiedergabe/Pause (`LibraryResumeRow`).
 - Favoriten: Jede eigene oder gespeicherte Playlist hat in der Bibliothek (flache Themes, Listenansicht) einen Stern. Ausgefüllt = Favorit; Favoriten stehen direkt unter der „zuletzt gespielt“-Zeile, vor den festen Playlists (Liked usw.), danach die übrigen in der gewählten Reihenfolge (`Settings.favoritePlaylistIds`). Die festen Playlists haben keinen Stern.
+
+## Info-Seite
+
+- Name der App in der Oberfläche: „Metrolist AHU“ (`app_name`, Titel der Info-Seite).
+- Abschnitt „This fork“: Hinweis auf den unabhängigen Fork, Zweck (Fahrer, ruhig, informationsdicht), nur die YouTube-Music-Verbindung bleibt kompatibel, Link zum Originalprojekt; darunter der Fork-Entwickler. Dessen Name ist ein **erzeugter Platzhalter** („Mika Testfeld“, `AboutContributors.forkDeveloper`) und muss vor einer Veröffentlichung ersetzt werden; er hat weder Konto noch Spendenlink.
+- Danach die Namensnennung der Metrolist-Mitwirkenden (Creator, Leads, Collaborators) mit Hinweis auf die gleiche GPL-3.0-Lizenz.
+- Der Satz „Stands with Palestine“ des Originals ist entfernt (die Aussage gehört dem Originalprojekt, nicht diesem Fork).

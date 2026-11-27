@@ -8,7 +8,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Bottom navigation -->
     <!-- Translators: Label for app name in the multiple app screens. -->
-    <string name="app_name" translatable="false">Metrolist</string>
+    <string name="app_name" translatable="false">Metrolist AHU</string>
     <string name="account_menu_license" translatable="false">GPL-3.0 MetrolistGroup</string>
     <!-- Translators: Apple mobile platform name displayed in application information. -->
     <!-- Translators: Navigation label for home in the multiple app screens. -->
@@ -574,7 +574,11 @@
     <string name="use_theme_font_desc">Retro themes bring a monospace or serif typeface; switch off to keep IBM Plex Sans</string>
     <string name="show_advanced_features">Android Auto and AI translation</string>
     <string name="show_advanced_features_description">Hidden by default in the large-screen layout</string>
-    <string name="about_fork_notice">This app is an independent fork of Metrolist and is not affiliated with the Metrolist project. Please do not send support requests for it to the original project.</string>
+    <string name="about_fork_notice">Metrolist AHU is an independent fork of Metrolist for Android head units and tablets in cars. It is not affiliated with the Metrolist project. Please do not send support requests for it to the original project.</string>
+    <string name="about_fork_scope">The fork shows only what a driver needs, with a calm, information-dense design. Only the connection to YouTube Music is kept compatible with the original; everything else may differ.</string>
+    <string name="about_fork_section">This fork</string>
+    <string name="credits_fork_developer">Fork developer</string>
+    <string name="about_original_credits">The fork builds on the work of the Metrolist contributors, who are credited here. It is released under the same GPL-3.0 licence.</string>
     <string name="about_original_project">Original project (Metrolist)</string>
     <string name="settings_account_signed_out">Not signed in</string>
     <string name="legacy_features">Legacy features</string>
@@ -1015,7 +1019,7 @@
     <!-- Translators: Supporting text beneath the available option in the settings. -->
     <string name="settings_updates_available_description">A new Metrolist update is available</string>
     <!-- Translators: Heading for about in the settings. -->
-    <string name="settings_about_title">About Metrolist</string>
+    <string name="settings_about_title">About Metrolist AHU</string>
     <!-- Translators: Heading for devtools in the settings and app-wide dialogs. -->
     <string name="devtools_title" translatable="false">Devtools</string>
     <!-- Translators: Label for devtools enabled in the About screen. -->
@@ -3924,7 +3928,7 @@
     <!-- Translators: Progress or status message for report issue in the desktop application menu. -->
     <string name="menu_report_issue">Report an issue…</string>
     <!-- Translators: Label for about metrolist in the desktop application menu. -->
-    <string name="menu_about_metrolist">About Metrolist</string>
+    <string name="menu_about_metrolist">About Metrolist AHU</string>
     <!-- Translators: Label for song in the desktop application menu. -->
     <string name="menu_song">Song</string>
     <!-- Translators: Imperative action label for stop in the desktop application menu. -->
@@ -5627,7 +5631,7 @@
     <!-- Settings page contents and explanations for controls. -->
     <string name="settings_appearance_overview">Theme and player appearance</string>
     <string name="settings_android_auto_overview">Driving playlists and quick-add destination</string>
-    <string name="settings_about_overview">Contributors, community links and licenses</string>
+    <string name="settings_about_overview">This fork, contributors and license</string>
     <string name="settings_supported_links_overview">Choose which YouTube links open in Metrolist</string>
     <string name="settings_equalizer_overview">Sound presets, frequency bands and profiles</string>
     <string name="settings_artwork_overview">Animated covers, artwork sources and video quality</string>

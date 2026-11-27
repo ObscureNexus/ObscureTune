@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.about
 import com.metrolist.shared.generated.resources.about_fork_notice
+import com.metrolist.shared.generated.resources.about_fork_scope
 import com.metrolist.shared.generated.resources.about_original_project
 import com.metrolist.shared.generated.resources.brand_discord
 import com.metrolist.shared.generated.resources.brand_github
@@ -48,6 +49,7 @@ import com.metrolist.shared.generated.resources.credits_creator
 import com.metrolist.shared.generated.resources.credits_creator_section
 import com.metrolist.shared.generated.resources.credits_desktop_developer
 import com.metrolist.shared.generated.resources.credits_desktop_lead
+import com.metrolist.shared.generated.resources.credits_fork_developer
 import com.metrolist.shared.generated.resources.credits_leads_section
 import com.metrolist.shared.generated.resources.credits_license_desc
 import com.metrolist.shared.generated.resources.credits_license_name
@@ -75,6 +77,7 @@ fun rememberAboutScreenText(): AboutScreenText =
         creatorSection = sharedStringResource(Res.string.credits_creator_section),
         leadsSection = sharedStringResource(Res.string.credits_leads_section),
         collaborators = sharedStringResource(Res.string.credits_collaborators_section),
+        forkDeveloperRole = sharedStringResource(Res.string.credits_fork_developer),
         creatorRole = sharedStringResource(Res.string.credits_creator),
         androidLeadRole = sharedStringResource(Res.string.credits_android_lead),
         desktopLeadRole = sharedStringResource(Res.string.credits_desktop_lead),
@@ -95,6 +98,7 @@ fun rememberAboutScreenText(): AboutScreenText =
     )
 
 enum class AboutContributorRole {
+    FORK_DEVELOPER,
     CREATOR,
     ANDROID_LEAD,
     DESKTOP_LEAD,
@@ -129,14 +133,19 @@ data class AboutContributor(
     val customAvatarUrl: String? = null,
     val favoriteSongVideoId: String? = null,
 ) {
-    val avatarUrl: String =
-        customAvatarUrl
-            ?: githubHandle?.let { "https://github.com/$it.png" }
-            ?: error("Contributor $name needs a GitHub handle or customAvatarUrl")
+    val avatarUrl: String? = customAvatarUrl ?: githubHandle?.let { "https://github.com/$it.png" }
     val githubUrl: String? = githubHandle?.let { "https://github.com/$it" }
 }
 
 object AboutContributors {
+    /** Placeholder maintainer of this fork (a generated name for testing); replace with the real name before release. */
+    val forkDeveloper: AboutContributor =
+        AboutContributor(
+            name = "Mika Testfeld",
+            role = AboutContributorRole.FORK_DEVELOPER,
+            avatarShape = AboutAvatarShape.COOKIE_6_SIDED,
+        )
+
     val lead: AboutContributor =
         AboutContributor(
             name = "Mo Agamy",
@@ -258,6 +267,7 @@ data class AboutScreenText(
     val leadsSection: String,
     val collaborators: String,
     val creatorRole: String,
+    val forkDeveloperRole: String,
     val androidLeadRole: String,
     val desktopLeadRole: String,
     val discordRichPresenceRole: String,
@@ -277,6 +287,7 @@ data class AboutScreenText(
 ) {
     fun roleLabel(role: AboutContributorRole): String =
         when (role) {
+            AboutContributorRole.FORK_DEVELOPER -> forkDeveloperRole
             AboutContributorRole.CREATOR -> creatorRole
             AboutContributorRole.ANDROID_LEAD -> androidLeadRole
             AboutContributorRole.DESKTOP_LEAD -> desktopLeadRole
@@ -308,6 +319,11 @@ internal fun CommunitySection(
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(
             text = sharedStringResource(Res.string.about_fork_notice),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Text(
+            text = sharedStringResource(Res.string.about_fork_scope),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -345,6 +361,7 @@ fun AuthorInfoSheet(
 ) {
     val roleLabel =
         when (contributor.role) {
+            AboutContributorRole.FORK_DEVELOPER -> sharedStringResource(Res.string.credits_fork_developer)
             AboutContributorRole.CREATOR -> sharedStringResource(Res.string.credits_creator)
             AboutContributorRole.ANDROID_LEAD -> sharedStringResource(Res.string.credits_android_lead)
             AboutContributorRole.DESKTOP_LEAD -> sharedStringResource(Res.string.credits_desktop_lead)
