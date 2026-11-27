@@ -850,6 +850,7 @@ class Settings(
     var likedSongIds by preference("")
     var dislikedSongIds by preference("")
     var blockedSongIds by preference("")
+    var favoritePlaylistIds by preference("")
     var blockedSongsJson by preference("[]")
     var blockedArtistIds by preference("")
     var blockedArtistsJson by preference("[]")
@@ -1362,6 +1363,23 @@ class Settings(
         visible: Boolean,
     ) {
         homeSectionVisibility = Json.encodeToString(getHomeSectionVisibilityMap() + (sectionTitle to visible))
+    }
+
+    fun favoritePlaylistIdSet(): Set<String> =
+        favoritePlaylistIds
+            .split(",")
+            .map { it.trim() }
+            .filter { it.isNotEmpty() }
+            .toSet()
+
+    fun isPlaylistFavorite(id: String): Boolean = id in favoritePlaylistIdSet()
+
+    fun setPlaylistFavorite(
+        id: String,
+        favorite: Boolean,
+    ) {
+        if (id.isBlank()) return
+        favoritePlaylistIds = (if (favorite) favoritePlaylistIdSet() + id else favoritePlaylistIdSet() - id).joinToString(",")
     }
 
     fun getBlockedSongIdSet(): Set<String> =

@@ -44,6 +44,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SplitButtonDefaults
@@ -93,11 +94,13 @@ import com.metrolist.shared.constants.GridTileSpacing
 import com.metrolist.shared.constants.currentGridCells
 import com.metrolist.shared.constants.gridTileColumns
 import com.metrolist.shared.generated.resources.Res
+import com.metrolist.shared.generated.resources.add_to_favorites
 import com.metrolist.shared.generated.resources.display_density
 import com.metrolist.shared.generated.resources.filter_downloaded
 import com.metrolist.shared.generated.resources.library_load_failed
 import com.metrolist.shared.generated.resources.playlist_direction_ascending
 import com.metrolist.shared.generated.resources.playlist_direction_descending
+import com.metrolist.shared.generated.resources.remove_from_favorites
 import com.metrolist.shared.generated.resources.song_count
 import com.metrolist.shared.generated.resources.try_again
 import com.metrolist.shared.model.AlbumItem
@@ -396,9 +399,18 @@ fun LibraryContent(
             ContainedLoadingIndicator(Modifier.align(Alignment.Center))
             return@Box
         }
+        val favorites = Settings.shared.favoritePlaylistIds
         val searchedItems =
-            remember(prepared, reorderEnabled, reorderOrder) {
-                if (reorderEnabled) orderLibraryItems(prepared, reorderOrder) else prepared
+            remember(prepared, reorderEnabled, reorderOrder, favorites) {
+                val ordered = if (reorderEnabled) orderLibraryItems(prepared, reorderOrder) else prepared
+                if (Ahu.carbon && !reorderEnabled && favorites.isNotEmpty()) {
+                    // Favourite playlists first, otherwise in the chosen order.
+                    val ids = Settings.shared.favoritePlaylistIdSet()
+                    val (top, rest) = ordered.partition { it is PlaylistItem && it.id in ids }
+                    top + rest
+                } else {
+                    ordered
+                }
             }
 
         val haptics = rememberMetrolistHaptics()
@@ -1202,6 +1214,18 @@ private fun LibraryItem(
                 )
             }
             if (Ahu.carbon && item is PlaylistItem) {
+                val favorite = Settings.shared.isPlaylistFavorite(item.id)
+                IconButton(onClick = { Settings.shared.setPlaylistFavorite(item.id, !favorite) }, modifier = Modifier.size(40.dp)) {
+                    Icon(
+                        if (favorite) MetrolistIcons.Filled.Star else MetrolistIcons.Outlined.Star,
+                        contentDescription =
+                            stringResource(
+                                if (favorite) Res.string.remove_from_favorites else Res.string.add_to_favorites,
+                            ),
+                        tint = if (favorite) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(22.dp),
+                    )
+                }
                 // The size of the playlist at the right edge, as a column of numbers down the list.
                 parseDisplayCount(item.songCount)?.let { count ->
                     Text(
