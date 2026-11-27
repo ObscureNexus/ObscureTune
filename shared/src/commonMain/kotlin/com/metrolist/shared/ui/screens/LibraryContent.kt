@@ -442,7 +442,14 @@ fun LibraryContent(
                     GridCells.Adaptive((360f / gridColumns).dp)
                 },
                 horizontalGap = if (sizedGrid) GridTileSpacing else gridGap,
-                verticalGap = if (sizedGrid) GridRowSpacing else gridGap,
+                verticalGap =
+                    if (Ahu.carbon && !isGridView) {
+                        0.dp
+                    } else if (sizedGrid) {
+                        GridRowSpacing
+                    } else {
+                        gridGap
+                    },
             )
         val retainedScrollState = scrollState
         val motionScheme = MaterialTheme.motionScheme
@@ -494,24 +501,26 @@ fun LibraryContent(
                         contentPadding =
                             PaddingValues(
                                 top = topPadding,
-                                start = 16.dp,
-                                end = 16.dp,
+                                start = if (Ahu.carbon && !isGridView) 0.dp else 16.dp,
+                                end = if (Ahu.carbon && !isGridView) 0.dp else 16.dp,
                                 bottom = bottomPadding + extraBottomPadding,
                             ),
                         horizontalArrangement = Arrangement.spacedBy(layout.horizontalGap),
                         verticalArrangement = Arrangement.spacedBy(layout.verticalGap),
                     ) {
                         item(key = "library_header", contentType = "header", span = { GridItemSpan(maxLineSpan) }) {
-                            LibraryHeader(
-                                text = text,
-                                selectedFilter = effectiveFilter,
-                                isGridView = isGridView,
-                                sortType = effectiveSortType,
-                                isSearchOpen = isSearchOpen,
-                                onSearchToggle = toggleSearch,
-                                onFilterChange = onFilterChange,
-                                onGridViewChange = onGridViewChange,
-                            )
+                            Box(Modifier.padding(horizontal = if (Ahu.carbon && !isGridView) 8.dp else 0.dp)) {
+                                LibraryHeader(
+                                    text = text,
+                                    selectedFilter = effectiveFilter,
+                                    isGridView = isGridView,
+                                    sortType = effectiveSortType,
+                                    isSearchOpen = isSearchOpen,
+                                    onSearchToggle = toggleSearch,
+                                    onFilterChange = onFilterChange,
+                                    onGridViewChange = onGridViewChange,
+                                )
+                            }
                         }
                         if (onSearchQueryChange != null) {
                             item(key = "library_search", contentType = "search", span = { GridItemSpan(maxLineSpan) }) {

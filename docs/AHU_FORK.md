@@ -211,3 +211,11 @@ not tested with a real metered/unmetered switch.
 - Untere Reihe des Players: neben dem Herz eine Playlist-Taste. Sie öffnet ein Fenster (`AhuSongActionsSheet`) mit „Add to playlist“ (öffnet die vorhandene Playlist-Auswahl über `AhuHostAudio.addToPlaylist`), „Play next“, „Add to queue“ und „Remove from queue“ (rot, zuletzt).
 - Tab „Video“ im Coverbereich, nur wenn der Titel ein Musikvideo hat (`isVideoAvailable`) und der Schalter „Music video tab“ an ist (Standard an). Das Video läuft nur, solange der Tab offen ist; beim Verlassen oder Songwechsel geht es zurück auf Audio (`setVideoMode`). Das Video wird nicht gespeichert gewählt. Hinweis: Video während der Fahrt ist in vielen Ländern verboten; der Schalter ist dafür da.
 - Schalter für Cover in Listen: Startseite, Warteschlange, übrige Listen (`listArtworkHome`, `listArtworkQueue`, `listArtworkOther`). Aus = Zeilen nur mit Text.
+
+## Entfernt: Schriften, App-Icons, UI-Verbesserungen; ein Cover-Schalter; Vollbild-Player
+
+- Aus Oberfläche und Code entfernt: Seite „Fonts“ (`AppFontManager`, `QuickFontManager`, `CustomFontSelection`, `FontOption`, Einstellungen und Schlüssel), die alternativen App-Icons (`IconUtils`, alle `activity-alias` außer dem Original, die Launcher-Varianten und ihre Bilder) und die Einstellung „UI enhancements“ (der Wert ist jetzt fest `UI_ENHANCEMENTS = true`). Das Desktop-Modul wurde dabei nicht angepasst (baut ohnehin nicht mehr).
+- Die drei Schalter für Cover in Listen sind ein einziger (`showListArtwork`).
+- Vollbild-Player auf kleinen Displays (Smartphone, schmale Fenster): in den flachen Themes zeigt er dieselbe Fläche wie die dritte Spalte (`AhuPlayerPane`), mit Tabs Cover, Queue, Codecs, Related und Video, oben Einklappen und Menü. Im Tab Queue fehlen Titelzeile und Radio-Chips, damit die Liste Platz hat. Das Querformat auf dem Handy nutzt weiter den alten Player.
+- Linke Spalte: Bibliothek (Listenansicht) randlos mit Trennlinien über die ganze Zeile, Suchergebnisse als gleiche Listenzeilen statt der großen „Top results“-Karte, Abschnittsüberschriften wie auf der Startseite.
+- Audio-Fenster: flache Regler (`AhuSlider`); Menüs ohne Beschreibungszeilen und mit niedrigeren Zeilen.

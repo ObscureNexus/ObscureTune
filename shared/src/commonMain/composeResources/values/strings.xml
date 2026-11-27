@@ -529,10 +529,9 @@
     <string name="ahu_tab_video">Video</string>
     <string name="ahu_video_tab">Music video tab</string>
     <string name="ahu_video_tab_desc">Shows the music video in the player pane for songs that have one. Do not watch it while driving</string>
-    <string name="list_artwork_home">Cover images on the start page</string>
-    <string name="list_artwork_queue">Cover images in the queue</string>
-    <string name="list_artwork_other">Cover images in other lists</string>
-    <string name="list_artwork_desc">Off: rows show text only</string>
+    <string name="show_list_artwork">Cover images in lists</string>
+    <string name="show_list_artwork_desc">Start page, queue, library and search. Off: rows show text only</string>
+    <string name="ahu_tab_queue">Queue</string>
     <string name="ahu_tab_cover">Cover</string>
     <string name="ahu_tab_codecs">Codecs</string>
     <string name="ahu_tab_related">Related</string>

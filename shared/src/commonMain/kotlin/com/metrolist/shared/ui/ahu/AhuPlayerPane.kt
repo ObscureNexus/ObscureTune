@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -95,16 +96,16 @@ fun AhuPlayerPane(
     val isLoading by viewModel.isPlaybackLoading.collectAsState()
     val song = uiState.currentSong ?: return
     var showAudio by remember { mutableStateOf(false) }
-    val videoTabAvailable = Settings.shared.ahuVideoTab && uiState.isVideoAvailable && !compact
+    val videoTabAvailable = Settings.shared.ahuVideoTab && uiState.isVideoAvailable
     var videoSelected by remember(song.id) { mutableStateOf(false) }
     val savedTab = runCatching { PlayerPaneTab.valueOf(Settings.shared.playerPaneTab) }.getOrDefault(PlayerPaneTab.COVER)
+    // The queue tab exists only when the pane stands alone (small displays); next to the queue pane it would repeat it.
+    val tabs = PlayerPaneTab.entries.filter { (it != PlayerPaneTab.VIDEO || videoTabAvailable) && (it != PlayerPaneTab.QUEUE || compact) }
     val tab =
-        if (videoSelected &&
-            videoTabAvailable
-        ) {
+        if (videoSelected && videoTabAvailable) {
             PlayerPaneTab.VIDEO
         } else {
-            savedTab.takeIf { it != PlayerPaneTab.VIDEO } ?: PlayerPaneTab.COVER
+            savedTab.takeIf { it in tabs && it != PlayerPaneTab.VIDEO } ?: PlayerPaneTab.COVER
         }
     // The video only plays while its tab is open; leaving the tab (or the song) returns to audio.
     LaunchedEffect(videoSelected) { if (videoSelected) viewModel.setVideoMode(true) }
@@ -123,8 +124,8 @@ fun AhuPlayerPane(
         verticalArrangement = Arrangement.spacedBy(if (compact) AhuSpacing.S else AhuSpacing.M),
     ) {
         if (compact) {
-            // Split-screen: the cover shrinks into the header so the queue list gets the room.
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            // Small display: the pane stands alone, so it carries its own collapse and menu buttons.
+            Row(verticalAlignment = Alignment.CenterVertically) {
                 onCollapse?.let {
                     IconButton(onClick = it, modifier = Modifier.size(Ahu.MIN_TOUCH_DP.dp)) {
                         Icon(
@@ -134,27 +135,7 @@ fun AhuPlayerPane(
                         )
                     }
                 }
-                AsyncImage(
-                    url = song.displayThumbnail,
-                    contentDescription = null,
-                    modifier = Modifier.size(Ahu.MIN_TOUCH_DP.dp).clip(ahuRounded(if (Ahu.carbon) 0.dp else 8.dp)),
-                )
-                Column(Modifier.weight(1f)) {
-                    Text(
-                        text = song.title,
-                        style = MaterialTheme.typography.titleLarge,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    Text(
-                        text = song.artists.joinToString(", ") { it.name },
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
+                Spacer(Modifier.weight(1f))
                 onMenu?.let {
                     IconButton(onClick = it, modifier = Modifier.size(Ahu.MIN_TOUCH_DP.dp)) {
                         Icon(
@@ -165,7 +146,8 @@ fun AhuPlayerPane(
                     }
                 }
             }
-        } else {
+        }
+        run {
             Column(Modifier.fillMaxWidth().weight(1f), verticalArrangement = Arrangement.spacedBy(AhuSpacing.S)) {
                 AhuPaneTabs(
                     selected = tab,
@@ -173,7 +155,7 @@ fun AhuPlayerPane(
                         videoSelected = it == PlayerPaneTab.VIDEO
                         if (it != PlayerPaneTab.VIDEO) Settings.shared.playerPaneTab = it.name
                     },
-                    tabs = PlayerPaneTab.entries.filter { it != PlayerPaneTab.VIDEO || videoTabAvailable },
+                    tabs = tabs,
                 )
                 Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
                     when (tab) {
@@ -183,6 +165,17 @@ fun AhuPlayerPane(
 
                         PlayerPaneTab.RELATED -> {
                             AhuRelatedList(viewModel, song.id)
+                        }
+
+                        PlayerPaneTab.QUEUE -> {
+                            QueueScreen(
+                                onClose = {},
+                                viewModel = viewModel,
+                                modifier = Modifier.fillMaxSize(),
+                                backHandlerEnabled = false,
+                                handleDismissalBack = false,
+                                showCollapse = false,
+                            )
                         }
 
                         PlayerPaneTab.VIDEO -> {
@@ -211,25 +204,27 @@ fun AhuPlayerPane(
                     }
                 }
             }
-            Column {
-                Text(
-                    text = song.title,
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                Text(
-                    text = song.artists.joinToString(", ") { it.name },
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
+            // On a small display the queue tab needs the room; the running song is highlighted in the list anyway.
+            if (!(compact && tab == PlayerPaneTab.QUEUE)) {
+                Column {
+                    Text(
+                        text = song.title,
+                        style = MaterialTheme.typography.headlineSmall,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    Text(
+                        text = song.artists.joinToString(", ") { it.name },
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
             }
         }
         AhuStatusBanners(viewModel)
-        if (compact) AhuStreamInfo(viewModel, song.id)
         AhuSeekFrame(
             viewModel = viewModel,
             duration = uiState.duration,
@@ -326,16 +321,6 @@ fun AhuPlayerPane(
                 description = stringResource(Res.string.volume_boost),
                 icon = MetrolistIcons.AutoMirrored.Filled.VolumeUp,
                 modifier = cell,
-            )
-        }
-        if (compact) {
-            QueueScreen(
-                onClose = {},
-                viewModel = viewModel,
-                modifier = Modifier.fillMaxWidth().weight(1f),
-                backHandlerEnabled = false,
-                handleDismissalBack = false,
-                showCollapse = false,
             )
         }
     }

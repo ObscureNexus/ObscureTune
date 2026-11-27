@@ -1910,7 +1910,7 @@ private fun SearchResultGroup(
 ) {
     Column(
         modifier = Modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(if (Ahu.carbon) 0.dp else 8.dp),
     ) {
         if (!title.isNullOrBlank()) {
             SectionHeader(title = title, isWide = isWide)
@@ -1928,7 +1928,7 @@ private fun SearchResultGroup(
                 onArtistClick = onArtistClick,
                 onAlbumClick = onAlbumClick,
             )
-        } else if (isTopResults && items.isNotEmpty()) {
+        } else if (isTopResults && items.isNotEmpty() && !Ahu.active) {
             val mainItem = items.first()
             val relatedItems = items.drop(1).take(3)
 
@@ -1962,7 +1962,7 @@ private fun SearchResultGroup(
                             onMenuClick = { onItemLongClick(item) },
                             onArtistClick = onArtistClick,
                             onAlbumClick = onAlbumClick,
-                            modifier = Modifier.padding(horizontal = 8.dp),
+                            modifier = Modifier.padding(horizontal = if (Ahu.carbon) 0.dp else 8.dp),
                             isWide = isWide,
                             onAlbumPlay = onAlbumPlay?.let { play -> { (item as? AlbumItem)?.let(play) } },
                         )
@@ -1981,7 +1981,7 @@ private fun SearchResultGroup(
                         onMenuClick = { onItemLongClick(item) },
                         onArtistClick = onArtistClick,
                         onAlbumClick = onAlbumClick,
-                        modifier = Modifier.padding(horizontal = 8.dp),
+                        modifier = Modifier.padding(horizontal = if (Ahu.carbon) 0.dp else 8.dp),
                         isWide = isWide,
                         onAlbumPlay = onAlbumPlay?.let { play -> { (item as? AlbumItem)?.let(play) } },
                     )
@@ -2122,7 +2122,7 @@ private fun SectionHeader(
             modifier
                 .fillMaxWidth()
                 .heightIn(min = rowHeight)
-                .padding(start = 16.dp, end = 16.dp, top = 8.dp),
+                .padding(start = if (Ahu.carbon) 8.dp else 16.dp, end = 16.dp, top = if (Ahu.carbon) 12.dp else 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(

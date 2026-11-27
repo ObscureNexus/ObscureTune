@@ -23,6 +23,7 @@ import com.metrolist.shared.db.MusicDatabase
 import com.metrolist.shared.model.ArtistTiny
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.ui.LocalIsTv
+import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.destructiveColor
 import com.metrolist.shared.ui.ahu.isDestructive
 import com.metrolist.shared.ui.components.rememberModalSheetState
@@ -110,7 +111,7 @@ fun QueueMenu(
                         Material3CardItem(
                             icon = action.icon,
                             title = { Text(action.title, color = if (action.isDestructive()) destructiveColor() else Color.Unspecified) },
-                            description = action.description?.let { description -> { Text(description) } },
+                            description = action.description?.takeUnless { Ahu.carbon }?.let { description -> { Text(description) } },
                             enabled = action.enabled,
                             onClick = action.onClick,
                         )

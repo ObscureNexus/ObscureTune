@@ -189,21 +189,11 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     description = stringResource(Res.string.ui_profile_description),
                 ) { settings.uiProfile = UiProfile.valueOf(it) }
                 switch(
-                    id = "listArtworkHome",
-                    title = stringResource(Res.string.list_artwork_home),
-                    description = stringResource(Res.string.list_artwork_desc),
-                    checked = settings.listArtworkHome,
-                ) { settings.listArtworkHome = it }
-                switch(
-                    id = "listArtworkQueue",
-                    title = stringResource(Res.string.list_artwork_queue),
-                    checked = settings.listArtworkQueue,
-                ) { settings.listArtworkQueue = it }
-                switch(
-                    id = "listArtworkOther",
-                    title = stringResource(Res.string.list_artwork_other),
-                    checked = settings.listArtworkOther,
-                ) { settings.listArtworkOther = it }
+                    id = "showListArtwork",
+                    title = stringResource(Res.string.show_list_artwork),
+                    description = stringResource(Res.string.show_list_artwork_desc),
+                    checked = settings.showListArtwork,
+                ) { settings.showListArtwork = it }
                 switch(
                     id = "ahuVideoTab",
                     title = stringResource(Res.string.ahu_video_tab),

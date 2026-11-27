@@ -96,7 +96,7 @@ fun PlayerMenuActionGroup(
                     modifier =
                         Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 20.dp, vertical = 16.dp),
+                            .padding(horizontal = 20.dp, vertical = if (Ahu.carbon) 12.dp else 16.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     PlayerMenuActionIcon(action, Modifier.size(24.dp))
@@ -109,7 +109,7 @@ fun PlayerMenuActionGroup(
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
                         )
-                        action.description?.let { description ->
+                        action.description?.takeUnless { Ahu.carbon }?.let { description ->
                             Spacer(Modifier.height(2.dp))
                             Text(
                                 text = description,

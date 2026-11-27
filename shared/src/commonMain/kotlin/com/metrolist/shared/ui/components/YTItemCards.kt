@@ -116,7 +116,6 @@ import com.metrolist.shared.state.SongMetadataState
 import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.AhuRowMenuModifier
-import com.metrolist.shared.ui.ahu.LocalAhuHomeList
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.ahu.ahuRowDivider
@@ -276,7 +275,7 @@ fun SongListItem(
     val effectiveSong = SongMetadataState.apply(song)
     val hasArtwork =
         song.thumbnail != null && (isCurrent || showThumbnail || leadingContent != null || index == null) &&
-            (!Ahu.active || Settings.shared.listArtworkOther)
+            (!Ahu.active || Settings.shared.showListArtwork)
     val colors = animateCurrentSongColors(isCurrent)
     val contentColor = colors.content
     val subtitleColor = colors.subtitle
@@ -804,7 +803,7 @@ fun YTListItem(
     onAlbumPlay: (() -> Unit)? = null,
 ) {
     val pageArtwork = rememberAlbumArtworkSource(item, onClick)
-    val showArtwork = !Ahu.active || (if (LocalAhuHomeList.current) Settings.shared.listArtworkHome else Settings.shared.listArtworkOther)
+    val showArtwork = !Ahu.active || Settings.shared.showListArtwork
     val itemEnabled = enabled && !item.isUnavailable
     val currentSong = isCurrent && (item is SongItem || item is EpisodeItem)
     val colors = animateCurrentSongColors(currentSong)
@@ -1181,10 +1180,10 @@ fun ListCard(
     isPlaying: Boolean = false,
 ) {
     Row(
-        Modifier.fillMaxWidth().height(if (Ahu.active) Ahu.listRowDp.dp else 48.dp).ahuRowDivider(),
+        Modifier.fillMaxWidth().height(if (Ahu.active) Ahu.listRowDp.dp else 48.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (!Ahu.active || Settings.shared.listArtworkOther) {
+        if (!Ahu.active || Settings.shared.showListArtwork) {
             Artwork(
                 thumbnail,
                 icon,

@@ -94,6 +94,7 @@ import androidx.compose.ui.window.PopupPositionProvider
 import androidx.compose.ui.window.PopupProperties
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.more_options
+import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.ahuOrdered
 import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.ahu.destructiveColor
@@ -638,7 +639,7 @@ fun ExpressiveMenuActionGroup(
                     )
                 },
                 supportingText =
-                    action.description?.let { description ->
+                    action.description?.takeUnless { Ahu.carbon }?.let { description ->
                         {
                             Text(
                                 description,

@@ -89,11 +89,11 @@ fun AhuAudioSheet(
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             VolumeRow(stringResource(Res.string.ahu_audio_player_volume), "${(playerVolume * PERCENT).roundToInt()} %") {
-                Slider(value = playerVolume, onValueChange = viewModel::setPlayerVolume, valueRange = 0f..1f)
+                AhuSlider(value = playerVolume, onValueChange = viewModel::setPlayerVolume, valueRange = 0f..1f)
             }
             if (system != null && system.max > 0) {
                 VolumeRow(stringResource(Res.string.ahu_audio_system_volume), "${systemLevel * PERCENT / system.max} %") {
-                    Slider(
+                    AhuSlider(
                         value = systemLevel.toFloat(),
                         onValueChange = {
                             systemLevel = it.roundToInt()
@@ -110,7 +110,7 @@ fun AhuAudioSheet(
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                Slider(
+                AhuSlider(
                     value = boost,
                     onValueChange = { EqualizerProfiles.setPreamp(it.roundToInt().toDouble()) },
                     valueRange = 0f..MAX_AUDIO_BOOST_DB.toFloat(),

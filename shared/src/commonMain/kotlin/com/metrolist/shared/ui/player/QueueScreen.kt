@@ -600,7 +600,7 @@ fun QueueScreen(
                     )
                 }
 
-                if (!Ahu.active && state.chips.isNotEmpty()) {
+                if (!Ahu.carbon && state.chips.isNotEmpty()) {
                     ChipShelf(
                         options = state.chips,
                         selectedOption = state.chips.firstOrNull(RadioQueueChip::isSelected),
@@ -1546,7 +1546,7 @@ private fun TrackItem(
                     }
                 }
 
-                if (!Ahu.active || Settings.shared.listArtworkQueue) {
+                if (!Ahu.active || Settings.shared.showListArtwork) {
                     Box(
                         modifier =
                             Modifier
