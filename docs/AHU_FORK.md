@@ -250,4 +250,4 @@ Aussehen > „Large screens and cars“ und „Night and screen“, Player > „
 - Die festen Playlists (Liked, Downloaded, My top 100, Cached, Uploaded) haben keine Drei-Punkte-Taste und kein Menü mehr.
 - Playlists zeigen ihre Größe als Zahl am rechten Rand; der Untertitel enthält nur noch den Autor.
 - Erste Zeile der Liste: die zuletzt gespielte Warteschlange mit laufendem Titel; Tippen schaltet Wiedergabe/Pause (`LibraryResumeRow`).
-- Favoriten: Jede eigene oder gespeicherte Playlist hat in der Bibliothek (flache Themes, Listenansicht) einen Stern. Ausgefüllt = Favorit; Favoriten stehen ganz oben in der Liste, danach die übrigen in der gewählten Reihenfolge (`Settings.favoritePlaylistIds`). Die festen Playlists (Liked usw.) haben keinen Stern.
+- Favoriten: Jede eigene oder gespeicherte Playlist hat in der Bibliothek (flache Themes, Listenansicht) einen Stern. Ausgefüllt = Favorit; Favoriten stehen direkt unter der „zuletzt gespielt“-Zeile, vor den festen Playlists (Liked usw.), danach die übrigen in der gewählten Reihenfolge (`Settings.favoritePlaylistIds`). Die festen Playlists haben keinen Stern.

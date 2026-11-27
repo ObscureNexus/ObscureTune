@@ -32,6 +32,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.shape.CircleShape
@@ -572,56 +573,46 @@ fun LibraryContent(
                                 LibraryResumeRow()
                             }
                         }
-                        items(
-                            count = searchedAutoPlaylists.size,
-                            key = { "auto_${searchedAutoPlaylists[it].type}" },
-                            contentType = { "auto_playlist" },
-                            span = { GridItemSpan(if (isGridView) 1 else maxLineSpan) },
-                        ) { index ->
-                            val playlist = searchedAutoPlaylists[index]
-                            Box(Modifier.animateItem()) {
-                                itemContainer(
-                                    HiddenLibraryItem(
-                                        HiddenLibraryItemType.AUTO,
-                                        playlist.type,
-                                        playlist.title,
-                                        subtitle = playlist.subtitle,
-                                    ),
-                                    null,
-                                    isGridView,
-                                    { onAutoPlaylistClick(playlist.type) },
-                                ) {
-                                    AutoPlaylistItem(playlist, isGridView, sharedArtwork("auto_${playlist.type}"))
-                                }
-                            }
-                        }
-                        if (searchedItems.isEmpty() && searchedAutoPlaylists.isEmpty() && !error) {
-                            item(key = "library_empty", contentType = "status", span = { GridItemSpan(maxLineSpan) }) {
-                                Box(Modifier.fillMaxWidth().padding(48.dp), contentAlignment = Alignment.Center) {
-                                    if (isLoading) {
-                                        Column(
-                                            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-                                            horizontalAlignment = Alignment.CenterHorizontally,
-                                            verticalArrangement = Arrangement.spacedBy(12.dp),
-                                        ) {
-                                            ContainedLoadingIndicator(label = text.loading)
-                                        }
-                                    } else {
-                                        Text(
-                                            if (searchQuery.isNotBlank()) text.searchNoResults else text.empty,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-                                        )
+                        val autoItems: LazyGridScope.() -> Unit = {
+                            items(
+                                count = searchedAutoPlaylists.size,
+                                key = { "auto_${searchedAutoPlaylists[it].type}" },
+                                contentType = { "auto_playlist" },
+                                span = { GridItemSpan(if (isGridView) 1 else maxLineSpan) },
+                            ) { index ->
+                                val playlist = searchedAutoPlaylists[index]
+                                Box(Modifier.animateItem()) {
+                                    itemContainer(
+                                        HiddenLibraryItem(
+                                            HiddenLibraryItemType.AUTO,
+                                            playlist.type,
+                                            playlist.title,
+                                            subtitle = playlist.subtitle,
+                                        ),
+                                        null,
+                                        isGridView,
+                                        { onAutoPlaylistClick(playlist.type) },
+                                    ) {
+                                        AutoPlaylistItem(playlist, isGridView, sharedArtwork("auto_${playlist.type}"))
                                     }
                                 }
                             }
-                        } else {
+                        }
+                        val favoriteCount =
+                            if (Ahu.carbon && !reorderEnabled && favorites.isNotEmpty()) {
+                                val ids = Settings.shared.favoritePlaylistIdSet()
+                                searchedItems.takeWhile { it is PlaylistItem && it.id in ids }.size
+                            } else {
+                                0
+                            }
+                        val libraryRange: LazyGridScope.(Int, Int) -> Unit = { start, end ->
                             items(
-                                count = searchedItems.size,
-                                key = { index -> searchedItems[index].libraryReorderKey },
-                                contentType = { index -> searchedItems[index]::class },
+                                count = end - start,
+                                key = { index -> searchedItems[start + index].libraryReorderKey },
+                                contentType = { index -> searchedItems[start + index]::class },
                                 span = { GridItemSpan(if (isGridView) 1 else maxLineSpan) },
-                            ) { index ->
+                            ) { relative ->
+                                val index = start + relative
                                 val item = searchedItems[index]
                                 val playback by rememberItemPlayback(item.id, currentSongIdState, isPlayingState)
 
@@ -677,6 +668,32 @@ fun LibraryContent(
                                     }
                                 }
                             }
+                        }
+                        if (searchedItems.isEmpty() && searchedAutoPlaylists.isEmpty() && !error) {
+                            item(key = "library_empty", contentType = "status", span = { GridItemSpan(maxLineSpan) }) {
+                                Box(Modifier.fillMaxWidth().padding(48.dp), contentAlignment = Alignment.Center) {
+                                    if (isLoading) {
+                                        Column(
+                                            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                                            horizontalAlignment = Alignment.CenterHorizontally,
+                                            verticalArrangement = Arrangement.spacedBy(12.dp),
+                                        ) {
+                                            ContainedLoadingIndicator(label = text.loading)
+                                        }
+                                    } else {
+                                        Text(
+                                            if (searchQuery.isNotBlank()) text.searchNoResults else text.empty,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                                        )
+                                    }
+                                }
+                            }
+                        } else {
+                            // Favourite playlists, then the fixed ones, then the rest.
+                            if (favoriteCount > 0) libraryRange(0, favoriteCount)
+                            autoItems()
+                            libraryRange(favoriteCount, searchedItems.size)
                         }
                     }
                 }
