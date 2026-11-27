@@ -104,6 +104,12 @@ Hinweis zur Methode: Beim Entfernen traten mehrere Rückgriffe auf kleine, schei
 
 Das Konto-Symbol im Kopf öffnet direkt die Einstellungen (`Screen.Settings`); der frühere Konto-Dialog (`AccountMenu`) ist entfernt. Oben in den Einstellungen steht die Seite „Account“ (`AccountSettingsRegistration`, `SettingsPageId.ACCOUNT`, Daten über `SharedSettingsHost.account`): abgemeldet „Sign in“ und „Log in with token“, angemeldet „Switch YouTube channel“ und „Log out“. Der Verlauf ist weiter über das Verlauf-Symbol im Kopf erreichbar.
 
+## Datenschutz und Herkunft (Prüfung der Einstellungen)
+
+- Keine Absturzberichte: Der Release-Build enthielt die feste Sentry-Adresse des Originalprojekts. Release und Benchmark nutzen jetzt wie Debug die leeren Reporter (`src/debug/kotlin`), das Sentry-Plugin, die Bibliothek und die Konfiguration sind aus `androidApp/build.gradle.kts` entfernt, `src/release` ist gelöscht, und `isCrashReportingAvailable()` liefert immer `false` (Einrichtungsschritt und Datenschutzoption entfallen). Lyprio-Zugangsdaten stehen nicht im Repository (nur Umgebungsvariablen/`local.properties`, sonst leer).
+- Einstellungen: 13 ungenutzte Variablen der entfernten Funktionen sind gelöscht; die Seiten-IDs `DISCORD`, `LAST_FM`, `LISTEN_BRAINZ` ebenso. Material You, Songfarben und Palettenstil sind in Carbon/Mutagen ausgegraut. Texte zu „stats“ und „Show all features“ bereinigt.
+- About: Fork-Hinweis, nur noch der Link zum Originalprojekt (keine Discord-/Telegram-Gemeinschaft des Originals). Mitwirkende und Lizenz bleiben (GPL).
+
 ## Layoutsysteme
 
 Entscheidung nach **verfügbarer Fensterbreite** (dp), nicht nach Gerät. Split-Screen ändert die Fenstergröße zur Laufzeit.

@@ -39,6 +39,7 @@ import com.metrolist.shared.settings.desktopDefaultOpenTabs
 import com.metrolist.shared.settings.isDesktopMac
 import com.metrolist.shared.settings.normalizeDefaultOpenTab
 import com.metrolist.shared.settings.updateDefaultOpenTab
+import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
@@ -143,7 +144,8 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     checked = settings.matugenTheme,
                 ) { settings.matugenTheme = it }
             }
-            val matugenActive = host.platform == SettingsPlatform.DESKTOP && settings.matugenTheme
+            // A fixed theme (Carbon, Mutagen Ooze) or Matugen on desktop sets the palette; the generated-color options then do nothing.
+            val matugenActive = (host.platform == SettingsPlatform.DESKTOP && settings.matugenTheme) || Ahu.carbon || Ahu.mutagenTheme
             switch(
                 id = "materialYou",
                 title = stringResource(Res.string.material_you),

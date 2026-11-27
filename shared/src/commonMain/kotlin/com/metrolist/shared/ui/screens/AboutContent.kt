@@ -35,6 +35,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.about
+import com.metrolist.shared.generated.resources.about_fork_notice
+import com.metrolist.shared.generated.resources.about_original_project
 import com.metrolist.shared.generated.resources.brand_discord
 import com.metrolist.shared.generated.resources.brand_github
 import com.metrolist.shared.generated.resources.brand_telegram
@@ -243,8 +245,7 @@ data class AboutCommunityLink(
 
 val aboutCommunityLinks: List<AboutCommunityLink> =
     listOf(
-        AboutCommunityLink(AboutCommunityLinkKind.DISCORD, "https://discord.com/invite/zrdbeRG2Mt"),
-        AboutCommunityLink(AboutCommunityLinkKind.TELEGRAM, "https://t.me/metrolistapp"),
+        // Only the source of the original project stays; its chat communities do not support this fork.
         AboutCommunityLink(AboutCommunityLinkKind.REPOSITORY, "https://github.com/MetrolistGroup/Metrolist"),
     )
 
@@ -304,22 +305,34 @@ internal fun CommunitySection(
     text: AboutScreenText,
     onOpenLink: (AboutCommunityLink) -> Unit,
 ) {
-    PlayerMenuPrimaryActions(
-        actions =
-            aboutCommunityLinks.map { link ->
-                PlayerMenuAction(
-                    icon =
-                        when (link.kind) {
-                            AboutCommunityLinkKind.DISCORD -> MetrolistIconsBrand.Discord
-                            AboutCommunityLinkKind.TELEGRAM -> MetrolistIconsBrand.Telegram
-                            AboutCommunityLinkKind.REPOSITORY -> MetrolistIconsBrand.Github
-                            AboutCommunityLinkKind.LICENSE -> MetrolistIcons.Outlined.Info
-                        },
-                    title = text.communityLabel(link.kind),
-                    onClick = { onOpenLink(link) },
-                )
-            },
-    )
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(
+            text = sharedStringResource(Res.string.about_fork_notice),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        PlayerMenuPrimaryActions(
+            actions =
+                aboutCommunityLinks.map { link ->
+                    PlayerMenuAction(
+                        icon =
+                            when (link.kind) {
+                                AboutCommunityLinkKind.DISCORD -> MetrolistIconsBrand.Discord
+                                AboutCommunityLinkKind.TELEGRAM -> MetrolistIconsBrand.Telegram
+                                AboutCommunityLinkKind.REPOSITORY -> MetrolistIconsBrand.Github
+                                AboutCommunityLinkKind.LICENSE -> MetrolistIcons.Outlined.Info
+                            },
+                        title =
+                            if (link.kind == AboutCommunityLinkKind.REPOSITORY) {
+                                sharedStringResource(Res.string.about_original_project)
+                            } else {
+                                text.communityLabel(link.kind)
+                            },
+                        onClick = { onOpenLink(link) },
+                    )
+                },
+        )
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)

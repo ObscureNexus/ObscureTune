@@ -515,8 +515,10 @@
     <string name="theme_mode_mutagen_ooze">Mutagen Ooze</string>
     <string name="theme_mode_carbon">Carbon</string>
     <string name="theme_mode_carbon_light">Carbon Light</string>
-    <string name="show_advanced_features">Show all features</string>
-    <string name="show_advanced_features_description">Android Auto and AI lyrics translation, hidden in the large-screen layout</string>
+    <string name="show_advanced_features">Android Auto and AI translation</string>
+    <string name="show_advanced_features_description">Hidden by default in the large-screen layout</string>
+    <string name="about_fork_notice">This app is an independent fork of Metrolist and is not affiliated with the Metrolist project. Please do not send support requests for it to the original project.</string>
+    <string name="about_original_project">Original project (Metrolist)</string>
     <string name="settings_account_signed_out">Not signed in</string>
     <string name="legacy_features">Legacy features</string>
     <string name="legacy_features_overview">Rarely needed features, switched off completely until you enable them</string>
@@ -749,7 +751,7 @@
     <string name="restore_hidden_item_title">Show again?</string>
     <string name="restore_hidden_item_message">Show “%1$s” again?</string>
     <string name="unblock_artist_title">Unblock artist?</string>
-    <string name="unblock_artist_message">Allow “%1$s” in queues, recommendations, and stats again?</string>
+    <string name="unblock_artist_message">Allow “%1$s” in queues and recommendations again?</string>
     <!-- Translators: Imperative action label for hide from library in the multiple app screens. -->
     <string name="hide_from_library">Hide from library</string>
     <string name="hide_from_library_local">Hide locally</string>
@@ -1330,7 +1332,7 @@
     <!-- Translators: Option or section label for blocked artists in the settings. -->
     <string name="blocked_artists">Blocked artists</string>
     <!-- Translators: Supporting text beneath the blocked artists option in the settings. -->
-    <string name="blocked_artists_desc">Artists blocked from queues, recommendations, and stats</string>
+    <string name="blocked_artists_desc">Artists blocked from queues and recommendations</string>
     <!-- Translators: Empty-state message for blocked artists empty in the settings. -->
     <string name="blocked_artists_empty">No blocked artists</string>
     <!-- Translators: Supporting text beneath the blocked artists empty option in the settings. -->
