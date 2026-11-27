@@ -380,6 +380,14 @@ internal fun SettingsUiRegistryBuilder.registerPlaybackSettings(host: SharedSett
                     settings.autoDownloadOnLike = enabled
                 }
             }
+            if (host.platform == SettingsPlatform.ANDROID) {
+                switch(
+                    id = "downloadWifiOnly",
+                    title = stringResource(Res.string.download_wifi_only),
+                    description = stringResource(Res.string.download_wifi_only_desc),
+                    checked = settings.downloadWifiOnly,
+                ) { settings.downloadWifiOnly = it }
+            }
             if (host.platform != SettingsPlatform.IOS) {
                 switch(
                     id = "autoDownloadSavedCollections",

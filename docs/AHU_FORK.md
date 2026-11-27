@@ -145,3 +145,10 @@ Onboarding: im AHU-Modus 4 statt 6 Schritte (ohne Sprache/Lyrics und Wiedergabe)
 6. Warteschlange als Liste.
 7. Reduktion (Statistiken, Wrapped, Listen-Together, Discord, Recognition etc. ausblenden).
 8. Optional: Offline-Vorrang, Sprachsuche.
+
+## Download only on Wi-Fi
+
+Setting `downloadWifiOnly` (Playback > Queue). `DownloadService` waits before each
+download while the active network is metered (polls every 5 s) and continues once an
+unmetered network is available. The queue is not changed. Only built and installed,
+not tested with a real metered/unmetered switch.

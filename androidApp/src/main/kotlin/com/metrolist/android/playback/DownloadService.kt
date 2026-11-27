@@ -4,16 +4,20 @@ import android.app.Service
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import android.os.Build
 import android.os.IBinder
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import com.metrolist.android.App
+import com.metrolist.shared.settings.Settings
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import org.koin.core.context.GlobalContext
@@ -79,6 +83,21 @@ class DownloadService : Service() {
         super.onDestroy()
     }
 
+    /** With "Wi-Fi only" on, queued downloads wait here until the active network is unmetered. */
+    private suspend fun awaitAllowedNetwork(): Boolean {
+        val connectivity = getSystemService(ConnectivityManager::class.java)
+        while (Settings.shared.downloadWifiOnly && isMetered(connectivity)) {
+            if (!serviceScope.isActive) return false
+            delay(NETWORK_POLL_MS)
+        }
+        return true
+    }
+
+    private fun isMetered(connectivity: ConnectivityManager): Boolean {
+        val caps = connectivity.getNetworkCapabilities(connectivity.activeNetwork) ?: return true
+        return !caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED)
+    }
+
     private fun drainQueue(startId: Int) {
         synchronized(drainLock) {
             latestStartId = startId
@@ -93,7 +112,7 @@ class DownloadService : Service() {
                     manager.resetInterruptedDownloads()
                     var completedStartId = 0
                     do {
-                        while (isActive && manager.processNext()) {
+                        while (isActive && awaitAllowedNetwork() && manager.processNext()) {
                         }
                     } while (
                         synchronized(drainLock) {
@@ -119,6 +138,7 @@ class DownloadService : Service() {
 
     companion object {
         private const val TAG = "DownloadService"
+        private const val NETWORK_POLL_MS = 5_000L
 
         fun start(context: Context): Boolean =
             try {

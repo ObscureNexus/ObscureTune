@@ -3063,6 +3063,8 @@
     <!-- Translators: Error message about export in the collection export dialog. -->
     <string name="export_failed">Failed to export playlist</string>
     <!-- Translators: Option or section label for auto download on like in the settings. -->
+    <string name="download_wifi_only">Download on Wi-Fi only</string>
+    <string name="download_wifi_only_desc">Queued downloads wait until an unmetered connection is available</string>
     <string name="auto_download_on_like">Auto download on like</string>
     <!-- Translators: Settings switch that downloads every song of an album or playlist when it is saved to the library. -->
     <string name="auto_download_saved_collections">Auto download saved albums and playlists</string>
