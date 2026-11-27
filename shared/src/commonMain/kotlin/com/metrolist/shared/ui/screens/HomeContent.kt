@@ -46,6 +46,7 @@ import androidx.compose.material3.carousel.CarouselItemDrawInfo
 import androidx.compose.material3.carousel.HorizontalMultiBrowseCarousel
 import androidx.compose.material3.carousel.rememberCarouselState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
@@ -102,6 +103,7 @@ import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.displayName
 import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.ahu.Ahu
+import com.metrolist.shared.ui.ahu.LocalAhuHomeList
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.ahu.toAhuShelves
@@ -1205,19 +1207,21 @@ private fun HomeListItem(
 ) {
     val playback by rememberItemPlayback(item.id, currentSongId, isPlaying)
     val enabled = !item.isUnavailable && isItemEnabled(item)
-    YTListItem(
-        item = item,
-        onClick = { onItemClick(item) },
-        onLongClick = onItemLongClick?.let { handler -> { handler(item) } },
-        onShowMenu = onItemLongClick?.let { handler -> { handler(item) } },
-        onArtistClick = onArtistClick.takeIf { enabled },
-        onAlbumClick = onAlbumClick.takeIf { enabled },
-        onAlbumPlay = onPlayAlbum?.let { play -> { (item as? AlbumItem)?.let(play) } },
-        isCurrent = playback.isCurrent,
-        isPlaying = playback.isPlaying,
-        enabled = enabled,
-        clickableMetadata = isWide && !LocalIsTv.current,
-    )
+    CompositionLocalProvider(LocalAhuHomeList provides true) {
+        YTListItem(
+            item = item,
+            onClick = { onItemClick(item) },
+            onLongClick = onItemLongClick?.let { handler -> { handler(item) } },
+            onShowMenu = onItemLongClick?.let { handler -> { handler(item) } },
+            onArtistClick = onArtistClick.takeIf { enabled },
+            onAlbumClick = onAlbumClick.takeIf { enabled },
+            onAlbumPlay = onPlayAlbum?.let { play -> { (item as? AlbumItem)?.let(play) } },
+            isCurrent = playback.isCurrent,
+            isPlaying = playback.isPlaying,
+            enabled = enabled,
+            clickableMetadata = isWide && !LocalIsTv.current,
+        )
+    }
 }
 
 internal fun homeCardSubtitle(item: YTItem): String? =

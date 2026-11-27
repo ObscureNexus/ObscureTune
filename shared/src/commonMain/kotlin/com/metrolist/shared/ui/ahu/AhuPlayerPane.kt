@@ -26,6 +26,8 @@ import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -41,6 +43,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.action_like
+import com.metrolist.shared.generated.resources.add_to_playlist
 import com.metrolist.shared.generated.resources.ahu_audio
 import com.metrolist.shared.generated.resources.collapse
 import com.metrolist.shared.generated.resources.menu_seek_backward
@@ -66,6 +69,7 @@ import com.metrolist.shared.ui.components.focusOutline
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.equalizer.MetroEqSheet
 import com.metrolist.shared.ui.icons.MetrolistIcons
+import com.metrolist.shared.ui.player.LocalPlayerPlatform
 import com.metrolist.shared.ui.player.PlayerProgressSlider
 import com.metrolist.shared.ui.player.QueueScreen
 import com.metrolist.shared.viewmodels.PlayerViewModel
@@ -91,7 +95,21 @@ fun AhuPlayerPane(
     val isLoading by viewModel.isPlaybackLoading.collectAsState()
     val song = uiState.currentSong ?: return
     var showAudio by remember { mutableStateOf(false) }
-    val tab = runCatching { PlayerPaneTab.valueOf(Settings.shared.playerPaneTab) }.getOrDefault(PlayerPaneTab.COVER)
+    val videoTabAvailable = Settings.shared.ahuVideoTab && uiState.isVideoAvailable && !compact
+    var videoSelected by remember(song.id) { mutableStateOf(false) }
+    val savedTab = runCatching { PlayerPaneTab.valueOf(Settings.shared.playerPaneTab) }.getOrDefault(PlayerPaneTab.COVER)
+    val tab =
+        if (videoSelected &&
+            videoTabAvailable
+        ) {
+            PlayerPaneTab.VIDEO
+        } else {
+            savedTab.takeIf { it != PlayerPaneTab.VIDEO } ?: PlayerPaneTab.COVER
+        }
+    // The video only plays while its tab is open; leaving the tab (or the song) returns to audio.
+    LaunchedEffect(videoSelected) { if (videoSelected) viewModel.setVideoMode(true) }
+    DisposableEffect(videoSelected) { onDispose { if (videoSelected) viewModel.setVideoMode(false) } }
+    var showSongActions by remember { mutableStateOf(false) }
     val seekSeconds = Settings.shared.seekDurationSeconds
 
     Column(
@@ -149,7 +167,14 @@ fun AhuPlayerPane(
             }
         } else {
             Column(Modifier.fillMaxWidth().weight(1f), verticalArrangement = Arrangement.spacedBy(AhuSpacing.S)) {
-                AhuPaneTabs(selected = tab, onSelect = { Settings.shared.playerPaneTab = it.name })
+                AhuPaneTabs(
+                    selected = tab,
+                    onSelect = {
+                        videoSelected = it == PlayerPaneTab.VIDEO
+                        if (it != PlayerPaneTab.VIDEO) Settings.shared.playerPaneTab = it.name
+                    },
+                    tabs = PlayerPaneTab.entries.filter { it != PlayerPaneTab.VIDEO || videoTabAvailable },
+                )
                 Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
                     when (tab) {
                         PlayerPaneTab.CODECS -> {
@@ -158,6 +183,18 @@ fun AhuPlayerPane(
 
                         PlayerPaneTab.RELATED -> {
                             AhuRelatedList(viewModel, song.id)
+                        }
+
+                        PlayerPaneTab.VIDEO -> {
+                            LocalPlayerPlatform.current.MusicVideoSurface(
+                                modifier = Modifier.fillMaxWidth().aspectRatio(VIDEO_ASPECT),
+                                cornerRadius = 0.dp,
+                                fillContainer = true,
+                                showControls = false,
+                                useSurfaceView = false,
+                                onFullscreenClick = null,
+                                onPiPClick = null,
+                            )
                         }
 
                         PlayerPaneTab.COVER -> {
@@ -263,6 +300,12 @@ fun AhuPlayerPane(
                 icon = if (uiState.isLiked) MetrolistIcons.Default.Favorite else MetrolistIcons.Outlined.FavoriteBorder,
                 modifier = cell,
             )
+            AhuIconCell(
+                icon = MetrolistIcons.AutoMirrored.Outlined.PlaylistAdd,
+                description = stringResource(Res.string.add_to_playlist),
+                onClick = { showSongActions = true },
+                modifier = cell,
+            )
             AhuToggle(
                 checked = uiState.isShuffleOn,
                 onCheckedChange = { viewModel.toggleShuffle() },
@@ -296,10 +339,12 @@ fun AhuPlayerPane(
             )
         }
     }
+    if (showSongActions) AhuSongActionsSheet(viewModel = viewModel, onDismiss = { showSongActions = false })
     if (showAudio) AhuAudioSheet(viewModel = viewModel, onDismiss = { showAudio = false })
 }
 
 private val AHU_GAP = AhuSpacing.S
+private const val VIDEO_ASPECT = 16f / 9f
 
 @Composable
 private fun AhuToggle(

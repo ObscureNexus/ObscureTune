@@ -109,12 +109,14 @@ import com.metrolist.shared.model.previewAspectRatio
 import com.metrolist.shared.model.previewThumbnailUrl
 import com.metrolist.shared.model.thumbnailAspectRatio
 import com.metrolist.shared.settings.ArtistNameAliases
+import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.displayName
 import com.metrolist.shared.settings.displayTitle
 import com.metrolist.shared.state.SongMetadataState
 import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.AhuRowMenuModifier
+import com.metrolist.shared.ui.ahu.LocalAhuHomeList
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.ahu.ahuRowDivider
@@ -272,7 +274,9 @@ fun SongListItem(
     enabled: Boolean = !song.isUnavailable,
 ) {
     val effectiveSong = SongMetadataState.apply(song)
-    val hasArtwork = song.thumbnail != null && (isCurrent || showThumbnail || leadingContent != null || index == null)
+    val hasArtwork =
+        song.thumbnail != null && (isCurrent || showThumbnail || leadingContent != null || index == null) &&
+            (!Ahu.active || Settings.shared.listArtworkOther)
     val colors = animateCurrentSongColors(isCurrent)
     val contentColor = colors.content
     val subtitleColor = colors.subtitle
@@ -800,6 +804,7 @@ fun YTListItem(
     onAlbumPlay: (() -> Unit)? = null,
 ) {
     val pageArtwork = rememberAlbumArtworkSource(item, onClick)
+    val showArtwork = !Ahu.active || (if (LocalAhuHomeList.current) Settings.shared.listArtworkHome else Settings.shared.listArtworkOther)
     val itemEnabled = enabled && !item.isUnavailable
     val currentSong = isCurrent && (item is SongItem || item is EpisodeItem)
     val colors = animateCurrentSongColors(currentSong)
@@ -840,43 +845,47 @@ fun YTListItem(
             )
         val artworkRotation by rememberCurrentSongArtworkRotation(currentSong, isPlaying)
 
-        Box(
-            modifier =
-                Modifier
-                    .then(pageArtwork?.modifier(uiEnhanced(ThumbnailCornerRadius, 12.dp)) ?: Modifier)
-                    .squareArtworkSlot(if (Ahu.active) Ahu.listArtworkDp.dp else 48.dp, if (currentSong) 1f else item.thumbnailAspectRatio)
-                    .graphicsLayer { rotationZ = artworkRotation }
-                    .clip(shape)
-                    .background(MaterialTheme.colorScheme.secondaryContainer),
-            contentAlignment = Alignment.Center,
-        ) {
+        if (showArtwork) {
             Box(
                 modifier =
                     Modifier
-                        .fillMaxSize()
-                        .graphicsLayer { rotationZ = -artworkRotation },
+                        .then(pageArtwork?.modifier(uiEnhanced(ThumbnailCornerRadius, 12.dp)) ?: Modifier)
+                        .squareArtworkSlot(
+                            if (Ahu.active) Ahu.listArtworkDp.dp else 48.dp,
+                            if (currentSong) 1f else item.thumbnailAspectRatio,
+                        ).graphicsLayer { rotationZ = artworkRotation }
+                        .clip(shape)
+                        .background(MaterialTheme.colorScheme.secondaryContainer),
                 contentAlignment = Alignment.Center,
             ) {
-                if (item is PlaylistItem) {
-                    PlaylistCoverImage(item, Modifier.fillMaxSize())
-                } else if (item.thumbnail != null) {
-                    AsyncImage(
-                        url = item.displayThumbnailUrl,
-                        contentDescription = null,
-                        modifier = Modifier.fillMaxSize(),
-                        contentScale = ContentScale.Crop,
-                    )
-                }
-                if (item is AlbumItem && onAlbumPlay != null) {
-                    AlbumPlayButton(
-                        visible = !isCurrent,
-                        onClick = onAlbumPlay,
-                    )
+                Box(
+                    modifier =
+                        Modifier
+                            .fillMaxSize()
+                            .graphicsLayer { rotationZ = -artworkRotation },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    if (item is PlaylistItem) {
+                        PlaylistCoverImage(item, Modifier.fillMaxSize())
+                    } else if (item.thumbnail != null) {
+                        AsyncImage(
+                            url = item.displayThumbnailUrl,
+                            contentDescription = null,
+                            modifier = Modifier.fillMaxSize(),
+                            contentScale = ContentScale.Crop,
+                        )
+                    }
+                    if (item is AlbumItem && onAlbumPlay != null) {
+                        AlbumPlayButton(
+                            visible = !isCurrent,
+                            onClick = onAlbumPlay,
+                        )
+                    }
                 }
             }
-        }
 
-        Spacer(modifier = Modifier.width(if (Ahu.carbon) 10.dp else 12.dp))
+            Spacer(modifier = Modifier.width(if (Ahu.carbon) 10.dp else 12.dp))
+        }
 
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.Center) {
             ListItemTitle(
@@ -1175,27 +1184,29 @@ fun ListCard(
         Modifier.fillMaxWidth().height(if (Ahu.active) Ahu.listRowDp.dp else 48.dp).ahuRowDivider(),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Artwork(
-            thumbnail,
-            icon,
-            modifier =
-                Modifier
-                    .squareArtworkSlot(
-                        if (Ahu.active) Ahu.listArtworkDp.dp else 48.dp,
-                        artworkAspectRatio,
-                    ).then(artworkModifier),
-            iconSize = 24.dp,
-            cover = cover,
-            localArtwork = localArtwork,
-            cornerRadius = ThumbnailCornerRadius,
-            shape = artistId?.let { artistArtworkShape(it) } ?: gridCellShape(),
-            iconModifier = iconModifier,
-            overlay = artworkOverlay,
-            isPlaylistArtwork = isPlaylistArtwork,
-            isCurrent = isCurrent,
-            isPlaying = isPlaying,
-        )
-        Spacer(Modifier.width(if (Ahu.carbon) 10.dp else 12.dp))
+        if (!Ahu.active || Settings.shared.listArtworkOther) {
+            Artwork(
+                thumbnail,
+                icon,
+                modifier =
+                    Modifier
+                        .squareArtworkSlot(
+                            if (Ahu.active) Ahu.listArtworkDp.dp else 48.dp,
+                            artworkAspectRatio,
+                        ).then(artworkModifier),
+                iconSize = 24.dp,
+                cover = cover,
+                localArtwork = localArtwork,
+                cornerRadius = ThumbnailCornerRadius,
+                shape = artistId?.let { artistArtworkShape(it) } ?: gridCellShape(),
+                iconModifier = iconModifier,
+                overlay = artworkOverlay,
+                isPlaylistArtwork = isPlaylistArtwork,
+                isCurrent = isCurrent,
+                isPlaying = isPlaying,
+            )
+            Spacer(Modifier.width(if (Ahu.carbon) 10.dp else 12.dp))
+        }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.Center) {
             Text(
                 title,

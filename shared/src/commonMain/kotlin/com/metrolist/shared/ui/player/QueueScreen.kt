@@ -1546,43 +1546,45 @@ private fun TrackItem(
                     }
                 }
 
-                Box(
-                    modifier =
-                        Modifier
-                            .squareArtworkSlot(
-                                if (Ahu.carbon) Ahu.listArtworkDp.dp else 44.dp,
-                                if (isActive) 1f else track.thumbnailAspectRatio,
-                            ).graphicsLayer { rotationZ = artworkRotation }
-                            .clip(artworkShape)
-                            .background(MaterialTheme.colorScheme.surfaceContainerHighest),
-                    contentAlignment = Alignment.Center,
-                ) {
+                if (!Ahu.active || Settings.shared.listArtworkQueue) {
                     Box(
                         modifier =
                             Modifier
-                                .fillMaxSize()
-                                .graphicsLayer { rotationZ = -artworkRotation },
+                                .squareArtworkSlot(
+                                    if (Ahu.carbon) Ahu.listArtworkDp.dp else 44.dp,
+                                    if (isActive) 1f else track.thumbnailAspectRatio,
+                                ).graphicsLayer { rotationZ = artworkRotation }
+                                .clip(artworkShape)
+                                .background(MaterialTheme.colorScheme.surfaceContainerHighest),
                         contentAlignment = Alignment.Center,
                     ) {
-                        if (track.thumbnailUrl != null) {
-                            AsyncImage(
-                                url = track.thumbnailUrl,
-                                contentDescription = null,
-                                modifier = Modifier.fillMaxSize(),
-                                contentScale = ContentScale.Crop,
-                            )
-                        } else {
-                            Icon(
-                                imageVector = MetrolistIcons.Rounded.MusicNote,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.size(24.dp),
-                            )
+                        Box(
+                            modifier =
+                                Modifier
+                                    .fillMaxSize()
+                                    .graphicsLayer { rotationZ = -artworkRotation },
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            if (track.thumbnailUrl != null) {
+                                AsyncImage(
+                                    url = track.thumbnailUrl,
+                                    contentDescription = null,
+                                    modifier = Modifier.fillMaxSize(),
+                                    contentScale = ContentScale.Crop,
+                                )
+                            } else {
+                                Icon(
+                                    imageVector = MetrolistIcons.Rounded.MusicNote,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.size(24.dp),
+                                )
+                            }
                         }
                     }
-                }
 
-                Spacer(modifier = Modifier.width(10.dp))
+                    Spacer(modifier = Modifier.width(10.dp))
+                }
 
                 Column(
                     modifier = Modifier.weight(1f),

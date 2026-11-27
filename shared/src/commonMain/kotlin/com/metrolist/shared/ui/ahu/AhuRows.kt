@@ -126,3 +126,6 @@ fun ahuRowSubtitleStyle(default: androidx.compose.ui.text.TextStyle): androidx.c
 
 /** Touch box of the row menu button in the flat themes (40 dp, like the queue). */
 val AhuRowMenuModifier: Modifier get() = Modifier.size(40.dp)
+
+/** True inside the start page's lists, which have their own switch for cover images. */
+val LocalAhuHomeList = androidx.compose.runtime.compositionLocalOf { false }

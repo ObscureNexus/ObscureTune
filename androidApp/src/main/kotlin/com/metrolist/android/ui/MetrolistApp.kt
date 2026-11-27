@@ -1016,7 +1016,7 @@ fun MetrolistApp(
             LocalPlaybackController provides playbackController,
             LocalDownloadedSongIds provides downloadedSongIds,
             LocalPlayerConnection provides playerConnection,
-            LocalAhuHostAudio provides rememberAhuHostAudio(),
+            LocalAhuHostAudio provides rememberAhuHostAudio(addToPlaylist),
             LocalPlayerSession provides playerConnection,
             LocalPlayerPlatform provides playerPlatform,
             LocalListenTogetherManager provides listenTogetherManager,

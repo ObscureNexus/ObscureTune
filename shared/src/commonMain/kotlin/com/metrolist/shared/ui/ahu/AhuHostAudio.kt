@@ -7,6 +7,7 @@ package com.metrolist.shared.ui.ahu
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.staticCompositionLocalOf
+import com.metrolist.shared.model.SongItem
 
 /** The device's media volume (the system volume of the music stream), which only the host platform can read and set. */
 interface AhuSystemVolume {
@@ -17,10 +18,11 @@ interface AhuSystemVolume {
     fun set(level: Int)
 }
 
-/** What the audio panel needs from the host app: the system volume and the file picker for equalizer profiles. */
+/** What the player pane needs from the host app: the system volume, the equalizer profile picker and the playlist chooser. */
 class AhuHostAudio(
     val systemVolume: AhuSystemVolume?,
     val rememberProfilePicker: (@Composable (onPicked: (fileName: String, content: String) -> Unit) -> () -> Unit)?,
+    val addToPlaylist: ((List<SongItem>) -> Unit)? = null,
 )
 
 val LocalAhuHostAudio = staticCompositionLocalOf<AhuHostAudio?> { null }

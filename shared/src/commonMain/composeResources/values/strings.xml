@@ -526,6 +526,13 @@
     <string name="queue_search_bar_desc">A fuzzy search line at the bottom of the queue: typing letters in order finds titles and artists</string>
     <string name="ahu_audio_player_volume">Player volume</string>
     <string name="ahu_audio_system_volume">System volume</string>
+    <string name="ahu_tab_video">Video</string>
+    <string name="ahu_video_tab">Music video tab</string>
+    <string name="ahu_video_tab_desc">Shows the music video in the player pane for songs that have one. Do not watch it while driving</string>
+    <string name="list_artwork_home">Cover images on the start page</string>
+    <string name="list_artwork_queue">Cover images in the queue</string>
+    <string name="list_artwork_other">Cover images in other lists</string>
+    <string name="list_artwork_desc">Off: rows show text only</string>
     <string name="ahu_tab_cover">Cover</string>
     <string name="ahu_tab_codecs">Codecs</string>
     <string name="ahu_tab_related">Related</string>

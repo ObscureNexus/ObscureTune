@@ -1228,8 +1228,11 @@ class PlayerViewModel(
         playerConnection.selectQueueChip(chipId)
     }
 
-    fun addToQueue(song: SongItem) {
-        playerConnection.addToQueue(song)
+    fun addToQueue(
+        song: SongItem,
+        playNext: Boolean = false,
+    ) {
+        playerConnection.addToQueue(song, playNext)
     }
 
     fun addQueueEntry(entryKey: Long) {

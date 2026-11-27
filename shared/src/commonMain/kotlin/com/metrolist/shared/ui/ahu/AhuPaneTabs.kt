@@ -26,26 +26,29 @@ import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.ahu_tab_codecs
 import com.metrolist.shared.generated.resources.ahu_tab_cover
 import com.metrolist.shared.generated.resources.ahu_tab_related
+import com.metrolist.shared.generated.resources.ahu_tab_video
 import org.jetbrains.compose.resources.stringResource
 
 /** What the cover area of the player pane shows. */
-enum class PlayerPaneTab { COVER, CODECS, RELATED }
+enum class PlayerPaneTab { COVER, CODECS, RELATED, VIDEO }
 
-/** Cover, codecs and related songs as flat tabs above the cover area; the active tab carries a line in the accent colour. */
+/** Cover, codecs, related songs and (when the song has one) the music video as flat tabs above the cover area; the active tab carries a line in the accent colour. */
 @Composable
 fun AhuPaneTabs(
     selected: PlayerPaneTab,
     onSelect: (PlayerPaneTab) -> Unit,
     modifier: Modifier = Modifier,
+    tabs: List<PlayerPaneTab> = PlayerPaneTab.entries,
 ) {
     val labels =
         mapOf(
             PlayerPaneTab.COVER to stringResource(Res.string.ahu_tab_cover),
             PlayerPaneTab.CODECS to stringResource(Res.string.ahu_tab_codecs),
             PlayerPaneTab.RELATED to stringResource(Res.string.ahu_tab_related),
+            PlayerPaneTab.VIDEO to stringResource(Res.string.ahu_tab_video),
         )
     Row(modifier.fillMaxWidth().height(Ahu.MIN_TOUCH_DP.dp).ahuRowDivider()) {
-        PlayerPaneTab.entries.forEach { tab ->
+        tabs.forEach { tab ->
             val active = tab == selected
             Box(
                 modifier =

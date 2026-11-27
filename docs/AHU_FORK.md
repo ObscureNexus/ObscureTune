@@ -205,3 +205,9 @@ not tested with a real metered/unmetered switch.
 
 - Der Schalter oben rechts in der Warteschlange zeigt im AHU-Profil ein Mehrfachauswahl-Symbol statt des Schlosses (Funktion unverändert: schaltet Auswahl-Kästchen, Ziehgriffe und Wischen zum Entfernen).
 - Das Audio-Fenster (Lautsprecher-Taste im Player) enthält von oben nach unten: Player-Lautstärke (Lautstärke des Players, 0 bis 100 %), Systemlautstärke (Medien-Lautstärke von Android, folgt den Hardwaretasten), Lautstärke-Boost (0 bis +12 dB) und darunter den Equalizer (`MetroEqScreen`). Die Systemlautstärke und die Dateiauswahl für Profile liefert der Android-Teil über `LocalAhuHostAudio`.
+
+## Playlist-Taste, Video-Tab, Cover-Schalter
+
+- Untere Reihe des Players: neben dem Herz eine Playlist-Taste. Sie öffnet ein Fenster (`AhuSongActionsSheet`) mit „Add to playlist“ (öffnet die vorhandene Playlist-Auswahl über `AhuHostAudio.addToPlaylist`), „Play next“, „Add to queue“ und „Remove from queue“ (rot, zuletzt).
+- Tab „Video“ im Coverbereich, nur wenn der Titel ein Musikvideo hat (`isVideoAvailable`) und der Schalter „Music video tab“ an ist (Standard an). Das Video läuft nur, solange der Tab offen ist; beim Verlassen oder Songwechsel geht es zurück auf Audio (`setVideoMode`). Das Video wird nicht gespeichert gewählt. Hinweis: Video während der Fahrt ist in vielen Ländern verboten; der Schalter ist dafür da.
+- Schalter für Cover in Listen: Startseite, Warteschlange, übrige Listen (`listArtworkHome`, `listArtworkQueue`, `listArtworkOther`). Aus = Zeilen nur mit Text.
