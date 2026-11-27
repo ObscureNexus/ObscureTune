@@ -1129,9 +1129,9 @@ private fun PlaylistHeader(
             modifier
                 .padding(horizontal = queueHorizontalInset)
                 .fillMaxWidth()
-                .heightIn(min = 64.dp),
+                .heightIn(min = if (Ahu.carbon) 48.dp else 64.dp),
     ) {
-        Column(Modifier.padding(horizontal = 8.dp, vertical = 8.dp)) {
+        Column(Modifier.padding(horizontal = 8.dp, vertical = if (Ahu.carbon) 4.dp else 8.dp)) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,

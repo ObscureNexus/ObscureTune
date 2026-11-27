@@ -8,12 +8,14 @@ package com.metrolist.shared.ui.components.sliders
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsDraggedAsState
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
@@ -48,6 +50,7 @@ import androidx.compose.ui.unit.dp
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.SliderStyle
 import com.metrolist.shared.ui.LocalIsTv
+import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.playback.retainPlaybackKeyFocus
 
@@ -91,6 +94,29 @@ fun PlaybackProgressSlider(
     val focused by interactionSource.collectIsFocusedAsState()
     val isTv = LocalIsTv.current
     val focusColor = MaterialTheme.colorScheme.primary
+    if (Ahu.carbon) {
+        // Carbon: a flat rectangular track with a thin bar as thumb. The fork leaves the stock Material look here.
+        val activeColor = if (enabled) colors.activeTrackColor else colors.disabledActiveTrackColor
+        val inactiveColor = if (enabled) colors.inactiveTrackColor else colors.disabledInactiveTrackColor
+        Slider(
+            state = sliderState,
+            modifier = modifier.retainPlaybackKeyFocus().fillMaxWidth(),
+            enabled = enabled,
+            onValueChange = onValueChange,
+            onValueChangeFinished = onValueChangeFinished,
+            colors = colors,
+            interactionSource = interactionSource,
+            thumb = {
+                if (showThumb) Box(Modifier.size(width = 4.dp, height = 28.dp).background(activeColor))
+            },
+            track = { state ->
+                Box(Modifier.fillMaxWidth().height(8.dp).background(inactiveColor)) {
+                    Box(Modifier.fillMaxWidth(state.value.coerceIn(0f, 1f)).fillMaxHeight().background(activeColor))
+                }
+            },
+        )
+        return
+    }
     if (style == SliderStyle.DEFAULT) {
         if (!showThumb) {
             Slider(
