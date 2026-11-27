@@ -529,7 +529,7 @@ fun artistMediaMenuModel(
         fallbackIcon = MetrolistIcons.Outlined.AccountCircle,
         artistId = artist.id,
         description = artist.description,
-        primaryActions = primaryActions(onDismiss, onPlay, onShuffle, onShare),
+        primaryActions = primaryActions(onDismiss, onPlay, onShuffle, onShare.takeUnless { Ahu.active }),
         actionGroups =
             listOf(
                 queueActions(onDismiss, onPlayNext, onAddToQueue),
@@ -555,7 +555,12 @@ fun artistMediaMenuModel(
                     hideAction(onDismiss, { HiddenHomeItems.hide(artist) }, stringResource(Res.string.hide_from_home)),
                     hideAction(onDismiss, onHideFromLibrary),
                 ),
-                additionalActions,
+                additionalActions +
+                    listOfNotNull(
+                        onShare?.takeIf { Ahu.active }?.let {
+                            action(MetrolistIcons.Outlined.Share, stringResource(Res.string.share), onDismiss, it)
+                        },
+                    ),
             ),
     )
 }
@@ -766,7 +771,7 @@ private fun collectionMediaMenuModel(
             listOfNotNull(
                 onShuffle?.let { action(MetrolistIcons.Rounded.Shuffle, shuffleLabel, onDismiss, it) },
                 extraPrimaryAction,
-                onShare?.let { action(MetrolistIcons.Outlined.Share, shareLabel, onDismiss, it) },
+                onShare?.takeUnless { Ahu.active }?.let { action(MetrolistIcons.Outlined.Share, shareLabel, onDismiss, it) },
             ),
         actionGroups =
             listOf(
@@ -777,7 +782,11 @@ private fun collectionMediaMenuModel(
                     hideAction(onDismiss, onHideFromLibrary, hideFromLibraryLabel),
                     downloadAction(downloadState, downloadProgress, downloadIsPodcast, onDismiss, onDownload, removeDownloadLabel),
                 ),
-            ) + trailingGroups,
+            ) + trailingGroups +
+                listOfNotNull(
+                    // Large-screen profile: sharing is an entry of the list, not a main button.
+                    onShare?.takeIf { Ahu.active }?.let { listOf(action(MetrolistIcons.Outlined.Share, shareLabel, onDismiss, it)) },
+                ),
     )
 }
 

@@ -93,7 +93,8 @@ fun AhuPlayerPane(
     val seekSeconds = Settings.shared.seekDurationSeconds
 
     Column(
-        modifier = modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = if (compact) 8.dp else 16.dp),
+        // No bottom padding: like the queue, the pane runs down to the system bar.
+        modifier = modifier.fillMaxSize().padding(start = 16.dp, end = 16.dp, top = if (compact) 8.dp else 12.dp),
         verticalArrangement = Arrangement.spacedBy(if (compact) 8.dp else 12.dp),
     ) {
         if (compact) {
