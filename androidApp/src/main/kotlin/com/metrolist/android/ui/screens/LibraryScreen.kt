@@ -129,6 +129,7 @@ import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.YTItem
 import com.metrolist.shared.settings.BlockedContent
 import com.metrolist.shared.settings.HiddenLibraryItem
+import com.metrolist.shared.settings.HiddenLibraryItemType
 import com.metrolist.shared.settings.HiddenLibraryItems
 import com.metrolist.shared.settings.LibraryFilterType
 import com.metrolist.shared.settings.Settings
@@ -544,14 +545,16 @@ fun LibraryScreen(
                 onSearchDescendingChange = viewModel::setSearchDescending,
                 itemContainer = { hiddenItem, item, isGridView, onClick, itemContent ->
                     val content: @Composable () -> Unit = {
+                        // The fixed playlists (Liked, Downloaded, ...) offer nothing in a menu in the flat themes.
+                        val noMenu = Ahu.carbon && hiddenItem.type == HiddenLibraryItemType.AUTO
                         LibraryItemContainer(
                             isGridView = isGridView,
-                            onMenuClick = { menuItem = hiddenItem to item },
+                            onMenuClick = if (noMenu) null else ({ menuItem = hiddenItem to item }),
                             modifier =
                                 Modifier.combinedClickable(
                                     onClick = onClick,
                                     onLongClickLabel = moreOptionsLabel,
-                                    onLongClick = { menuItem = hiddenItem to item },
+                                    onLongClick = { if (!noMenu) menuItem = hiddenItem to item },
                                 ),
                             content = itemContent,
                         )

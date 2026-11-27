@@ -10,6 +10,8 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.calculateZoom
@@ -21,11 +23,13 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyGridState
@@ -52,6 +56,7 @@ import androidx.compose.material3.ToggleButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -109,6 +114,7 @@ import com.metrolist.shared.model.isPodcast
 import com.metrolist.shared.model.isSystemPlaylist
 import com.metrolist.shared.model.parseDisplayCount
 import com.metrolist.shared.model.thumbnailAspectRatio
+import com.metrolist.shared.playback.LocalPlayerSession
 import com.metrolist.shared.settings.ArtistNameAliases
 import com.metrolist.shared.settings.BlockedContent
 import com.metrolist.shared.settings.HiddenLibraryItem
@@ -126,9 +132,12 @@ import com.metrolist.shared.settings.moveLibraryItems
 import com.metrolist.shared.settings.orderLibraryItems
 import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.AhuCircle
+import com.metrolist.shared.ui.ahu.AhuSpacing
+import com.metrolist.shared.ui.ahu.AhuTabRow
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.ahu.ahuRounded
+import com.metrolist.shared.ui.ahu.ahuRowDivider
 import com.metrolist.shared.ui.components.ChipShelf
 import com.metrolist.shared.ui.components.CollectionPreviews
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
@@ -546,6 +555,11 @@ fun LibraryContent(
                                 }
                             }
                         }
+                        if (Ahu.carbon && !isGridView && searchQuery.isBlank()) {
+                            item(key = "library_resume", contentType = "resume", span = { GridItemSpan(maxLineSpan) }) {
+                                LibraryResumeRow()
+                            }
+                        }
                         items(
                             count = searchedAutoPlaylists.size,
                             key = { "auto_${searchedAutoPlaylists[it].type}" },
@@ -712,6 +726,70 @@ private fun LibraryHeader(
     val sortingFilter = selectedFilter?.let { LibraryFilterType.valueOf(it.name) } ?: LibraryFilterType.ALL
     val sorting = Settings.shared.librarySorting(sortingFilter)
     val ascending = sorting.direction == SortDirection.ASCENDING
+    if (Ahu.carbon) {
+        // Flat header: filter tabs, then one line with the sort field (tap again to flip the direction) and the search.
+        Column(Modifier.fillMaxWidth()) {
+            AhuTabRow(
+                options = LibraryFilter.entries.filterNot { it == LibraryFilter.PODCASTS && Settings.shared.hidePodcasts },
+                selected = selectedFilter,
+                label = { text.filterLabels.getValue(it) },
+                onSelect = onFilterChange,
+                modifier = Modifier.fillMaxWidth().ahuRowDivider(),
+            )
+            Box(Modifier.trackPressPosition { sortMenuOffset = it.round() }) {
+                Row(
+                    Modifier.fillMaxWidth().height(AhuSpacing.Header - 16.dp).ahuRowDivider(),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Row(
+                        Modifier
+                            .weight(1f)
+                            .fillMaxHeight()
+                            .clickable { sortExpanded = true }
+                            .padding(horizontal = AhuSpacing.L),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(AhuSpacing.S),
+                    ) {
+                        Text(text.sortLabels.getValue(sortType), style = MaterialTheme.typography.labelLarge, maxLines = 1)
+                        if (sortType != LibrarySortType.MANUAL) {
+                            Icon(
+                                MetrolistIcons.Outlined.KeyboardArrowDown,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp).graphicsLayer { rotationZ = if (ascending) 180f else 0f },
+                            )
+                        }
+                    }
+                    Box(
+                        Modifier.width(AhuSpacing.Header - 16.dp).fillMaxHeight().clickable(onClick = onSearchToggle),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            if (isSearchOpen) MetrolistIcons.Default.Close else MetrolistIcons.Default.Search,
+                            contentDescription = text.search,
+                        )
+                    }
+                }
+                ExpressiveSelectionMenu(
+                    expanded = sortExpanded,
+                    onDismissRequest = { sortExpanded = false },
+                    anchorOffset = sortMenuOffset,
+                    options = LibrarySortType.entries.filter { it.isAvailableFor(selectedFilter) },
+                    selectedOption = sortType,
+                    optionLabel = { text.sortLabels.getValue(it) },
+                    onOptionSelected = { option ->
+                        val direction =
+                            if (option == sortType) {
+                                if (ascending) SortDirection.DESCENDING else SortDirection.ASCENDING
+                            } else {
+                                option.defaultDirection
+                            }
+                        Settings.shared.setLibrarySorting(sortingFilter, LibrarySorting(LibraryContentSort.valueOf(option.name), direction))
+                    },
+                )
+            }
+        }
+        return
+    }
     Column(
         Modifier.fillMaxWidth(),
         verticalArrangement =
@@ -1051,7 +1129,9 @@ private fun LibraryItem(
 
             is PlaylistItem -> {
                 listOfNotNull(
-                    parseDisplayCount(item.songCount)?.let { pluralStringResource(Res.plurals.song_count, it, it) },
+                    parseDisplayCount(
+                        item.songCount,
+                    )?.takeUnless { Ahu.carbon }?.let { pluralStringResource(Res.plurals.song_count, it, it) },
                     item.author?.let { ArtistNameAliases.resolve(null, it) }?.takeIf(String::isNotBlank),
                 ).joinToString(" • ")
             }
@@ -1120,6 +1200,17 @@ private fun LibraryItem(
                     isCurrent = isCurrent,
                     isPlaying = isPlaying,
                 )
+            }
+            if (Ahu.carbon && item is PlaylistItem) {
+                // The size of the playlist at the right edge, as a column of numbers down the list.
+                parseDisplayCount(item.songCount)?.let { count ->
+                    Text(
+                        text = count.toString(),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(horizontal = 8.dp),
+                    )
+                }
             }
             if (isDownloaded) DownloadedCollectionIcon(Modifier.padding(horizontal = 8.dp))
             reorderHandle?.invoke(Modifier)
@@ -1318,5 +1409,48 @@ internal fun dispatchLibraryItemClick(
     } else {
         CollectionPreviews.record(item)
         onOpenItem(item)
+    }
+}
+
+/** First row of the library: the queue that was playing, with its running song; a tap plays or pauses it. */
+@Composable
+private fun LibraryResumeRow() {
+    val session = LocalPlayerSession.current ?: return
+    val song by session.currentSong.collectAsState()
+    val title by session.queueTitle.collectAsState()
+    val playing by session.isPlaying.collectAsState()
+    val current = song ?: return
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .height(Ahu.listRowDp.dp)
+            .ahuRowDivider()
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+            .clickable { session.togglePlayPause() }
+            .padding(horizontal = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.size(Ahu.listArtworkDp.dp), contentAlignment = Alignment.Center) {
+            Icon(
+                if (playing) MetrolistIcons.Rounded.Pause else MetrolistIcons.Rounded.PlayArrow,
+                contentDescription = null,
+                modifier = Modifier.size(28.dp),
+            )
+        }
+        Column(Modifier.weight(1f).padding(start = 10.dp)) {
+            Text(
+                text = title ?: current.title,
+                style = MaterialTheme.typography.titleMedium,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text = listOf(current.title, current.artists.joinToString(", ") { it.name }).filter { it.isNotBlank() }.joinToString(" - "),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
     }
 }

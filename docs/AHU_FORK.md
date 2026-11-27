@@ -243,3 +243,10 @@ Aussehen > „Large screens and cars“ und „Night and screen“, Player > „
 - Die Tab-Leiste des Players ist wie die Köpfe der anderen Spalten 64 dp hoch (`AhuSpacing.Header`, auch Warteschlangenkopf), steht ganz oben und läuft über die volle Breite mit Trennlinie.
 - Vollbild auf kleinen Displays: die Leiste über den Tabs entfällt; der Pfeil nach unten sitzt links, die drei Punkte rechts der Tab-Leiste, jeweils mit senkrechtem Trenner. Passen die Tabs nicht neben die Tasten, scrollt die Leiste seitlich.
 - Steuertasten ohne Abstand: jede Taste hat eine 1-dp-Linie, damit sie unterscheidbar bleiben; auch zwischen Zeitleiste und Tasten gibt es keinen Abstand mehr.
+
+## Bibliothek (flach)
+
+- Kopf: Filter als scrollende Tab-Leiste (`AhuTabRow`, 64 dp, Linie unter dem aktiven Tab, erneut antippen hebt den Filter auf), darunter eine Zeile mit Sortierfeld und Suche. Das Sortierfeld öffnet die Optionen; dieselbe Option erneut wählen kehrt die Richtung um (der Pfeil zeigt sie).
+- Die festen Playlists (Liked, Downloaded, My top 100, Cached, Uploaded) haben keine Drei-Punkte-Taste und kein Menü mehr.
+- Playlists zeigen ihre Größe als Zahl am rechten Rand; der Untertitel enthält nur noch den Autor.
+- Erste Zeile der Liste: die zuletzt gespielte Warteschlange mit laufendem Titel; Tippen schaltet Wiedergabe/Pause (`LibraryResumeRow`).
