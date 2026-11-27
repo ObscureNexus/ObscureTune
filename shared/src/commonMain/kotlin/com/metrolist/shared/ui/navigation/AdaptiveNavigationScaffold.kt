@@ -27,11 +27,14 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -39,6 +42,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
@@ -85,6 +89,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -95,6 +100,7 @@ import com.metrolist.shared.constants.WideNavigationRailExpandedWidth
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.drag_to_reorder_x
 import com.metrolist.shared.generated.resources.expand_sidebar
+import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.haptics.HapticEvent
 import com.metrolist.shared.ui.haptics.rememberMetrolistHaptics
@@ -354,7 +360,8 @@ fun <T> AdaptiveNavigationScaffold(
                     navigationSuiteType == NavigationSuiteType.WideNavigationRailCollapsed
             )
     val floatingBar = floatingNavigation && navigationSuiteType.isNavigationBar
-    val slimBar = !floatingBar && navigationSuiteType.isShortNavigationBar
+    // The flat themes replace the Material bottom bar (pill indicator) by a flat one.
+    val slimBar = !floatingBar && (navigationSuiteType.isShortNavigationBar || (Ahu.carbon && navigationSuiteType.isNavigationBar))
     val customNavigation = desktopRail || floatingBar || slimBar
     val density = LocalDensity.current
 
@@ -703,6 +710,10 @@ private fun <T> SlimNavigationBarContent(
     itemModifier: @Composable (T) -> Modifier,
     isCompact: Boolean,
 ) {
+    if (Ahu.carbon) {
+        FlatNavigationBarContent(items, selectedKey, onSelect, containerColor, itemModifier)
+        return
+    }
     ShortNavigationBar(
         modifier =
             Modifier
@@ -814,3 +825,60 @@ private fun <T> EditingSidebarNavItem(
         )
     }
 }
+
+/** Carbon bottom bar: equal cells with icon and label, the selected one lifted by a layer and an accent line on top. */
+@Composable
+private fun <T> FlatNavigationBarContent(
+    items: List<AdaptiveNavigationItem<T>>,
+    selectedKey: T?,
+    onSelect: (T) -> Unit,
+    containerColor: Color,
+    itemModifier: @Composable (T) -> Modifier,
+) {
+    Row(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .background(containerColor)
+                .windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom)),
+    ) {
+        items.forEach { item ->
+            val selected = item.key == selectedKey
+            Box(
+                modifier =
+                    itemModifier(item.key)
+                        .weight(1f)
+                        .height(FLAT_BAR_HEIGHT)
+                        .background(if (selected) MaterialTheme.colorScheme.surfaceContainerHigh else Color.Transparent)
+                        .selectable(selected = selected, role = Role.Tab, onClick = { onSelect(item.key) }),
+                contentAlignment = Alignment.Center,
+            ) {
+                if (selected) {
+                    Box(
+                        Modifier
+                            .align(Alignment.TopCenter)
+                            .fillMaxWidth()
+                            .height(2.dp)
+                            .background(MaterialTheme.colorScheme.primary),
+                    )
+                }
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Icon(
+                        imageVector = if (selected) item.selectedIcon else item.icon,
+                        contentDescription = null,
+                        tint = if (selected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(24.dp),
+                    )
+                    Text(
+                        text = item.label,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = if (selected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                    )
+                }
+            }
+        }
+    }
+}
+
+private val FLAT_BAR_HEIGHT = 56.dp

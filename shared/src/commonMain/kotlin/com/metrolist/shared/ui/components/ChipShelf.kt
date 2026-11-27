@@ -39,6 +39,7 @@ import com.metrolist.shared.ui.utils.carouselScroll
 import org.jetbrains.compose.resources.stringResource
 
 private val ChipShelfHeight = 48.dp
+private val CompactChipShelfHeight = 40.dp
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -60,7 +61,7 @@ fun <T> ChipShelf(
         modifier =
             modifier
                 .fillMaxWidth()
-                .height(ChipShelfHeight)
+                .height(if (Ahu.carbon) CompactChipShelfHeight else ChipShelfHeight)
                 .clipToBounds()
                 .focusGroup()
                 .selectableGroup()

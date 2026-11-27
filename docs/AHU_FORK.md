@@ -219,3 +219,21 @@ not tested with a real metered/unmetered switch.
 - Vollbild-Player auf kleinen Displays (Smartphone, schmale Fenster): in den flachen Themes zeigt er dieselbe Fläche wie die dritte Spalte (`AhuPlayerPane`), mit Tabs Cover, Queue, Codecs, Related und Video, oben Einklappen und Menü. Im Tab Queue fehlen Titelzeile und Radio-Chips, damit die Liste Platz hat. Das Querformat auf dem Handy nutzt weiter den alten Player.
 - Linke Spalte: Bibliothek (Listenansicht) randlos mit Trennlinien über die ganze Zeile, Suchergebnisse als gleiche Listenzeilen statt der großen „Top results“-Karte, Abschnittsüberschriften wie auf der Startseite.
 - Audio-Fenster: flache Regler (`AhuSlider`); Menüs ohne Beschreibungszeilen und mit niedrigeren Zeilen.
+
+## Optionen für den Einsatz im Auto
+
+Aussehen > „Large screens and cars“ und „Night and screen“, Player > „Driving“:
+
+- Touch-Größe (56/64/72 dp, `Ahu.MIN_TOUCH_DP` ist jetzt einstellbar) und Textgröße (100/115/130 %, skaliert die Typografie der flachen Themes).
+- Nacht (`nightMode`): folgt dem Nachtmodus des Systems (`uiMode`). „Dim the app“ legt eine schwarze Schicht (30/50/70 %) über die App; „Switch theme“ wechselt zwischen einem Tag- und einem Nacht-Theme (die Auswahl bietet nur helle bzw. dunkle Themes, abgeleitet aus `AhuThemeSpec.light`).
+- Ruhebildschirm (`screensaverMinutes`, aus/1/3/5/10 min): nach der Zeit ohne Berührung wird der Bildschirm fast schwarz und zeigt schwach Cover, Künstler – Titel und die Uhrzeit; jede Berührung weckt. Berührungen meldet `MainActivity` (`AhuIdle`).
+- Beim Start fortsetzen (`autoResumeOnStart`, braucht die gespeicherte Warteschlange) mit optionaler Startlautstärke (Medien-Lautstärke).
+- „Pause for navigation prompts“: pausiert die Musik, solange eine andere App Navigationsansagen oder den Assistenten abspielt (erkannt über `AudioPlaybackCallback`), und setzt danach fort. Auf einem echten Gerät noch nicht getestet; ob Android die Nutzung fremder Wiedergaben meldet, hängt vom Gerät ab.
+- Playlists im WLAN aktualisieren (`PlaylistPrefetcher`): alle 30 Minuten werden bis zu zehn Bibliotheks-Playlists, die älter als sechs Stunden sind, auf einer nicht getakteten Verbindung aktualisiert.
+- Entfernt/nicht umgesetzt: Fahrsperre.
+
+## Flacher Rahmen und kompakte Bibliothek
+
+- Untere Navigationsleiste der flachen Themes: gleich breite Zellen mit Symbol und Beschriftung, die gewählte mit Ebene und Akzentlinie oben (statt Pille). Mini-Player: rechteckig mit Rahmen, kein Pillenlayout.
+- Schalter in den flachen Themes (`ExpressiveSwitch`): rechteckige Spur mit quadratischem Knopf, auch im Equalizer.
+- Bibliothek: Filter-Leiste 40 dp, Sortierzeile klein, kein Abstand dazwischen.

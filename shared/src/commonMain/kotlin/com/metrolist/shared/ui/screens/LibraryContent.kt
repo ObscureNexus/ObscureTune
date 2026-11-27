@@ -712,7 +712,19 @@ private fun LibraryHeader(
     val sortingFilter = selectedFilter?.let { LibraryFilterType.valueOf(it.name) } ?: LibraryFilterType.ALL
     val sorting = Settings.shared.librarySorting(sortingFilter)
     val ascending = sorting.direction == SortDirection.ASCENDING
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(if (Ahu.active) 2.dp else 8.dp)) {
+    Column(
+        Modifier.fillMaxWidth(),
+        verticalArrangement =
+            Arrangement.spacedBy(
+                if (Ahu.carbon) {
+                    0.dp
+                } else if (Ahu.active) {
+                    2.dp
+                } else {
+                    8.dp
+                },
+            ),
+    ) {
         ChipShelf(
             options = LibraryFilter.entries.filterNot { it == LibraryFilter.PODCASTS && Settings.shared.hidePodcasts },
             selectedOption = selectedFilter,
@@ -723,7 +735,9 @@ private fun LibraryHeader(
         )
         Row(
             // LazyVerticalGrid supplies unbounded height, which can inflate expressive buttons under release optimizations.
-            Modifier.fillMaxWidth().height(SplitButtonDefaults.MediumContainerHeight),
+            Modifier.fillMaxWidth().height(
+                if (Ahu.carbon) SplitButtonDefaults.SmallContainerHeight else SplitButtonDefaults.MediumContainerHeight,
+            ),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {

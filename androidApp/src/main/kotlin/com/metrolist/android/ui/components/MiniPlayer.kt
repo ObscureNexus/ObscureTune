@@ -673,7 +673,8 @@ internal fun MiniPlayerCard(
     val isPressed by interactionSource.collectIsPressedAsState()
 
     val miniPlayerType = Settings.shared.miniPlayerType
-    val isModern = miniPlayerType == MiniPlayerType.MODERN && !useDesktopLayout
+    // The flat themes use the compact rectangular layout, not the rounded pill.
+    val isModern = miniPlayerType == MiniPlayerType.MODERN && !useDesktopLayout && !Ahu.carbon
 
     val animatedScale =
         animateFloatAsState(
@@ -708,6 +709,7 @@ internal fun MiniPlayerCard(
                     scaleX = animatedScale.value
                     scaleY = animatedScale.value
                 }.clip(ahuRounded(cornerRadius))
+                .then(if (Ahu.carbon) Modifier.border(1.dp, MaterialTheme.colorScheme.outlineVariant) else Modifier)
                 .then(if (!isTv && focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
                 .focusProperties { canFocus = !isTv }
                 .testTag("mini_player_card")
