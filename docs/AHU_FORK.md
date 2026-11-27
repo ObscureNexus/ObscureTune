@@ -187,3 +187,9 @@ not tested with a real metered/unmetered switch.
 - Player: Symbol oben rechts im Coverbereich schaltet zwischen Cover und technischen Laufzeitdaten (`AhuTechPanel`: Codec, MIME, Bitrate, Abtastrate, itag, Client, Größe, Lautstärke, Puffer, Boost, Netz). Die Wahl wird gespeichert (`playerShowTechInfo`). Im kompakten Layout gibt es nur die Info-Zeile.
 - Schalter „Small status icons in lists“ (`showStatusIcons`, Aussehen): blendet Gefällt-mir-, Gespeichert-, Heruntergeladen- und Explicit-Symbole aus.
 - Listenzeilen der Startseite, Bibliothek und Songlisten folgen jetzt dem Aufbau der Warteschlange: feste Zeilenhöhe (`ahuRowHeight`), gleiche Titel- und Untertitelschrift (`ahuRowTitleStyle`, `ahuRowSubtitleStyle`), 40-dp-Menütaste, kein Abstand zwischen den Zeilen, Zeilen randlos.
+
+## Playlist aus lokaler Kopie, Sync-Symbol der Warteschlange
+
+- `PlayerConnection.playPlaylist` startet eine Playlist zuerst aus der lokalen Kopie in der Datenbank (`cachedRemotePlaylistSections`, nur wenn die Kopie vollständig ist) und fragt erst danach das Netz. Ohne Kopie läuft der bisherige Weg; danach wird die Kopie im Hintergrund angelegt.
+- Im Hintergrund aktualisiert `refreshStoredPlaylist` die Kopie. Der Zustand (`AhuPlaylistSync`, Schlüssel ist der Titel der Warteschlange) steuert das Symbol im Kopf der Warteschlange: aus der Kopie gestartet = ausgegraut und nicht bedienbar, Aktualisierung läuft = dreht sich, fertig = Akzentfarbe, Fehler = Fehlerfarbe.
+- Die laufende Warteschlange wird dabei nicht verändert; geänderte Titel stehen erst beim nächsten Start der Playlist drin. Die Playlist-Seite selbst lud schon vorher zuerst aus der Datenbank.

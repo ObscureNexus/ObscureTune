@@ -17,6 +17,9 @@ import com.metrolist.android.models.decodePersistPlayerState
 import com.metrolist.shared.api.PlaylistPage
 import com.metrolist.shared.cast.CastDevice
 import com.metrolist.shared.cast.CastState
+import com.metrolist.shared.db.MusicDatabase
+import com.metrolist.shared.db.cachedRemotePlaylistSections
+import com.metrolist.shared.db.refreshStoredPlaylist
 import com.metrolist.shared.deviceconnect.DcPlaybackAction
 import com.metrolist.shared.deviceconnect.DcPlaybackCommand
 import com.metrolist.shared.deviceconnect.DcSyncError
@@ -44,6 +47,8 @@ import com.metrolist.shared.settings.BlockedContent
 import com.metrolist.shared.settings.MusicVideoQuality
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.state.GlobalYouTubeRepository
+import com.metrolist.shared.ui.ahu.AhuPlaylistSync
+import com.metrolist.shared.ui.ahu.PlaylistSyncState
 import com.metrolist.shared.utils.normalizePlaybackTempo
 import com.metrolist.shared.youtube.playback.PlaybackResource
 import kotlinx.coroutines.CancellationException
@@ -71,6 +76,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 import org.jetbrains.compose.resources.getString
+import org.koin.mp.KoinPlatform
 import timber.log.Timber
 
 val LocalPlayerConnection = staticCompositionLocalOf<PlayerConnection?> { null }
@@ -784,10 +790,55 @@ class PlayerConnection(
         playlistId: String,
         title: String,
         shuffle: Boolean = false,
-    ) = playPagedCollection(title, shuffle) {
+    ) = playPagedCollection(
+        title,
+        shuffle,
+        fromCopy = { storedPlaylistSongs(playlistId) },
+        onStarted = { fromCopy -> syncPlaylistInBackground(playlistId, title, fromCopy) },
+    ) {
         GlobalYouTubeRepository.instance.run {
             val page = getPlaylistPlaybackPage(playlistId)
             if (shuffle) completePlaylistPage(page, applyContentFilters = false) else page
+        }
+    }
+
+    /** The complete local copy of a playlist, if one exists; opens a playlist without waiting for the network. */
+    private suspend fun storedPlaylistSongs(playlistId: String): List<SongItem>? =
+        withContext(Dispatchers.IO) {
+            try {
+                (
+                    KoinPlatform
+                        .getKoin()
+                        .get<MusicDatabase>()
+                        .cachedRemotePlaylistSections(playlistId)
+                        ?.get("Tracks")
+                )?.filterIsInstance<SongItem>()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                null
+            }
+        }
+
+    /** Refreshes the local copy of a playlist after it started and reports the state for the queue's sync symbol. */
+    private fun syncPlaylistInBackground(
+        playlistId: String,
+        title: String,
+        startedFromCopy: Boolean,
+    ) {
+        AhuPlaylistSync.set(title, if (startedFromCopy) PlaylistSyncState.CACHED else PlaylistSyncState.SYNCING)
+        scope.launch {
+            if (startedFromCopy) AhuPlaylistSync.set(title, PlaylistSyncState.SYNCING)
+            try {
+                withContext(Dispatchers.IO) {
+                    KoinPlatform.getKoin().get<MusicDatabase>().refreshStoredPlaylist(GlobalYouTubeRepository.instance, playlistId)
+                }
+                AhuPlaylistSync.set(title, PlaylistSyncState.SYNCED)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                AhuPlaylistSync.set(title, PlaylistSyncState.FAILED)
+            }
         }
     }
 
@@ -839,6 +890,8 @@ class PlayerConnection(
     private fun playPagedCollection(
         title: String,
         shuffle: Boolean,
+        fromCopy: (suspend () -> List<SongItem>?)? = null,
+        onStarted: ((fromCopy: Boolean) -> Unit)? = null,
         load: suspend () -> PlaylistPage?,
     ) {
         cancelPlaylistRequest()
@@ -846,6 +899,22 @@ class PlayerConnection(
         playlistRequestJob =
             scope.launch {
                 try {
+                    val copy = fromCopy?.invoke()?.let(BlockedContent::filterPlayableSongs).orEmpty()
+                    if (copy.isNotEmpty()) {
+                        if (generation != playlistRequestGeneration) return@launch
+                        playlistRequestJob = null
+                        if (shuffle) {
+                            shuffleQueue(
+                                copy,
+                                title,
+                                finite = true,
+                            )
+                        } else {
+                            playQueue(copy, queueTitle = title, finite = true, startVideo = false)
+                        }
+                        onStarted?.invoke(true)
+                        return@launch
+                    }
                     val page =
                         withContext(Dispatchers.IO) {
                             var loaded = load()
@@ -864,6 +933,7 @@ class PlayerConnection(
                     } else {
                         playQueue(songs, queueTitle = title, finite = true, playlistPage = page, startVideo = false)
                     }
+                    if (songs.isNotEmpty()) onStarted?.invoke(false)
                 } catch (e: CancellationException) {
                     throw e
                 } catch (_: Exception) {
