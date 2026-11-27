@@ -16,4 +16,7 @@ object AhuSpacing {
     val L = 16.dp
     val Xl = 24.dp
     val Xxl = 32.dp
+
+    /** Height of the header rows of the three panes (tabs, queue header, player tabs). */
+    val Header = 64.dp
 }

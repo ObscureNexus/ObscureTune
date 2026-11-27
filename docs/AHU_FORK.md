@@ -237,3 +237,9 @@ Aussehen > „Large screens and cars“ und „Night and screen“, Player > „
 - Untere Navigationsleiste der flachen Themes: gleich breite Zellen mit Symbol und Beschriftung, die gewählte mit Ebene und Akzentlinie oben (statt Pille). Mini-Player: rechteckig mit Rahmen, kein Pillenlayout.
 - Schalter in den flachen Themes (`ExpressiveSwitch`): rechteckige Spur mit quadratischem Knopf, auch im Equalizer.
 - Bibliothek: Filter-Leiste 40 dp, Sortierzeile klein, kein Abstand dazwischen.
+
+## Tab-Leiste und Tasten im Player
+
+- Die Tab-Leiste des Players ist wie die Köpfe der anderen Spalten 64 dp hoch (`AhuSpacing.Header`, auch Warteschlangenkopf), steht ganz oben und läuft über die volle Breite mit Trennlinie.
+- Vollbild auf kleinen Displays: die Leiste über den Tabs entfällt; der Pfeil nach unten sitzt links, die drei Punkte rechts der Tab-Leiste, jeweils mit senkrechtem Trenner. Passen die Tabs nicht neben die Tasten, scrollt die Leiste seitlich.
+- Steuertasten ohne Abstand: jede Taste hat eine 1-dp-Linie, damit sie unterscheidbar bleiben; auch zwischen Zeitleiste und Tasten gibt es keinen Abstand mehr.

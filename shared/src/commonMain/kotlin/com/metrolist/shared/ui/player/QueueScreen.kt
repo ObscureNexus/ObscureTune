@@ -164,6 +164,7 @@ import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.AhuQueueSearchBar
 import com.metrolist.shared.ui.ahu.AhuQueueSyncButton
+import com.metrolist.shared.ui.ahu.AhuSpacing
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.ahu.ahuRowDivider
@@ -1176,7 +1177,7 @@ private fun PlaylistHeader(
             modifier
                 .padding(horizontal = queueHorizontalInset)
                 .fillMaxWidth()
-                .heightIn(min = if (Ahu.carbon) 48.dp else 64.dp),
+                .heightIn(min = if (Ahu.carbon) AhuSpacing.Header else 64.dp),
     ) {
         Column(Modifier.padding(horizontal = 8.dp, vertical = if (Ahu.carbon) 4.dp else 8.dp)) {
             Row(

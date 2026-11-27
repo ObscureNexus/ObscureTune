@@ -7,11 +7,16 @@ package com.metrolist.shared.ui.ahu
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -40,6 +45,8 @@ fun AhuPaneTabs(
     onSelect: (PlayerPaneTab) -> Unit,
     modifier: Modifier = Modifier,
     tabs: List<PlayerPaneTab> = PlayerPaneTab.entries,
+    leading: (@Composable () -> Unit)? = null,
+    trailing: (@Composable () -> Unit)? = null,
 ) {
     val labels =
         mapOf(
@@ -49,36 +56,71 @@ fun AhuPaneTabs(
             PlayerPaneTab.RELATED to stringResource(Res.string.ahu_tab_related),
             PlayerPaneTab.VIDEO to stringResource(Res.string.ahu_tab_video),
         )
-    Row(modifier.fillMaxWidth().height(Ahu.MIN_TOUCH_DP.dp).ahuRowDivider()) {
-        tabs.forEach { tab ->
-            val active = tab == selected
-            Box(
-                modifier =
-                    Modifier
-                        .weight(1f)
-                        .fillMaxHeight()
-                        .clickable { onSelect(tab) }
-                        .semantics {
-                            role = Role.Tab
-                            this.selected = active
-                        },
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    text = labels.getValue(tab),
-                    style = MaterialTheme.typography.titleSmall,
-                    color = if (active) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                if (active) {
+    Row(modifier.fillMaxWidth().height(AhuSpacing.Header).ahuRowDivider(), verticalAlignment = Alignment.CenterVertically) {
+        if (leading != null) {
+            leading()
+            EdgeDivider()
+        }
+        BoxWithConstraints(Modifier.weight(1f).fillMaxHeight()) {
+            // Five tabs do not fit next to the edge buttons on a phone; then the tabs scroll sideways.
+            val scrolls = maxWidth < MIN_TAB_WIDTH * tabs.size
+            Row(Modifier.fillMaxSize().then(if (scrolls) Modifier.horizontalScroll(rememberScrollState()) else Modifier)) {
+                tabs.forEach { tab ->
+                    val active = tab == selected
                     Box(
-                        Modifier
-                            .align(Alignment.BottomCenter)
-                            .fillMaxWidth()
-                            .height(2.dp)
-                            .background(MaterialTheme.colorScheme.primary),
-                    )
+                        modifier =
+                            Modifier
+                                .then(if (scrolls) Modifier.width(MIN_TAB_WIDTH) else Modifier.weight(1f))
+                                .fillMaxHeight()
+                                .clickable { onSelect(tab) }
+                                .semantics {
+                                    role = Role.Tab
+                                    this.selected = active
+                                },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            text = labels.getValue(tab),
+                            style = MaterialTheme.typography.labelLarge,
+                            maxLines = 1,
+                            softWrap = false,
+                            color = if (active) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        if (active) {
+                            Box(
+                                Modifier
+                                    .align(Alignment.BottomCenter)
+                                    .fillMaxWidth()
+                                    .height(2.dp)
+                                    .background(MaterialTheme.colorScheme.primary),
+                            )
+                        }
+                    }
                 }
             }
         }
+        if (trailing != null) {
+            EdgeDivider()
+            trailing()
+        }
+    }
+}
+
+private val MIN_TAB_WIDTH = 76.dp
+
+@Composable
+private fun EdgeDivider() {
+    Box(Modifier.width(1.dp).fillMaxHeight().background(MaterialTheme.colorScheme.outlineVariant))
+}
+
+/** Collapse and menu buttons at the ends of the tab bar when the pane stands alone. */
+@Composable
+internal fun PaneEdgeButton(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    description: String,
+    onClick: () -> Unit,
+) {
+    Box(Modifier.width(Ahu.MIN_TOUCH_DP.dp).fillMaxHeight().clickable(onClick = onClick), contentAlignment = Alignment.Center) {
+        androidx.compose.material3.Icon(icon, contentDescription = description, tint = MaterialTheme.colorScheme.onSurface)
     }
 }

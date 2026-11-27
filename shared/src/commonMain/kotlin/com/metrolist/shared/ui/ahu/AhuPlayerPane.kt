@@ -5,6 +5,7 @@
 
 package com.metrolist.shared.ui.ahu
 
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -115,92 +116,79 @@ fun AhuPlayerPane(
 
     Column(
         // No bottom padding: like the queue, the pane runs down to the system bar.
-        modifier =
-            modifier.fillMaxSize().padding(
-                start = AhuSpacing.L,
-                end = AhuSpacing.L,
-                top = if (compact) AhuSpacing.S else AhuSpacing.M,
-            ),
-        verticalArrangement = Arrangement.spacedBy(if (compact) AhuSpacing.S else AhuSpacing.M),
+        modifier = modifier.fillMaxSize(),
     ) {
-        if (compact) {
-            // Small display: the pane stands alone, so it carries its own collapse and menu buttons.
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                onCollapse?.let {
-                    IconButton(onClick = it, modifier = Modifier.size(Ahu.MIN_TOUCH_DP.dp)) {
-                        Icon(
-                            MetrolistIcons.Rounded.KeyboardArrowDown,
-                            contentDescription = stringResource(Res.string.collapse),
-                            tint = MaterialTheme.colorScheme.onSurface,
+        AhuPaneTabs(
+            selected = tab,
+            onSelect = {
+                videoSelected = it == PlayerPaneTab.VIDEO
+                if (it != PlayerPaneTab.VIDEO) Settings.shared.playerPaneTab = it.name
+            },
+            tabs = tabs,
+            leading =
+                if (compact &&
+                    onCollapse != null
+                ) {
+                    { PaneEdgeButton(MetrolistIcons.Rounded.KeyboardArrowDown, stringResource(Res.string.collapse), onCollapse) }
+                } else {
+                    null
+                },
+            trailing =
+                if (compact &&
+                    onMenu != null
+                ) {
+                    { PaneEdgeButton(MetrolistIcons.Rounded.MoreVert, stringResource(Res.string.more_options), onMenu) }
+                } else {
+                    null
+                },
+        )
+        Column(
+            modifier = Modifier.fillMaxWidth().weight(1f).padding(start = AhuSpacing.L, end = AhuSpacing.L, top = AhuSpacing.S),
+            verticalArrangement = Arrangement.spacedBy(AhuSpacing.S),
+        ) {
+            Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
+                when (tab) {
+                    PlayerPaneTab.CODECS -> {
+                        AhuTechPanel(viewModel, song.id)
+                    }
+
+                    PlayerPaneTab.RELATED -> {
+                        AhuRelatedList(viewModel, song.id)
+                    }
+
+                    PlayerPaneTab.QUEUE -> {
+                        QueueScreen(
+                            onClose = {},
+                            viewModel = viewModel,
+                            modifier = Modifier.fillMaxSize(),
+                            backHandlerEnabled = false,
+                            handleDismissalBack = false,
+                            showCollapse = false,
                         )
                     }
-                }
-                Spacer(Modifier.weight(1f))
-                onMenu?.let {
-                    IconButton(onClick = it, modifier = Modifier.size(Ahu.MIN_TOUCH_DP.dp)) {
-                        Icon(
-                            MetrolistIcons.Rounded.MoreVert,
-                            contentDescription = stringResource(Res.string.more_options),
-                            tint = MaterialTheme.colorScheme.onSurface,
+
+                    PlayerPaneTab.VIDEO -> {
+                        LocalPlayerPlatform.current.MusicVideoSurface(
+                            modifier = Modifier.fillMaxWidth().aspectRatio(VIDEO_ASPECT),
+                            cornerRadius = 0.dp,
+                            fillContainer = true,
+                            showControls = false,
+                            useSurfaceView = false,
+                            onFullscreenClick = null,
+                            onPiPClick = null,
                         )
                     }
-                }
-            }
-        }
-        run {
-            Column(Modifier.fillMaxWidth().weight(1f), verticalArrangement = Arrangement.spacedBy(AhuSpacing.S)) {
-                AhuPaneTabs(
-                    selected = tab,
-                    onSelect = {
-                        videoSelected = it == PlayerPaneTab.VIDEO
-                        if (it != PlayerPaneTab.VIDEO) Settings.shared.playerPaneTab = it.name
-                    },
-                    tabs = tabs,
-                )
-                Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
-                    when (tab) {
-                        PlayerPaneTab.CODECS -> {
-                            AhuTechPanel(viewModel, song.id)
-                        }
 
-                        PlayerPaneTab.RELATED -> {
-                            AhuRelatedList(viewModel, song.id)
-                        }
-
-                        PlayerPaneTab.QUEUE -> {
-                            QueueScreen(
-                                onClose = {},
-                                viewModel = viewModel,
-                                modifier = Modifier.fillMaxSize(),
-                                backHandlerEnabled = false,
-                                handleDismissalBack = false,
-                                showCollapse = false,
-                            )
-                        }
-
-                        PlayerPaneTab.VIDEO -> {
-                            LocalPlayerPlatform.current.MusicVideoSurface(
-                                modifier = Modifier.fillMaxWidth().aspectRatio(VIDEO_ASPECT),
-                                cornerRadius = 0.dp,
-                                fillContainer = true,
-                                showControls = false,
-                                useSurfaceView = false,
-                                onFullscreenClick = null,
-                                onPiPClick = null,
-                            )
-                        }
-
-                        PlayerPaneTab.COVER -> {
-                            AsyncImage(
-                                url = song.displayThumbnail,
-                                contentDescription = null,
-                                modifier =
-                                    Modifier
-                                        .fillMaxHeight()
-                                        .aspectRatio(1f, matchHeightConstraintsFirst = true)
-                                        .clip(ahuRounded(if (Ahu.carbon) 0.dp else 8.dp)),
-                            )
-                        }
+                    PlayerPaneTab.COVER -> {
+                        AsyncImage(
+                            url = song.displayThumbnail,
+                            contentDescription = null,
+                            modifier =
+                                Modifier
+                                    .fillMaxHeight()
+                                    .aspectRatio(1f, matchHeightConstraintsFirst = true)
+                                    .clip(ahuRounded(if (Ahu.carbon) 0.dp else 8.dp)),
+                        )
                     }
                 }
             }
@@ -223,112 +211,114 @@ fun AhuPlayerPane(
                     )
                 }
             }
-        }
-        AhuStatusBanners(viewModel)
-        AhuSeekFrame(
-            viewModel = viewModel,
-            duration = uiState.duration,
-            songId = song.id,
-            isLive = uiState.isResourceLive,
-        )
-        // Left grid: previous over rewind. Centre: play at twice the height of the lower buttons. Right grid: next over forward.
-        Row(
-            modifier = Modifier.fillMaxWidth().height((Ahu.MIN_TOUCH_DP * 2).dp),
-            horizontalArrangement = Arrangement.spacedBy(AHU_GAP),
-        ) {
-            Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(AHU_GAP)) {
-                AhuIconCell(
-                    icon = MetrolistIcons.Rounded.SkipPrevious,
-                    description = stringResource(Res.string.previous),
-                    onClick = viewModel::previous,
-                    modifier = Modifier.weight(1f).fillMaxWidth(),
+            AhuStatusBanners(viewModel)
+            Column {
+                AhuSeekFrame(
+                    viewModel = viewModel,
+                    duration = uiState.duration,
+                    songId = song.id,
+                    isLive = uiState.isResourceLive,
                 )
-                AhuSeekButton(
-                    seconds = seekSeconds,
-                    forward = false,
-                    description = stringResource(Res.string.menu_seek_backward),
-                    onClick = { viewModel.seekBy(-seekSeconds * MILLIS_PER_SECOND) },
-                    modifier = Modifier.weight(1f).fillMaxWidth(),
-                )
-            }
-            FilledIconButton(
-                onClick = viewModel::togglePlayPause,
-                shape = if (Ahu.carbon) RectangleShape else IconButtonDefaults.filledShape,
-                modifier = Modifier.weight(1.6f).fillMaxHeight(),
-            ) {
-                if (isLoading) {
-                    ContainedLoadingIndicator(Modifier.size(32.dp))
-                } else {
-                    Icon(
-                        if (uiState.isPlaying) MetrolistIcons.Rounded.Pause else MetrolistIcons.Rounded.PlayArrow,
-                        contentDescription = stringResource(if (uiState.isPlaying) Res.string.pause else Res.string.play),
-                        modifier = Modifier.size(48.dp),
+                // Left grid: previous over rewind. Centre: play at twice the height of the lower buttons. Right grid: next over forward.
+                Row(
+                    modifier = Modifier.fillMaxWidth().height((Ahu.MIN_TOUCH_DP * 2).dp),
+                    horizontalArrangement = Arrangement.spacedBy(AHU_GAP),
+                ) {
+                    Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(AHU_GAP)) {
+                        AhuIconCell(
+                            icon = MetrolistIcons.Rounded.SkipPrevious,
+                            description = stringResource(Res.string.previous),
+                            onClick = viewModel::previous,
+                            modifier = Modifier.weight(1f).fillMaxWidth(),
+                        )
+                        AhuSeekButton(
+                            seconds = seekSeconds,
+                            forward = false,
+                            description = stringResource(Res.string.menu_seek_backward),
+                            onClick = { viewModel.seekBy(-seekSeconds * MILLIS_PER_SECOND) },
+                            modifier = Modifier.weight(1f).fillMaxWidth(),
+                        )
+                    }
+                    FilledIconButton(
+                        onClick = viewModel::togglePlayPause,
+                        shape = if (Ahu.carbon) RectangleShape else IconButtonDefaults.filledShape,
+                        modifier = Modifier.weight(1.6f).fillMaxHeight().ahuCellBorder(),
+                    ) {
+                        if (isLoading) {
+                            ContainedLoadingIndicator(Modifier.size(32.dp))
+                        } else {
+                            Icon(
+                                if (uiState.isPlaying) MetrolistIcons.Rounded.Pause else MetrolistIcons.Rounded.PlayArrow,
+                                contentDescription = stringResource(if (uiState.isPlaying) Res.string.pause else Res.string.play),
+                                modifier = Modifier.size(48.dp),
+                            )
+                        }
+                    }
+                    Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(AHU_GAP)) {
+                        AhuIconCell(
+                            icon = MetrolistIcons.Rounded.SkipNext,
+                            description = stringResource(Res.string.next),
+                            onClick = viewModel::next,
+                            modifier = Modifier.weight(1f).fillMaxWidth(),
+                        )
+                        AhuSeekButton(
+                            seconds = seekSeconds,
+                            forward = true,
+                            description = stringResource(Res.string.menu_seek_forward),
+                            onClick = { viewModel.seekBy(seekSeconds * MILLIS_PER_SECOND) },
+                            modifier = Modifier.weight(1f).fillMaxWidth(),
+                        )
+                    }
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(AHU_GAP),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    val cell = Modifier.weight(1f).height(Ahu.MIN_TOUCH_DP.dp)
+                    AhuToggle(
+                        checked = uiState.isLiked,
+                        onCheckedChange = { viewModel.toggleLike() },
+                        description = stringResource(Res.string.action_like),
+                        icon = if (uiState.isLiked) MetrolistIcons.Default.Favorite else MetrolistIcons.Outlined.FavoriteBorder,
+                        modifier = cell,
+                    )
+                    AhuIconCell(
+                        icon = MetrolistIcons.AutoMirrored.Outlined.PlaylistAdd,
+                        description = stringResource(Res.string.add_to_playlist),
+                        onClick = { showSongActions = true },
+                        modifier = cell,
+                    )
+                    AhuToggle(
+                        checked = uiState.isShuffleOn,
+                        onCheckedChange = { viewModel.toggleShuffle() },
+                        description = stringResource(Res.string.shuffle),
+                        icon = MetrolistIcons.Rounded.Shuffle,
+                        modifier = cell,
+                    )
+                    AhuToggle(
+                        checked = uiState.repeatMode != REPEAT_OFF,
+                        onCheckedChange = { viewModel.toggleRepeat() },
+                        description = stringResource(Res.string.repeat),
+                        icon = if (uiState.repeatMode == REPEAT_ONE) MetrolistIcons.Rounded.RepeatOne else MetrolistIcons.Rounded.Repeat,
+                        modifier = cell,
+                    )
+                    AhuToggle(
+                        checked = Settings.shared.audioBoostDb > 0f,
+                        onCheckedChange = { showAudio = true },
+                        description = stringResource(Res.string.volume_boost),
+                        icon = MetrolistIcons.AutoMirrored.Filled.VolumeUp,
+                        modifier = cell,
                     )
                 }
             }
-            Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(AHU_GAP)) {
-                AhuIconCell(
-                    icon = MetrolistIcons.Rounded.SkipNext,
-                    description = stringResource(Res.string.next),
-                    onClick = viewModel::next,
-                    modifier = Modifier.weight(1f).fillMaxWidth(),
-                )
-                AhuSeekButton(
-                    seconds = seekSeconds,
-                    forward = true,
-                    description = stringResource(Res.string.menu_seek_forward),
-                    onClick = { viewModel.seekBy(seekSeconds * MILLIS_PER_SECOND) },
-                    modifier = Modifier.weight(1f).fillMaxWidth(),
-                )
-            }
-        }
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(AHU_GAP),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            val cell = Modifier.weight(1f).height(Ahu.MIN_TOUCH_DP.dp)
-            AhuToggle(
-                checked = uiState.isLiked,
-                onCheckedChange = { viewModel.toggleLike() },
-                description = stringResource(Res.string.action_like),
-                icon = if (uiState.isLiked) MetrolistIcons.Default.Favorite else MetrolistIcons.Outlined.FavoriteBorder,
-                modifier = cell,
-            )
-            AhuIconCell(
-                icon = MetrolistIcons.AutoMirrored.Outlined.PlaylistAdd,
-                description = stringResource(Res.string.add_to_playlist),
-                onClick = { showSongActions = true },
-                modifier = cell,
-            )
-            AhuToggle(
-                checked = uiState.isShuffleOn,
-                onCheckedChange = { viewModel.toggleShuffle() },
-                description = stringResource(Res.string.shuffle),
-                icon = MetrolistIcons.Rounded.Shuffle,
-                modifier = cell,
-            )
-            AhuToggle(
-                checked = uiState.repeatMode != REPEAT_OFF,
-                onCheckedChange = { viewModel.toggleRepeat() },
-                description = stringResource(Res.string.repeat),
-                icon = if (uiState.repeatMode == REPEAT_ONE) MetrolistIcons.Rounded.RepeatOne else MetrolistIcons.Rounded.Repeat,
-                modifier = cell,
-            )
-            AhuToggle(
-                checked = Settings.shared.audioBoostDb > 0f,
-                onCheckedChange = { showAudio = true },
-                description = stringResource(Res.string.volume_boost),
-                icon = MetrolistIcons.AutoMirrored.Filled.VolumeUp,
-                modifier = cell,
-            )
         }
     }
     if (showSongActions) AhuSongActionsSheet(viewModel = viewModel, onDismiss = { showSongActions = false })
     if (showAudio) AhuAudioSheet(viewModel = viewModel, onDismiss = { showAudio = false })
 }
 
-private val AHU_GAP = AhuSpacing.S
+private val AHU_GAP = 0.dp
 private const val VIDEO_ASPECT = 16f / 9f
 
 @Composable
@@ -343,7 +333,7 @@ private fun AhuToggle(
         checked = checked,
         onCheckedChange = onCheckedChange,
         shape = if (Ahu.carbon) RectangleShape else IconButtonDefaults.filledShape,
-        modifier = modifier.focusOutline(if (Ahu.carbon) RectangleShape else IconButtonDefaults.filledShape),
+        modifier = modifier.ahuCellBorder().focusOutline(if (Ahu.carbon) RectangleShape else IconButtonDefaults.filledShape),
     ) {
         Icon(icon, contentDescription = description, modifier = Modifier.size(28.dp))
     }
@@ -359,7 +349,7 @@ private fun AhuIconCell(
     FilledTonalIconButton(
         onClick = onClick,
         shape = if (Ahu.carbon) RectangleShape else IconButtonDefaults.filledShape,
-        modifier = modifier.focusOutline(if (Ahu.carbon) RectangleShape else IconButtonDefaults.filledShape),
+        modifier = modifier.ahuCellBorder().focusOutline(if (Ahu.carbon) RectangleShape else IconButtonDefaults.filledShape),
     ) {
         Icon(icon, contentDescription = description, modifier = Modifier.size(28.dp))
     }
@@ -376,7 +366,7 @@ private fun AhuSeekButton(
     FilledTonalIconButton(
         onClick = onClick,
         shape = if (Ahu.carbon) RectangleShape else IconButtonDefaults.filledShape,
-        modifier = modifier.focusOutline(if (Ahu.carbon) RectangleShape else IconButtonDefaults.filledShape),
+        modifier = modifier.ahuCellBorder().focusOutline(if (Ahu.carbon) RectangleShape else IconButtonDefaults.filledShape),
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Icon(
@@ -388,3 +378,7 @@ private fun AhuSeekButton(
         }
     }
 }
+
+/** With no gap between the buttons, a thin line keeps them apart. */
+@Composable
+private fun Modifier.ahuCellBorder(): Modifier = border(1.dp, MaterialTheme.colorScheme.outline)
