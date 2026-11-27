@@ -197,6 +197,10 @@ class PlayerViewModel(
     val currentPosition: StateFlow<Long> = playerConnection.currentPosition
     val bufferedPosition: StateFlow<Long> = playerConnection.bufferedPosition
     val playbackResource: StateFlow<PlaybackResource?> = playerConnection.currentPlaybackResource
+    val playerVolume: StateFlow<Float> = playerConnection.volume
+
+    fun setPlayerVolume(volume: Float) = playerConnection.setVolume(volume)
+
     val playbackSpeed: StateFlow<Float> = playerConnection.playbackSpeedFlow
     val isPlaybackLoading: StateFlow<Boolean> = playerConnection.isPlaybackLoading
     val wantsPlaybackState: StateFlow<Boolean> = playerConnection.wantsPlaybackState

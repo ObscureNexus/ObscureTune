@@ -187,6 +187,7 @@ import com.metrolist.android.ui.ahu.AhuNavTabs
 import com.metrolist.android.ui.ahu.AhuPanes
 import com.metrolist.android.ui.ahu.LocalAhuHeaderNav
 import com.metrolist.android.ui.ahu.ahuPanesWidthDp
+import com.metrolist.android.ui.ahu.rememberAhuHostAudio
 import com.metrolist.android.ui.component.BottomSheetMenu
 import com.metrolist.android.ui.component.FloatingTopAppBar
 import com.metrolist.android.ui.component.LocalMenuState
@@ -322,6 +323,7 @@ import com.metrolist.shared.ui.YouTubeSyncSnackbar
 import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.Legacy
+import com.metrolist.shared.ui.ahu.LocalAhuHostAudio
 import com.metrolist.shared.ui.ahu.LocalAhuSidePanelWidth
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
@@ -1014,6 +1016,7 @@ fun MetrolistApp(
             LocalPlaybackController provides playbackController,
             LocalDownloadedSongIds provides downloadedSongIds,
             LocalPlayerConnection provides playerConnection,
+            LocalAhuHostAudio provides rememberAhuHostAudio(),
             LocalPlayerSession provides playerConnection,
             LocalPlayerPlatform provides playerPlatform,
             LocalListenTogetherManager provides listenTogetherManager,

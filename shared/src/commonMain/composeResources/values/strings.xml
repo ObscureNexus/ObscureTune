@@ -524,6 +524,8 @@
     <string name="ahu_queue_search_hint">Search the queue</string>
     <string name="queue_search_bar">Search bar in the queue</string>
     <string name="queue_search_bar_desc">A fuzzy search line at the bottom of the queue: typing letters in order finds titles and artists</string>
+    <string name="ahu_audio_player_volume">Player volume</string>
+    <string name="ahu_audio_system_volume">System volume</string>
     <string name="ahu_tab_cover">Cover</string>
     <string name="ahu_tab_codecs">Codecs</string>
     <string name="ahu_tab_related">Related</string>

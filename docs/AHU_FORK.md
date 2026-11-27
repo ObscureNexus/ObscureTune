@@ -200,3 +200,8 @@ not tested with a real metered/unmetered switch.
 - Codecs-Tab und Related haben einen Scrollbalken am rechten Rand, wenn mehr Inhalt da ist als sichtbar (`ahuScrollbar`).
 - Suchleiste unten in der Warteschlange (`AhuQueueSearchBar`, abschaltbar unter Aussehen: „Search bar in the queue“): unscharfe Suche wie ein Fuzzy-Finder, die Buchstaben müssen in der Reihenfolge, aber nicht direkt hintereinander vorkommen („bljn“ findet „Billie Jean“); mehrere Wörter müssen alle passen; beste Treffer zuerst. Während einer Suche ist die Reihenfolge nicht änderbar; Tippen auf einen Treffer spielt ihn und leert die Suche.
 - Playlist- und Albumseite in den flachen Themes: eckige Tasten „Shuffle“ und „Play all“, eckige Favoriten-Taste, Titel und Autor in den Schriften der übrigen Listen.
+
+## Mehrfachauswahl-Symbol, Audio-Fenster
+
+- Der Schalter oben rechts in der Warteschlange zeigt im AHU-Profil ein Mehrfachauswahl-Symbol statt des Schlosses (Funktion unverändert: schaltet Auswahl-Kästchen, Ziehgriffe und Wischen zum Entfernen).
+- Das Audio-Fenster (Lautsprecher-Taste im Player) enthält von oben nach unten: Player-Lautstärke (Lautstärke des Players, 0 bis 100 %), Systemlautstärke (Medien-Lautstärke von Android, folgt den Hardwaretasten), Lautstärke-Boost (0 bis +12 dB) und darunter den Equalizer (`MetroEqScreen`). Die Systemlautstärke und die Dateiauswahl für Profile liefert der Android-Teil über `LocalAhuHostAudio`.

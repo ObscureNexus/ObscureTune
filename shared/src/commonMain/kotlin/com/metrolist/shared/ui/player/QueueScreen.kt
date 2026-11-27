@@ -146,6 +146,7 @@ import com.metrolist.shared.generated.resources.repeat_mode_off
 import com.metrolist.shared.generated.resources.repeat_mode_one
 import com.metrolist.shared.generated.resources.saved_to_library
 import com.metrolist.shared.generated.resources.select_all
+import com.metrolist.shared.generated.resources.select_songs
 import com.metrolist.shared.generated.resources.select_track_by_artist
 import com.metrolist.shared.generated.resources.shuffle
 import com.metrolist.shared.generated.resources.suggested_tracks
@@ -1272,8 +1273,25 @@ private fun PlaylistHeader(
                         shapes = ahuToggleableShapes(),
                     ) {
                         Icon(
-                            imageVector = if (isUnlocked) MetrolistIcons.Rounded.LockOpen else MetrolistIcons.Rounded.Lock,
-                            contentDescription = stringResource(if (isUnlocked) Res.string.lock_queue else Res.string.unlock_queue),
+                            imageVector =
+                                if (Ahu.active) {
+                                    // Multi-select mode: the same switch that unlocks reordering and shows the checkboxes.
+                                    MetrolistIcons.Outlined.LibraryAddCheck
+                                } else if (isUnlocked) {
+                                    MetrolistIcons.Rounded.LockOpen
+                                } else {
+                                    MetrolistIcons.Rounded.Lock
+                                },
+                            contentDescription =
+                                stringResource(
+                                    if (Ahu.active) {
+                                        Res.string.select_songs
+                                    } else if (isUnlocked) {
+                                        Res.string.lock_queue
+                                    } else {
+                                        Res.string.unlock_queue
+                                    },
+                                ),
                             modifier = Modifier.size(22.dp),
                         )
                     }

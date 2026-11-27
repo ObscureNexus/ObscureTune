@@ -296,7 +296,7 @@ fun AhuPlayerPane(
             )
         }
     }
-    if (showAudio) AhuAudioSheet(onDismiss = { showAudio = false })
+    if (showAudio) AhuAudioSheet(viewModel = viewModel, onDismiss = { showAudio = false })
 }
 
 private val AHU_GAP = AhuSpacing.S

@@ -6,56 +6,121 @@
 package com.metrolist.shared.ui.ahu
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.equalizer.EqualizerProfiles
 import com.metrolist.shared.equalizer.MAX_AUDIO_BOOST_DB
 import com.metrolist.shared.generated.resources.Res
+import com.metrolist.shared.generated.resources.ahu_audio_player_volume
+import com.metrolist.shared.generated.resources.ahu_audio_system_volume
+import com.metrolist.shared.generated.resources.equalizer
 import com.metrolist.shared.generated.resources.volume_boost
 import com.metrolist.shared.generated.resources.volume_boost_description
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.components.ModalBottomSheet
+import com.metrolist.shared.ui.equalizer.MetroEqScreen
+import com.metrolist.shared.viewmodels.PlayerViewModel
+import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 
+private const val SYSTEM_VOLUME_POLL_MS = 500L
+private const val PERCENT = 100
+private val EqualizerHeight = 440.dp
+
+@Composable
+private fun VolumeRow(
+    title: String,
+    valueText: String,
+    content: @Composable () -> Unit,
+) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Text(title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+        Text(valueText, style = MaterialTheme.typography.titleMedium)
+    }
+    content()
+}
+
 /**
- * Volume boost only: the MetroEQ output preamp from 0 to +12 dB. The full equalizer and the normalization stay in
- * the regular player menu and the settings. The player observes the value, so a change applies immediately.
+ * The audio panel of the player pane, top to bottom: player volume, system (media) volume, volume boost (the MetroEQ
+ * output preamp, 0 to +12 dB) and the equalizer. The player observes every value, so a change applies immediately.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun AhuAudioSheet(onDismiss: () -> Unit) {
+fun AhuAudioSheet(
+    viewModel: PlayerViewModel,
+    onDismiss: () -> Unit,
+) {
     val boost = Settings.shared.audioBoostDb.coerceIn(0f, MAX_AUDIO_BOOST_DB.toFloat())
+    val host = LocalAhuHostAudio.current
+    val playerVolume by viewModel.playerVolume.collectAsState()
+    val system = host?.systemVolume
+    var systemLevel by remember { mutableIntStateOf(system?.current() ?: 0) }
+    // The hardware keys change the system volume behind the panel's back; follow it while the panel is open.
+    LaunchedEffect(system) {
+        while (system != null) {
+            systemLevel = system.current()
+            delay(SYSTEM_VOLUME_POLL_MS)
+        }
+    }
     ModalBottomSheet(onDismissRequest = onDismiss) {
         Column(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+            modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(stringResource(Res.string.volume_boost), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-                Text("+${boost.roundToInt()} dB", style = MaterialTheme.typography.titleMedium)
+            VolumeRow(stringResource(Res.string.ahu_audio_player_volume), "${(playerVolume * PERCENT).roundToInt()} %") {
+                Slider(value = playerVolume, onValueChange = viewModel::setPlayerVolume, valueRange = 0f..1f)
             }
-            Text(
-                stringResource(Res.string.volume_boost_description),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Slider(
-                value = boost,
-                onValueChange = { EqualizerProfiles.setPreamp(it.roundToInt().toDouble()) },
-                valueRange = 0f..MAX_AUDIO_BOOST_DB.toFloat(),
-                steps = MAX_AUDIO_BOOST_DB.toInt() - 1,
-            )
+            if (system != null && system.max > 0) {
+                VolumeRow(stringResource(Res.string.ahu_audio_system_volume), "${systemLevel * PERCENT / system.max} %") {
+                    Slider(
+                        value = systemLevel.toFloat(),
+                        onValueChange = {
+                            systemLevel = it.roundToInt()
+                            system.set(systemLevel)
+                        },
+                        valueRange = 0f..system.max.toFloat(),
+                        steps = (system.max - 1).coerceAtLeast(0),
+                    )
+                }
+            }
+            VolumeRow(stringResource(Res.string.volume_boost), "+${boost.roundToInt()} dB") {
+                Text(
+                    stringResource(Res.string.volume_boost_description),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Slider(
+                    value = boost,
+                    onValueChange = { EqualizerProfiles.setPreamp(it.roundToInt().toDouble()) },
+                    valueRange = 0f..MAX_AUDIO_BOOST_DB.toFloat(),
+                    steps = MAX_AUDIO_BOOST_DB.toInt() - 1,
+                )
+            }
+            Text(stringResource(Res.string.equalizer), style = MaterialTheme.typography.titleMedium)
+            Box(Modifier.fillMaxWidth().height(EqualizerHeight)) {
+                MetroEqScreen(rememberProfilePicker = host?.rememberProfilePicker)
+            }
         }
     }
 }
