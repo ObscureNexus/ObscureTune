@@ -53,11 +53,11 @@ private fun VolumeRow(
     valueText: String,
     content: @Composable () -> Unit,
 ) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
         Text(valueText, style = MaterialTheme.typography.titleMedium)
     }
-    content()
+    Box(Modifier.padding(horizontal = 16.dp)) { content() }
 }
 
 /**
@@ -84,7 +84,7 @@ fun AhuAudioSheet(
     }
     ModalBottomSheet(onDismissRequest = onDismiss) {
         Column(
-            modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp),
+            modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             VolumeRow(stringResource(Res.string.ahu_audio_player_volume), "${(playerVolume * PERCENT).roundToInt()} %") {
@@ -111,7 +111,11 @@ fun AhuAudioSheet(
                     steps = MAX_AUDIO_BOOST_DB.toInt() - 1,
                 )
             }
-            Text(stringResource(Res.string.equalizer), style = MaterialTheme.typography.titleMedium)
+            Text(
+                stringResource(Res.string.equalizer),
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.padding(horizontal = 16.dp),
+            )
             Box(Modifier.fillMaxWidth().height(EqualizerHeight)) {
                 MetroEqScreen(rememberProfilePicker = host?.rememberProfilePicker)
             }
