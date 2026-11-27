@@ -242,7 +242,7 @@ internal fun AccountMenuContent(
     val colorScheme = MaterialTheme.colorScheme
     var showLogoutDialog by remember { mutableStateOf(false) }
     val showHistory = onNavigateToHistory != null
-    val statisticsVisible = Legacy.statistics && showStatistics && onNavigateToStatistics != null
+    val statisticsVisible = showStatistics && onNavigateToStatistics != null
 
     Column(
         modifier = Modifier.verticalScrollWithDrag(rememberScrollState()).then(modifier),
@@ -334,7 +334,7 @@ internal fun AccountMenuContent(
         }
 
         AccountMenuGroup(Modifier.expressiveEntrance(3)) {
-            if (showIntegrations && Legacy.anyIntegration) {
+            if (showIntegrations) {
                 SettingsNavigationRow(
                     title = stringResource(Res.string.integrations),
                     icon = MetrolistIcons.Outlined.Api,

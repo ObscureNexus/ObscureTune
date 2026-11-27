@@ -9,8 +9,6 @@ import androidx.compose.runtime.Composable
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.legacy_deviceconnect
 import com.metrolist.shared.generated.resources.legacy_deviceconnect_desc
-import com.metrolist.shared.generated.resources.legacy_discord
-import com.metrolist.shared.generated.resources.legacy_discord_desc
 import com.metrolist.shared.generated.resources.legacy_features
 import com.metrolist.shared.generated.resources.legacy_features_overview
 import com.metrolist.shared.generated.resources.legacy_imports
@@ -21,16 +19,8 @@ import com.metrolist.shared.generated.resources.legacy_listentogether_desc
 import com.metrolist.shared.generated.resources.legacy_lyrics
 import com.metrolist.shared.generated.resources.legacy_lyrics_desc
 import com.metrolist.shared.generated.resources.legacy_more
-import com.metrolist.shared.generated.resources.legacy_recognition
-import com.metrolist.shared.generated.resources.legacy_recognition_desc
-import com.metrolist.shared.generated.resources.legacy_scrobbling
-import com.metrolist.shared.generated.resources.legacy_scrobbling_desc
 import com.metrolist.shared.generated.resources.legacy_sponsorblock
 import com.metrolist.shared.generated.resources.legacy_sponsorblock_desc
-import com.metrolist.shared.generated.resources.legacy_statistics
-import com.metrolist.shared.generated.resources.legacy_statistics_desc
-import com.metrolist.shared.generated.resources.legacy_wrapped
-import com.metrolist.shared.generated.resources.legacy_wrapped_desc
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.ahu.Legacy
 import com.metrolist.shared.ui.icons.MetrolistIcons
@@ -67,25 +57,6 @@ internal fun SettingsUiRegistryBuilder.registerLegacySettings() {
                 settings.legacyDeviceConnect = it
                 Legacy.sync()
             }
-            switch(
-                id = "legacyDiscord",
-                title = stringResource(Res.string.legacy_discord),
-                description = stringResource(Res.string.legacy_discord_desc),
-                checked = settings.legacyDiscord,
-            ) {
-                settings.legacyDiscord = it
-                Legacy.sync()
-            }
-            switch(
-                id = "legacyScrobbling",
-                title = stringResource(Res.string.legacy_scrobbling),
-                description = stringResource(Res.string.legacy_scrobbling_desc),
-                checked = settings.legacyScrobbling,
-            ) {
-                settings.legacyScrobbling = it
-                if (it) settings.lastFmEnabled = true
-                Legacy.sync()
-            }
         }
         group("legacyMore", stringResource(Res.string.legacy_more)) {
             switch(
@@ -94,24 +65,6 @@ internal fun SettingsUiRegistryBuilder.registerLegacySettings() {
                 description = stringResource(Res.string.legacy_imports_desc),
                 checked = settings.legacyImports,
             ) { settings.legacyImports = it }
-            switch(
-                id = "legacyWrapped",
-                title = stringResource(Res.string.legacy_wrapped),
-                description = stringResource(Res.string.legacy_wrapped_desc),
-                checked = settings.legacyWrapped,
-            ) { settings.legacyWrapped = it }
-            switch(
-                id = "legacyStatistics",
-                title = stringResource(Res.string.legacy_statistics),
-                description = stringResource(Res.string.legacy_statistics_desc),
-                checked = settings.legacyStatistics,
-            ) { settings.legacyStatistics = it }
-            switch(
-                id = "legacyRecognition",
-                title = stringResource(Res.string.legacy_recognition),
-                description = stringResource(Res.string.legacy_recognition_desc),
-                checked = settings.legacyRecognition,
-            ) { settings.legacyRecognition = it }
             switch(
                 id = "legacyLyrics",
                 title = stringResource(Res.string.legacy_lyrics),

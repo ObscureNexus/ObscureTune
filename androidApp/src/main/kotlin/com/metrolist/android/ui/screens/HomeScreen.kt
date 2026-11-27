@@ -112,7 +112,6 @@ import com.metrolist.shared.ui.screens.HomeShelf
 import com.metrolist.shared.ui.screens.homeContentText
 import com.metrolist.shared.ui.tv.RequestTvFocus
 import com.metrolist.shared.ui.tv.tvFocusHighlight
-import com.metrolist.shared.ui.wrapped.WrappedHomeCard
 import com.metrolist.shared.youtube.playback.PlaybackNetworkStateStore
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -133,8 +132,6 @@ fun HomeScreen(
     onNavigateToArtist: (String) -> Unit = {},
     onNavigateToPlaylist: (String, String?) -> Unit = { _, _ -> },
     onNavigateToPodcast: (String) -> Unit = {},
-    onNavigateToRecognition: () -> Unit = {},
-    onNavigateToWrapped: () -> Unit = {},
     onNavigateToBrowse: (String, String?, String) -> Unit = { _, _, _ -> },
     onNavigateToVideoBrowse: (String, String?, String) -> Unit = onNavigateToBrowse,
     onNavigateToHomeSection: (HomeShelf) -> Unit = {},
@@ -355,14 +352,6 @@ fun HomeScreen(
                                 )
                             }
                         }
-                        if (Legacy.wrapped) {
-                            item(key = "wrapped_card") {
-                                WrappedHomeCard(
-                                    onClick = onNavigateToWrapped,
-                                    onDismissed = { Toast.makeText(context, it, Toast.LENGTH_LONG).show() },
-                                )
-                            }
-                        }
                     }
                 }
             },
@@ -399,7 +388,7 @@ fun HomeScreen(
             homeContent()
         }
 
-        if (!isTv && (!Ahu.active || Legacy.recognition)) {
+        if (!isTv && !Ahu.active) {
             AnimatedVisibility(
                 visible = (LocalIsTv.current || showFloatingActions),
                 enter = fadeIn() + slideInVertically { it / 2 },
@@ -416,17 +405,6 @@ fun HomeScreen(
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    SmallFloatingActionButton(
-                        onClick = onNavigateToRecognition,
-                        shape = ahuRounded(8.dp),
-                        containerColor = MaterialTheme.colorScheme.primaryContainer,
-                        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                    ) {
-                        Icon(
-                            imageVector = MetrolistIcons.Outlined.AudioCapture,
-                            contentDescription = stringResource(Res.string.recognize_music),
-                        )
-                    }
                     FloatingActionButton(
                         onClick = ::shuffleHomeContent,
                         shape = ahuRounded(12.dp),

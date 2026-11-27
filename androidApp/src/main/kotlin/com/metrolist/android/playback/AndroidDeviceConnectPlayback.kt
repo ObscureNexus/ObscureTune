@@ -11,14 +11,12 @@ import com.metrolist.shared.deviceconnect.DcLocalPlaybackState
 import com.metrolist.shared.deviceconnect.DcPlaybackSnapshot
 import com.metrolist.shared.deviceconnect.DcScrobbleSession
 import com.metrolist.shared.deviceconnect.DeviceConnectPlaybackPort
-import com.metrolist.shared.discord.DiscordRpcManager
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.playback_unable_to_play_queued_track
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.isVideoSong
 import com.metrolist.shared.playback.MusicQueueSnapshot
 import com.metrolist.shared.playback.PlaybackSeekSource
-import com.metrolist.shared.scrobble.ScrobbleManager
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.utils.Logger
 import com.metrolist.shared.youtube.playback.PlaybackResource
@@ -49,7 +47,6 @@ internal class AndroidDeviceConnectPlayback(
     private val queue: AndroidQueueCoordinator,
     private val video: AndroidVideoModeController,
     private val transitions: AndroidQueueTransitions,
-    private val scrobbleManager: ScrobbleManager,
     private val history: AndroidListeningHistory,
     private val repeatMode: MutableStateFlow<Int>,
     private val shuffleModeEnabled: MutableStateFlow<Boolean>,
@@ -57,7 +54,6 @@ internal class AndroidDeviceConnectPlayback(
     private val isCasting: () -> Boolean,
     private val onSave: () -> Unit,
     private val onQueueCleared: () -> Unit,
-    private val onDiscordUpdate: () -> Unit,
 ) {
     var playbackReleased = false
         private set
@@ -105,7 +101,6 @@ internal class AndroidDeviceConnectPlayback(
                                     ?.id,
                         finite = queue.isFiniteQueue,
                         explicitRadioQueue = queue.explicitRadioQueue,
-                        scrobbleSession = scrobbleManager.session(),
                     )
                 }
 
@@ -209,12 +204,6 @@ internal class AndroidDeviceConnectPlayback(
                 appliedSyncSessionId = snapshot.sessionId
                 appliedSyncTrackRevision = snapshot.trackRevision
                 syncTargetLoaded = true
-                scrobbleManager.setReportingEnabled(
-                    history.enabled,
-                    song,
-                    player.isPlaying.value,
-                    desired.scrobbleSession,
-                )
                 if (!queue.isFiniteQueue && queue.recommendationBootstrapJob == null && song != null &&
                     (!desired.explicitRadioQueue || explicitRadioBootstrapPending)
                 ) {
@@ -285,11 +274,6 @@ internal class AndroidDeviceConnectPlayback(
                 controllerPlayback = playback
                 player.setControllerPlayback(playback)
                 if (clearsQueue) onQueueCleared()
-                if (playback !=
-                    null
-                ) {
-                    scrobbleManager.setReportingEnabled(false, player.currentSong.value, playback.playing, playback.scrobbleSession)
-                }
             }
 
             override suspend fun setPlaying(playing: Boolean) =
@@ -327,9 +311,6 @@ internal class AndroidDeviceConnectPlayback(
                 history.setEnabled(enabled)
                 if (reportingChanged) Logger.i(REPORTING_TAG, "platform reporting enabled=$enabled")
                 player.setExternalReportingEnabled(enabled)
-                val song = player.currentSong.value
-                scrobbleManager.setReportingEnabled(enabled, song, player.isPlaying.value, session)
-                if (!enabled) DiscordRpcManager.clear() else onDiscordUpdate()
             }
         }
 

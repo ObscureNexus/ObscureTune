@@ -9,7 +9,6 @@ import java.time.format.DateTimeFormatter
 import java.time.format.DecimalStyle
 import java.time.format.FormatStyle
 import java.time.format.TextStyle
-import java.time.temporal.WeekFields
 import java.util.Locale
 
 internal actual class StatisticsFormatter actual constructor(
@@ -30,5 +29,3 @@ internal actual class StatisticsFormatter actual constructor(
 
     actual fun hour(value: Int): String = hours.format(LocalTime.of(value, 0))
 }
-
-internal actual fun statisticsFirstDayOfWeek(): DayOfWeek = DayOfWeek.entries[WeekFields.of(Locale.getDefault()).firstDayOfWeek.value - 1]

@@ -237,7 +237,6 @@ class MetrolistWidgetManager(
             }
             refreshProgressDemand()
         }
-        RecognizerWidgets.update(context)
     }
 
     suspend fun updateIdleMusicWidgets(appWidgetIds: IntArray) =

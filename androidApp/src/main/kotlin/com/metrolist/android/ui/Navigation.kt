@@ -75,7 +75,6 @@ val Screen.labelRes: StringResource?
             Screen.EasterEgg -> Res.string.mysterious_fourth_tab
             Screen.Settings -> Res.string.settings
             Screen.History -> Res.string.menu_history
-            Screen.Statistics -> Res.string.statistics
             Screen.ListenTogether -> Res.string.listen_together
             else -> null
         }
@@ -88,7 +87,6 @@ val Screen.icon: ImageVector?
             Screen.Search -> MetrolistIcons.Outlined.Search
             Screen.Settings -> MetrolistIcons.Outlined.Settings
             Screen.History -> MetrolistIcons.Outlined.History
-            Screen.Statistics -> MetrolistIcons.Outlined.SsidChart
             Screen.ListenTogether -> MetrolistIcons.Outlined.Group
             else -> null
         }
@@ -102,7 +100,6 @@ val Screen.iconFilled: ImageVector?
             Screen.EasterEgg -> MetrolistIcons.Filled.QuestionMark
             Screen.Settings -> MetrolistIcons.Filled.Settings
             Screen.History -> MetrolistIcons.Filled.History
-            Screen.Statistics -> MetrolistIcons.Filled.SsidChart
             Screen.ListenTogether -> MetrolistIcons.Outlined.Group
             else -> null
         }
@@ -115,7 +112,7 @@ fun MetrolistNavigationScaffold(
     navigationSuiteType: NavigationSuiteType,
     navigationVisible: Boolean,
     containerColor: Color,
-    onSearchLongClick: () -> Unit,
+    onSearchLongClick: () -> Unit = {},
     floatingNavigation: Boolean = false,
     onFloatingNavigationOccupiedHeightChanged: (Dp) -> Unit = {},
     modifier: Modifier = Modifier,

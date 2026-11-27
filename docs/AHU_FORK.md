@@ -90,6 +90,16 @@ Neuer Eintrag „Carbon“ bei Theme mode (`ThemeMode.CARBON`, `Ahu.carbon`), Ak
 
 Entscheidung: Nur die Verbindung zu YouTube Music muss mit Upstream kompatibel bleiben; für den Rest darf der Fork abweichen und sich bei neuen Upstream-Funktionen nur inspirieren lassen. Das macht einen späteren tieferen Carbon-Umbau möglich.
 
+## Entfernte Funktionen (Debloat)
+
+Aus dem Quellbaum gelöscht, nicht nur ausgeschaltet: Discord (Rich Presence), Last.fm und ListenBrainz (Scrobbling), Musikerkennung (Widget, Quick-Settings-Kachel, Dienst, Bildschirme), Wrapped, Statistiken, der Integrations-Bildschirm und die gesamte geteilte iOS-/Desktop-Oberfläche (`shared/.../ui/mobile`, `shared/src/iosMain`, Desktop-Teile dazu). iOS und Desktop bauen deshalb nicht mehr; der Fork zielt auf Android.
+
+Bewusst behalten: Playlist-Import (auf Wunsch), die Datenbank-Tabellen (u. a. `pending_scrobble`, damit das Schema unverändert bleibt; die Entity `PendingScrobble` ist ein Rest), kleine Hilfen aus gelöschten Paketen (`DeviceCrypto`, Base64-Codecs, `StatisticsFormatter`, `recognitionSongItem`).
+
+Zurückgestellt: Listen Together und Device Connect. Sie sind tief in die Wiedergabe eingewoben (`MusicService`, `PlayerConnection`, Warteschlange, `MediaSessionPlayer`; beim Löschversuch rund 700 Compilerfehler), das Herausschneiden ist ein eigener, riskanter Schritt. Beide bleiben über die Legacy-Schalter ausgeschaltet. Legacy-Seite: Listen Together, Device Connect, Playlist-Import, Lyrics, SponsorBlock.
+
+Hinweis zur Methode: Beim Entfernen traten mehrere Rückgriffe auf kleine, scheinbar zugehörige Dateien auf (z. B. `observeAndroidScrobbles` ist ein allgemeiner Wiedergabe-Beobachter, `DeviceCrypto` wird von Lyrics und SponsorBlock genutzt). Wer weiter entfernt, sollte nach jedem Paket bauen.
+
 ## Layoutsysteme
 
 Entscheidung nach **verfügbarer Fensterbreite** (dp), nicht nach Gerät. Split-Screen ändert die Fenstergröße zur Laufzeit.

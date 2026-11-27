@@ -553,46 +553,6 @@
         </receiver>
 
         <receiver
-            android:name="com.metrolist.android.widget.RecognizerWidgetReceiver"
-            android:exported="true"
-            android:label="@string/widget_recognizer_name">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/recognizer_widget_info" />
-        </receiver>
-
-        <service
-            android:name="com.metrolist.android.recognition.RecognitionWidgetService"
-            android:exported="false"
-            android:foregroundServiceType="microphone" />
-
-        <activity
-            android:name="com.metrolist.android.recognition.RecognitionLaunchActivity"
-            android:excludeFromRecents="true"
-            android:exported="false"
-            android:launchMode="singleTask"
-            android:noHistory="true"
-            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-
-        <service
-            android:name="com.metrolist.android.quicksettings.MusicRecognizerTileService"
-            android:exported="true"
-            android:icon="@drawable/ic_widget_mic"
-            android:label="@string/recognize_music"
-            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
-            <intent-filter>
-                <action android:name="android.service.quicksettings.action.QS_TILE" />
-            </intent-filter>
-            <meta-data
-                android:name="android.service.quicksettings.ACTIVE_TILE"
-                android:value="true" />
-        </service>
-
-        <receiver
             android:name="com.metrolist.android.widget.WidgetActionReceiver"
             android:exported="false" />
 
