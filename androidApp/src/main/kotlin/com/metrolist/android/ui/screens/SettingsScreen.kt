@@ -70,6 +70,7 @@ import com.metrolist.android.utils.QuickFontManager
 import com.metrolist.android.utils.SentryManager
 import com.metrolist.android.viewmodels.HomeViewModel
 import com.metrolist.android.viewmodels.SearchViewModel
+import com.metrolist.shared.auth.AuthManager
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.app_font_active
 import com.metrolist.shared.generated.resources.app_font_applied
@@ -98,6 +99,7 @@ import com.metrolist.shared.state.applyContentRegion
 import com.metrolist.shared.state.contentCountryCodes
 import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.ahuRounded
+import com.metrolist.shared.ui.settings.AccountSettingsHost
 import com.metrolist.shared.ui.settings.PlayerLyricsSettingsPreview
 import com.metrolist.shared.ui.settings.SettingsChangeEffect
 import com.metrolist.shared.ui.settings.SettingsChoice
@@ -130,7 +132,22 @@ fun SettingsScreen(
     onNavigateToDownloads: () -> Unit,
     onNavigateToArtist: (String) -> Unit = {},
     initialPage: SettingsPageId? = null,
+    onNavigateToLogin: () -> Unit = {},
+    onNavigateToTokenLogin: () -> Unit = {},
+    onNavigateToSwitchChannel: () -> Unit = {},
+    onLogout: () -> Unit = {},
 ) {
+    val authManager = remember { AuthManager() }
+    val accountHost =
+        AccountSettingsHost(
+            isSignedIn = authManager.isLoggedIn,
+            name = authManager.accountName.takeIf { it.isNotBlank() },
+            subtitle = authManager.accountChannelHandle.ifBlank { authManager.accountEmail }.takeIf { it.isNotBlank() },
+            onSignIn = onNavigateToLogin,
+            onTokenLogin = onNavigateToTokenLogin,
+            onSwitchChannel = onNavigateToSwitchChannel,
+            onLogout = onLogout,
+        )
     val pageViewModels = rememberViewModelStoreProvider()
     var currentPage by remember { mutableStateOf<SettingsPageId?>(null) }
     val formatFileSize = rememberFileSizeFormatter()
@@ -397,6 +414,7 @@ fun SettingsScreen(
                     rememberMetroEqProfilePicker = { onPicked -> rememberMetroEqProfilePicker(onPicked) },
                     onClose = onNavigateBack,
                     onOpenArtist = onNavigateToArtist,
+                    account = accountHost,
                     homeSections = settingsHomeSections(homeState),
                     onHomeSectionVisibilityChanged = SharedPreferences.shared::toggleHomeSectionVisibility,
                     bottomContentPadding = miniPlayerInset,

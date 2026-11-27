@@ -100,6 +100,10 @@ Zurückgestellt: Listen Together und Device Connect. Sie sind tief in die Wieder
 
 Hinweis zur Methode: Beim Entfernen traten mehrere Rückgriffe auf kleine, scheinbar zugehörige Dateien auf (z. B. `observeAndroidScrobbles` ist ein allgemeiner Wiedergabe-Beobachter, `DeviceCrypto` wird von Lyrics und SponsorBlock genutzt). Wer weiter entfernt, sollte nach jedem Paket bauen.
 
+## Konto in den Einstellungen
+
+Das Konto-Symbol im Kopf öffnet direkt die Einstellungen (`Screen.Settings`); der frühere Konto-Dialog (`AccountMenu`) ist entfernt. Oben in den Einstellungen steht die Seite „Account“ (`AccountSettingsRegistration`, `SettingsPageId.ACCOUNT`, Daten über `SharedSettingsHost.account`): abgemeldet „Sign in“ und „Log in with token“, angemeldet „Switch YouTube channel“ und „Log out“. Der Verlauf ist weiter über das Verlauf-Symbol im Kopf erreichbar.
+
 ## Layoutsysteme
 
 Entscheidung nach **verfügbarer Fensterbreite** (dp), nicht nach Gerät. Split-Screen ändert die Fenstergröße zur Laufzeit.

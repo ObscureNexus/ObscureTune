@@ -28,6 +28,7 @@ fun rememberMetrolistSettingsRegistry(
     @Suppress("UNUSED_PARAMETER") settingsRevision: Int,
 ): SettingsUiRegistry {
     val builder = SettingsUiRegistryBuilder()
+    builder.registerAccountSettings(host)
     builder.registerAppearanceSettings(host)
     builder.registerPlaybackSettings(host)
     builder.registerContentSettings(host)
@@ -233,6 +234,7 @@ fun rememberMetrolistSettingsRegistry(
         SettingsTone.BLUE,
     )
 
+    if (host.account != null) builder.rootGroup(stringResource(Res.string.account), SettingsPageId.ACCOUNT)
     builder.rootGroup(
         stringResource(Res.string.settings_interface),
         SettingsPageId.APPEARANCE,

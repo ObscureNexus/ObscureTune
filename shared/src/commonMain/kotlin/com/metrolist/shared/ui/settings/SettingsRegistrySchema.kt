@@ -29,6 +29,7 @@ enum class SettingsPlatform {
 }
 
 enum class SettingsPageId {
+    ACCOUNT,
     APPEARANCE,
     APPEARANCE_NAVIGATION,
     PLAYER,
@@ -100,10 +101,22 @@ data class SettingsHostAction(
     val onClick: () -> Unit,
 )
 
+/** Sign-in state and actions of the YouTube Music account, shown as the first page of the settings. */
+data class AccountSettingsHost(
+    val isSignedIn: Boolean,
+    val name: String?,
+    val subtitle: String?,
+    val onSignIn: () -> Unit,
+    val onTokenLogin: () -> Unit,
+    val onSwitchChannel: () -> Unit,
+    val onLogout: () -> Unit,
+)
+
 data class SharedSettingsHost(
     val platform: SettingsPlatform,
     val onClose: () -> Unit,
     val onOpenArtist: (String) -> Unit = {},
+    val account: AccountSettingsHost? = null,
     val title: String? = null,
     val bottomContentPadding: Dp = 0.dp,
     val storageSummary: String? = null,

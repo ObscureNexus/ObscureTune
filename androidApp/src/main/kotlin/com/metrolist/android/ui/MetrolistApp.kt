@@ -194,7 +194,6 @@ import com.metrolist.android.ui.component.MenuState
 import com.metrolist.android.ui.component.TabTopBarHeight
 import com.metrolist.android.ui.component.TopBarIconButton
 import com.metrolist.android.ui.component.floatingBarCircle
-import com.metrolist.android.ui.components.AccountMenu
 import com.metrolist.android.ui.components.DesktopCaptionBar
 import com.metrolist.android.ui.components.DesktopMiniPlayerHeight
 import com.metrolist.android.ui.components.MiniPlayer
@@ -999,11 +998,10 @@ fun MetrolistApp(
             val appAccountButton: @Composable (Modifier) -> Unit = { buttonModifier ->
                 val accountName = authManager.accountName
                 val accountThumbnail = authManager.accountThumbnail
-                var showAccountMenu by remember { mutableStateOf(false) }
                 val updatePending = stringResource(Res.string.update_pending)
                 Box {
                     IconButton(
-                        onClick = { showAccountMenu = true },
+                        onClick = { navigator.navigate(Screen.Settings) },
                         modifier =
                             (
                                 if (hasPendingUpdate) {
@@ -1022,36 +1020,6 @@ fun MetrolistApp(
                             accountName = accountName,
                             accountThumbnail = accountThumbnail,
                             hasPendingUpdate = hasPendingUpdate,
-                        )
-                    }
-                    if (showAccountMenu) {
-                        AccountMenu(
-                            onClose = { showAccountMenu = false },
-                            onNavigateToLogin = { navigator.navigate(Screen.Login) },
-                            onNavigateToTokenLogin = { navigator.navigate(Screen.TokenLogin) },
-                            onNavigateToSwitchChannel = {
-                                navigator.navigate(Screen.SwitchChannel)
-                            },
-                            onNavigateToHistory =
-                                if (navigationState.topLevelRoute == Screen.Library) {
-                                    { navigator.navigate(Screen.History) }
-                                } else {
-                                    null
-                                },
-                            onNavigateToSettings = { navigator.navigate(Screen.Settings) },
-                            onLogout = {
-                                coroutineScope.launch {
-                                    authManager.clearAllCredentials()
-                                    context.packageManager
-                                        .getLaunchIntentForPackage(context.packageName)
-                                        ?.apply {
-                                            addFlags(
-                                                Intent.FLAG_ACTIVITY_NEW_TASK or
-                                                    Intent.FLAG_ACTIVITY_CLEAR_TASK,
-                                            )
-                                        }?.let(context::startActivitySafely)
-                                }
-                            },
                         )
                     }
                 }
@@ -2796,6 +2764,7 @@ fun getEntryProvider(
         }
 
         entry<Screen.Settings>(metadata = navTabMetadata) {
+            val logoutScope = rememberCoroutineScope()
             SettingsScreen(
                 onNavigateBack = {
                     val target = resolveAndPersistStartupScreen()
@@ -2805,10 +2774,23 @@ fun getEntryProvider(
                 },
                 onNavigateToDownloads = { navigator.navigate(Screen.AutoPlaylist("downloaded")) },
                 onNavigateToArtist = { artistId -> navigator.navigate(Screen.Artist(artistId)) },
+                onNavigateToLogin = { navigator.navigate(Screen.Login) },
+                onNavigateToTokenLogin = { navigator.navigate(Screen.TokenLogin) },
+                onNavigateToSwitchChannel = { navigator.navigate(Screen.SwitchChannel) },
+                onLogout = {
+                    logoutScope.launch {
+                        authManager.clearAllCredentials()
+                        context.packageManager
+                            .getLaunchIntentForPackage(context.packageName)
+                            ?.apply { addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK) }
+                            ?.let(context::startActivitySafely)
+                    }
+                },
             )
         }
 
         entry<Screen.SettingsPage>(metadata = navTabMetadata) { route ->
+            val logoutScope = rememberCoroutineScope()
             SettingsScreen(
                 initialPage = route.page,
                 onNavigateBack = {
@@ -2819,6 +2801,18 @@ fun getEntryProvider(
                 },
                 onNavigateToDownloads = { navigator.navigate(Screen.AutoPlaylist("downloaded")) },
                 onNavigateToArtist = { navigator.navigate(Screen.Artist(it)) },
+                onNavigateToLogin = { navigator.navigate(Screen.Login) },
+                onNavigateToTokenLogin = { navigator.navigate(Screen.TokenLogin) },
+                onNavigateToSwitchChannel = { navigator.navigate(Screen.SwitchChannel) },
+                onLogout = {
+                    logoutScope.launch {
+                        authManager.clearAllCredentials()
+                        context.packageManager
+                            .getLaunchIntentForPackage(context.packageName)
+                            ?.apply { addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK) }
+                            ?.let(context::startActivitySafely)
+                    }
+                },
             )
         }
 

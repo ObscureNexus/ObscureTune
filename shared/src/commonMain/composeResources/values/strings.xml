@@ -517,6 +517,7 @@
     <string name="theme_mode_carbon_light">Carbon Light</string>
     <string name="show_advanced_features">Show all features</string>
     <string name="show_advanced_features_description">Android Auto and AI lyrics translation, hidden in the large-screen layout</string>
+    <string name="settings_account_signed_out">Not signed in</string>
     <string name="legacy_features">Legacy features</string>
     <string name="legacy_features_overview">Rarely needed features, switched off completely until you enable them</string>
     <string name="legacy_integrations">Integrations</string>
