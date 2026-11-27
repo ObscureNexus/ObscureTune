@@ -63,28 +63,11 @@ import com.metrolist.android.ui.screens.settings.UpdateDetailsScreen
 import com.metrolist.android.ui.screens.settings.UpdatesScreen
 import com.metrolist.android.update.AppUpdateManager
 import com.metrolist.android.update.AppUpdateState
-import com.metrolist.android.utils.AppFontManager
-import com.metrolist.android.utils.AppIcon
-import com.metrolist.android.utils.IconUtils
-import com.metrolist.android.utils.QuickFontManager
 import com.metrolist.android.utils.SentryManager
 import com.metrolist.android.viewmodels.HomeViewModel
 import com.metrolist.android.viewmodels.SearchViewModel
 import com.metrolist.shared.auth.AuthManager
 import com.metrolist.shared.generated.resources.Res
-import com.metrolist.shared.generated.resources.app_font_active
-import com.metrolist.shared.generated.resources.app_font_applied
-import com.metrolist.shared.generated.resources.app_font_checking
-import com.metrolist.shared.generated.resources.app_font_choose
-import com.metrolist.shared.generated.resources.app_font_download_and_use
-import com.metrolist.shared.generated.resources.app_font_download_error
-import com.metrolist.shared.generated.resources.app_font_downloading
-import com.metrolist.shared.generated.resources.app_font_import_custom
-import com.metrolist.shared.generated.resources.app_font_installed
-import com.metrolist.shared.generated.resources.app_font_invalid
-import com.metrolist.shared.generated.resources.app_font_reset
-import com.metrolist.shared.generated.resources.app_font_reset_confirm
-import com.metrolist.shared.generated.resources.app_font_reset_description
 import com.metrolist.shared.generated.resources.app_language_system
 import com.metrolist.shared.generated.resources.calculating
 import com.metrolist.shared.generated.resources.device_language
@@ -93,7 +76,6 @@ import com.metrolist.shared.generated.resources.settings_storage_summary
 import com.metrolist.shared.generated.resources.settings_updates_available_description
 import com.metrolist.shared.generated.resources.spotify_import_error_sign_in_failed
 import com.metrolist.shared.generated.resources.updates_no_updates
-import com.metrolist.shared.settings.FontOption
 import com.metrolist.shared.state.GlobalYouTube
 import com.metrolist.shared.state.applyContentRegion
 import com.metrolist.shared.state.contentCountryCodes
@@ -198,125 +180,6 @@ fun SettingsScreen(
         remember(contentLanguageChoices, deviceLanguageLabel) {
             listOf(SettingsChoice("device", deviceLanguageLabel)) + contentLanguageChoices.drop(1)
         }
-    val appIconChoices =
-        AppIcon.entries.map { icon ->
-            SettingsChoice(
-                id = icon.name,
-                label = stringResource(icon.labelRes),
-                preview = {
-                    Box(Modifier.size(44.dp).clip(ahuRounded(10.dp))) {
-                        icon.previewBackgroundRes?.let { background ->
-                            Image(painterResource(background), contentDescription = null, modifier = Modifier.matchParentSize())
-                        }
-                        Image(painterResource(icon.previewRes), contentDescription = null, modifier = Modifier.matchParentSize())
-                    }
-                },
-            )
-        }
-    val customFontFile = SharedPreferences.shared.androidCustomFontFile
-    val hasCustomFont = AppFontManager.hasImportedFont(context, customFontFile)
-    var downloadingFontId by remember { mutableStateOf<String?>(null) }
-    var installedFontIds by remember { mutableStateOf<Set<String>?>(null) }
-    val importCustomFontLabel = stringResource(Res.string.app_font_import_custom)
-    LaunchedEffect(downloadingFontId) {
-        installedFontIds = QuickFontManager.downloadedFontIds(context)
-    }
-    var fontImportJob by remember { mutableStateOf<Job?>(null) }
-    val fontPicker =
-        rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-            if (uri == null) return@rememberLauncherForActivityResult
-            fontImportJob?.cancel()
-            fontImportJob =
-                scope.launch {
-                    AppFontManager
-                        .importFont(context, uri) { font ->
-                            val previousFile = SharedPreferences.shared.androidCustomFontFile
-                            SharedPreferences.shared.androidCustomFontFile = font.fileName
-                            SharedPreferences.shared.androidCustomFontName = font.displayName
-                            SharedPreferences.shared.appFont = FontOption.SYSTEM
-                            SharedPreferences.shared.androidActiveFontId = QuickFontManager.CUSTOM_ID
-                            previousFile
-                        }.onSuccess { font ->
-                            Toast.makeText(context, getString(Res.string.app_font_applied, font.displayName), Toast.LENGTH_SHORT).show()
-                        }.onFailure {
-                            Toast.makeText(context, getString(Res.string.app_font_invalid), Toast.LENGTH_LONG).show()
-                        }
-                }
-        }
-    val fontPrimaryActions =
-        listOf(
-            SettingsHostAction(
-                id = "resetFont",
-                title = stringResource(Res.string.app_font_reset),
-                description = stringResource(Res.string.app_font_reset_description),
-                confirmationMessage = if (hasCustomFont) stringResource(Res.string.app_font_reset_confirm) else null,
-                enabled =
-                    hasCustomFont || SharedPreferences.shared.androidActiveFontId != QuickFontManager.SYSTEM_ID ||
-                        SharedPreferences.shared.appFont != FontOption.SYSTEM,
-                onClick = {
-                    fontImportJob?.cancel()
-                    val previousFile = SharedPreferences.shared.androidCustomFontFile
-                    SharedPreferences.shared.appFont = FontOption.SYSTEM
-                    SharedPreferences.shared.androidActiveFontId = QuickFontManager.SYSTEM_ID
-                    SharedPreferences.shared.androidCustomFontFile = ""
-                    SharedPreferences.shared.androidCustomFontName = ""
-                    scope.launch(start = CoroutineStart.UNDISPATCHED) {
-                        AppFontManager.retireImportedFont(context, previousFile)
-                    }
-                },
-            ),
-            SettingsHostAction(
-                id = "importFont",
-                title = stringResource(Res.string.app_font_choose),
-                description = if (hasCustomFont) SharedPreferences.shared.androidCustomFontName else importCustomFontLabel,
-                onClick = {
-                    fontPicker.launch(arrayOf("*/*"))
-                },
-            ),
-        )
-    val fontDownloadActions =
-        QuickFontManager.fonts.map { font ->
-            val fontName = stringResource(font.labelRes)
-            val isDownloaded = font.id in installedFontIds.orEmpty()
-            val isActive = activeFontId() == font.id && isDownloaded
-            SettingsHostAction(
-                id = "downloadFont:${font.id}",
-                title = fontName,
-                description =
-                    when {
-                        downloadingFontId == font.id -> stringResource(Res.string.app_font_downloading, fontName)
-                        installedFontIds == null -> stringResource(Res.string.app_font_checking)
-                        isActive -> stringResource(Res.string.app_font_active)
-                        isDownloaded -> stringResource(Res.string.app_font_installed)
-                        else -> stringResource(Res.string.app_font_download_and_use)
-                    },
-                enabled = installedFontIds != null && downloadingFontId == null,
-                onClick = {
-                    if (isDownloaded) {
-                        SharedPreferences.shared.appFont = FontOption.SYSTEM
-                        SharedPreferences.shared.androidActiveFontId = font.id
-                    } else {
-                        downloadingFontId = font.id
-                        scope.launch {
-                            QuickFontManager
-                                .downloadFonts(context, font.id)
-                                .onSuccess {
-                                    SharedPreferences.shared.appFont = FontOption.SYSTEM
-                                    SharedPreferences.shared.androidActiveFontId = font.id
-                                }.onFailure {
-                                    Toast
-                                        .makeText(
-                                            context,
-                                            getString(Res.string.app_font_download_error, fontName),
-                                            Toast.LENGTH_LONG,
-                                        ).show()
-                                }
-                            downloadingFontId = null
-                        }
-                    }
-                },
-            )
-        }
     var totalCacheSize by remember { mutableLongStateOf(0L) }
     var freeStorageSize by remember { mutableLongStateOf(0L) }
     var isCalculatingCacheSize by remember { mutableStateOf(true) }
@@ -356,7 +219,6 @@ fun SettingsScreen(
 
     val availablePages =
         buildSet {
-            add(SettingsPageId.FONTS)
             add(SettingsPageId.PLAYER_STYLE)
             add(SettingsPageId.PLAYER_ARTWORK)
             add(SettingsPageId.MINI_PLAYER_STYLE)
@@ -469,7 +331,6 @@ fun SettingsScreen(
                             SettingsHostChoice.CONTENT_COUNTRY to contentCountryChoices,
                             SettingsHostChoice.APP_LANGUAGE to contentLanguageChoices,
                             SettingsHostChoice.LYRICS_TARGET_LANGUAGE to lyricsTargetLanguageChoices,
-                            SettingsHostChoice.APP_ICON to appIconChoices,
                         ),
                     onHostChoiceSelected = { choice, selected ->
                         when (choice) {
@@ -493,12 +354,6 @@ fun SettingsScreen(
                                 SharedPreferences.shared.lyricsAiTargetLanguage = selected
                             }
 
-                            SettingsHostChoice.APP_ICON -> {
-                                val icon = AppIcon.fromPreference(selected)
-                                SharedPreferences.shared.appIcon = icon.name
-                                IconUtils.setIcon(context, icon)
-                            }
-
                             SettingsHostChoice.ARTIST_ICON_SOURCE,
                             SettingsHostChoice.ARTIST_BANNER_SOURCE,
                             -> {
@@ -513,8 +368,6 @@ fun SettingsScreen(
                             homeViewModel.shared.refresh {}
                         }
                     },
-                    fontPrimaryActions = fontPrimaryActions,
-                    fontDownloadActions = fontDownloadActions,
                     onClearSearchHistory = searchViewModel.shared::clearSearchHistory,
                     onOpenPage = { page ->
                         if (page == SettingsPageId.SUPPORTED_LINKS) openSupportedLinks()
@@ -619,15 +472,6 @@ private fun File.calculateDirectorySize(): Long {
         if (file.isDirectory) file.calculateDirectorySize() else file.length()
     }
 }
-
-private fun activeFontId(): String =
-    SharedPreferences.shared.androidActiveFontId.ifEmpty {
-        when {
-            SharedPreferences.shared.appFont == FontOption.GOOGLE_SANS -> QuickFontManager.GOOGLE_SANS_ID
-            SharedPreferences.shared.androidCustomFontFile.isNotBlank() -> QuickFontManager.CUSTOM_ID
-            else -> QuickFontManager.SYSTEM_ID
-        }
-    }
 
 internal fun applyPlaybackFloatSetting(
     playerConnection: PlayerConnection?,

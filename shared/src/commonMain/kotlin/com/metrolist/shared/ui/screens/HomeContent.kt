@@ -117,6 +117,7 @@ import com.metrolist.shared.ui.components.YTGridItem
 import com.metrolist.shared.ui.components.YTListItem
 import com.metrolist.shared.ui.components.carouselArtworkShape
 import com.metrolist.shared.ui.components.rememberItemPlayback
+import com.metrolist.shared.ui.theme.UI_ENHANCEMENTS
 import com.metrolist.shared.ui.utils.DragScrollableColumn
 import com.metrolist.shared.ui.utils.carouselScroll
 import com.metrolist.shared.ui.utils.desktopArrowScroll
@@ -224,7 +225,7 @@ fun HomeContent(
 ) {
     val activeSongId =
         remember(currentSongId) {
-            derivedStateOf { currentSongId.value.takeUnless { Settings.shared.uiEnhancements } }
+            derivedStateOf { currentSongId.value.takeUnless { UI_ENHANCEMENTS } }
         }
     val localShelfCache = remember { HomeShelfCache() }
     val paginationScrollConnection = rememberHomePagination(uiState, listState, onLoadMore)

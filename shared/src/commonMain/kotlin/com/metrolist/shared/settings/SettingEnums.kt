@@ -141,14 +141,6 @@ enum class LibraryContentSort {
     DOWNLOADED,
 }
 
-enum class FontOption {
-    SYSTEM,
-    INTER,
-    GOOGLE_SANS,
-    MAPLE_MONO,
-    CUSTOM,
-}
-
 enum class AnimatedCoverResolution {
     LOW_360,
     MEDIUM_720,

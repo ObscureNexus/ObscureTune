@@ -16,12 +16,9 @@ import com.metrolist.shared.backup.AutoBackupFrequency
 import com.metrolist.shared.constants.ActiveLyricsTextPositionKey
 import com.metrolist.shared.constants.AiSlopBlocklistCacheKey
 import com.metrolist.shared.constants.AiSlopBlocklistUpdatedAtKey
-import com.metrolist.shared.constants.AndroidActiveFontIdKey
 import com.metrolist.shared.constants.AndroidAutoPinnedPlaylistPlaybackModeKey
 import com.metrolist.shared.constants.AndroidAutoPinnedPlaylistsJsonKey
 import com.metrolist.shared.constants.AndroidAutoTargetPlaylistKey
-import com.metrolist.shared.constants.AndroidCustomFontFileKey
-import com.metrolist.shared.constants.AndroidCustomFontNameKey
 import com.metrolist.shared.constants.AndroidLastStorageAuditKey
 import com.metrolist.shared.constants.AndroidLastTrackedPlaylistSyncKey
 import com.metrolist.shared.constants.AndroidStorageAuditLocationKey
@@ -29,7 +26,6 @@ import com.metrolist.shared.constants.AnimatedArtworkCacheSizeKey
 import com.metrolist.shared.constants.AnimatedCoverCacheJsonKey
 import com.metrolist.shared.constants.AnimatedCoverCacheSizeKey
 import com.metrolist.shared.constants.AnimatedCoverResolutionKey
-import com.metrolist.shared.constants.AppIconKey
 import com.metrolist.shared.constants.AppLanguageKey
 import com.metrolist.shared.constants.AppleMusicArtistCacheJsonKey
 import com.metrolist.shared.constants.AppleMusicArtistImagesKey
@@ -102,9 +98,6 @@ import com.metrolist.shared.constants.HidePlaylistRecommendationsKey
 import com.metrolist.shared.constants.HideRecentSearchesKey
 import com.metrolist.shared.constants.HideShortSongsKey
 import com.metrolist.shared.constants.HistoryPlaylistsEnabledKey
-import com.metrolist.shared.constants.IosCustomFontFileKey
-import com.metrolist.shared.constants.IosCustomFontNameKey
-import com.metrolist.shared.constants.IosCustomFontRevisionKey
 import com.metrolist.shared.constants.IosOnboardingCompleteKey
 import com.metrolist.shared.constants.KeepDownloadedPlaylistsJsonKey
 import com.metrolist.shared.constants.KeepPausedOnSongChangeKey
@@ -342,7 +335,6 @@ class Settings(
     var hasNewUploads by preference(HasNewUploadsKey, false)
 
     var materialYouEnabled by preference(true)
-    var uiEnhancements by preference(true)
     var dynamicTheme by preference(true)
     var themeMode by preference(ThemeMode.MUTAGEN_OOZE)
     var useThemeFont by preference(true)
@@ -373,15 +365,7 @@ class Settings(
     var themePaletteStyle by preference(ThemePaletteStyle.TONAL_SPOT)
     var matugenTheme by preference(MatugenThemeKey, false)
 
-    var appFont by preference(FontOption.SYSTEM)
-    var androidCustomFontFile by preference(AndroidCustomFontFileKey, "")
-    var androidCustomFontName by preference(AndroidCustomFontNameKey, "")
-    var androidActiveFontId by preference(AndroidActiveFontIdKey, "")
-    var iosCustomFontFile by preference(IosCustomFontFileKey, "")
-    var iosCustomFontName by preference(IosCustomFontNameKey, "")
-    var iosCustomFontRevision by preference(IosCustomFontRevisionKey, 0L)
     var animatedGradient by preference(true)
-    var appIcon by preference(AppIconKey, "ORIGINAL")
     var enableHapticFeedback by preference(EnableHapticFeedbackKey, true)
 
     var appLayout by preference(AppLayout.EXPRESS)
@@ -1445,10 +1429,7 @@ class Settings(
                     "desktopPendingOnboardingSentryConsent",
                     IosOnboardingCompleteKey,
                     SentryEnabledKey,
-                    IosCustomFontFileKey,
                     CollectionCoversKey,
-                    IosCustomFontNameKey,
-                    IosCustomFontRevisionKey,
                     "deviceConnectEnabled",
                     DeviceConnectExperimentalEnabledKey,
                     "deviceConnectDeviceId",

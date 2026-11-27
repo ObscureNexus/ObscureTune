@@ -167,7 +167,6 @@ private val enumTypes =
         "playlistSongSortDirection" to SortDirection.entries.map { it.name },
         DownloadedCollectionSortKey to CollectionSort.entries.map { it.name },
         DownloadedCollectionSortDirectionKey to SortDirection.entries.map { it.name },
-        "appFont" to FontOption.entries.map { it.name },
         "playerType" to PlayerType.entries.map { it.name },
         "miniPlayerType" to MiniPlayerType.entries.map { it.name },
         "keepScreenOnMode" to KeepScreenOnMode.entries.map { it.name },

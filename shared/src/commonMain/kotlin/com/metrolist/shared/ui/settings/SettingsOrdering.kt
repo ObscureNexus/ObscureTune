@@ -62,8 +62,6 @@ internal fun List<SettingsGroupRegistration>.prioritized(page: SettingsPageId): 
                         "themeColor",
                         "dynamicTheme",
                         "paletteStyle",
-                        "fonts",
-                        "appIcon",
                     )
                 }
 
@@ -152,10 +150,6 @@ internal fun List<SettingsGroupRegistration>.prioritized(page: SettingsPageId): 
                         "historyDuration",
                         "queueOfflineHistory",
                     )
-                }
-
-                SettingsPageId.FONTS to "fonts" -> {
-                    listOf("importFont", "resetFont")
                 }
 
                 SettingsPageId.PLAYER_STYLE to "layout" -> {

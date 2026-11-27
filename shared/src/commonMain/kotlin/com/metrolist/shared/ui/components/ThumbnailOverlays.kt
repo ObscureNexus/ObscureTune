@@ -57,6 +57,7 @@ import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.icons.MetrolistIcons
+import com.metrolist.shared.ui.theme.UI_ENHANCEMENTS
 import com.metrolist.shared.ui.theme.rememberReducedMotion
 import com.metrolist.shared.ui.utils.settled
 import com.metrolist.shared.ui.utils.toPolygonShape
@@ -190,7 +191,7 @@ fun BoxScope.SongThumbnailPlayOverlay(
     isPlaying: Boolean,
     shape: Shape,
 ) {
-    if (Settings.shared.uiEnhancements) {
+    if (UI_ENHANCEMENTS) {
         NowPlayingBarsOverlay(isActive, isPlaying)
     } else if (isActive) {
         Box(
@@ -266,7 +267,7 @@ fun BoxScope.AlbumPlayButton(
     visible: Boolean,
     onClick: () -> Unit,
 ) {
-    if (Settings.shared.uiEnhancements) return
+    if (UI_ENHANCEMENTS) return
     AnimatedVisibility(
         visible = visible,
         enter = fadeIn(),

@@ -121,6 +121,7 @@ import com.metrolist.shared.ui.menu.onSecondaryClick
 import com.metrolist.shared.ui.navigation.LocalRootContentActive
 import com.metrolist.shared.ui.navigation.navigationPopupSource
 import com.metrolist.shared.ui.playback.LocalPlaybackController
+import com.metrolist.shared.ui.theme.UI_ENHANCEMENTS
 import com.metrolist.shared.ui.theme.uiEnhanced
 import com.metrolist.shared.ui.utils.artistArtworkShape
 import com.metrolist.shared.ui.utils.carouselScroll
@@ -461,7 +462,7 @@ fun SpeedDialGridItem(
                     ),
         )
 
-        if (!Settings.shared.uiEnhancements && (item is SongItem || item is EpisodeItem)) {
+        if (!UI_ENHANCEMENTS && (item is SongItem || item is EpisodeItem)) {
             SongThumbnailPlayOverlay(
                 isActive = isCurrent,
                 isPlaying = isPlaying,

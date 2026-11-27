@@ -48,10 +48,13 @@ object ComponentShapes {
     val SearchItemCornerRadius get() = r(6.dp)
 }
 
+/** The expressive artwork shapes and playing indicators are always on; the setting for them is gone. */
+const val UI_ENHANCEMENTS = true
+
 fun <T> uiEnhanced(
     legacy: T,
     enhanced: T,
-): T = if (Settings.shared.uiEnhancements) enhanced else legacy
+): T = if (UI_ENHANCEMENTS) enhanced else legacy
 
 fun gridCellShape(): RoundedCornerShape = RoundedCornerShape(r(uiEnhanced(ThumbnailCornerRadius, 12.dp)))
 

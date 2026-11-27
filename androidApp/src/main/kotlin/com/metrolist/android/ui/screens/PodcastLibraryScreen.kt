@@ -101,6 +101,7 @@ import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.menu.BuiltinPlaylistMenuButton
 import com.metrolist.shared.ui.menu.groupedMenuItemShapes
 import com.metrolist.shared.ui.navigation.navigationPopupSource
+import com.metrolist.shared.ui.theme.UI_ENHANCEMENTS
 import com.metrolist.shared.ui.theme.gridCellShape
 import com.metrolist.shared.utils.formatDuration
 import kotlinx.coroutines.launch
@@ -573,7 +574,7 @@ private fun PodcastLibraryEpisodeRow(
                     modifier = Modifier.fillMaxSize(),
                 )
                 SongThumbnailPlayingIndicator(
-                    isActive = isActive && !Settings.shared.uiEnhancements,
+                    isActive = isActive && !UI_ENHANCEMENTS,
                     isPlaying = isPlaying,
                     shape = gridCellShape(),
                 )

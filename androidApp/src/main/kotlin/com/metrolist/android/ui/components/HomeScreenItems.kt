@@ -87,6 +87,7 @@ import com.metrolist.shared.ui.components.isAutoPlaylistIcon
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.icons.SongStatusIcons
 import com.metrolist.shared.ui.menu.artworkMenuActions
+import com.metrolist.shared.ui.theme.UI_ENHANCEMENTS
 import com.metrolist.shared.ui.theme.gridCellInset
 import com.metrolist.shared.ui.theme.gridCellShape
 import com.metrolist.shared.ui.theme.uiEnhanced
@@ -347,7 +348,7 @@ fun YtGridItem(
                     )
                 }
 
-                if (item is SongItem && !Settings.shared.uiEnhancements) {
+                if (item is SongItem && !UI_ENHANCEMENTS) {
                     SongThumbnailPlayOverlay(
                         isActive = isCurrent,
                         isPlaying = isPlaying,

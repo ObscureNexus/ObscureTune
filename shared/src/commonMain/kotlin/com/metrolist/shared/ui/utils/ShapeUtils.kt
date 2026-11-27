@@ -33,6 +33,7 @@ import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.ahuRounded
+import com.metrolist.shared.ui.theme.UI_ENHANCEMENTS
 
 fun CornerBasedShape.top(): CornerBasedShape = copy(bottomStart = CornerSize(0.dp), bottomEnd = CornerSize(0.dp))
 
@@ -68,7 +69,7 @@ private val artistArtworkPolygons =
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun artistArtworkShape(seed: String): Shape {
-    if (!Settings.shared.uiEnhancements) return AhuCircle
+    if (!UI_ENHANCEMENTS) return AhuCircle
     val hash = seed.hashCode() and Int.MAX_VALUE
     val startAngle = ((hash / artistArtworkPolygons.size) % 8) * 45
     val polygon = artistArtworkPolygons[hash % artistArtworkPolygons.size]

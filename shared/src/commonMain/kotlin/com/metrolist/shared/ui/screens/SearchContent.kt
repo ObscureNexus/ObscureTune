@@ -156,6 +156,7 @@ import com.metrolist.shared.ui.navigation.blockInput
 import com.metrolist.shared.ui.navigation.navigationPopupSource
 import com.metrolist.shared.ui.navigation.rememberNavigationMotion
 import com.metrolist.shared.ui.theme.ComponentShapes
+import com.metrolist.shared.ui.theme.UI_ENHANCEMENTS
 import com.metrolist.shared.ui.theme.gridCellInset
 import com.metrolist.shared.ui.theme.gridCellShape
 import com.metrolist.shared.ui.theme.uiEnhanced
@@ -1539,7 +1540,7 @@ private fun TopResultCard(
                                         }
                                         if (mainItem is SongItem) {
                                             SongThumbnailPlayingIndicator(
-                                                isActive = mainItem.id == currentSongId && !Settings.shared.uiEnhancements,
+                                                isActive = mainItem.id == currentSongId && !UI_ENHANCEMENTS,
                                                 isPlaying = isPlaying,
                                                 shape = ahuRounded(6.dp),
                                             )

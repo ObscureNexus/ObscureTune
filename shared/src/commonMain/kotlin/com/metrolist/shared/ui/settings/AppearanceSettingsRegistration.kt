@@ -116,18 +116,6 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     checked = settings.useThemeFont,
                 ) { settings.useThemeFont = it }
             }
-            val appIconChoices = host.hostChoices[SettingsHostChoice.APP_ICON].orEmpty()
-            if (appIconChoices.isNotEmpty()) {
-                val selectedIconLabel = appIconChoices.firstOrNull { it.id == settings.appIcon }?.label
-                choice(
-                    id = "appIcon",
-                    title = stringResource(Res.string.appearance_app_icon),
-                    description = stringResource(Res.string.appearance_app_icon_credit),
-                    valueLabel = selectedIconLabel,
-                    choices = appIconChoices,
-                    selectedChoiceId = settings.appIcon,
-                ) { host.onHostChoiceSelected(SettingsHostChoice.APP_ICON, it) }
-            }
             if (host.platform == SettingsPlatform.DESKTOP) {
                 switch(
                     id = "matugen",
@@ -148,12 +136,6 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     enabled = !matugenActive,
                 ) { settings.materialYouEnabled = it }
             }
-            switch(
-                id = "uiEnhancements",
-                title = stringResource(Res.string.ui_enhancements),
-                description = stringResource(Res.string.ui_enhancements_description),
-                checked = settings.uiEnhancements,
-            ) { settings.uiEnhancements = it }
             if (!matugenActive) {
                 if (!settings.materialYouEnabled && !matugenActive) {
                     custom(
@@ -188,14 +170,6 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     description = stringResource(Res.string.settings_palette_style_summary),
                     enabled = !matugenActive,
                 ) { settings.themePaletteStyle = ThemePaletteStyle.valueOf(it) }
-            }
-            if (SettingsPageId.FONTS in host.availablePages) {
-                navigation(
-                    id = "fonts",
-                    title = stringResource(Res.string.fonts),
-                    destination = SettingsPageId.FONTS,
-                    description = stringResource(Res.string.settings_fonts_overview),
-                )
             }
         }
         if (host.platform == SettingsPlatform.ANDROID) {
@@ -652,45 +626,6 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     description = stringResource(Res.string.appearance_enable_haptic_feedback_description),
                     checked = settings.enableHapticFeedback,
                 ) { settings.enableHapticFeedback = it }
-            }
-        }
-    }
-
-    if (SettingsPageId.FONTS in host.availablePages && (host.fontPrimaryActions.isNotEmpty() || host.fontDownloadActions.isNotEmpty())) {
-        page(
-            id = SettingsPageId.FONTS,
-            title = stringResource(Res.string.fonts),
-            subtitle = stringResource(Res.string.settings_fonts_overview),
-            icon = MetrolistIcons.Outlined.Tune,
-            tone = SettingsTone.ORANGE,
-        ) {
-            if (host.fontPrimaryActions.isNotEmpty()) {
-                group("fonts", stringResource(Res.string.fonts)) {
-                    host.fontPrimaryActions.forEach { item ->
-                        action(
-                            item.id,
-                            item.title,
-                            item.description,
-                            confirmationMessage = item.confirmationMessage,
-                            enabled = item.enabled,
-                            onClick = item.onClick,
-                        )
-                    }
-                }
-            }
-            if (host.fontDownloadActions.isNotEmpty()) {
-                group("downloads", stringResource(Res.string.app_font_downloads)) {
-                    host.fontDownloadActions.forEach { item ->
-                        action(
-                            item.id,
-                            item.title,
-                            item.description,
-                            confirmationMessage = item.confirmationMessage,
-                            enabled = item.enabled,
-                            onClick = item.onClick,
-                        )
-                    }
-                }
             }
         }
     }
