@@ -309,6 +309,49 @@ internal fun SettingsUiRegistryBuilder.registerPlaybackSettings(host: SharedSett
                     selectedChoiceId = settings.bufferAhead.name,
                     description = stringResource(Res.string.buffer_ahead_description),
                 ) { settings.bufferAhead = BufferAhead.valueOf(it) }
+                switch(
+                    id = "autoResumeOnStart",
+                    title = stringResource(Res.string.ahu_auto_resume),
+                    description = stringResource(Res.string.ahu_auto_resume_desc),
+                    checked = settings.autoResumeOnStart,
+                ) { settings.autoResumeOnStart = it }
+                choice(
+                    id = "startVolumePercent",
+                    title = stringResource(Res.string.ahu_start_volume),
+                    description = stringResource(Res.string.ahu_start_volume_desc),
+                    valueLabel =
+                        if (settings.startVolumePercent == 0) {
+                            stringResource(Res.string.ahu_start_volume_unchanged)
+                        } else {
+                            stringResource(Res.string.ahu_percent_value, settings.startVolumePercent)
+                        },
+                    choices =
+                        listOf(0, 20, 30, 40, 50, 60).map {
+                            SettingsChoice(
+                                it.toString(),
+                                if (it ==
+                                    0
+                                ) {
+                                    stringResource(Res.string.ahu_start_volume_unchanged)
+                                } else {
+                                    stringResource(Res.string.ahu_percent_value, it)
+                                },
+                            )
+                        },
+                    selectedChoiceId = settings.startVolumePercent.toString(),
+                ) { settings.startVolumePercent = it.toInt() }
+                switch(
+                    id = "pauseForPrompts",
+                    title = stringResource(Res.string.ahu_pause_for_prompts),
+                    description = stringResource(Res.string.ahu_pause_for_prompts_desc),
+                    checked = settings.pauseForPrompts,
+                ) { settings.pauseForPrompts = it }
+                switch(
+                    id = "prefetchPlaylists",
+                    title = stringResource(Res.string.ahu_prefetch_playlists),
+                    description = stringResource(Res.string.ahu_prefetch_playlists_desc),
+                    checked = settings.prefetchPlaylists,
+                ) { settings.prefetchPlaylists = it }
             }
         }
         group("queue", stringResource(Res.string.queue)) {

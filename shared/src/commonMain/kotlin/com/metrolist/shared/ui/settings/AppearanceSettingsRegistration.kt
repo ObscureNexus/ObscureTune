@@ -25,6 +25,7 @@ import com.metrolist.shared.settings.LibraryGridColumnsRange
 import com.metrolist.shared.settings.ListDensity
 import com.metrolist.shared.settings.MiniPlayerType
 import com.metrolist.shared.settings.MusicVideoQuality
+import com.metrolist.shared.settings.NightMode
 import com.metrolist.shared.settings.PlayerBackgroundStyle
 import com.metrolist.shared.settings.PlayerThumbnailStyle
 import com.metrolist.shared.settings.PlayerType
@@ -188,6 +189,22 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     selectedChoiceId = settings.uiProfile.name,
                     description = stringResource(Res.string.ui_profile_description),
                 ) { settings.uiProfile = UiProfile.valueOf(it) }
+                choice(
+                    id = "touchSizeDp",
+                    title = stringResource(Res.string.ahu_touch_size),
+                    description = stringResource(Res.string.ahu_touch_size_desc),
+                    valueLabel = stringResource(Res.string.ahu_dp_value, settings.touchSizeDp),
+                    choices = listOf(56, 64, 72).map { SettingsChoice(it.toString(), stringResource(Res.string.ahu_dp_value, it)) },
+                    selectedChoiceId = settings.touchSizeDp.toString(),
+                ) { settings.touchSizeDp = it.toInt() }
+                choice(
+                    id = "textScalePercent",
+                    title = stringResource(Res.string.ahu_text_size),
+                    description = stringResource(Res.string.ahu_text_size_desc),
+                    valueLabel = stringResource(Res.string.ahu_percent_value, settings.textScalePercent),
+                    choices = listOf(100, 115, 130).map { SettingsChoice(it.toString(), stringResource(Res.string.ahu_percent_value, it)) },
+                    selectedChoiceId = settings.textScalePercent.toString(),
+                ) { settings.textScalePercent = it.toInt() }
                 switch(
                     id = "showListArtwork",
                     title = stringResource(Res.string.show_list_artwork),
@@ -246,6 +263,77 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     description = stringResource(Res.string.show_advanced_features_description),
                     checked = settings.showAdvancedFeatures,
                 ) { settings.showAdvancedFeatures = it }
+            }
+            group("nightAndScreen", stringResource(Res.string.ahu_night_group)) {
+                val nightChoices =
+                    listOf(
+                        SettingsChoice(NightMode.OFF.name, stringResource(Res.string.ahu_night_off)),
+                        SettingsChoice(NightMode.DIM.name, stringResource(Res.string.ahu_night_dim)),
+                        SettingsChoice(NightMode.THEME.name, stringResource(Res.string.ahu_night_theme)),
+                    )
+                choice(
+                    id = "nightMode",
+                    title = stringResource(Res.string.ahu_night_mode),
+                    description = stringResource(Res.string.ahu_night_mode_desc),
+                    valueLabel = nightChoices.first { it.id == settings.nightMode.name }.label,
+                    choices = nightChoices,
+                    selectedChoiceId = settings.nightMode.name,
+                ) { settings.nightMode = NightMode.valueOf(it) }
+                if (settings.nightMode == NightMode.THEME) {
+                    val dayChoices =
+                        AhuThemes.all.filter { it.light }.map { SettingsChoice(it.mode.name, stringResource(themeLabel(it.mode))) }
+                    val nightThemeChoices =
+                        AhuThemes.all.filter { !it.light }.map { SettingsChoice(it.mode.name, stringResource(themeLabel(it.mode))) }
+                    choice(
+                        id = "nightDayTheme",
+                        title = stringResource(Res.string.ahu_night_day_theme),
+                        valueLabel = (dayChoices.firstOrNull { it.id == settings.nightDayTheme.name } ?: dayChoices.first()).label,
+                        choices = dayChoices,
+                        selectedChoiceId = settings.nightDayTheme.name,
+                    ) { settings.nightDayTheme = ThemeMode.valueOf(it) }
+                    choice(
+                        id = "nightNightTheme",
+                        title = stringResource(Res.string.ahu_night_night_theme),
+                        valueLabel =
+                            (nightThemeChoices.firstOrNull { it.id == settings.nightNightTheme.name } ?: nightThemeChoices.first())
+                                .label,
+                        choices = nightThemeChoices,
+                        selectedChoiceId = settings.nightNightTheme.name,
+                    ) { settings.nightNightTheme = ThemeMode.valueOf(it) }
+                }
+                if (settings.nightMode == NightMode.DIM) {
+                    choice(
+                        id = "nightDimPercent",
+                        title = stringResource(Res.string.ahu_night_dim_level),
+                        valueLabel = stringResource(Res.string.ahu_percent_value, settings.nightDimPercent),
+                        choices =
+                            listOf(
+                                30,
+                                50,
+                                70,
+                            ).map { SettingsChoice(it.toString(), stringResource(Res.string.ahu_percent_value, it)) },
+                        selectedChoiceId = settings.nightDimPercent.toString(),
+                    ) { settings.nightDimPercent = it.toInt() }
+                }
+                choice(
+                    id = "screensaverMinutes",
+                    title = stringResource(Res.string.ahu_screensaver),
+                    description = stringResource(Res.string.ahu_screensaver_desc),
+                    valueLabel =
+                        if (settings.screensaverMinutes == 0) {
+                            stringResource(Res.string.ahu_night_off)
+                        } else {
+                            stringResource(Res.string.ahu_minutes_value, settings.screensaverMinutes)
+                        },
+                    choices =
+                        listOf(0, 1, 3, 5, 10).map {
+                            SettingsChoice(
+                                it.toString(),
+                                if (it == 0) stringResource(Res.string.ahu_night_off) else stringResource(Res.string.ahu_minutes_value, it),
+                            )
+                        },
+                    selectedChoiceId = settings.screensaverMinutes.toString(),
+                ) { settings.screensaverMinutes = it.toInt() }
             }
         }
         if (host.platform == SettingsPlatform.DESKTOP) {

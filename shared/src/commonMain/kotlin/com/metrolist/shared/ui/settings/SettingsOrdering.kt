@@ -9,6 +9,7 @@ internal fun List<SettingsGroupRegistration>.prioritized(page: SettingsPageId): 
                 listOf(
                     "theme",
                     "uiProfile",
+                    "nightAndScreen",
                     "playerAppearance",
                     "tabs",
                     "desktopLayouts",

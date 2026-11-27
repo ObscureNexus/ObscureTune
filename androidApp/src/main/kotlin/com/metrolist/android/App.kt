@@ -328,6 +328,9 @@ class App :
             BlockedContent.refreshAiSlopBlocklist()
         }
 
+        com.metrolist.android.playback.PlaylistPrefetcher
+            .start(this, get<CoroutineScope>())
+
         val nm = NotificationManagerCompat.from(this)
         nm.createNotificationChannel(
             NotificationChannelCompat

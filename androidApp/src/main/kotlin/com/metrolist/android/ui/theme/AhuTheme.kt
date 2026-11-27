@@ -84,31 +84,33 @@ internal fun ahuColorScheme(): ColorScheme =
 
 private const val AHU_TYPE_SCALE = 1.2f
 
-private fun TextStyle.scaled(): TextStyle =
+private fun TextStyle.scaledBy(factor: Float): TextStyle =
     copy(
-        fontSize = fontSize * AHU_TYPE_SCALE,
-        lineHeight = lineHeight * AHU_TYPE_SCALE,
+        fontSize = fontSize * factor,
+        lineHeight = lineHeight * factor,
     )
 
-/** Larger type for reading at arm's length; the scale applies to every role. */
-internal fun Typography.ahuScaled(): Typography =
+/** Larger type for reading at arm's length; the factor applies to every role. */
+internal fun Typography.scaledBy(factor: Float): Typography =
     copy(
-        displayLarge = displayLarge.scaled(),
-        displayMedium = displayMedium.scaled(),
-        displaySmall = displaySmall.scaled(),
-        headlineLarge = headlineLarge.scaled(),
-        headlineMedium = headlineMedium.scaled(),
-        headlineSmall = headlineSmall.scaled(),
-        titleLarge = titleLarge.scaled(),
-        titleMedium = titleMedium.scaled(),
-        titleSmall = titleSmall.scaled(),
-        bodyLarge = bodyLarge.scaled(),
-        bodyMedium = bodyMedium.scaled(),
-        bodySmall = bodySmall.scaled(),
-        labelLarge = labelLarge.scaled(),
-        labelMedium = labelMedium.scaled(),
-        labelSmall = labelSmall.scaled(),
+        displayLarge = displayLarge.scaledBy(factor),
+        displayMedium = displayMedium.scaledBy(factor),
+        displaySmall = displaySmall.scaledBy(factor),
+        headlineLarge = headlineLarge.scaledBy(factor),
+        headlineMedium = headlineMedium.scaledBy(factor),
+        headlineSmall = headlineSmall.scaledBy(factor),
+        titleLarge = titleLarge.scaledBy(factor),
+        titleMedium = titleMedium.scaledBy(factor),
+        titleSmall = titleSmall.scaledBy(factor),
+        bodyLarge = bodyLarge.scaledBy(factor),
+        bodyMedium = bodyMedium.scaledBy(factor),
+        bodySmall = bodySmall.scaledBy(factor),
+        labelLarge = labelLarge.scaledBy(factor),
+        labelMedium = labelMedium.scaledBy(factor),
+        labelSmall = labelSmall.scaledBy(factor),
     )
+
+internal fun Typography.ahuScaled(): Typography = scaledBy(AHU_TYPE_SCALE)
 
 /**
  * Colour tokens of a flat, layered theme. A theme is one set of tokens; [toColorScheme] maps them onto the Material

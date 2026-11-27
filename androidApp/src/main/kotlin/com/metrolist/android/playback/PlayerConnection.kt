@@ -4,8 +4,13 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.ServiceConnection
+import android.media.AudioAttributes
+import android.media.AudioManager
+import android.media.AudioPlaybackConfiguration
 import android.os.Build
+import android.os.Handler
 import android.os.IBinder
+import android.os.Looper
 import android.widget.Toast
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.media3.common.Player
@@ -57,6 +62,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -477,7 +483,38 @@ class PlayerConnection(
             }
         }
 
+    private var pausedForPrompt = false
+
+    /** Pauses for spoken prompts (navigation, assistant) while "Pause for navigation prompts" is on, and resumes after. */
+    private val promptCallback =
+        object : AudioManager.AudioPlaybackCallback() {
+            override fun onPlaybackConfigChanged(configs: MutableList<AudioPlaybackConfiguration>?) {
+                if (!Settings.shared.pauseForPrompts) {
+                    pausedForPrompt = false
+                    return
+                }
+                val prompt =
+                    configs.orEmpty().any { config ->
+                        config.audioAttributes.usage == AudioAttributes.USAGE_ASSISTANCE_NAVIGATION_GUIDANCE ||
+                            config.audioAttributes.usage == AudioAttributes.USAGE_ASSISTANT
+                    }
+                val player = musicService?.player ?: return
+                if (prompt && !pausedForPrompt && player.wantsPlayback) {
+                    pausedForPrompt = true
+                    player.pause()
+                } else if (!prompt && pausedForPrompt) {
+                    pausedForPrompt = false
+                    scope.launch {
+                        delay(PROMPT_RESUME_DELAY_MS)
+                        player.resume()
+                    }
+                }
+            }
+        }
+
     init {
+        (context.getSystemService(Context.AUDIO_SERVICE) as AudioManager)
+            .registerAudioPlaybackCallback(promptCallback, Handler(Looper.getMainLooper()))
         scope.launch {
             AndroidDeviceConnect.manager.state.collect { state ->
                 if (state.peers.any { it.state == DeviceConnectManager.PeerState.CONNECTED }) ensureConnected()
@@ -523,7 +560,8 @@ class PlayerConnection(
                 _shuffleModeEnabled.value = snapshot.isShuffled
                 _repeatMode.value = if (Settings.shared.rememberShuffleAndRepeat) state.repeatMode else Player.REPEAT_MODE_OFF
                 _volume.value = state.volume
-                Settings.shared.pendingContinuePlayback = Settings.shared.promptContinuePlayback && song != null
+                Settings.shared.pendingContinuePlayback =
+                    (Settings.shared.promptContinuePlayback || Settings.shared.autoResumeOnStart) && song != null
                 updateProgress()
                 _currentSong.value = song
             }
@@ -1773,3 +1811,5 @@ class PlayerConnection(
         musicService?.player?.setVolume(volume)
     }
 }
+
+private const val PROMPT_RESUME_DELAY_MS = 600L

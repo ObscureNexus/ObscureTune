@@ -356,6 +356,18 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    override fun dispatchTouchEvent(ev: android.view.MotionEvent): Boolean {
+        com.metrolist.android.ui.ahu.AhuIdle
+            .touched()
+        return super.dispatchTouchEvent(ev)
+    }
+
+    override fun dispatchKeyEvent(event: android.view.KeyEvent): Boolean {
+        com.metrolist.android.ui.ahu.AhuIdle
+            .touched()
+        return super.dispatchKeyEvent(event)
+    }
+
     private fun endStartupTrace() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && startupTraceOpen) {
             Trace.endAsyncSection("Metrolist.startup.firstFrame", hashCode())

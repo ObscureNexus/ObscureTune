@@ -22,8 +22,11 @@ import com.metrolist.shared.settings.UiProfile
  * the upstream code paths intact so upstream merges stay small.
  */
 object Ahu {
-    /** Smallest touch target used by AHU controls. */
-    const val MIN_TOUCH_DP = 56
+    /** Smallest touch target in dp; the user can enlarge it (56, 64 or 72). */
+    val MIN_TOUCH_DP: Int get() = Settings.shared.touchSizeDp.coerceIn(MIN_TOUCH_BASE_DP, MAX_TOUCH_DP)
+
+    private const val MIN_TOUCH_BASE_DP = 56
+    private const val MAX_TOUCH_DP = 72
 
     /** Row height of AHU lists. */
     const val LIST_ROW_DP = 64

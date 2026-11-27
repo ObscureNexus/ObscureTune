@@ -147,7 +147,7 @@ fun MetrolistTheme(
         colorScheme = animatedColorScheme,
         typography =
             if (carbon) {
-                carbonTypography(AhuThemes.font(Settings.shared.themeMode))
+                carbonTypography(AhuThemes.font(Settings.shared.themeMode)).scaledBy(Settings.shared.textScalePercent / PERCENT_FACTOR)
             } else {
                 getAppTypography().let {
                     if (Ahu.active) it.ahuScaled() else it
@@ -184,3 +184,5 @@ internal object SystemBarAppearance {
     var imageOwners by mutableIntStateOf(0)
     var playerLightStatusBars by mutableStateOf<Boolean?>(null)
 }
+
+private const val PERCENT_FACTOR = 100f

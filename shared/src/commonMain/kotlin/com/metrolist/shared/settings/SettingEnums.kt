@@ -23,6 +23,9 @@ enum class ThemeMode {
     E_INK,
 }
 
+/** How the app reacts to the system night mode: not at all, dimming the whole app, or switching to the night theme. */
+enum class NightMode { OFF, DIM, THEME }
+
 enum class KeepScreenOnMode {
     NEVER,
     PLAYER,

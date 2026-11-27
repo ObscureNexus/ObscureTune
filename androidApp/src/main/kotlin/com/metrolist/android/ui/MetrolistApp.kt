@@ -185,6 +185,7 @@ import com.metrolist.android.ui.ahu.AHU_SIDE_MENU_MAX_WIDTH_DP
 import com.metrolist.android.ui.ahu.AHU_THREE_PANE_MIN_WIDTH_DP
 import com.metrolist.android.ui.ahu.AhuNavTabs
 import com.metrolist.android.ui.ahu.AhuPanes
+import com.metrolist.android.ui.ahu.AhuScreenOverlays
 import com.metrolist.android.ui.ahu.LocalAhuHeaderNav
 import com.metrolist.android.ui.ahu.ahuPanesWidthDp
 import com.metrolist.android.ui.ahu.rememberAhuHostAudio
@@ -789,16 +790,24 @@ fun MetrolistApp(
         }
 
         LaunchedEffect(currentSong, isPlaying) {
+            val autoResume = Settings.shared.autoResumeOnStart && Settings.shared.pendingContinuePlayback
             val shouldOffer =
                 Settings.shared.promptContinuePlayback && Settings.shared.pendingContinuePlayback
             if (
-                shouldOffer &&
+                (shouldOffer || autoResume) &&
                 !continuePlaybackPromptHandled &&
                 currentSong != null &&
                 !isPlaying
             ) {
                 continuePlaybackPromptHandled = true
-                showContinuePlaybackPrompt = true
+                if (autoResume) {
+                    // The head unit started the app: carry on with the last queue, at the chosen volume.
+                    Settings.shared.pendingContinuePlayback = false
+                    setStartVolume(context, Settings.shared.startVolumePercent)
+                    playerConnection.togglePlayPause()
+                } else {
+                    showContinuePlaybackPrompt = true
+                }
             }
         }
 
@@ -2124,6 +2133,12 @@ fun MetrolistApp(
                             }
                         }
                     }
+
+                    AhuScreenOverlays(
+                        title = currentSong?.title,
+                        artist = currentSong?.artists?.joinToString(", ") { it.name },
+                        thumbnail = currentSong?.thumbnail,
+                    )
                 }
             }
         }
@@ -2984,3 +2999,14 @@ val LocalImmersiveContent = staticCompositionLocalOf<MutableState<Boolean>> { mu
 // The local intent stays true while buffering, and a Cast session holds the install even while paused because installing ends it.
 private fun PlayerConnection.playbackActive() =
     combine(wantsPlaybackState, isPlaying, castState) { wants, playing, cast -> wants || playing || cast.isConnected }
+
+/** Sets the media volume to [percent] of its range; 0 leaves it alone. */
+private fun setStartVolume(
+    context: android.content.Context,
+    percent: Int,
+) {
+    if (percent <= 0) return
+    val manager = context.getSystemService(android.content.Context.AUDIO_SERVICE) as android.media.AudioManager
+    val max = manager.getStreamMaxVolume(android.media.AudioManager.STREAM_MUSIC)
+    manager.setStreamVolume(android.media.AudioManager.STREAM_MUSIC, (max * percent / 100).coerceIn(1, max), 0)
+}

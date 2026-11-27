@@ -532,6 +532,33 @@
     <string name="show_list_artwork">Cover images in lists</string>
     <string name="show_list_artwork_desc">Start page, queue, library and search. Off: rows show text only</string>
     <string name="ahu_tab_queue">Queue</string>
+    <string name="ahu_dp_value">%1$d dp</string>
+    <string name="ahu_percent_value">%1$d \u0025</string>
+    <string name="ahu_minutes_value">%1$d min</string>
+    <string name="ahu_touch_size">Size of touch targets</string>
+    <string name="ahu_touch_size_desc">Smallest height of buttons and rows with controls</string>
+    <string name="ahu_text_size">Text size</string>
+    <string name="ahu_text_size_desc">Scales all text in the flat themes</string>
+    <string name="ahu_night_group">Night and screen</string>
+    <string name="ahu_night_mode">At night</string>
+    <string name="ahu_night_mode_desc">Follows the night mode the system reports (a head unit usually sets it with the lights)</string>
+    <string name="ahu_night_off">Off</string>
+    <string name="ahu_night_dim">Dim the app</string>
+    <string name="ahu_night_theme">Switch theme</string>
+    <string name="ahu_night_day_theme">Theme by day</string>
+    <string name="ahu_night_night_theme">Theme at night</string>
+    <string name="ahu_night_dim_level">Dimming</string>
+    <string name="ahu_screensaver">Dim screen when idle</string>
+    <string name="ahu_screensaver_desc">After this time without touch the screen goes almost black and shows artist, title, time and cover faintly. Touch to wake</string>
+    <string name="ahu_auto_resume">Resume on start</string>
+    <string name="ahu_auto_resume_desc">Continues the last queue when the app starts. Needs the persistent queue</string>
+    <string name="ahu_start_volume">Volume on start</string>
+    <string name="ahu_start_volume_desc">Sets the media volume when playback resumes automatically</string>
+    <string name="ahu_start_volume_unchanged">Unchanged</string>
+    <string name="ahu_pause_for_prompts">Pause for navigation prompts</string>
+    <string name="ahu_pause_for_prompts_desc">Pauses the music while another app speaks (navigation, assistant) instead of only lowering it, and resumes afterwards</string>
+    <string name="ahu_prefetch_playlists">Refresh playlists on Wi-Fi</string>
+    <string name="ahu_prefetch_playlists_desc">Keeps the playlists of your library up to date on an unmetered connection, so they open from the local copy</string>
     <string name="ahu_tab_cover">Cover</string>
     <string name="ahu_tab_codecs">Codecs</string>
     <string name="ahu_tab_related">Related</string>
@@ -5598,7 +5625,7 @@
     <string name="lyrics_editor_limit_error">These lyrics exceed the supported size. Your draft is kept. Shorten it before exporting or syncing.</string>
 
     <!-- Settings page contents and explanations for controls. -->
-    <string name="settings_appearance_overview">Theme, fonts and player appearance</string>
+    <string name="settings_appearance_overview">Theme and player appearance</string>
     <string name="settings_android_auto_overview">Driving playlists and quick-add destination</string>
     <string name="settings_about_overview">Contributors, community links and licenses</string>
     <string name="settings_supported_links_overview">Choose which YouTube links open in Metrolist</string>
