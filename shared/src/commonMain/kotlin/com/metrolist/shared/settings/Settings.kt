@@ -1389,7 +1389,7 @@ class Settings(
 
     fun getCurrentThemeIsDark(): Boolean =
         when (themeMode) {
-            ThemeMode.LIGHT -> false
+            ThemeMode.LIGHT, ThemeMode.CARBON_LIGHT -> false
             ThemeMode.DARK, ThemeMode.PURE_BLACK, ThemeMode.MUTAGEN_OOZE, ThemeMode.CARBON -> true
             ThemeMode.AUTO -> systemInDarkTheme
         }

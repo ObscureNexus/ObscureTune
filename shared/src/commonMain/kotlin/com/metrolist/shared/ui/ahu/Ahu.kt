@@ -77,7 +77,11 @@ object Ahu {
 
     /** True when the user picked the Carbon theme: IBM Carbon look (square, flat, Plex type) on the Material components. */
     val carbon: Boolean
-        get() = Settings.shared.themeMode == ThemeMode.CARBON
+        get() = Settings.shared.themeMode == ThemeMode.CARBON || Settings.shared.themeMode == ThemeMode.CARBON_LIGHT
+
+    /** True for the light variant of the Carbon theme. */
+    val carbonLight: Boolean
+        get() = Settings.shared.themeMode == ThemeMode.CARBON_LIGHT
 
     /** True when the user picked the Mutagen Ooze theme: fixed dark palette instead of the upstream colors. */
     val mutagenTheme: Boolean

@@ -8,6 +8,7 @@ package com.metrolist.android.ui.theme
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
@@ -107,64 +108,107 @@ internal fun Typography.ahuScaled(): Typography =
         labelSmall = labelSmall.scaled(),
     )
 
-/** IBM Carbon Gray 100 tokens with the blue interactive accent. */
-internal object CarbonPalette {
-    val bg = Color(0xFF161616)
-    val layer01 = Color(0xFF262626)
-    val layer02 = Color(0xFF393939)
-    val layer03 = Color(0xFF525252)
-    val borderStrong = Color(0xFF6F6F6F)
-    val textPrimary = Color(0xFFF4F4F4)
-    val textSecondary = Color(0xFFC6C6C6)
-    val blue60 = Color(0xFF0F62FE)
-    val blue50 = Color(0xFF4589FF)
-    val blue40 = Color(0xFF78A9FF)
-    val red = Color(0xFFFA4D56)
+/**
+ * Colour tokens of a flat, layered theme. A theme is one set of tokens; [toColorScheme] maps them onto the Material
+ * roles for every theme of this kind, so a further theme only needs a new [AhuTokens] value and a theme mode entry.
+ */
+internal data class AhuTokens(
+    val dark: Boolean,
+    val background: Color,
+    val layer01: Color,
+    val layer02: Color,
+    val layer03: Color,
+    val borderStrong: Color,
+    val text: Color,
+    val textSecondary: Color,
+    val accent: Color,
+    val onAccent: Color,
+    val accentAlt: Color,
+    val error: Color,
+)
+
+/** IBM Carbon Gray 100 (dark) with the blue interactive accent. */
+internal val CarbonGray100 =
+    AhuTokens(
+        dark = true,
+        background = Color(0xFF161616),
+        layer01 = Color(0xFF262626),
+        layer02 = Color(0xFF393939),
+        layer03 = Color(0xFF525252),
+        borderStrong = Color(0xFF6F6F6F),
+        text = Color(0xFFF4F4F4),
+        textSecondary = Color(0xFFC6C6C6),
+        accent = Color(0xFF4589FF),
+        onAccent = Color(0xFF161616),
+        accentAlt = Color(0xFF78A9FF),
+        error = Color(0xFFFA4D56),
+    )
+
+/** IBM Carbon White (light) with the blue interactive accent. */
+internal val CarbonWhite =
+    AhuTokens(
+        dark = false,
+        background = Color(0xFFFFFFFF),
+        layer01 = Color(0xFFF4F4F4),
+        layer02 = Color(0xFFE0E0E0),
+        layer03 = Color(0xFFC6C6C6),
+        borderStrong = Color(0xFF8D8D8D),
+        text = Color(0xFF161616),
+        textSecondary = Color(0xFF525252),
+        accent = Color(0xFF0F62FE),
+        onAccent = Color(0xFFFFFFFF),
+        accentAlt = Color(0xFF0043CE),
+        error = Color(0xFFDA1E28),
+    )
+
+/** Tokens of the Carbon theme for the chosen mode. */
+internal fun carbonTokens(light: Boolean): AhuTokens = if (light) CarbonWhite else CarbonGray100
+
+internal fun AhuTokens.toColorScheme(): ColorScheme {
+    val base = if (dark) darkColorScheme() else lightColorScheme()
+    return base.copy(
+        primary = accent,
+        onPrimary = onAccent,
+        // Blue is for the primary action only; selection and secondary buttons are layers of grey.
+        primaryContainer = layer02,
+        onPrimaryContainer = text,
+        inversePrimary = accent,
+        secondary = textSecondary,
+        onSecondary = background,
+        secondaryContainer = layer02,
+        onSecondaryContainer = text,
+        tertiary = accentAlt,
+        onTertiary = background,
+        tertiaryContainer = layer02,
+        onTertiaryContainer = text,
+        background = background,
+        onBackground = text,
+        surface = background,
+        onSurface = text,
+        surfaceVariant = layer01,
+        onSurfaceVariant = textSecondary,
+        surfaceTint = background,
+        inverseSurface = text,
+        inverseOnSurface = background,
+        error = error,
+        onError = background,
+        errorContainer = layer02,
+        onErrorContainer = text,
+        outline = borderStrong,
+        outlineVariant = layer02,
+        scrim = Color.Black,
+        surfaceBright = layer02,
+        surfaceDim = background,
+        surfaceContainerLowest = background,
+        surfaceContainerLow = layer01,
+        surfaceContainer = layer01,
+        surfaceContainerHigh = layer02,
+        surfaceContainerHighest = layer03,
+    )
 }
 
 /** Carbon palette on the Material roles: flat layers of grey, blue for what can be operated. */
-internal fun carbonColorScheme(): ColorScheme =
-    with(CarbonPalette) {
-        darkColorScheme(
-            primary = blue50,
-            onPrimary = bg,
-            // Carbon: blue is for the primary action only; selection and secondary buttons are layers of grey.
-            primaryContainer = layer02,
-            onPrimaryContainer = textPrimary,
-            inversePrimary = blue60,
-            secondary = textSecondary,
-            onSecondary = bg,
-            secondaryContainer = layer02,
-            onSecondaryContainer = textPrimary,
-            tertiary = blue40,
-            onTertiary = bg,
-            tertiaryContainer = layer02,
-            onTertiaryContainer = textPrimary,
-            background = bg,
-            onBackground = textPrimary,
-            surface = bg,
-            onSurface = textPrimary,
-            surfaceVariant = layer01,
-            onSurfaceVariant = textSecondary,
-            surfaceTint = bg,
-            inverseSurface = textPrimary,
-            inverseOnSurface = bg,
-            error = red,
-            onError = bg,
-            errorContainer = layer02,
-            onErrorContainer = textPrimary,
-            outline = borderStrong,
-            outlineVariant = layer02,
-            scrim = Color.Black,
-            surfaceBright = layer02,
-            surfaceDim = bg,
-            surfaceContainerLowest = bg,
-            surfaceContainerLow = layer01,
-            surfaceContainer = layer01,
-            surfaceContainerHigh = layer02,
-            surfaceContainerHighest = layer03,
-        )
-    }
+internal fun carbonColorScheme(light: Boolean = false): ColorScheme = carbonTokens(light).toColorScheme()
 
 private val PlexSans =
     FontFamily(

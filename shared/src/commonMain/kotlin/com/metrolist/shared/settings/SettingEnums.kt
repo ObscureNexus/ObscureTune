@@ -14,6 +14,7 @@ enum class ThemeMode {
     PURE_BLACK,
     MUTAGEN_OOZE,
     CARBON,
+    CARBON_LIGHT,
 }
 
 enum class KeepScreenOnMode {

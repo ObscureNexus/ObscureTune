@@ -117,8 +117,8 @@ internal fun resolveWidgetColorSchemes(
             WidgetColorSchemes(light = dark, dark = dark)
         }
 
-        ThemeMode.CARBON -> {
-            val carbon = carbonColorScheme()
+        ThemeMode.CARBON, ThemeMode.CARBON_LIGHT -> {
+            val carbon = carbonColorScheme(config.themeMode == ThemeMode.CARBON_LIGHT)
             WidgetColorSchemes(light = carbon, dark = carbon)
         }
 

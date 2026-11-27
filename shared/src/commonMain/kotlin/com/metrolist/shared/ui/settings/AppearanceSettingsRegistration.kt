@@ -87,6 +87,11 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                 stringResource(Res.string.theme_mode_carbon),
                 preview = { ThemeModePreview(ThemeMode.CARBON) },
             ),
+            SettingsChoice(
+                ThemeMode.CARBON_LIGHT.name,
+                stringResource(Res.string.theme_mode_carbon_light),
+                preview = { ThemeModePreview(ThemeMode.CARBON_LIGHT) },
+            ),
         )
     val selectedThemeMode = settings.themeMode
     val paletteChoices =

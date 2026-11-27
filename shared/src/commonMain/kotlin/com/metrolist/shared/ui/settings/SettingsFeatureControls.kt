@@ -391,6 +391,11 @@ internal fun ThemeModePreview(
                 Box(Modifier.fillMaxSize().background(Color.Black))
             }
 
+            ThemeMode.CARBON_LIGHT -> {
+                Box(Modifier.weight(3f).fillMaxHeight().background(Color(0xFFFFFFFF)))
+                Box(Modifier.weight(1f).fillMaxHeight().background(Color(0xFF0F62FE)))
+            }
+
             ThemeMode.CARBON -> {
                 Box(Modifier.weight(3f).fillMaxHeight().background(Color(0xFF161616)))
                 Box(Modifier.weight(1f).fillMaxHeight().background(Color(0xFF0F62FE)))
