@@ -534,10 +534,6 @@
     <string name="legacy_scrobbling_desc">Send plays to Last.fm and ListenBrainz</string>
     <string name="legacy_imports">Playlist import</string>
     <string name="legacy_imports_desc">Import playlists from other services and files</string>
-    <string name="legacy_wrapped">Wrapped</string>
-    <string name="legacy_wrapped_desc">Yearly listening summary card on Home</string>
-    <string name="legacy_statistics">Statistics</string>
-    <string name="legacy_statistics_desc">Listening statistics in the account menu</string>
     <string name="legacy_recognition">Music recognition</string>
     <string name="legacy_recognition_desc">Identify songs with the microphone</string>
     <string name="legacy_lyrics">Lyrics</string>

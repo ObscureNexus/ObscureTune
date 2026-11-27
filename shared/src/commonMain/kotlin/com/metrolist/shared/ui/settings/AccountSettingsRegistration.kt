@@ -11,8 +11,11 @@ import com.metrolist.shared.generated.resources.account_login_with_token
 import com.metrolist.shared.generated.resources.account_sign_in
 import com.metrolist.shared.generated.resources.account_user_icon
 import com.metrolist.shared.generated.resources.action_logout
+import com.metrolist.shared.generated.resources.integrations
+import com.metrolist.shared.generated.resources.recognize_music
 import com.metrolist.shared.generated.resources.settings_account_signed_out
 import com.metrolist.shared.generated.resources.switch_youtube_channel
+import com.metrolist.shared.ui.ahu.Legacy
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import org.jetbrains.compose.resources.stringResource
 
@@ -55,6 +58,26 @@ internal fun SettingsUiRegistryBuilder.registerAccountSettings(host: SharedSetti
                     title = stringResource(Res.string.account_login_with_token),
                     onClick = account.onTokenLogin,
                 )
+            }
+        }
+        val integrations = account.onOpenIntegrations
+        val recognition = account.onOpenRecognition
+        if ((integrations != null && (Legacy.discord || Legacy.scrobbling)) || (recognition != null && Legacy.recognition)) {
+            group("legacyShortcuts", "") {
+                if (integrations != null && (Legacy.discord || Legacy.scrobbling)) {
+                    action(
+                        id = "openIntegrations",
+                        title = stringResource(Res.string.integrations),
+                        onClick = integrations,
+                    )
+                }
+                if (recognition != null && Legacy.recognition) {
+                    action(
+                        id = "openRecognition",
+                        title = stringResource(Res.string.recognize_music),
+                        onClick = recognition,
+                    )
+                }
             }
         }
     }

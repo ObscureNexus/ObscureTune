@@ -40,6 +40,9 @@ import com.metrolist.android.playback.DownloadService
 import com.metrolist.android.playback.MusicService
 import com.metrolist.android.playback.SongDownloadManager
 import com.metrolist.android.playlistimport.AndroidPlaylistImportNotifier
+import com.metrolist.android.quicksettings.MusicRecognizerTileService
+import com.metrolist.android.recognition.MusicRecognitionService
+import com.metrolist.android.scrobble.LastFmSessionNotification
 import com.metrolist.android.ui.GlobalPlaybackNetworkMonitor
 import com.metrolist.android.update.AppUpdateManager
 import com.metrolist.android.utils.CrashHandler
@@ -51,6 +54,8 @@ import com.metrolist.android.widget.ExpressiveWidgetReceiver
 import com.metrolist.android.widget.MetrolistWidgetManager
 import com.metrolist.android.widget.MusicWidgetReceiver
 import com.metrolist.android.widget.PlaylistWidgetReceiver
+import com.metrolist.android.widget.RecognizerWidgetReceiver
+import com.metrolist.android.widget.RecognizerWidgets
 import com.metrolist.android.widget.TurntableWidgetReceiver
 import com.metrolist.android.widget.WidgetThemeConfig
 import com.metrolist.shared.api.lastfm.LastFM
@@ -58,6 +63,9 @@ import com.metrolist.shared.api.lastfm.LastFmGalleryBrowser
 import com.metrolist.shared.auth.AuthManager
 import com.metrolist.shared.db.MusicDatabase
 import com.metrolist.shared.db.checkAndroidDatabaseVersion
+import com.metrolist.shared.discord.DiscordRpcManager
+import com.metrolist.shared.discord.DiscordTokenStore
+import com.metrolist.shared.discord.observeDiscordInitialization
 import com.metrolist.shared.equalizer.EqualizerProfiles
 import com.metrolist.shared.listentogether.network.isAllowedListenTogetherServerUrl
 import com.metrolist.shared.settings.BlockedContent
@@ -217,6 +225,7 @@ class App :
             ExpressiveWidgetReceiver::class.java,
             PlaylistWidgetReceiver::class.java,
             TurntableWidgetReceiver::class.java,
+            RecognizerWidgetReceiver::class.java,
         ).forEach { receiver ->
             val component = ComponentName(this, receiver)
             val ids = manager.getAppWidgetIds(component)
@@ -306,6 +315,13 @@ class App :
         }
         Timber.tag(TAG).d("Koin init complete elapsed=%dms", SystemClock.elapsedRealtime() - koinStart)
 
+        get<CoroutineScope>().launch(Dispatchers.Main.immediate) {
+            observeDiscordInitialization {
+                DiscordTokenStore.init(this@App)
+                DiscordRpcManager.init(GlobalYouTube.client)
+            }
+        }
+
         get<CoroutineScope>().launch {
             IconUtils.syncWithPreference(this@App)
         }
@@ -335,6 +351,7 @@ class App :
                 .build(),
         )
         AndroidPlaylistImportNotifier.ensureChannel(this)
+        LastFmSessionNotification.register(this)
 
         Timber.tag(TAG).d("App onCreate complete elapsed=%dms", SystemClock.elapsedRealtime() - appStart)
     }
@@ -413,6 +430,20 @@ class App :
             SongLikeState.recoverDatabaseLikes(get<MusicDatabase>())
         }
         get<CoroutineScope>().launch(Dispatchers.IO) { SentryManager.reportPlaybackClientStats() }
+        get<CoroutineScope>().launch {
+            MusicRecognitionService.status.collect {
+                try {
+                    TileService.requestListeningState(this@App, ComponentName(this@App, MusicRecognizerTileService::class.java))
+                } catch (_: IllegalArgumentException) {
+                    // Secondary profiles such as MIUI's Dual Apps (user 999) cannot host Quick Settings tiles.
+                }
+            }
+        }
+        get<CoroutineScope>().launch {
+            MusicRecognitionService.status.collectLatest {
+                RecognizerWidgets.update(this@App)
+            }
+        }
         observeWidgetThemeChanges()
         SongMetadataState.bind(get<MusicDatabase>(), get<CoroutineScope>())
         get<SongDownloadManager>().observeTrackedPlaylists(get<CoroutineScope>())

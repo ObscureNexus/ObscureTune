@@ -60,6 +60,9 @@ enum class SettingsPageId {
     DEVTOOLS,
     PLAYBACK_BENCHMARK,
     SUPPORTED_LINKS,
+    DISCORD,
+    LAST_FM,
+    LISTEN_BRAINZ,
     DEVICE_CONNECT,
     LISTEN_TOGETHER,
     EQUALIZER,
@@ -107,6 +110,8 @@ data class AccountSettingsHost(
     val onTokenLogin: () -> Unit,
     val onSwitchChannel: () -> Unit,
     val onLogout: () -> Unit,
+    val onOpenIntegrations: (() -> Unit)? = null,
+    val onOpenRecognition: (() -> Unit)? = null,
 )
 
 data class SharedSettingsHost(

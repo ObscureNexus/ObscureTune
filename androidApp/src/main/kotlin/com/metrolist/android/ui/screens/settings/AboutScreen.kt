@@ -15,6 +15,7 @@ import com.metrolist.android.BuildConfig
 import com.metrolist.android.LocalMiniPlayerBottomInset
 import com.metrolist.android.playback.LocalPlayerConnection
 import com.metrolist.android.playback.resolveIncomingPlaybackSong
+import com.metrolist.shared.discord.openDiscordUrl
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.app_name
 import com.metrolist.shared.generated.resources.logo
@@ -48,7 +49,11 @@ fun AndroidAboutScreen(
         bottomInset = miniPlayerInset,
         onNavigateBack = onNavigateBack.takeUnless { LocalSettingsPageHasTopBar.current },
         onOpenCommunityLink = { link ->
-            runCatching { uriHandler.openUri(link.url) }
+            if (link.kind == AboutCommunityLinkKind.DISCORD) {
+                runCatching { context.openDiscordUrl(link.url) }
+            } else {
+                runCatching { uriHandler.openUri(link.url) }
+            }
         },
         onDevtoolsUnlocked = onDevtoolsUnlocked,
         onPlayFavoriteSong =

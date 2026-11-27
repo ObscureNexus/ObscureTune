@@ -585,12 +585,36 @@ fun SearchScreen(
                         onMicrophoneClick =
                             if (voiceSearchEnabled) {
                                 launchVoiceSearch
+                            } else if (Legacy.recognition) {
+                                { navigator.navigate(Screen.Recognition) }
                             } else {
                                 null
                             },
                         focusRequester = focusRequester,
                         searchBarEndPadding = searchBarEndPadding,
                         modifier = Modifier.fillMaxSize(),
+                    )
+                }
+            }
+
+            AnimatedVisibility(
+                visible = Legacy.recognition && !isQuerySubmitted && (isTv || showFloatingAction) && !isImeVisible,
+                enter = fadeIn() + slideInVertically { it / 2 },
+                exit = fadeOut() + slideOutVertically { it / 2 },
+                modifier =
+                    Modifier
+                        .align(Alignment.BottomEnd)
+                        .padding(end = 16.dp, bottom = maxOf(imeBottomInset, floatingActionsBottomInset.value) + 16.dp),
+            ) {
+                FloatingActionButton(
+                    onClick = { navigator.navigate(Screen.Recognition) },
+                    shape = ahuRounded(12.dp),
+                    containerColor = MaterialTheme.colorScheme.primaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                ) {
+                    Icon(
+                        imageVector = MetrolistIcons.Outlined.AudioCapture,
+                        contentDescription = stringResource(Res.string.recognize_music),
                     )
                 }
             }

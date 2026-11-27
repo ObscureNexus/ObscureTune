@@ -136,6 +136,8 @@ fun SettingsScreen(
     onNavigateToTokenLogin: () -> Unit = {},
     onNavigateToSwitchChannel: () -> Unit = {},
     onLogout: () -> Unit = {},
+    onNavigateToIntegrations: () -> Unit = {},
+    onNavigateToRecognition: () -> Unit = {},
 ) {
     val authManager = remember { AuthManager() }
     val accountHost =
@@ -147,6 +149,8 @@ fun SettingsScreen(
             onTokenLogin = onNavigateToTokenLogin,
             onSwitchChannel = onNavigateToSwitchChannel,
             onLogout = onLogout,
+            onOpenIntegrations = onNavigateToIntegrations,
+            onOpenRecognition = onNavigateToRecognition,
         )
     val pageViewModels = rememberViewModelStoreProvider()
     var currentPage by remember { mutableStateOf<SettingsPageId?>(null) }

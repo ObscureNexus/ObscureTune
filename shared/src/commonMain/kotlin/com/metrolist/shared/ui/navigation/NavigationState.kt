@@ -53,6 +53,8 @@ internal val navigationSavedStateConfiguration =
                     subclass(Screen.EasterEgg::class, Screen.EasterEgg.serializer())
                     subclass(Screen.Settings::class, Screen.Settings.serializer())
                     subclass(Screen.SettingsPage::class, Screen.SettingsPage.serializer())
+                    subclass(Screen.Recognition::class, Screen.Recognition.serializer())
+                    subclass(Screen.RecognitionHistory::class, Screen.RecognitionHistory.serializer())
                     subclass(Screen.Login::class, Screen.Login.serializer())
                     subclass(Screen.TokenLogin::class, Screen.TokenLogin.serializer())
                     subclass(Screen.SwitchChannel::class, Screen.SwitchChannel.serializer())

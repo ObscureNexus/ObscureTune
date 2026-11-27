@@ -132,6 +132,7 @@ fun HomeScreen(
     onNavigateToArtist: (String) -> Unit = {},
     onNavigateToPlaylist: (String, String?) -> Unit = { _, _ -> },
     onNavigateToPodcast: (String) -> Unit = {},
+    onNavigateToRecognition: () -> Unit = {},
     onNavigateToBrowse: (String, String?, String) -> Unit = { _, _, _ -> },
     onNavigateToVideoBrowse: (String, String?, String) -> Unit = onNavigateToBrowse,
     onNavigateToHomeSection: (HomeShelf) -> Unit = {},
@@ -388,7 +389,7 @@ fun HomeScreen(
             homeContent()
         }
 
-        if (!isTv && !Ahu.active) {
+        if (!isTv && (!Ahu.active || Legacy.recognition)) {
             AnimatedVisibility(
                 visible = (LocalIsTv.current || showFloatingActions),
                 enter = fadeIn() + slideInVertically { it / 2 },
@@ -405,6 +406,17 @@ fun HomeScreen(
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
+                    SmallFloatingActionButton(
+                        onClick = onNavigateToRecognition,
+                        shape = ahuRounded(8.dp),
+                        containerColor = MaterialTheme.colorScheme.primaryContainer,
+                        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                    ) {
+                        Icon(
+                            imageVector = MetrolistIcons.Outlined.AudioCapture,
+                            contentDescription = stringResource(Res.string.recognize_music),
+                        )
+                    }
                     FloatingActionButton(
                         onClick = ::shuffleHomeContent,
                         shape = ahuRounded(12.dp),
