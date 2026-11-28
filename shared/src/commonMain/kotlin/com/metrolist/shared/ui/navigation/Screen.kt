@@ -3,6 +3,8 @@ package com.metrolist.shared.ui.navigation
 import androidx.navigation3.runtime.NavKey
 import com.metrolist.shared.model.ArtistItem
 import com.metrolist.shared.settings.NavigationId
+import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.ui.ahu.Legacy
 import com.metrolist.shared.ui.settings.SettingsPageId
 import kotlinx.serialization.Serializable
 import com.metrolist.shared.model.HomeSection as HomeSectionData
@@ -189,4 +191,5 @@ fun visibleSidebarScreens(configuration: String): List<Screen> =
             val parts = item.split(':')
             if (parts.getOrNull(1)?.toBooleanStrictOrNull() != true) return@mapNotNull null
             screenForNavigationId(parts[0])
-        }.distinct()
+        }.filterNot { it == Screen.ListenTogether && !(Legacy.listenTogether && Settings.shared.listenTogetherEnabled) }
+        .distinct()
