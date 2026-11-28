@@ -158,9 +158,9 @@ fun AhuPlayerPane(
                     // The full-screen player runs edge to edge; next to the other panes the margin stays.
                     start = if (compact) 0.dp else AhuSpacing.L,
                     end = if (compact) 0.dp else AhuSpacing.L,
-                    top = AhuSpacing.S,
+                    top = if (compact) 0.dp else AhuSpacing.S,
                 ),
-            verticalArrangement = Arrangement.spacedBy(AhuSpacing.S),
+            verticalArrangement = Arrangement.spacedBy(if (compact) 0.dp else AhuSpacing.S),
         ) {
             Box(
                 Modifier
@@ -183,11 +183,11 @@ fun AhuPlayerPane(
             ) {
                 when (tab) {
                     PlayerPaneTab.CODECS -> {
-                        AhuTechPanel(viewModel, song.id)
+                        AhuTechPanel(viewModel, song.id, framed = !compact)
                     }
 
                     PlayerPaneTab.RELATED -> {
-                        AhuRelatedList(viewModel, song.id)
+                        AhuRelatedList(viewModel, song.id, framed = !compact)
                     }
 
                     PlayerPaneTab.QUEUE -> {

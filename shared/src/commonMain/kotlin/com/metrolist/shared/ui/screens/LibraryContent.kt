@@ -769,6 +769,7 @@ private fun LibraryHeader(
                 label = { text.filterLabels.getValue(it) },
                 onSelect = onFilterChange,
                 modifier = Modifier.fillMaxWidth().ahuRowDivider(),
+                height = AhuSpacing.Header - 16.dp,
             )
             Box(Modifier.trackPressPosition { sortMenuOffset = it.round() }) {
                 Row(

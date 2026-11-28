@@ -65,6 +65,7 @@ fun AhuTechPanel(
     viewModel: PlayerViewModel,
     songId: String,
     modifier: Modifier = Modifier,
+    framed: Boolean = true,
 ) {
     val resource by viewModel.playbackResource.collectAsState()
     val network by PlaybackNetworkStateStore.state.collectAsState()
@@ -108,7 +109,7 @@ fun AhuTechPanel(
         modifier =
             modifier
                 .fillMaxSize()
-                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RectangleShape)
+                .then(if (framed) Modifier.border(1.dp, MaterialTheme.colorScheme.outlineVariant, RectangleShape) else Modifier)
                 .ahuScrollbar(scroll)
                 .verticalScroll(scroll)
                 .padding(AhuSpacing.M),

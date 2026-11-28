@@ -38,8 +38,9 @@ fun <T> AhuTabRow(
     onSelect: (T?) -> Unit,
     modifier: Modifier = Modifier,
     clearable: Boolean = true,
+    height: androidx.compose.ui.unit.Dp = AhuSpacing.Header,
 ) {
-    BoxWithConstraints(modifier.height(AhuSpacing.Header)) {
+    BoxWithConstraints(modifier.height(height)) {
         // Like the player's tab header: equal cells over the full width, scrolling sideways only when they do not fit.
         val scrolls = maxWidth < MIN_CELL_WIDTH * options.size
         Row(Modifier.fillMaxSize().then(if (scrolls) Modifier.horizontalScroll(rememberScrollState()) else Modifier)) {

@@ -61,6 +61,7 @@ fun AhuRelatedList(
     viewModel: PlayerViewModel,
     songId: String,
     modifier: Modifier = Modifier,
+    framed: Boolean = true,
 ) {
     var state by remember(songId) {
         mutableStateOf<RelatedState>(relatedCache[songId]?.let { RelatedState.Loaded(it) } ?: RelatedState.Loading)
@@ -87,7 +88,11 @@ fun AhuRelatedList(
         }
         state = RelatedState.Loaded(songs)
     }
-    Box(modifier.fillMaxSize().border(1.dp, MaterialTheme.colorScheme.outlineVariant, RectangleShape)) {
+    Box(
+        modifier
+            .fillMaxSize()
+            .then(if (framed) Modifier.border(1.dp, MaterialTheme.colorScheme.outlineVariant, RectangleShape) else Modifier),
+    ) {
         when (val current = state) {
             RelatedState.Loading -> {
                 AhuListSkeleton(Modifier.padding(top = AhuSpacing.S), rows = 6)
