@@ -305,3 +305,11 @@ Aussehen > „Large screens and cars“ und „Night and screen“, Player > „
 - `jvmSharedMain` bleibt als Zwischen-Quellsatz unter `androidMain` bestehen. Er enthält noch Code, den vorwiegend der Desktop nutzte (Cast-Sessions, ffmpeg-Hilfsklassen); das ist ein Kandidat für die nächste Bereinigung.
 - Nicht angefasst: die Workflows unter `.github` (CI, Release, Desktop und iOS) und `.github/tests`. Sie verweisen auf entfernte Ziele und laufen im Fork nicht.
 - `YouTubeUrlParsingTest` verwies auf die schon früher entfernte `resolveMobileDeepLink`; diese Zeilen sind gestrichen, damit die Unit-Tests wieder kompilieren (ausgeführt wurden sie nicht).
+
+## Dreispaltenlayout bei 800x480 dp
+
+- Spaltenbreite: Der Inhalt behält mindestens 280 dp (vorher 320), Warteschlange und Player teilen sich den Rest zu gleichen Teilen. Der Player ist damit rund 260 statt 217 dp breit.
+- Steuerleiste: Die Buttons verlieren ihre Mindestgröße (`LocalMinimumInteractiveComponentSize`), sodass alle Zellen gleich breit sind und der Rahmen mit den Reihen darüber fluchtet.
+- Niedrige Fenster (unter 480 dp Höhe des Players): Seekbar und Buttonzellen 48 statt 56 dp; Titel und Künstler stehen in einer Zeile. Dadurch bleibt im Tab-Inhalt Platz.
+- Tabs: Mindestbreite 64 statt 76 dp, damit Cover, Codecs, Related und Video ohne Scrollen passen.
+- Codecs-Tab: Die Beschriftungen brechen nicht mehr um, der Wert bekommt den Rest der Zeile.

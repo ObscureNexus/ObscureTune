@@ -141,7 +141,8 @@ fun AhuTechPanel(
                     text = label,
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.weight(1f),
+                    maxLines = 1,
+                    modifier = Modifier.padding(end = AhuSpacing.M),
                 )
                 Text(
                     text = value,
@@ -150,7 +151,7 @@ fun AhuTechPanel(
                     textAlign = TextAlign.End,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1.4f),
+                    modifier = Modifier.weight(1f),
                 )
             }
         }

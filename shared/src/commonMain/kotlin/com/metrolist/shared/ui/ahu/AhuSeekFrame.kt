@@ -32,6 +32,7 @@ import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.ahu_seek_bar
@@ -51,6 +52,7 @@ fun AhuSeekFrame(
     songId: String,
     isLive: Boolean,
     modifier: Modifier = Modifier,
+    height: Dp = Ahu.MIN_TOUCH_DP.dp,
 ) {
     val position by viewModel.currentPosition.collectAsState()
     var dragFraction by remember(songId) { mutableStateOf<Float?>(null) }
@@ -69,7 +71,7 @@ fun AhuSeekFrame(
         modifier =
             modifier
                 .fillMaxWidth()
-                .height(Ahu.MIN_TOUCH_DP.dp)
+                .height(height)
                 .border(1.dp, frameColor)
                 .semantics { contentDescription = label }
                 .pointerInput(songId, total) {

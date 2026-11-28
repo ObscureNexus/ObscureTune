@@ -43,13 +43,13 @@ internal const val AHU_SIDE_MENU_MAX_WIDTH_DP = 480
 private const val CONTENT_WIDTH_FRACTION = 0.3f
 
 /** The tab content never gets narrower than this, so the header icons and list rows still fit. */
-private const val CONTENT_MIN_WIDTH_DP = 320
+private const val CONTENT_MIN_WIDTH_DP = 280
 
 /** Width of the queue and player panes together for a window [windowWidthDp] wide. */
 internal fun ahuPanesWidthDp(windowWidthDp: Int): Float =
     windowWidthDp - maxOf(windowWidthDp * CONTENT_WIDTH_FRACTION, CONTENT_MIN_WIDTH_DP.toFloat())
 
-private const val QUEUE_PANE_WEIGHT = 1.2f
+private const val QUEUE_PANE_WEIGHT = 1f
 private const val PLAYER_PANE_WEIGHT = 1f
 
 /** Middle pane: the running queue. Right pane: the current track with transport controls. */

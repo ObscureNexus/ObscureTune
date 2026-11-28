@@ -115,7 +115,7 @@ fun AhuPaneTabs(
     }
 }
 
-private val MIN_TAB_WIDTH = 76.dp
+private val MIN_TAB_WIDTH = 64.dp
 
 @Composable
 private fun EdgeDivider() {
