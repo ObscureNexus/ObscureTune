@@ -477,7 +477,8 @@ fun QueueScreen(
             emptyList()
         }
     var hasScrolledToCurrent by remember { mutableStateOf(false) }
-    val queueHeadingCount = if (!isDesktopPanel && state.tracks.isNotEmpty()) 1 else 0
+    // The flat themes drop the "Queue" section heading: the playlist title above already names the list.
+    val queueHeadingCount = if (!isDesktopPanel && !Ahu.carbon && state.tracks.isNotEmpty()) 1 else 0
     var tvScrollTarget by remember { mutableStateOf<TvReorderScrollTarget?>(null) }
     val trackKeys = remember(state.tracks) { state.tracks.map(QueueTrack::uniqueKey) }
     LaunchedEffect(tvScrollTarget, trackKeys, queueHeadingCount) {
