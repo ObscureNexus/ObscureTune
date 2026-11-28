@@ -56,7 +56,16 @@ fun AhuPaneTabs(
             PlayerPaneTab.RELATED to stringResource(Res.string.ahu_tab_related),
             PlayerPaneTab.VIDEO to stringResource(Res.string.ahu_tab_video),
         )
-    Row(modifier.fillMaxWidth().height(AhuSpacing.Header).ahuRowDivider(), verticalAlignment = Alignment.CenterVertically) {
+    // Full screen (with the edge buttons) the bar has the colour of the headers of the start page, library and search.
+    val ground = if (leading != null || trailing != null) Modifier.background(MaterialTheme.colorScheme.surfaceContainer) else Modifier
+    Row(
+        modifier
+            .fillMaxWidth()
+            .height(AhuSpacing.Header)
+            .then(ground)
+            .ahuRowDivider(),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
         if (leading != null) {
             leading()
             EdgeDivider()
