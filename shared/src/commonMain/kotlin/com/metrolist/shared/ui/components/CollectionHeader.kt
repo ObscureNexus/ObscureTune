@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.go_back
 import com.metrolist.shared.generated.resources.more_options
+import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.ahu.ahuRounded
@@ -50,6 +51,8 @@ internal fun mediumCollectionArtworkSize(
         contentHeight.coerceAtLeast(0.dp) * 0.4f,
     )
 
+private val FlatHeaderArtworkSize = 96.dp
+
 fun collectionCoverShape(): RoundedCornerShape = ahuRounded(uiEnhanced(8.dp, 28.dp))
 
 fun collectionInfoCardShape(): RoundedCornerShape = ahuRounded(uiEnhanced(8.dp, 20.dp))
@@ -71,13 +74,13 @@ internal fun CollectionHeader(
             else -> Modifier.fillMaxWidth().padding(horizontal = CollectionHeaderHorizontalPadding).padding(vertical = 8.dp)
         }
     Column(modifier.then(headerModifier)) {
-        if (isMedium && !isWide) {
+        if (Ahu.carbon || (isMedium && !isWide)) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(24.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                artwork(Modifier.size(mediumArtworkSize), uiEnhanced(8.dp, 16.dp))
+                artwork(Modifier.size(if (Ahu.carbon) FlatHeaderArtworkSize else mediumArtworkSize), uiEnhanced(8.dp, 16.dp))
                 CollectionInfoCard(Modifier.weight(1f), content)
             }
         } else {

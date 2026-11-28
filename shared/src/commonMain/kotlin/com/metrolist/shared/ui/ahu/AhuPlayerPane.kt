@@ -6,6 +6,7 @@
 package com.metrolist.shared.ui.ahu
 
 import androidx.compose.foundation.border
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -41,6 +42,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
@@ -76,6 +78,7 @@ import com.metrolist.shared.ui.player.PlayerProgressSlider
 import com.metrolist.shared.ui.player.QueueScreen
 import com.metrolist.shared.viewmodels.PlayerViewModel
 import org.jetbrains.compose.resources.stringResource
+import kotlin.math.abs
 
 private const val REPEAT_OFF = 0
 private const val REPEAT_ONE = 1
@@ -99,15 +102,23 @@ fun AhuPlayerPane(
     var showAudio by remember { mutableStateOf(false) }
     val videoTabAvailable = Settings.shared.ahuVideoTab && uiState.isVideoAvailable
     var videoSelected by remember(song.id) { mutableStateOf(false) }
-    val savedTab = runCatching { PlayerPaneTab.valueOf(Settings.shared.playerPaneTab) }.getOrDefault(PlayerPaneTab.COVER)
+    // The stand-alone (full-screen) pane opens on the queue; next to the queue pane the default is the cover.
+    val savedName = if (compact) Settings.shared.playerPaneTabCompact else Settings.shared.playerPaneTab
+    val savedTab = runCatching { PlayerPaneTab.valueOf(savedName) }.getOrDefault(if (compact) PlayerPaneTab.QUEUE else PlayerPaneTab.COVER)
     // The queue tab exists only when the pane stands alone (small displays); next to the queue pane it would repeat it.
     val tabs = PlayerPaneTab.entries.filter { (it != PlayerPaneTab.VIDEO || videoTabAvailable) && (it != PlayerPaneTab.QUEUE || compact) }
     val tab =
         if (videoSelected && videoTabAvailable) {
             PlayerPaneTab.VIDEO
         } else {
-            savedTab.takeIf { it in tabs && it != PlayerPaneTab.VIDEO } ?: PlayerPaneTab.COVER
+            savedTab.takeIf { it in tabs && it != PlayerPaneTab.VIDEO } ?: tabs.first()
         }
+    val selectTab: (PlayerPaneTab) -> Unit = {
+        videoSelected = it == PlayerPaneTab.VIDEO
+        if (it != PlayerPaneTab.VIDEO) {
+            if (compact) Settings.shared.playerPaneTabCompact = it.name else Settings.shared.playerPaneTab = it.name
+        }
+    }
     // The video only plays while its tab is open; leaving the tab (or the song) returns to audio.
     LaunchedEffect(videoSelected) { if (videoSelected) viewModel.setVideoMode(true) }
     DisposableEffect(videoSelected) { onDispose { if (videoSelected) viewModel.setVideoMode(false) } }
@@ -120,10 +131,7 @@ fun AhuPlayerPane(
     ) {
         AhuPaneTabs(
             selected = tab,
-            onSelect = {
-                videoSelected = it == PlayerPaneTab.VIDEO
-                if (it != PlayerPaneTab.VIDEO) Settings.shared.playerPaneTab = it.name
-            },
+            onSelect = selectTab,
             tabs = tabs,
             leading =
                 if (compact &&
@@ -146,7 +154,25 @@ fun AhuPlayerPane(
             modifier = Modifier.fillMaxWidth().weight(1f).padding(start = AhuSpacing.L, end = AhuSpacing.L, top = AhuSpacing.S),
             verticalArrangement = Arrangement.spacedBy(AhuSpacing.S),
         ) {
-            Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .weight(1f)
+                    .pointerInput(tabs, tab) {
+                        // Swiping sideways moves to the neighbouring tab.
+                        var travelled = 0f
+                        detectHorizontalDragGestures(
+                            onDragStart = { travelled = 0f },
+                            onHorizontalDrag = { _, amount -> travelled += amount },
+                            onDragEnd = {
+                                if (abs(travelled) > SWIPE_TAB_DISTANCE.toPx()) {
+                                    tabs.getOrNull(tabs.indexOf(tab) + if (travelled < 0) 1 else -1)?.let(selectTab)
+                                }
+                            },
+                        )
+                    },
+                contentAlignment = Alignment.Center,
+            ) {
                 when (tab) {
                     PlayerPaneTab.CODECS -> {
                         AhuTechPanel(viewModel, song.id)
@@ -319,6 +345,7 @@ fun AhuPlayerPane(
     if (showAudio) AhuAudioSheet(viewModel = viewModel, onDismiss = { showAudio = false })
 }
 
+private val SWIPE_TAB_DISTANCE = 72.dp
 private val AHU_GAP = 0.dp
 private const val VIDEO_ASPECT = 16f / 9f
 

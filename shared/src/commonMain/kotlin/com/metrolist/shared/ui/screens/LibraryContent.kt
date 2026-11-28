@@ -691,7 +691,12 @@ fun LibraryContent(
                             }
                         } else {
                             // Favourite playlists, then the fixed ones, then the rest.
-                            if (favoriteCount > 0) libraryRange(0, favoriteCount)
+                            if (favoriteCount > 0) {
+                                libraryRange(0, favoriteCount)
+                                item(key = "library_favorites_gap", contentType = "gap", span = { GridItemSpan(maxLineSpan) }) {
+                                    Spacer(Modifier.height(AhuSpacing.M))
+                                }
+                            }
                             autoItems()
                             libraryRange(favoriteCount, searchedItems.size)
                         }

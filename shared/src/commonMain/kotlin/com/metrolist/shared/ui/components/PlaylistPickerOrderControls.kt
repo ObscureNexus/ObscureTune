@@ -48,6 +48,7 @@ import com.metrolist.shared.model.PlaylistPickerSort
 import com.metrolist.shared.model.SortDirection
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.ahu.ahuRounded
+import com.metrolist.shared.ui.ahu.ahuSplitShapes
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.menu.ExpressiveSelectionMenu
 import com.metrolist.shared.ui.menu.trackPressPosition
@@ -96,6 +97,10 @@ fun PlaylistPickerOrderControls(modifier: Modifier = Modifier) {
                                     contentDescription =
                                         sortOptions
                                 },
+                        shapes =
+                            ahuSplitShapes(
+                                SplitButtonDefaults.leadingButtonShapesFor(SplitButtonDefaults.MediumContainerHeight),
+                            ),
                     ) {
                         Text(labels.getValue(sort), maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis)
                     }
@@ -123,7 +128,7 @@ fun PlaylistPickerOrderControls(modifier: Modifier = Modifier) {
                                         bottomEnd = 24.dp,
                                     ),
                                 ),
-                        shapes = SplitButtonDefaults.trailingButtonShapesFor(SplitButtonDefaults.MediumContainerHeight),
+                        shapes = ahuSplitShapes(SplitButtonDefaults.trailingButtonShapesFor(SplitButtonDefaults.MediumContainerHeight)),
                     ) {
                         val rotation by animateFloatAsState(
                             targetValue = if (sortDirection == SortDirection.ASCENDING) 180f else 0f,

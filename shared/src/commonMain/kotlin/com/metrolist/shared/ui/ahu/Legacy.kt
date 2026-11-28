@@ -15,7 +15,7 @@ import com.metrolist.shared.settings.Settings
  * switch off, so its services, connections and background work do not start. Stored data is never deleted.
  */
 object Legacy {
-    private fun on(enabled: Boolean) = !Ahu.active || enabled
+    private fun on(enabled: Boolean) = !Ahu.listLayout || enabled
 
     val listenTogether get() = on(Settings.shared.legacyListenTogether)
     val deviceConnect get() = on(Settings.shared.legacyDeviceConnect)
@@ -32,7 +32,7 @@ object Legacy {
     /** Switches off the master switches of features that are disabled, so nothing of them runs. Idempotent. */
     fun sync() {
         Settings.shared.migrateDeprecatedTheme()
-        if (!Ahu.active) return
+        if (!Ahu.listLayout) return
         val settings = Settings.shared
         if (!listenTogether) settings.listenTogetherEnabled = false
         if (!deviceConnect) settings.deviceConnectEnabled = false
@@ -45,5 +45,5 @@ object Legacy {
     }
 
     /** Snapshot of everything [sync] depends on, for observing changes. */
-    fun state(): List<Boolean> = listOf(Ahu.active, listenTogether, deviceConnect, discord, scrobbling, sponsorBlock)
+    fun state(): List<Boolean> = listOf(Ahu.listLayout, listenTogether, deviceConnect, discord, scrobbling, sponsorBlock)
 }

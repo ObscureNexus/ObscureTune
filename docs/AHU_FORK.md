@@ -264,3 +264,12 @@ Aussehen > „Large screens and cars“ und „Night and screen“, Player > „
 - Flache Themes zeigen Startseite und Bibliothek auch auf kleinen Displays als Liste (`Ahu.listLayout = active || carbon`); die Umschaltung Raster/Liste entfällt dort.
 - Queue-Tab im Vollbild-Player: der Playlist-Titel mit Sync- und Mehrfachauswahl-Symbol ist das erste Element der Liste und scrollt mit (`headerScrolls`); der unscharfe Rand unten ist in den flachen Themes aus; die Suchleiste der Warteschlange sitzt fest über der Zeitleiste und erscheint in allen flachen Themes. Das Mehrfachauswahl- und das Sync-Symbol hängen jetzt an `Ahu.carbon` statt am Profil.
 - Lautstärke-Boost: wirkte nicht, weil der Boost Teil der Equalizer-Kette ist und diese nur bei eingeschaltetem Equalizer arbeitet; der Boost-Regler schaltet ihn jetzt ein. Außerdem nahm der Spitzenbegrenzer den Gewinn bei laut gemasterten Titeln sofort zurück; bei Boost lässt er bis zu +6 dB durch, die der Soft-Clip trägt (`BOOST_CEILING_FACTOR`). Das erhöht die Lautstärke, kann aber hörbar verzerren; nicht mit Messgerät oder auf Hardware geprüft.
+
+## Mini-Player, Player-Optionen, weitere Anpassungen
+
+- Mini-Player (flache Themes): nur noch eine Variante (die alten Stile, Hintergründe und die Seite „Mini player“ sind aus den Einstellungen entfernt), mit Zurück- und Weiter-Taste neben Wiedergabe/Pause. Wischen zur Seite beendet ihn (`PlayerConnection.stop()`: Wiedergabe stoppt, Warteschlange wird geleert).
+- Player-Stil: Seitenvarianten, Cover-Form, rechteckige Wiedergabetaste, Hintergrund und Fortschrittsbalken-Optionen sind entfernt.
+- Einrichtung: Cast-Frage entfällt, Cast ist standardmäßig aus; „Listen Together“ ist standardmäßig aus, und die Legacy-Funktionen sind in den flachen Themes auch auf dem Handy aus (Schalter hängen an `Ahu.listLayout`).
+- Vollbild-Player: öffnet auf dem Tab Queue (`playerPaneTabCompact`), Wischen wechselt zwischen den Tabs; im Menü der drei Punkte gibt es keinen Lautstärkeregler mehr (Lautstärken im Audio-Fenster).
+- Playlist-Seite: das Cover steht klein links im Kopf (96 dp), Sortier-Tasten sind eckig.
+- Bibliothek: Favoriten haben einen Abstand zur übrigen Liste; die Filterleiste verhält sich wie die Tab-Leiste des Players; die Untere Leiste hat eine feine Trennlinie.

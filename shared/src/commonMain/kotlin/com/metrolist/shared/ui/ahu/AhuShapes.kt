@@ -14,6 +14,7 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.IconButtonShapes
 import androidx.compose.material3.IconToggleButtonShapes
+import androidx.compose.material3.SplitButtonShapes
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
@@ -64,3 +65,8 @@ fun ahuRounded(
 /** [androidx.compose.foundation.shape.CircleShape], or a square in the Carbon theme. */
 val AhuCircle: Shape
     get() = if (Ahu.carbon) RectangleShape else CircleShape
+
+/** Split buttons (sort controls) are rectangular in the flat themes. */
+@Composable
+fun ahuSplitShapes(default: SplitButtonShapes): SplitButtonShapes =
+    if (Ahu.carbon) SplitButtonShapes(RectangleShape, RectangleShape, RectangleShape) else default

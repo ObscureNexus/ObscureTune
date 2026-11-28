@@ -212,8 +212,9 @@ fun MiniPlayer(
     val isLive = currentSong?.isLive == true || playbackResource?.isLive == true
     val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     val miniPlayerActive = bottomSheetState?.isCollapsed != false && lifecycleState == Lifecycle.State.RESUMED
-    val isExpressiveMiniPlayer = Settings.shared.miniPlayerType == MiniPlayerType.EXPRESSIVE && !useDesktopLayout
-    val isModern = Settings.shared.miniPlayerType == MiniPlayerType.MODERN && !useDesktopLayout
+    // The flat themes have one mini player; the style variants and their options are gone.
+    val isExpressiveMiniPlayer = Settings.shared.miniPlayerType == MiniPlayerType.EXPRESSIVE && !useDesktopLayout && !Ahu.carbon
+    val isModern = Settings.shared.miniPlayerType == MiniPlayerType.MODERN && !useDesktopLayout && !Ahu.carbon
     val expressiveProgressEnabled = isExpressiveMiniPlayer && Settings.shared.showExpressiveMiniPlayerProgress
     val progressActive = miniPlayerActive && (!isExpressiveMiniPlayer || expressiveProgressEnabled) && !useDesktopLayout && !isLive
     var progressWidthPx by remember { mutableIntStateOf(0) }
@@ -373,10 +374,11 @@ fun MiniPlayer(
                     },
                     onResetDragOffset = ::resetDragOffset,
                     swipeThreshold = swipeThreshold,
-                    canSkipNext = canSkipNext && !isListenTogetherGuest,
-                    canSkipPrevious = canSkipPrevious && !isListenTogetherGuest,
-                    onSkipNext = { playerConnection.skipToNext() },
-                    onSkipPrevious = { playerConnection.skipToPrevious() },
+                    // Flat themes: a swipe to either side ends the mini player (stops playback and clears the queue).
+                    canSkipNext = if (Ahu.carbon) true else canSkipNext && !isListenTogetherGuest,
+                    canSkipPrevious = if (Ahu.carbon) true else canSkipPrevious && !isListenTogetherGuest,
+                    onSkipNext = { if (Ahu.carbon) playerConnection.stop() else playerConnection.skipToNext() },
+                    onSkipPrevious = { if (Ahu.carbon) playerConnection.stop() else playerConnection.skipToPrevious() },
                 ),
     ) {
         if (isExpressiveMiniPlayer) {
@@ -643,10 +645,10 @@ internal fun MiniPlayerCard(
     val isTv = LocalIsTv.current
     val artworkUrl = currentSong.previewThumbnailUrl
     val useBlurMiniPlayer =
-        Settings.shared.miniPlayerBackgroundStyle == "BLURRED_ARTWORK" && artworkUrl != null
+        !Ahu.carbon && Settings.shared.miniPlayerBackgroundStyle == "BLURRED_ARTWORK" && artworkUrl != null
     val useGradientMiniPlayer =
-        Settings.shared.miniPlayerBackgroundStyle == "GRADIENT" && artworkUrl != null
-    val useSolidBlackMiniPlayer = Settings.shared.miniPlayerBackgroundStyle == "SOLID_BLACK"
+        !Ahu.carbon && Settings.shared.miniPlayerBackgroundStyle == "GRADIENT" && artworkUrl != null
+    val useSolidBlackMiniPlayer = !Ahu.carbon && Settings.shared.miniPlayerBackgroundStyle == "SOLID_BLACK"
     val context = LocalContext.current
     var gradientColors by remember(artworkUrl) { mutableStateOf<List<Color>>(emptyList()) }
     LaunchedEffect(artworkUrl, useGradientMiniPlayer, active) {
@@ -848,10 +850,12 @@ internal fun MiniPlayerCard(
                 contentColor = contentColor,
                 secondaryContentColor = secondaryContentColor,
                 buttonBorderColor = buttonBorderColor,
-                miniPlayerType = miniPlayerType,
+                miniPlayerType = if (Ahu.carbon) MiniPlayerType.VINTAGE else miniPlayerType,
                 onTogglePlayPause = onTogglePlayPause,
                 canSkipNext = canSkipNext,
                 onSkipNext = onSkipNext,
+                canSkipPrevious = canSkipPrevious,
+                onSkipPrevious = onSkipPrevious,
                 isListenTogetherGuest = isListenTogetherGuest,
                 isMuted = isMuted,
                 onLike = onLike,
@@ -935,6 +939,8 @@ private fun MiniPlayerContent(
     onTogglePlayPause: () -> Unit,
     canSkipNext: Boolean,
     onSkipNext: () -> Unit,
+    canSkipPrevious: Boolean,
+    onSkipPrevious: () -> Unit,
     isListenTogetherGuest: Boolean,
     isMuted: Boolean,
     onLike: (songId: String) -> Unit,
@@ -1036,6 +1042,8 @@ private fun MiniPlayerContent(
             onTogglePlayPause = onTogglePlayPause,
             canSkipNext = canSkipNext,
             onSkipNext = onSkipNext,
+            canSkipPrevious = canSkipPrevious,
+            onSkipPrevious = onSkipPrevious,
             isListenTogetherGuest = isListenTogetherGuest,
             isMuted = isMuted,
             videoPlayer = videoPlayer,
@@ -1168,6 +1176,8 @@ private fun VintageMiniPlayerContent(
     onTogglePlayPause: () -> Unit,
     canSkipNext: Boolean,
     onSkipNext: () -> Unit,
+    canSkipPrevious: Boolean,
+    onSkipPrevious: () -> Unit,
     isListenTogetherGuest: Boolean,
     isMuted: Boolean,
     videoPlayer: androidx.media3.common.Player?,
@@ -1240,6 +1250,21 @@ private fun VintageMiniPlayerContent(
             )
         }
 
+        if (Ahu.carbon) {
+            IconButton(
+                onClick = onSkipPrevious,
+                enabled = canSkipPrevious,
+                modifier = Modifier.then(AhuTouchSize).testTag("mini_player_skip_previous"),
+                shapes = ahuIconButtonShapes(),
+            ) {
+                Icon(
+                    imageVector = MetrolistIcons.Rounded.SkipPrevious,
+                    contentDescription = stringResource(Res.string.previous),
+                    tint = contentColor,
+                    modifier = Modifier.size(28.dp),
+                )
+            }
+        }
         IconButton(
             onClick = onTogglePlayPause,
             modifier = Modifier.then(AhuTouchSize).testTag("mini_player_play").tvFocusHighlight(AhuCircle, scale = 1f),

@@ -275,7 +275,7 @@ fun SongListItem(
     val effectiveSong = SongMetadataState.apply(song)
     val hasArtwork =
         song.thumbnail != null && (isCurrent || showThumbnail || leadingContent != null || index == null) &&
-            (!Ahu.active || Settings.shared.showListArtwork)
+            (!Ahu.listLayout || Settings.shared.showListArtwork)
     val colors = animateCurrentSongColors(isCurrent)
     val contentColor = colors.content
     val subtitleColor = colors.subtitle
@@ -803,7 +803,7 @@ fun YTListItem(
     onAlbumPlay: (() -> Unit)? = null,
 ) {
     val pageArtwork = rememberAlbumArtworkSource(item, onClick)
-    val showArtwork = !Ahu.active || Settings.shared.showListArtwork
+    val showArtwork = !Ahu.listLayout || Settings.shared.showListArtwork
     val itemEnabled = enabled && !item.isUnavailable
     val currentSong = isCurrent && (item is SongItem || item is EpisodeItem)
     val colors = animateCurrentSongColors(currentSong)
@@ -1183,7 +1183,7 @@ fun ListCard(
         Modifier.fillMaxWidth().height(if (Ahu.active) Ahu.listRowDp.dp else 48.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (!Ahu.active || Settings.shared.showListArtwork) {
+        if (!Ahu.listLayout || Settings.shared.showListArtwork) {
             Artwork(
                 thumbnail,
                 icon,

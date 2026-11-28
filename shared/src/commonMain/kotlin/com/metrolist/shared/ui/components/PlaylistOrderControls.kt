@@ -43,6 +43,7 @@ import com.metrolist.shared.model.allowsReordering
 import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.ahu.ahuRounded
+import com.metrolist.shared.ui.ahu.ahuSplitShapes
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.menu.ExpressiveSelectionMenu
 import com.metrolist.shared.ui.menu.trackPressPosition
@@ -99,6 +100,10 @@ fun PlaylistOrderControls(
                                     ahuRounded(topStart = 24.dp, bottomStart = 24.dp, topEnd = 4.dp, bottomEnd = 4.dp),
                                 ).menuAnchorSemantics(sortMenuExpanded)
                                 .semantics { contentDescription = text.sortOptions },
+                        shapes =
+                            ahuSplitShapes(
+                                SplitButtonDefaults.leadingButtonShapesFor(SplitButtonDefaults.MediumContainerHeight),
+                            ),
                     ) {
                         Text(text.sortLabels.getValue(sort), maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis)
                     }
@@ -133,7 +138,7 @@ fun PlaylistOrderControls(
                                         bottomEnd = 24.dp,
                                     ),
                                 ),
-                        shapes = SplitButtonDefaults.trailingButtonShapesFor(SplitButtonDefaults.MediumContainerHeight),
+                        shapes = ahuSplitShapes(SplitButtonDefaults.trailingButtonShapesFor(SplitButtonDefaults.MediumContainerHeight)),
                     ) {
                         val rotation by animateFloatAsState(
                             targetValue = if (sortDirection == SortDirection.ASCENDING) 180f else 0f,

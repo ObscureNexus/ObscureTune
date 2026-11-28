@@ -1554,7 +1554,7 @@ private fun TrackItem(
                     }
                 }
 
-                if (!Ahu.active || Settings.shared.showListArtwork) {
+                if (!Ahu.listLayout || Settings.shared.showListArtwork) {
                     Box(
                         modifier =
                             Modifier

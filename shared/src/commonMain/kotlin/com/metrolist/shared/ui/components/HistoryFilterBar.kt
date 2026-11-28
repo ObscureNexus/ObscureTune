@@ -55,6 +55,7 @@ import com.metrolist.shared.model.SortDirection
 import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.ahu.ahuRounded
+import com.metrolist.shared.ui.ahu.ahuSplitShapes
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.menu.ExpressiveSelectionMenu
 import com.metrolist.shared.ui.menu.trackPressPosition
@@ -173,6 +174,12 @@ fun HistoryFilterBar(
                                                 bottomEnd = 4.dp,
                                             ),
                                         ).menuAnchorSemantics(sortExpanded),
+                                shapes =
+                                    ahuSplitShapes(
+                                        SplitButtonDefaults.leadingButtonShapesFor(
+                                            SplitButtonDefaults.MediumContainerHeight,
+                                        ),
+                                    ),
                             ) {
                                 Text(
                                     text = text.sortLabels.getValue(sort),
@@ -214,7 +221,10 @@ fun HistoryFilterBar(
                                                 bottomEnd = 24.dp,
                                             ),
                                         ),
-                                shapes = SplitButtonDefaults.trailingButtonShapesFor(SplitButtonDefaults.SmallContainerHeight),
+                                shapes =
+                                    ahuSplitShapes(
+                                        SplitButtonDefaults.trailingButtonShapesFor(SplitButtonDefaults.SmallContainerHeight),
+                                    ),
                             ) {
                                 val rotation by animateFloatAsState(
                                     targetValue = if (sortDirection == SortDirection.ASCENDING) 180f else 0f,

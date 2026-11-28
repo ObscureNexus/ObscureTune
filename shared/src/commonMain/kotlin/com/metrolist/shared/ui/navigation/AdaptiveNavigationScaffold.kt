@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
@@ -835,13 +836,28 @@ private fun <T> FlatNavigationBarContent(
     containerColor: Color,
     itemModifier: @Composable (T) -> Modifier,
 ) {
-    Row(
-        modifier =
-            Modifier
-                .fillMaxWidth()
-                .background(containerColor)
-                .windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom)),
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .background(containerColor)
+            .windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom)),
     ) {
+        // A thin line keeps the bar apart from the content above it.
+        Box(Modifier.fillMaxWidth().height(1.dp).background(MaterialTheme.colorScheme.outlineVariant))
+        Row(Modifier.fillMaxWidth()) {
+            FlatNavigationItems(items, selectedKey, onSelect, itemModifier)
+        }
+    }
+}
+
+@Composable
+private fun <T> RowScope.FlatNavigationItems(
+    items: List<AdaptiveNavigationItem<T>>,
+    selectedKey: T?,
+    onSelect: (T) -> Unit,
+    itemModifier: @Composable (T) -> Modifier,
+) {
+    run {
         items.forEach { item ->
             val selected = item.key == selectedKey
             Box(

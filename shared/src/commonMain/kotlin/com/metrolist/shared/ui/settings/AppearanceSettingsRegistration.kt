@@ -779,28 +779,6 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                 }
 
                 if (host.platform != SettingsPlatform.DESKTOP) {
-                    choice(
-                        id = "playerThumbnailStyle",
-                        title = stringResource(Res.string.player_thumbnail_style),
-                        valueLabel = thumbnailChoices.first { it.id == selectedThumbnailStyle.name }.label,
-                        choices = thumbnailChoices,
-                        selectedChoiceId = selectedThumbnailStyle.name,
-                        description = stringResource(Res.string.settings_thumbnail_shape_summary),
-                    ) { selected ->
-                        val style = PlayerThumbnailStyle.valueOf(selected)
-                        settings.playerThumbnailStyle = style
-                    }
-                }
-                choice(
-                    id = "playerType",
-                    title = stringResource(Res.string.player_type),
-                    description = stringResource(Res.string.settings_player_layout_summary),
-                    valueLabel =
-                        playerTypeChoices.firstOrNull { it.id == selectedPlayerType.name }?.label ?: playerTypeChoices.first().label,
-                    choices = playerTypeChoices,
-                    selectedChoiceId = selectedPlayerType.name,
-                ) { settings.playerType = PlayerType.valueOf(it) }
-                if (host.platform != SettingsPlatform.DESKTOP) {
                     switch(
                         id = "immersivePlayer",
                         title = stringResource(Res.string.immersive_player),
@@ -808,11 +786,6 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                         checked = settings.immersivePlayer,
                     ) { settings.immersivePlayer = it }
                 }
-                switch(
-                    id = "roundedPlayButton",
-                    title = stringResource(Res.string.use_rounded_rect_play_button),
-                    checked = settings.useRoundedRectPlayButton,
-                ) { settings.useRoundedRectPlayButton = it }
                 if (host.platform == SettingsPlatform.DESKTOP) {
                     switch(
                         id = "cropAlbumArt",
@@ -827,42 +800,6 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                         checked = settings.swapPlayerControls,
                     ) { settings.swapPlayerControls = it }
                 }
-            }
-            group("background", stringResource(Res.string.background)) {
-                choice(
-                    id = "playerBackground",
-                    title = stringResource(Res.string.player_background_style),
-                    valueLabel = playerBackgroundChoices.first { it.id == selectedBackground.name }.label,
-                    choices = playerBackgroundChoices,
-                    selectedChoiceId = selectedBackground.name,
-                ) { settings.playerBackgroundStyle = PlayerBackgroundStyle.valueOf(it) }
-            }
-            group("progress", stringResource(Res.string.progress_bar)) {
-                choice(
-                    id = "sliderStyle",
-                    title = stringResource(Res.string.slider_style),
-                    valueLabel = sliderChoices.first { it.id == selectedSliderStyle.name }.label,
-                    choices = sliderChoices,
-                    selectedChoiceId = selectedSliderStyle.name,
-                ) { selected ->
-                    val newStyle =
-                        when (SliderStyle.valueOf(selected)) {
-                            SliderStyle.WAVY -> SliderStyle.LINEAR_WAVY
-                            SliderStyle.SLIM -> SliderStyle.LINEAR
-                            else -> SliderStyle.valueOf(selected)
-                        }
-                    settings.sliderStyle = newStyle
-                }
-                inlineSlider(
-                    id = "sliderThickness",
-                    enabled = selectedSliderStyle != SliderStyle.DEFAULT,
-                    title = stringResource(Res.string.slider_track_thickness),
-                    valueLabel = settings.sliderTrackThicknessDp.roundToInt().toString(),
-                    value = settings.sliderTrackThicknessDp.coerceIn(2f, 10f),
-                    defaultValue = settings.defaultValue(settings::sliderTrackThicknessDp),
-                    range = 2f..10f,
-                    steps = 7,
-                ) { settings.sliderTrackThicknessDp = it.roundToInt().toFloat() }
             }
         }
     }

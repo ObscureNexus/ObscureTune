@@ -113,6 +113,7 @@ fun AhuRelatedList(
                                         Icon(
                                             MetrolistIcons.AutoMirrored.Outlined.PlaylistAdd,
                                             contentDescription = stringResource(Res.string.add_to_queue),
+                                            tint = MaterialTheme.colorScheme.onSurface,
                                             modifier = Modifier.size(20.dp),
                                         )
                                     }
