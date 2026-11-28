@@ -106,7 +106,11 @@ fun AhuAudioSheet(
             VolumeRow(stringResource(Res.string.volume_boost), "+${boost.roundToInt()} dB") {
                 AhuSlider(
                     value = boost,
-                    onValueChange = { EqualizerProfiles.setPreamp(it.roundToInt().toDouble()) },
+                    onValueChange = {
+                        // The boost is part of the equalizer chain; it does nothing while the equalizer is off.
+                        if (it > 0f && !Settings.shared.equalizerEnabled) EqualizerProfiles.setEnabled(true)
+                        EqualizerProfiles.setPreamp(it.roundToInt().toDouble())
+                    },
                     valueRange = 0f..MAX_AUDIO_BOOST_DB.toFloat(),
                     steps = MAX_AUDIO_BOOST_DB.toInt() - 1,
                 )

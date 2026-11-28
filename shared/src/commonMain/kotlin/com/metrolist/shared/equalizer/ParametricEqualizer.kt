@@ -200,6 +200,9 @@ class ParametricEqualizer(
     ) {
         var frameStart = 0
         var lastGain = 1.0
+        // A boost may not be undone by the peak limiter: loud masters already sit at full scale, so the limiter would
+        // pull the gain straight back. Up to +6 dB of the boost is let through and carried by the soft clip instead.
+        val ceiling = LIMITER_CEILING * outputGain.coerceIn(1.0, BOOST_CEILING_FACTOR)
         while (frameStart < count) {
             val frameEnd = minOf(frameStart + channelCount, count)
             var rawPeak = 0.0
@@ -213,7 +216,7 @@ class ParametricEqualizer(
             }
             // A rolling overload fraction spans waveform cycles, so periodic peaks drive limiting without counting isolated transients.
             val overloadTarget =
-                if (rawPeak > 1.0 || (!identityConfig && rawPeak > LIMITER_CEILING)) 1.0 else 0.0
+                if (rawPeak > 1.0 || (!identityConfig && rawPeak > ceiling)) 1.0 else 0.0
             sustainedOverloadRatio += (overloadTarget - sustainedOverloadRatio) * sustainedOverloadAlpha
             val sustained = sustainedOverloadRatio >= SUSTAINED_OVERLOAD_RATIO
             val peak = if (sustained) rawPeak else saturatedPeak
@@ -221,9 +224,9 @@ class ParametricEqualizer(
             // already in progress changes the gain applied to valid PCM.
             val gain =
                 if (identityConfig && !sustained) {
-                    limiterGain(LIMITER_CEILING, allowAttack = false)
+                    limiterGain(ceiling, allowAttack = false)
                 } else {
-                    limiterGain(peak, allowAttack = true)
+                    limiterGain(peak, allowAttack = true, ceiling = ceiling)
                 }
             lastGain = gain
             for (i in frameStart until frameEnd) {
@@ -256,6 +259,7 @@ class ParametricEqualizer(
     private fun limiterGain(
         peak: Double,
         allowAttack: Boolean,
+        ceiling: Double = LIMITER_CEILING,
     ): Double {
         if (allowAttack && peak >= peakEnvelope) {
             peakEnvelope = peak
@@ -266,7 +270,7 @@ class ParametricEqualizer(
             peakEnvelope = peak + (peakEnvelope - peak) * releaseDecay
         }
         // Hold the detected peak across waveform cycles instead of reshaping each sample.
-        return if (peakEnvelope > LIMITER_CEILING) LIMITER_CEILING / peakEnvelope else 1.0
+        return if (peakEnvelope > ceiling) ceiling / peakEnvelope else 1.0
     }
 
     fun reset() {
@@ -320,6 +324,7 @@ class ParametricEqualizer(
 
     private companion object {
         const val LIMITER_CEILING = 0.98
+        const val BOOST_CEILING_FACTOR = 2.0
         const val SOFT_CLIP_THRESHOLD = 0.88
         const val SUSTAIN_DETECTION_SECONDS = 0.005
         const val SUSTAINED_OVERLOAD_RATIO = 0.1

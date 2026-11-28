@@ -16,7 +16,7 @@ import com.metrolist.shared.ui.screens.HomeShelfStyle
  * `homeShowAllShelves` is on; then they keep their own style.
  */
 fun List<HomeShelf>.toAhuShelves(): List<HomeShelf> =
-    if (!Ahu.active) {
+    if (!Ahu.listLayout) {
         this
     } else {
         val showAll = Settings.shared.homeShowAllShelves

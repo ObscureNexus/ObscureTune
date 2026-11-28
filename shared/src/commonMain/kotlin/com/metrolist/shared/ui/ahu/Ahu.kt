@@ -82,6 +82,10 @@ object Ahu {
     val carbon: Boolean
         get() = AhuThemes.of(Settings.shared.themeMode) != null
 
+    /** Lists instead of tiles: the large-screen profile and every flat theme (so also on a phone). */
+    val listLayout: Boolean
+        get() = active || carbon
+
     /** True for the light variant of the Carbon theme. */
     val carbonLight: Boolean
         get() = AhuThemes.of(Settings.shared.themeMode)?.light == true

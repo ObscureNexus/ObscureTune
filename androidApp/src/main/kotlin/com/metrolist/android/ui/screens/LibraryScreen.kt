@@ -264,7 +264,7 @@ fun LibraryScreen(
         Settings.shared.libraryFilter = LibraryFilterType.ALL
     }
     val gridFilter = selectedFilter?.let { LibraryFilterType.valueOf(it.name) } ?: LibraryFilterType.ALL
-    val isGridView = !Ahu.active && Settings.shared.libraryGridView(gridFilter)
+    val isGridView = !Ahu.listLayout && Settings.shared.libraryGridView(gridFilter)
     var manualOrder by remember { mutableStateOf(Settings.shared.libraryManualOrder) }
     var isSearchOpen by remember { mutableStateOf(false) }
     val hiddenItemVersion by HiddenLibraryItems.version.collectAsStateWithLifecycle()

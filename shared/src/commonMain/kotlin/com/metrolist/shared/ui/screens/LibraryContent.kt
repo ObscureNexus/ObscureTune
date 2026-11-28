@@ -1005,7 +1005,7 @@ private fun LibraryHeader(
                     )
                 }
             }
-            if (!Ahu.active) {
+            if (!Ahu.listLayout) {
                 ButtonGroup(
                     overflowIndicator = { menuState -> ButtonGroupDefaults.OverflowIndicator(menuState) },
                     horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),

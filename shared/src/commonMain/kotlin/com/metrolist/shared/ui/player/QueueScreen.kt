@@ -407,6 +407,7 @@ fun QueueScreen(
     session: QueueSession? = null,
     isDesktopPanel: Boolean = false,
     showCollapse: Boolean = true,
+    headerScrolls: Boolean = false,
     headerActions: @Composable RowScope.() -> Unit = {},
 ) {
     val lazyListState = session?.listState ?: rememberLazyListState()
@@ -442,7 +443,7 @@ fun QueueScreen(
         restoreFocusKey = focusedEntryKey
     }
     val canControlPlayback = state.canControlPlayback && !isListenTogetherGuest
-    val searchBarEnabled = Ahu.active && !isTv && Settings.shared.queueSearchBar
+    val searchBarEnabled = Ahu.carbon && !isTv && Settings.shared.queueSearchBar
     val showReorderHandleSpace = !isTv && isUnlocked && canControlPlayback
     val navigationBarBottomPadding = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     val allTracks = remember(state.tracks, state.suggestedTracks) { state.tracks + state.suggestedTracks }
@@ -552,46 +553,49 @@ fun QueueScreen(
             ) {
                 Spacer(modifier = Modifier.height(4.dp))
 
-                PlaylistHeader(
-                    playlist = state.playlist,
-                    shape =
-                        if (isDesktopPanel) {
-                            ahuRounded(topStart = 16.dp, topEnd = 16.dp, bottomStart = 12.dp, bottomEnd = 12.dp)
-                        } else {
-                            queueItemShape
+                val headerContent: @Composable () -> Unit = {
+                    PlaylistHeader(
+                        playlist = state.playlist,
+                        shape =
+                            if (isDesktopPanel) {
+                                ahuRounded(topStart = 16.dp, topEnd = 16.dp, bottomStart = 12.dp, bottomEnd = 12.dp)
+                            } else {
+                                queueItemShape
+                            },
+                        isQueueLoading = state.isQueueLoading,
+                        selectedCount = state.selectedEntryKeys.size,
+                        allSelected =
+                            state.tracks.map { it.entryKey }.filter { it >= 0 }.let { keys ->
+                                keys.isNotEmpty() && state.selectedEntryKeys.containsAll(keys)
+                            },
+                        onClearSelection = {
+                            tvSelecting = false
+                            onEvent(QueueEvent.ClearSelection)
                         },
-                    isQueueLoading = state.isQueueLoading,
-                    selectedCount = state.selectedEntryKeys.size,
-                    allSelected =
-                        state.tracks.map { it.entryKey }.filter { it >= 0 }.let { keys ->
-                            keys.isNotEmpty() && state.selectedEntryKeys.containsAll(keys)
+                        onSelectAll = { onEvent(QueueEvent.SelectAll) },
+                        isUnlocked = isUnlocked,
+                        onUnlockedChange = { unlocked ->
+                            if (!unlocked) onEvent(QueueEvent.ClearSelection)
+                            Settings.shared.isQueueLocked = !unlocked
                         },
-                    onClearSelection = {
-                        tvSelecting = false
-                        onEvent(QueueEvent.ClearSelection)
-                    },
-                    onSelectAll = { onEvent(QueueEvent.SelectAll) },
-                    isUnlocked = isUnlocked,
-                    onUnlockedChange = { unlocked ->
-                        if (!unlocked) onEvent(QueueEvent.ClearSelection)
-                        Settings.shared.isQueueLocked = !unlocked
-                    },
-                    actions = {
-                        headerActions()
-                        if (isTv) {
-                            IconButton(
-                                onClick = {
-                                    tvMenuEntryKey = null
-                                    tvMenuOpen = true
-                                },
-                                modifier = Modifier.tvFocusHighlight(AhuCircle).navigationPopupSource(),
-                                shapes = ahuIconButtonShapes(),
-                            ) {
-                                Icon(MetrolistIcons.Rounded.MoreVert, stringResource(Res.string.more_options))
+                        actions = {
+                            headerActions()
+                            if (isTv) {
+                                IconButton(
+                                    onClick = {
+                                        tvMenuEntryKey = null
+                                        tvMenuOpen = true
+                                    },
+                                    modifier = Modifier.tvFocusHighlight(AhuCircle).navigationPopupSource(),
+                                    shapes = ahuIconButtonShapes(),
+                                ) {
+                                    Icon(MetrolistIcons.Rounded.MoreVert, stringResource(Res.string.more_options))
+                                }
                             }
-                        }
-                    },
-                )
+                        },
+                    )
+                }
+                if (!headerScrolls) headerContent()
 
                 if (isTv && (tvMovement.enabled || tvSelecting)) {
                     Text(
@@ -664,7 +668,7 @@ fun QueueScreen(
                     val listModifier =
                         baseListModifier.queueVerticalBlur(
                             blurHeight = 95.dp + navigationBarBottomPadding,
-                            enabled = !isTv && !hasSelection,
+                            enabled = !isTv && !hasSelection && !Ahu.carbon,
                         )
 
                     DragScrollableColumn(
@@ -690,6 +694,9 @@ fun QueueScreen(
                                 bottom = if (isTv) 8.dp else 90.dp + navigationBarBottomPadding,
                             ),
                     ) {
+                        if (headerScrolls) {
+                            item(key = "queue-title-header") { headerContent() }
+                        }
                         if (queueHeadingCount > 0) {
                             item(key = "queue-heading") {
                                 QueueSectionHeading(stringResource(Res.string.queue))
@@ -1265,7 +1272,7 @@ private fun PlaylistHeader(
                 } else {
                     actions()
                 }
-                if (selectedCount == 0 && Ahu.active) AhuQueueSyncButton(playlist?.name)
+                if (selectedCount == 0 && Ahu.carbon) AhuQueueSyncButton(playlist?.name)
                 if (selectedCount == 0 && !LocalIsTv.current) {
                     FilledTonalIconToggleButton(
                         checked = isUnlocked,
@@ -1275,7 +1282,7 @@ private fun PlaylistHeader(
                     ) {
                         Icon(
                             imageVector =
-                                if (Ahu.active) {
+                                if (Ahu.carbon) {
                                     // Multi-select mode: the same switch that unlocks reordering and shows the checkboxes.
                                     MetrolistIcons.Outlined.LibraryAddCheck
                                 } else if (isUnlocked) {
@@ -1285,7 +1292,7 @@ private fun PlaylistHeader(
                                 },
                             contentDescription =
                                 stringResource(
-                                    if (Ahu.active) {
+                                    if (Ahu.carbon) {
                                         Res.string.select_songs
                                     } else if (isUnlocked) {
                                         Res.string.lock_queue
@@ -1795,6 +1802,7 @@ fun QueueScreen(
     backHandlerEnabled: Boolean = true,
     handleDismissalBack: Boolean = true,
     showCollapse: Boolean = true,
+    headerScrolls: Boolean = false,
 ) {
     val uiState by viewModel.uiState.collectAsState()
     var selectedEntryKeys by session::selectedEntryKeys
@@ -1934,6 +1942,7 @@ fun QueueScreen(
         state = state,
         session = session,
         showCollapse = showCollapse,
+        headerScrolls = headerScrolls,
         isListenTogetherGuest = isListenTogetherGuest,
         onEvent = { event ->
             if (!canControlPlayback &&

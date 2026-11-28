@@ -258,3 +258,9 @@ Aussehen > „Large screens and cars“ und „Night and screen“, Player > „
 - Abschnitt „This fork“: Hinweis auf den unabhängigen Fork, Zweck (Fahrer, ruhig, informationsdicht), nur die YouTube-Music-Verbindung bleibt kompatibel, Link zum Originalprojekt; darunter der Fork-Entwickler. Dessen Name ist ein **erzeugter Platzhalter** („Mika Testfeld“, `AboutContributors.forkDeveloper`) und muss vor einer Veröffentlichung ersetzt werden; er hat weder Konto noch Spendenlink.
 - Danach die Namensnennung der Metrolist-Mitwirkenden (Creator, Leads, Collaborators) mit Hinweis auf die gleiche GPL-3.0-Lizenz.
 - Der Satz „Stands with Palestine“ des Originals ist entfernt (die Aussage gehört dem Originalprojekt, nicht diesem Fork).
+
+## Phone: Listen, Queue-Tab, Boost
+
+- Flache Themes zeigen Startseite und Bibliothek auch auf kleinen Displays als Liste (`Ahu.listLayout = active || carbon`); die Umschaltung Raster/Liste entfällt dort.
+- Queue-Tab im Vollbild-Player: der Playlist-Titel mit Sync- und Mehrfachauswahl-Symbol ist das erste Element der Liste und scrollt mit (`headerScrolls`); der unscharfe Rand unten ist in den flachen Themes aus; die Suchleiste der Warteschlange sitzt fest über der Zeitleiste und erscheint in allen flachen Themes. Das Mehrfachauswahl- und das Sync-Symbol hängen jetzt an `Ahu.carbon` statt am Profil.
+- Lautstärke-Boost: wirkte nicht, weil der Boost Teil der Equalizer-Kette ist und diese nur bei eingeschaltetem Equalizer arbeitet; der Boost-Regler schaltet ihn jetzt ein. Außerdem nahm der Spitzenbegrenzer den Gewinn bei laut gemasterten Titeln sofort zurück; bei Boost lässt er bis zu +6 dB durch, die der Soft-Clip trägt (`BOOST_CEILING_FACTOR`). Das erhöht die Lautstärke, kann aber hörbar verzerren; nicht mit Messgerät oder auf Hardware geprüft.

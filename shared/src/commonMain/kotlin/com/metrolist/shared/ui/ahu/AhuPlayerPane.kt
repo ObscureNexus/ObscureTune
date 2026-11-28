@@ -164,6 +164,7 @@ fun AhuPlayerPane(
                             backHandlerEnabled = false,
                             handleDismissalBack = false,
                             showCollapse = false,
+                            headerScrolls = true,
                         )
                     }
 
