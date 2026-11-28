@@ -313,3 +313,5 @@ Aussehen > „Large screens and cars“ und „Night and screen“, Player > „
 - Niedrige Fenster (unter 480 dp Höhe des Players): Seekbar und Buttonzellen 48 statt 56 dp; Titel und Künstler stehen in einer Zeile. Dadurch bleibt im Tab-Inhalt Platz.
 - Tabs: Mindestbreite 64 statt 76 dp, damit Cover, Codecs, Related und Video ohne Scrollen passen.
 - Codecs-Tab: Die Beschriftungen brechen nicht mehr um, der Wert bekommt den Rest der Zeile.
+
+- Der Player im Dreispaltenlayout läuft wie der Vollbildplayer randlos: kein Seitenrand, keine Abstände zwischen den Blöcken, keine Rahmen um Codecs- und Related-Liste. Titel und Künstler behalten einen Innenabstand von `AhuSpacing.M`.

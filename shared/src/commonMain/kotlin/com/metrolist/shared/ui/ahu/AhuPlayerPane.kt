@@ -162,16 +162,8 @@ fun AhuPlayerPane(
                         null
                     },
             )
-            Column(
-                modifier =
-                    Modifier.fillMaxWidth().weight(1f).padding(
-                        // The full-screen player runs edge to edge; next to the other panes the margin stays.
-                        start = if (compact) 0.dp else AhuSpacing.L,
-                        end = if (compact) 0.dp else AhuSpacing.L,
-                        top = if (compact) 0.dp else AhuSpacing.S,
-                    ),
-                verticalArrangement = Arrangement.spacedBy(if (compact) 0.dp else AhuSpacing.S),
-            ) {
+            // Like the full-screen player, the pane runs edge to edge, with no margins or gaps between the blocks.
+            Column(Modifier.fillMaxWidth().weight(1f)) {
                 Box(
                     Modifier
                         .fillMaxWidth()
@@ -193,11 +185,11 @@ fun AhuPlayerPane(
                 ) {
                     when (tab) {
                         PlayerPaneTab.CODECS -> {
-                            AhuTechPanel(viewModel, song.id, framed = !compact)
+                            AhuTechPanel(viewModel, song.id, framed = false)
                         }
 
                         PlayerPaneTab.RELATED -> {
-                            AhuRelatedList(viewModel, song.id, framed = !compact)
+                            AhuRelatedList(viewModel, song.id, framed = false)
                         }
 
                         PlayerPaneTab.QUEUE -> {
@@ -250,10 +242,10 @@ fun AhuPlayerPane(
                         color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.padding(horizontal = if (compact) AhuSpacing.M else 0.dp, vertical = AhuSpacing.S),
+                        modifier = Modifier.padding(horizontal = AhuSpacing.M, vertical = AhuSpacing.S),
                     )
                 } else if (!(compact && tab == PlayerPaneTab.QUEUE)) {
-                    Column(Modifier.padding(horizontal = if (compact) AhuSpacing.M else 0.dp)) {
+                    Column(Modifier.padding(horizontal = AhuSpacing.M)) {
                         Text(
                             text = song.title,
                             style = MaterialTheme.typography.headlineSmall,
