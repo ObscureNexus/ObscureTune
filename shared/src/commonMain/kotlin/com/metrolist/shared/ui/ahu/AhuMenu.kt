@@ -63,6 +63,3 @@ fun List<List<PlayerMenuAction>>.ahuOrdered(): List<List<PlayerMenuAction>> {
     val kept = map { group -> group.filter { it.title !in titles } }.filter { it.isNotEmpty() }
     return kept + listOf(danger)
 }
-
-@Composable
-fun menuTextColor(destructive: Boolean): Color = if (destructive) destructiveColor() else MaterialTheme.colorScheme.onSurface

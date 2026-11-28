@@ -288,28 +288,6 @@ internal fun PlayerBottomControls(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-internal fun PlayerVolumeControl() {
-    val playerConnection = LocalPlayerSession.current ?: return
-    val volume by playerConnection.volume.collectWhilePlayerActive()
-    val sliderState = rememberSliderState(value = volume)
-    sliderState.value = volume
-    val volumeDescription = stringResource(Res.string.volume)
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        Icon(MetrolistIcons.AutoMirrored.Filled.VolumeUp, contentDescription = null)
-        Slider(
-            state = sliderState,
-            onValueChange = playerConnection::setVolume,
-            modifier = Modifier.retainPlaybackKeyFocus().weight(1f).semantics { contentDescription = volumeDescription },
-        )
-    }
-}
-
 internal fun shouldShowVideoButton(
     isListenTogetherGuest: Boolean,
     hideVideoSongs: Boolean,

@@ -346,9 +346,6 @@ internal fun AhuTokens.toColorScheme(): ColorScheme {
     )
 }
 
-/** Carbon palette on the Material roles: flat layers of grey, blue for what can be operated. */
-internal fun carbonColorScheme(light: Boolean = false): ColorScheme = carbonTokens(light).toColorScheme()
-
 private val PlexSans =
     FontFamily(
         Font(R.font.ibm_plex_sans_regular, FontWeight.Normal),

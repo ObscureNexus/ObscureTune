@@ -773,39 +773,6 @@ private fun LandscapeFullscreenThumbnailBackground(
 }
 
 @Composable
-private fun FullscreenArtworkBackdropCanvas(
-    artwork: ImageBitmap,
-    scrimAlpha: Float,
-) {
-    BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-        val density = LocalDensity.current
-        val fullWidthPx = with(density) { maxWidth.toPx() }
-        val fullHeightPx = with(density) { maxHeight.toPx() }
-        val artworkTransform =
-            remember(artwork, fullWidthPx, fullHeightPx) {
-                calculateFullscreenCropTransform(
-                    imageWidth = artwork.width.toFloat(),
-                    imageHeight = artwork.height.toFloat(),
-                    dstWidth = fullWidthPx,
-                    dstHeight = fullHeightPx,
-                )
-            }
-
-        Canvas(
-            modifier =
-                Modifier
-                    .fillMaxSize()
-                    .drawWithContent {
-                        drawContent()
-                        drawRect(Color.Black.copy(alpha = scrimAlpha))
-                    },
-        ) {
-            drawFullscreenCrop(artwork, artworkTransform)
-        }
-    }
-}
-
-@Composable
 private fun rememberFullscreenArtworkBitmap(
     thumbnailUrl: String,
     targetSize: IntSize,

@@ -290,3 +290,9 @@ Aussehen > „Large screens and cars“ und „Night and screen“, Player > „
 - Bewusst nicht umgesetzt: Tunneled Playback (nur Video, kollidiert mit EQ/Boost) und Cronet (kein Nutzen, zusätzliche Abhängigkeit).
 - Entfernt: Upstream-Dialog "Enjoying the app?" (`SupportPrompt`) samt Einstellungen und Preference-Keys.
 - In flachen Themes gibt es keine Abschnittsüberschrift "Queue" mehr in der Warteschlange; Listen Together fehlt standardmäßig in der Navigation.
+
+## Konsolidierung (Bereinigung)
+
+- Entfernt, weil nirgends mehr verwendet (Verweiszählung über alle Quellsätze): `AccountPopupDialog`, `DevtoolsEnabledSwitch`, `ReorderHandle`, `PlaylistBookmark`, `RetainedRootNavDisplay`, `ExpressiveMiniPlayerShapes`, `SelectionToolbar` (ganze Dateien); `AhuStreamInfo`, `carbonColorScheme`, `menuTextColor`, `offscreenCompat`, `PlayerVolumeControl`, `FullscreenArtworkBackdropCanvas`, `StorageContent`, `YtGridItem` (einzelne Funktionen).
+- 120 ungenutzte englische Strings aus `strings.xml` entfernt (u. a. Reste von Schriften, Player-Stil, Support-Prompt, Statistik-Diagramme). Die `values-*`-Übersetzungen bleiben unberührt (Upstream-Regel).
+- Compiler-Warnungen: 12, fast alle aus Upstream-Code (veraltete Compose-APIs); im Fork-Code nur `AhuSlider` und `AhuQueueSearch` (veraltete Slider-/BasicTextField-Überladungen).
