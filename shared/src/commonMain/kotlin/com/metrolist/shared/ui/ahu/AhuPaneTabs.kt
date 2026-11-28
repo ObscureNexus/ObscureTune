@@ -56,8 +56,8 @@ fun AhuPaneTabs(
             PlayerPaneTab.RELATED to stringResource(Res.string.ahu_tab_related),
             PlayerPaneTab.VIDEO to stringResource(Res.string.ahu_tab_video),
         )
-    // Full screen (with the edge buttons) the bar has the colour of the headers of the start page, library and search.
-    val ground = if (leading != null || trailing != null) Modifier.background(MaterialTheme.colorScheme.surfaceContainer) else Modifier
+    // The bar has the colour of the headers of the start page, library and search, full screen and next to the queue.
+    val ground = Modifier.background(MaterialTheme.colorScheme.surfaceContainer)
     Row(
         modifier
             .fillMaxWidth()
