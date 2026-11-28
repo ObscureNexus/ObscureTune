@@ -1,5 +1,6 @@
 package com.metrolist.shared.network
 
+import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.youtube.playback.ExtractionHttpCooldown
 import com.metrolist.shared.youtube.playback.PlaybackEventKind
 import com.metrolist.shared.youtube.playback.PlaybackEventLog
@@ -14,10 +15,13 @@ import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
 import okhttp3.Call
 import okhttp3.ConnectionPool
+import okhttp3.Dns
 import okhttp3.EventListener
 import okhttp3.OkHttpClient
 import java.io.IOException
 import java.io.InterruptedIOException
+import java.net.Inet4Address
+import java.net.InetAddress
 import java.net.SocketTimeoutException
 import java.util.concurrent.TimeUnit
 
@@ -29,6 +33,7 @@ val sharedOkHttpClient: OkHttpClient by lazy {
     OkHttpClient
         .Builder()
         .connectionPool(ConnectionPool(10, 5, TimeUnit.MINUTES))
+        .dns(PreferIpv4Dns)
         .eventListenerFactory {
             object : EventListener() {
                 override fun callFailed(
@@ -45,6 +50,15 @@ val sharedOkHttpClient: OkHttpClient by lazy {
                 }
             }
         }.build()
+}
+
+/** Lists IPv4 addresses first when the user asked for it; read per lookup, so the switch works at once. */
+private object PreferIpv4Dns : Dns {
+    override fun lookup(hostname: String): List<InetAddress> {
+        val all = Dns.SYSTEM.lookup(hostname)
+        if (!Settings.shared.preferIpv4) return all
+        return all.filterIsInstance<Inet4Address>() + all.filterNot { it is Inet4Address }
+    }
 }
 
 internal fun shouldLogHttpCallFailure(

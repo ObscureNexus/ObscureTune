@@ -27,6 +27,8 @@ import com.metrolist.shared.generated.resources.legacy_scrobbling
 import com.metrolist.shared.generated.resources.legacy_scrobbling_desc
 import com.metrolist.shared.generated.resources.legacy_sponsorblock
 import com.metrolist.shared.generated.resources.legacy_sponsorblock_desc
+import com.metrolist.shared.generated.resources.show_advanced_features
+import com.metrolist.shared.generated.resources.show_advanced_features_description
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.ahu.Legacy
 import com.metrolist.shared.ui.icons.MetrolistIcons
@@ -102,6 +104,12 @@ internal fun SettingsUiRegistryBuilder.registerLegacySettings() {
                 description = stringResource(Res.string.legacy_lyrics_desc),
                 checked = settings.legacyLyrics,
             ) { settings.legacyLyrics = it }
+            switch(
+                id = "showAdvancedFeatures",
+                title = stringResource(Res.string.show_advanced_features),
+                description = stringResource(Res.string.show_advanced_features_description),
+                checked = settings.showAdvancedFeatures,
+            ) { settings.showAdvancedFeatures = it }
             switch(
                 id = "legacySponsorBlock",
                 title = stringResource(Res.string.legacy_sponsorblock),

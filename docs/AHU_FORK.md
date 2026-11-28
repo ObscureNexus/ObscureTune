@@ -281,3 +281,12 @@ Aussehen > „Large screens and cars“ und „Night and screen“, Player > „
 - Der Vollbild-Player mit Tabs gilt auch im Querformat (vorher nur im Hochformat); der Player des Originals erscheint in den flachen Themes nicht mehr.
 - Queue (flache Themes): beim Wechsel des Titels scrollt die Liste zum laufenden Titel (`animateScrollToItem`).
 - Offen: Bei sehr geringer Höhe (480 dp) bleibt für das Cover im Player-Bereich wenig Platz.
+
+## Legacy-Schalter, Download-Rate, IPv4, entfernte Prompts
+
+- Der Schalter "Android Auto and AI translation" (`showAdvancedFeatures`) steht jetzt unter Einstellungen, Legacy, "Mehr" statt unter Darstellung.
+- Codecs-Tab: neue Zeile "Download rate" (`PlaybackBandwidthMeter.recentBandwidthBps`, 30-s-Fenster, Aktualisierung je Sekunde). Ohne laufenden Netzwerktransfer steht dort "–".
+- Neuer Schalter "Prefer IPv4" (Wiedergabe, Gruppe Fahren; `Settings.preferIpv4`, Default aus): ein `Dns`-Resolver im gemeinsamen OkHttp-Client sortiert IPv4-Adressen nach vorn und liest den Schalter bei jeder Abfrage.
+- Bewusst nicht umgesetzt: Tunneled Playback (nur Video, kollidiert mit EQ/Boost) und Cronet (kein Nutzen, zusätzliche Abhängigkeit).
+- Entfernt: Upstream-Dialog "Enjoying the app?" (`SupportPrompt`) samt Einstellungen und Preference-Keys.
+- In flachen Themes gibt es keine Abschnittsüberschrift "Queue" mehr in der Warteschlange; Listen Together fehlt standardmäßig in der Navigation.

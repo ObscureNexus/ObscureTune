@@ -18,8 +18,12 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.RectangleShape
@@ -32,6 +36,7 @@ import com.metrolist.shared.generated.resources.ahu_net_offline
 import com.metrolist.shared.generated.resources.ahu_net_wifi
 import com.metrolist.shared.generated.resources.ahu_tech_boost
 import com.metrolist.shared.generated.resources.ahu_tech_buffer
+import com.metrolist.shared.generated.resources.ahu_tech_download_rate
 import com.metrolist.shared.generated.resources.ahu_tech_network
 import com.metrolist.shared.generated.resources.bitrate
 import com.metrolist.shared.generated.resources.bitrate_value
@@ -47,10 +52,14 @@ import com.metrolist.shared.generated.resources.sample_rate_value
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.utils.formatLoudness
 import com.metrolist.shared.viewmodels.PlayerViewModel
+import com.metrolist.shared.youtube.playback.PlaybackBandwidthMeter
 import com.metrolist.shared.youtube.playback.PlaybackNetworkStateStore
+import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
 
 private const val BYTES_PER_MB = 1_048_576.0
+private const val BITS_PER_MBIT = 1_000_000.0
+private const val RATE_REFRESH_MS = 1_000L
 private const val MILLIS_PER_SECOND = 1000L
 private const val SECONDS_PER_MINUTE = 60
 
@@ -73,6 +82,13 @@ fun AhuTechPanel(
     val buffered by viewModel.bufferedPosition.collectAsState()
     val current = resource?.takeIf { it.videoId == songId }
     val boost = Settings.shared.audioBoostDb
+    var downloadRate by remember { mutableStateOf<Long?>(null) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            downloadRate = PlaybackBandwidthMeter.recentBandwidthBps()
+            delay(RATE_REFRESH_MS)
+        }
+    }
     val rows =
         buildList {
             current?.codecs?.takeIf { it.isNotBlank() }?.let { add(stringResource(Res.string.codecs) to it) }
@@ -92,6 +108,10 @@ fun AhuTechPanel(
                 add(stringResource(Res.string.loudness) to stringResource(Res.string.loudness_value, formatLoudness(it)))
             }
             add(stringResource(Res.string.ahu_tech_buffer) to clock((buffered - position).coerceAtLeast(0)))
+            add(
+                stringResource(Res.string.ahu_tech_download_rate) to
+                    (downloadRate?.let { "%.1f Mbit/s".format(it / BITS_PER_MBIT) } ?: "–"),
+            )
             add(stringResource(Res.string.ahu_tech_boost) to "+${boost.toInt()} dB")
             add(
                 stringResource(Res.string.ahu_tech_network) to

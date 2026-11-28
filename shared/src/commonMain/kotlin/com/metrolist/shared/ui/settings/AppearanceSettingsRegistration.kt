@@ -257,12 +257,6 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     description = stringResource(Res.string.home_show_all_shelves_description),
                     checked = settings.homeShowAllShelves,
                 ) { settings.homeShowAllShelves = it }
-                switch(
-                    id = "showAdvancedFeatures",
-                    title = stringResource(Res.string.show_advanced_features),
-                    description = stringResource(Res.string.show_advanced_features_description),
-                    checked = settings.showAdvancedFeatures,
-                ) { settings.showAdvancedFeatures = it }
             }
             group("nightAndScreen", stringResource(Res.string.ahu_night_group)) {
                 val nightChoices =

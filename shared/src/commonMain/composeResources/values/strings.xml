@@ -566,6 +566,9 @@
     <string name="ahu_tech_buffer">Buffer ahead</string>
     <string name="ahu_tech_boost">Boost</string>
     <string name="ahu_tech_network">Network</string>
+    <string name="ahu_tech_download_rate">Download rate</string>
+    <string name="ahu_prefer_ipv4">Prefer IPv4</string>
+    <string name="ahu_prefer_ipv4_desc">Resolve addresses to IPv4 first. Helps when streams stall on routers or networks with broken IPv6</string>
     <string name="show_status_icons">Small status icons in lists</string>
     <string name="show_status_icons_desc">Liked, saved, downloaded and explicit markers next to titles</string>
     <string name="ahu_mirror_panes">Player on the left</string>

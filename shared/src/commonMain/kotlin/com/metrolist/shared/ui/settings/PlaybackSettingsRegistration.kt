@@ -310,6 +310,12 @@ internal fun SettingsUiRegistryBuilder.registerPlaybackSettings(host: SharedSett
                     description = stringResource(Res.string.buffer_ahead_description),
                 ) { settings.bufferAhead = BufferAhead.valueOf(it) }
                 switch(
+                    id = "preferIpv4",
+                    title = stringResource(Res.string.ahu_prefer_ipv4),
+                    description = stringResource(Res.string.ahu_prefer_ipv4_desc),
+                    checked = settings.preferIpv4,
+                ) { settings.preferIpv4 = it }
+                switch(
                     id = "autoResumeOnStart",
                     title = stringResource(Res.string.ahu_auto_resume),
                     description = stringResource(Res.string.ahu_auto_resume_desc),
