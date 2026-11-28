@@ -894,7 +894,8 @@ fun PlayerScreen(
                 }
             val useTabletLayout = isTv && useLandscapeLayout && minOf(screenWidth, maxHeight) >= 600.dp
             // Large-screen profile: a narrow window shows the compact pane (header, controls, queue list) instead of the classic player.
-            val ahuCompact = Ahu.carbon && !isTv && !useLandscapeLayout
+            // Landscape too: a window too narrow for the three panes shows the same tabbed pane, not the upstream player.
+            val ahuCompact = Ahu.carbon && !isTv
             val compactPortraitHeight = !useLandscapeLayout && maxHeight < 560.dp
             // Short split-screen windows shrink the centred artwork to a sliver; show it beside the title as lyrics do.
             val artworkBesideTitle = !useLandscapeLayout && !isTv && !usesFullscreenThumbnail && maxHeight < ArtworkBesideTitleMaxHeight

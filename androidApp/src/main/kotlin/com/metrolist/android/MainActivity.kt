@@ -136,6 +136,22 @@ class MainActivity : ComponentActivity() {
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
         Ahu.deviceSmallestWidthDp = newConfig.smallestScreenWidthDp
+        updateAhuDisplay()
+    }
+
+    /** Reads the physical display once per configuration: its longest side and whether it is landscape by nature. */
+    private fun updateAhuDisplay() {
+        val metrics = android.util.DisplayMetrics()
+
+        @Suppress("DEPRECATION")
+        windowManager.defaultDisplay.apply {
+            getRealMetrics(metrics)
+            val sideways = rotation == android.view.Surface.ROTATION_90 || rotation == android.view.Surface.ROTATION_270
+            val naturalWidth = if (sideways) metrics.heightPixels else metrics.widthPixels
+            val naturalHeight = if (sideways) metrics.widthPixels else metrics.heightPixels
+            Ahu.deviceLandscapeByNature = naturalWidth > naturalHeight
+            Ahu.deviceLongestWidthDp = (maxOf(metrics.widthPixels, metrics.heightPixels) / metrics.density).toInt()
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -169,6 +185,7 @@ class MainActivity : ComponentActivity() {
         }
         super.onCreate(savedInstanceState)
         Ahu.deviceSmallestWidthDp = resources.configuration.smallestScreenWidthDp
+        updateAhuDisplay()
         lifecycleScope.launch {
             recovery.report.collect { id -> if (id != null) showStartupRecovery() }
         }

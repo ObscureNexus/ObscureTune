@@ -56,8 +56,11 @@ object Ahu {
     /** Smallest screen dimension (not window) from which the automatic profile switches to the large-screen layout. */
     const val AUTO_MIN_SMALLEST_WIDTH_DP = 600
 
+    /** A landscape-by-nature display at least this long (in dp) is a head unit or tablet even when its short side is smaller. */
+    const val AUTO_MIN_LONGEST_WIDTH_DP = 800
+
     /** Window width from which the queue and player panes sit next to the tab content. */
-    const val EXPANDED_MIN_WIDTH_DP = 960
+    const val EXPANDED_MIN_WIDTH_DP = 800
 
     /**
      * Smallest width of the physical display in dp, set by the host activity. The device value, not the window,
@@ -65,13 +68,30 @@ object Ahu {
      */
     var deviceSmallestWidthDp by mutableIntStateOf(0)
 
+    /**
+     * Longest side of the display in dp and whether the display is landscape by nature (width greater than height in
+     * its natural rotation), set by the host activity. A head unit is landscape by nature and often has a smallest
+     * side below 600 dp at a high density, so the smallest side alone would take it for a phone.
+     */
+    var deviceLongestWidthDp by mutableIntStateOf(0)
+    var deviceLandscapeByNature by androidx.compose.runtime.mutableStateOf(false)
+
     /** True when the large-screen layout applies: lists, header tabs, larger touch targets and type. */
     val active: Boolean
         get() =
             when (Settings.shared.uiProfile) {
-                UiProfile.DRIVE -> true
-                UiProfile.STANDARD -> false
-                UiProfile.AUTO -> deviceSmallestWidthDp >= AUTO_MIN_SMALLEST_WIDTH_DP
+                UiProfile.DRIVE -> {
+                    true
+                }
+
+                UiProfile.STANDARD -> {
+                    false
+                }
+
+                UiProfile.AUTO -> {
+                    deviceSmallestWidthDp >= AUTO_MIN_SMALLEST_WIDTH_DP ||
+                        (deviceLandscapeByNature && deviceLongestWidthDp >= AUTO_MIN_LONGEST_WIDTH_DP)
+                }
             }
 
     /** True when rarely used features are tucked away, so the interface keeps to the essentials. */

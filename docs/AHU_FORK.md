@@ -273,3 +273,11 @@ Aussehen > „Large screens and cars“ und „Night and screen“, Player > „
 - Vollbild-Player: öffnet auf dem Tab Queue (`playerPaneTabCompact`), Wischen wechselt zwischen den Tabs; im Menü der drei Punkte gibt es keinen Lautstärkeregler mehr (Lautstärken im Audio-Fenster).
 - Playlist-Seite: das Cover steht klein links im Kopf (96 dp), Sortier-Tasten sind eckig.
 - Bibliothek: Favoriten haben einen Abstand zur übrigen Liste; die Filterleiste verhält sich wie die Tab-Leiste des Players; die Untere Leiste hat eine feine Trennlinie.
+
+## Profilerkennung auf Head Units
+
+- Die automatische Erkennung (`UiProfile.AUTO`) hing nur an der kürzesten Bildschirmseite (≥ 600 dp). Eine Head Unit mit hoher Dichte hat oft weniger (z. B. 1280×720 bei 240 dpi = 853×480 dp) und wurde deshalb als Handy behandelt: keine drei Spalten, linke Navigationsleiste, Player des Originals. Jetzt gilt auch ein von Natur aus querformatiges Display (Breite > Höhe in der natürlichen Drehung) mit einer langen Seite ≥ 800 dp als Head Unit/Tablet (`Ahu.deviceLandscapeByNature`, `deviceLongestWidthDp`, gesetzt in `MainActivity.updateAhuDisplay`).
+- Drei Spalten ab 800 statt 960 dp Fensterbreite.
+- Der Vollbild-Player mit Tabs gilt auch im Querformat (vorher nur im Hochformat); der Player des Originals erscheint in den flachen Themes nicht mehr.
+- Queue (flache Themes): beim Wechsel des Titels scrollt die Liste zum laufenden Titel (`animateScrollToItem`).
+- Offen: Bei sehr geringer Höhe (480 dp) bleibt für das Cover im Player-Bereich wenig Platz.

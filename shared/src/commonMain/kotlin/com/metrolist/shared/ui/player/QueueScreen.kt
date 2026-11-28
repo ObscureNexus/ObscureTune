@@ -493,23 +493,29 @@ fun QueueScreen(
         if (!visible) lazyListState.animateScrollToItem(index)
         tvScrollTarget = null
     }
+    // The scrolling title header is the first list item and shifts every row by one.
+    val headerItems = if (headerScrolls) 1 else 0
     val currentListIndex =
-        remember(state.tracks, state.suggestedTracks, state.currentEntryKey, queueHeadingCount) {
+        remember(state.tracks, state.suggestedTracks, state.currentEntryKey, queueHeadingCount, headerItems) {
             state.tracks
                 .indexOfFirst { it.entryKey == state.currentEntryKey }
                 .takeIf { it >= 0 }
-                ?.plus(queueHeadingCount)
+                ?.plus(queueHeadingCount + headerItems)
                 ?: state.suggestedTracks
                     .indexOfFirst { it.entryKey == state.currentEntryKey }
                     .takeIf { it >= 0 }
-                    ?.let { state.tracks.size + queueHeadingCount + 2 + it }
+                    ?.let { state.tracks.size + queueHeadingCount + headerItems + 2 + it }
                 ?: -1
         }
 
     LaunchedEffect(currentListIndex) {
-        if (!hasScrolledToCurrent && currentListIndex >= 0) {
+        if (currentListIndex < 0) return@LaunchedEffect
+        if (!hasScrolledToCurrent) {
             lazyListState.scrollToItem(currentListIndex)
             hasScrolledToCurrent = true
+        } else if (Ahu.carbon && !isTv) {
+            // The flat themes follow the running song: when the track changes, the list moves to it.
+            lazyListState.animateScrollToItem(currentListIndex)
         }
     }
 
