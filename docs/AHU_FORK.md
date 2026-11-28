@@ -296,3 +296,12 @@ Aussehen > „Large screens and cars“ und „Night and screen“, Player > „
 - Entfernt, weil nirgends mehr verwendet (Verweiszählung über alle Quellsätze): `AccountPopupDialog`, `DevtoolsEnabledSwitch`, `ReorderHandle`, `PlaylistBookmark`, `RetainedRootNavDisplay`, `ExpressiveMiniPlayerShapes`, `SelectionToolbar` (ganze Dateien); `AhuStreamInfo`, `carbonColorScheme`, `menuTextColor`, `offscreenCompat`, `PlayerVolumeControl`, `FullscreenArtworkBackdropCanvas`, `StorageContent`, `YtGridItem` (einzelne Funktionen).
 - 120 ungenutzte englische Strings aus `strings.xml` entfernt (u. a. Reste von Schriften, Player-Stil, Support-Prompt, Statistik-Diagramme). Die `values-*`-Übersetzungen bleiben unberührt (Upstream-Regel).
 - Compiler-Warnungen: 12, fast alle aus Upstream-Code (veraltete Compose-APIs); im Fork-Code nur `AhuSlider` und `AhuQueueSearch` (veraltete Slider-/BasicTextField-Überladungen).
+
+## Desktop und iOS entfernt
+
+- Entfernt: Module `desktopApp` und `iosApp`; die Quellsätze `desktopMain`, `desktopTest`, `iosMain`, `iosTest` in `shared` (rund 130 Dateien); die Gradle-Ziele `jvm("desktop")` und `iosArm64`/`iosSimulatorArm64` samt ffmpeg-/icu4j-Paketierung, Desktop-Tests und Jar-Prüfung in `shared/build.gradle.kts`; der Eintrag `:desktopApp` in `settings.gradle.kts`.
+- Ebenfalls entfernt, weil nur für Desktop/iOS: `aur`, `flatpak`, `metro-wv2-helper`, `packaging/*` (außer `release.json`), `Makefile`, `flake.nix`/`flake.lock`, die zugehörigen Skripte unter `scripts/` und Dokumente (`desktop*.md`, `ios-opus.md`, `install/ios.md`, `kotlin-reflect.md`).
+- Die Opus-Testdatei `opus-251.webm` liegt jetzt unter `shared/src/commonTest/resources/ffmpeg/`.
+- `jvmSharedMain` bleibt als Zwischen-Quellsatz unter `androidMain` bestehen. Er enthält noch Code, den vorwiegend der Desktop nutzte (Cast-Sessions, ffmpeg-Hilfsklassen); das ist ein Kandidat für die nächste Bereinigung.
+- Nicht angefasst: die Workflows unter `.github` (CI, Release, Desktop und iOS) und `.github/tests`. Sie verweisen auf entfernte Ziele und laufen im Fork nicht.
+- `YouTubeUrlParsingTest` verwies auf die schon früher entfernte `resolveMobileDeepLink`; diese Zeilen sind gestrichen, damit die Unit-Tests wieder kompilieren (ausgeführt wurden sie nicht).
