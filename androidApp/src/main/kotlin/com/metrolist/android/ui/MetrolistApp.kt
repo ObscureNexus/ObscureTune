@@ -1637,7 +1637,7 @@ fun MetrolistApp(
                                                             )
                                                         }
                                                     }
-                                                    if (Ahu.active && Legacy.recognition) {
+                                                    if (Ahu.listLayout && Legacy.recognition) {
                                                         TopBarIconButton(
                                                             floating = useFloatingTopBar,
                                                             onClick = { navigator.navigate(Screen.Recognition) },

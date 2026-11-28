@@ -5,6 +5,7 @@
 
 package com.metrolist.shared.ui.ahu
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -127,7 +128,8 @@ fun AhuPlayerPane(
 
     Column(
         // No bottom padding: like the queue, the pane runs down to the system bar.
-        modifier = modifier.fillMaxSize(),
+        // Full screen: the same ground as the start page and the library.
+        modifier = modifier.fillMaxSize().then(if (compact) Modifier.background(MaterialTheme.colorScheme.background) else Modifier),
     ) {
         AhuPaneTabs(
             selected = tab,
@@ -151,7 +153,13 @@ fun AhuPlayerPane(
                 },
         )
         Column(
-            modifier = Modifier.fillMaxWidth().weight(1f).padding(start = AhuSpacing.L, end = AhuSpacing.L, top = AhuSpacing.S),
+            modifier =
+                Modifier.fillMaxWidth().weight(1f).padding(
+                    // The full-screen player runs edge to edge; next to the other panes the margin stays.
+                    start = if (compact) 0.dp else AhuSpacing.L,
+                    end = if (compact) 0.dp else AhuSpacing.L,
+                    top = AhuSpacing.S,
+                ),
             verticalArrangement = Arrangement.spacedBy(AhuSpacing.S),
         ) {
             Box(
@@ -221,7 +229,7 @@ fun AhuPlayerPane(
             }
             // On a small display the queue tab needs the room; the running song is highlighted in the list anyway.
             if (!(compact && tab == PlayerPaneTab.QUEUE)) {
-                Column {
+                Column(Modifier.padding(horizontal = if (compact) AhuSpacing.M else 0.dp)) {
                     Text(
                         text = song.title,
                         style = MaterialTheme.typography.headlineSmall,

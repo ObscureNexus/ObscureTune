@@ -389,7 +389,7 @@ fun HomeScreen(
             homeContent()
         }
 
-        if (!isTv && !Ahu.active) {
+        if (!isTv && !Ahu.listLayout) {
             AnimatedVisibility(
                 visible = (LocalIsTv.current || showFloatingActions),
                 enter = fadeIn() + slideInVertically { it / 2 },
