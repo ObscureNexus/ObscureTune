@@ -128,8 +128,8 @@ fun AhuPlayerPane(
 
     Column(
         // No bottom padding: like the queue, the pane runs down to the system bar.
-        // Full screen: the same ground as the start page and the library.
-        modifier = modifier.fillMaxSize().then(if (compact) Modifier.background(MaterialTheme.colorScheme.background) else Modifier),
+        // The same ground as the start page and the library, full screen and next to the queue.
+        modifier = modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
     ) {
         AhuPaneTabs(
             selected = tab,
