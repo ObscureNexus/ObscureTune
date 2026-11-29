@@ -500,7 +500,7 @@ class LibraryViewModel(
                             .joinToString("") { " error=${it::class.simpleName}: ${it.message}" },
                 )
                 if (completeRefresh) {
-                    _uiState.update { it.copy(isLoading = false, isRefreshing = false, error = false) }
+                    _uiState.update { it.copy(isLoading = false, isRefreshing = false, error = false, synced = true) }
                     Settings.shared.lastLibraryRefreshEpoch = Clock.System.now().toEpochMilliseconds()
                     Settings.shared.lastLibraryRefreshAccount = accountKey
                     YouTubeSyncState.succeeded("library")
@@ -915,6 +915,8 @@ class LibraryViewModel(
         val isLoading: Boolean = false,
         val isRefreshing: Boolean = false,
         val error: Boolean = false,
+        /** True once this session's refresh against the account completed; before that the list is the stored copy. */
+        val synced: Boolean = false,
     )
 }
 

@@ -6,7 +6,12 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.BoundsTransform
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionLayout
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
@@ -70,6 +75,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.RectangleShape
@@ -138,6 +144,7 @@ import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.AhuSpacing
 import com.metrolist.shared.ui.ahu.AhuTabRow
+import com.metrolist.shared.ui.ahu.PlaylistSyncState
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.ahu.ahuRounded
@@ -252,6 +259,8 @@ fun LibraryContent(
     isLoading: Boolean,
     error: Boolean = false,
     onRetry: (() -> Unit)? = null,
+    syncState: PlaylistSyncState? = null,
+    onSync: (() -> Unit)? = null,
     isGridView: Boolean,
     selectedFilter: LibraryFilter?,
     manualOrder: String,
@@ -539,6 +548,8 @@ fun LibraryContent(
                                     sortType = effectiveSortType,
                                     isSearchOpen = isSearchOpen,
                                     onSearchToggle = toggleSearch,
+                                    syncState = syncState,
+                                    onSync = onSync,
                                     onFilterChange = onFilterChange,
                                     onGridViewChange = onGridViewChange,
                                 )
@@ -750,6 +761,8 @@ private fun LibraryHeader(
     sortType: LibrarySortType,
     isSearchOpen: Boolean,
     onSearchToggle: () -> Unit,
+    syncState: PlaylistSyncState?,
+    onSync: (() -> Unit)?,
     onFilterChange: (LibraryFilter?) -> Unit,
     onGridViewChange: (Boolean) -> Unit,
 ) {
@@ -794,6 +807,7 @@ private fun LibraryHeader(
                             )
                         }
                     }
+                    if (syncState != null) LibrarySyncSymbol(syncState, onSync)
                     Box(
                         Modifier.width(AhuSpacing.Header - 16.dp).fillMaxHeight().clickable(onClick = onSearchToggle),
                         contentAlignment = Alignment.Center,
@@ -1500,5 +1514,37 @@ private fun LibraryResumeRow() {
                 overflow = TextOverflow.Ellipsis,
             )
         }
+    }
+}
+
+/** Where the library stands against the account: grey = stored copy, turning = refreshing, accent = current, red = failed. */
+@Composable
+private fun LibrarySyncSymbol(
+    state: PlaylistSyncState,
+    onSync: (() -> Unit)?,
+) {
+    val busy = state == PlaylistSyncState.SYNCING
+    val spin = rememberInfiniteTransition(label = "librarySync")
+    val angle by spin.animateFloat(0f, 360f, infiniteRepeatable(tween(1200, easing = LinearEasing)), label = "angle")
+    val tint =
+        when (state) {
+            PlaylistSyncState.SYNCED -> MaterialTheme.colorScheme.primary
+            PlaylistSyncState.FAILED -> MaterialTheme.colorScheme.error
+            PlaylistSyncState.CACHED -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+            PlaylistSyncState.SYNCING -> MaterialTheme.colorScheme.onSurface
+        }
+    Box(
+        Modifier
+            .width(AhuSpacing.Header - 16.dp)
+            .fillMaxHeight()
+            .clickable(enabled = !busy && onSync != null) { onSync?.invoke() },
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            MetrolistIcons.Outlined.Sync,
+            contentDescription = null,
+            tint = tint,
+            modifier = Modifier.size(20.dp).then(if (busy) Modifier.rotate(angle) else Modifier),
+        )
     }
 }
