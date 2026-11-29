@@ -558,7 +558,8 @@ fun QueueScreen(
                         .padding(padding)
                         .fillMaxSize(),
             ) {
-                Spacer(modifier = Modifier.height(4.dp))
+                // The flat themes run the header up against the status bar line, like the other panes.
+                if (!Ahu.carbon) Spacer(modifier = Modifier.height(4.dp))
 
                 val headerContent: @Composable () -> Unit = {
                     PlaylistHeader(

@@ -26,6 +26,9 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.ahu_queue_empty
@@ -89,13 +92,18 @@ internal fun AhuPanes(
             AhuPlayerPane(viewModel = viewModel)
         }
     }
+    // The keyboard is left out on purpose: it covers the lower part of these panes instead of squeezing them.
+    val insets = WindowInsets.systemBars.union(WindowInsets.displayCutout)
+    val statusBarHeight = insets.getTop(LocalDensity.current).toFloat()
+    // Behind the status bar the pane headers continue in their own colour, like the header of the left column.
+    val statusBarColor = MaterialTheme.colorScheme.surfaceContainer
     Row(
         modifier =
             modifier
                 .fillMaxHeight()
                 .background(MaterialTheme.colorScheme.background)
-                // The keyboard is left out on purpose: it covers the lower part of these panes instead of squeezing them.
-                .windowInsetsPadding(WindowInsets.systemBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.Vertical + edge)),
+                .drawBehind { drawRect(statusBarColor, size = Size(size.width, statusBarHeight)) }
+                .windowInsetsPadding(insets.only(WindowInsetsSides.Vertical + edge)),
     ) {
         // Mirrored: player on the left, queue in the middle, content on the right.
         if (mirrored) {

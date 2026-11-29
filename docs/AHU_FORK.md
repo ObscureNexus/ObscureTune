@@ -324,3 +324,5 @@ Aussehen > „Large screens and cars“ und „Night and screen“, Player > „
 - Die Fuzzy-Suche der Warteschlange filtert nur die Ansicht: Ein Treffer spielt den Titel an seiner Stelle in der vollständigen Warteschlange und leert die Suche; ausgeblendete Titel bleiben in der Warteschlange und werden danach normal gespielt.
 
 - Hintergrund der Warteschlange und des Players im Dreispaltenlayout ist `colorScheme.background`, wie bei Startseite und Bibliothek (vorher `surfaceContainerLow`); ebenso die Trefferliste der Fuzzy-Suche in flachen Themes.
+
+- Dreispaltenlayout, Kopfbereich: Hinter der Statusleiste setzen Warteschlange und Player ihre Kopfleiste in `surfaceContainer` fort (wie die linke Spalte). Die Warteschlange hatte zusätzlich einen 4-dp-Abstand oben und lag dadurch 4 dp tiefer als die anderen Spalten; in flachen Themes entfällt er.
