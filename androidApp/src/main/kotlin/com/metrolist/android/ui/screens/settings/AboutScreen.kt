@@ -21,7 +21,6 @@ import com.metrolist.shared.generated.resources.app_name
 import com.metrolist.shared.generated.resources.logo
 import com.metrolist.shared.generated.resources.youtube_music
 import com.metrolist.shared.state.GlobalYouTubeRepository
-import com.metrolist.shared.ui.screens.AboutCommunityLinkKind
 import com.metrolist.shared.ui.screens.AboutScreen
 import com.metrolist.shared.ui.settings.LocalSettingsPageHasTopBar
 import kotlinx.coroutines.launch
@@ -33,12 +32,7 @@ fun AndroidAboutScreen(
     onNavigateBack: () -> Unit,
     onDevtoolsUnlocked: () -> Unit = {},
 ) {
-    val context = LocalContext.current
-    val uriHandler = LocalUriHandler.current
     val miniPlayerInset = LocalMiniPlayerBottomInset.current
-    val playerConnection = LocalPlayerConnection.current
-    val coroutineScope = rememberCoroutineScope()
-    val youtubeMusicLabel = stringResource(Res.string.youtube_music)
 
     AboutScreen(
         logo = painterResource(Res.drawable.logo),
@@ -48,28 +42,6 @@ fun AndroidAboutScreen(
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 24.dp),
         bottomInset = miniPlayerInset,
         onNavigateBack = onNavigateBack.takeUnless { LocalSettingsPageHasTopBar.current },
-        onOpenCommunityLink = { link ->
-            if (link.kind == AboutCommunityLinkKind.DISCORD) {
-                runCatching { context.openDiscordUrl(link.url) }
-            } else {
-                runCatching { uriHandler.openUri(link.url) }
-            }
-        },
         onDevtoolsUnlocked = onDevtoolsUnlocked,
-        onPlayFavoriteSong =
-            playerConnection?.let { connection ->
-                { videoId ->
-                    coroutineScope.launch {
-                        val song =
-                            resolveIncomingPlaybackSong(
-                                videoId = videoId,
-                                fallbackArtist = youtubeMusicLabel,
-                                loadMetadata = GlobalYouTubeRepository.instance::getSongMetadata,
-                                loadPlayerInformation = GlobalYouTubeRepository.instance::getSongPlayerInformation,
-                            )
-                        connection.playSong(song, "")
-                    }
-                }
-            },
     )
 }

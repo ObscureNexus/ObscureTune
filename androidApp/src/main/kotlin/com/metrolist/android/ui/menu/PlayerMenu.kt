@@ -67,6 +67,7 @@ import com.metrolist.android.ui.download.rememberDownloadPermissionGate
 import com.metrolist.shared.db.MusicDatabase
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.action_download
+import com.metrolist.shared.generated.resources.action_like
 import com.metrolist.shared.generated.resources.back
 import com.metrolist.shared.generated.resources.blocked_artists_count
 import com.metrolist.shared.generated.resources.could_not_queue_download
@@ -91,6 +92,7 @@ import com.metrolist.shared.generated.resources.system_equalizer_unavailable
 import com.metrolist.shared.generated.resources.tempo_and_pitch
 import com.metrolist.shared.generated.resources.unknown
 import com.metrolist.shared.generated.resources.unknown_artist
+import com.metrolist.shared.generated.resources.unlike
 import com.metrolist.shared.generated.resources.volume
 import com.metrolist.shared.listentogether.ListenTogetherRoomRole
 import com.metrolist.shared.model.previewAspectRatio
@@ -394,6 +396,25 @@ fun PlayerMenu(
                                             },
                                             onShare = playerViewModel::shareSong,
                                             onAltShare = { playerViewModel.copySongLink() },
+                                        ),
+                                )
+                            }
+
+                            item {
+                                PlayerMenuActionGroup(
+                                    actions =
+                                        listOf(
+                                            PlayerMenuAction(
+                                                icon =
+                                                    if (uiState.isLiked) {
+                                                        MetrolistIcons.Filled.Favorite
+                                                    } else {
+                                                        MetrolistIcons.Outlined.FavoriteBorder
+                                                    },
+                                                title = stringResource(if (uiState.isLiked) Res.string.unlike else Res.string.action_like),
+                                                selected = uiState.isLiked,
+                                                onClick = playerViewModel::toggleLike,
+                                            ),
                                         ),
                                 )
                             }

@@ -19,10 +19,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
+import com.metrolist.shared.generated.resources.action_like
 import com.metrolist.shared.generated.resources.add_to_playlist
 import com.metrolist.shared.generated.resources.add_to_queue
 import com.metrolist.shared.generated.resources.play_next
 import com.metrolist.shared.generated.resources.remove_from_queue
+import com.metrolist.shared.generated.resources.unlike
 import com.metrolist.shared.ui.components.ModalBottomSheet
 import com.metrolist.shared.ui.components.PlayerMenuAction
 import com.metrolist.shared.ui.components.PlayerMenuActionGroup
@@ -32,7 +34,7 @@ import org.jetbrains.compose.resources.stringResource
 
 /**
  * What can be done with the running song in one place: put it into a playlist, queue it again, or take it out of the
- * queue. Opened by the playlist button next to the like button of the player pane.
+ * queue, and like it. Opened by the playlist button of the player pane; the like button lives here since the first cell is start radio.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -47,6 +49,11 @@ fun AhuSongActionsSheet(
     val entryKey = ui.queueEntryKeys.getOrNull(ui.currentQueueIndex)
     val actions =
         listOfNotNull(
+            PlayerMenuAction(
+                icon = if (ui.isLiked) MetrolistIcons.Filled.Favorite else MetrolistIcons.Outlined.FavoriteBorder,
+                title = stringResource(if (ui.isLiked) Res.string.unlike else Res.string.action_like),
+                selected = ui.isLiked,
+            ) { viewModel.toggleLike() },
             addToPlaylist?.let {
                 PlayerMenuAction(MetrolistIcons.AutoMirrored.Outlined.PlaylistAdd, stringResource(Res.string.add_to_playlist)) {
                     it(listOf(songItem))

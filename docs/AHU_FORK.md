@@ -326,3 +326,10 @@ Aussehen > „Large screens and cars“ und „Night and screen“, Player > „
 - Hintergrund der Warteschlange und des Players im Dreispaltenlayout ist `colorScheme.background`, wie bei Startseite und Bibliothek (vorher `surfaceContainerLow`); ebenso die Trefferliste der Fuzzy-Suche in flachen Themes.
 
 - Dreispaltenlayout, Kopfbereich: Hinter der Statusleiste setzen Warteschlange und Player ihre Kopfleiste in `surfaceContainer` fort (wie die linke Spalte). Die Warteschlange hatte zusätzlich einen 4-dp-Abstand oben und lag dadurch 4 dp tiefer als die anderen Spalten; in flachen Themes entfällt er.
+
+## Version 1.0.0, Infoseite, Radio-Button
+
+- Version `1.0.0` (`appVersion` in `gradle.properties`); `versionCode` bleibt 155, damit installierte Testbuilds ohne Downgrade-Fehler aktualisiert werden. Die Update-Prüfung ist abgeschaltet (`UPDATER_ENABLED=false`), die Version löst also keine Vorschläge aus Upstream-Releases aus.
+- Infoseite reduziert: Kopf (Logo, Name, Version, Architektur, Build-Typ), ein Satz „Metrolist AHU is a fork of Metrolist for Android head units and tablets in cars.“ und die Lizenzzeile (GPL-3.0, verweist auf gnu.org). Entfernt: Mitwirkenden-Listen, Platzhalter-Entwickler, Community-Links, Texte zum Originalprojekt, Datei `AboutContent.kt`.
+- 406 weitere ungenutzte Strings entfernt (Reste von Desktop, Tray, Menüleiste, Spotify-Import, Tastenkürzel u. a.).
+- Player, untere Buttonreihe: Die erste Zelle ist nicht mehr das Herz, sondern „Start radio“. Das Herz („Like“/„Unlike“) steht im Dreipunktmenü des Vollbildplayers (eigene Gruppe unter den Primäraktionen) und im Songaktionen-Menü hinter dem Playlist-Button, also auch im Dreispaltenlayout.

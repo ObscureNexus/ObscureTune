@@ -67,6 +67,7 @@ import com.metrolist.shared.generated.resources.previous
 import com.metrolist.shared.generated.resources.repeat
 import com.metrolist.shared.generated.resources.shuffle
 import com.metrolist.shared.generated.resources.sleep_timer
+import com.metrolist.shared.generated.resources.start_radio
 import com.metrolist.shared.generated.resources.volume_boost
 import com.metrolist.shared.playback.LocalPlayerSession
 import com.metrolist.shared.playback.SleepTimerState
@@ -330,11 +331,10 @@ fun AhuPlayerPane(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             val cell = Modifier.weight(1f).height(cellHeight)
-                            AhuToggle(
-                                checked = uiState.isLiked,
-                                onCheckedChange = { viewModel.toggleLike() },
-                                description = stringResource(Res.string.action_like),
-                                icon = if (uiState.isLiked) MetrolistIcons.Default.Favorite else MetrolistIcons.Outlined.FavoriteBorder,
+                            AhuIconCell(
+                                icon = MetrolistIcons.Outlined.Sensors,
+                                description = stringResource(Res.string.start_radio),
+                                onClick = { viewModel.startRadio(song.toSongItem()) },
                                 modifier = cell,
                             )
                             AhuIconCell(

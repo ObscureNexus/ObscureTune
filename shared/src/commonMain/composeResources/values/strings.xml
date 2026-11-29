@@ -186,8 +186,6 @@
     <string name="add_to_playlist">Add to playlist</string>
     <!-- Translators: Imperative action label for view artist in the multiple app screens. -->
     <string name="view_artist">View artist</string>
-    <!-- Translators: Imperative action label for view song info in the player menu. -->
-    <string name="view_song_info">View song information</string>
     <!-- Translators: Imperative action label for view album in the multiple app screens. -->
     <string name="view_album">View album</string>
     <!-- Translators: Imperative action label for refetch in the multiple app screens. -->
@@ -573,12 +571,6 @@
     <string name="use_theme_font_desc">Retro themes bring a monospace or serif typeface; switch off to keep IBM Plex Sans</string>
     <string name="show_advanced_features">Android Auto and AI translation</string>
     <string name="show_advanced_features_description">Hidden by default in the large-screen layout</string>
-    <string name="about_fork_notice">Metrolist AHU is an independent fork of Metrolist for Android head units and tablets in cars. It is not affiliated with the Metrolist project. Please do not send support requests for it to the original project.</string>
-    <string name="about_fork_scope">The fork shows only what a driver needs, with a calm, information-dense design. Only the connection to YouTube Music is kept compatible with the original; everything else may differ.</string>
-    <string name="about_fork_section">This fork</string>
-    <string name="credits_fork_developer">Fork developer</string>
-    <string name="about_original_credits">The fork builds on the work of the Metrolist contributors, who are credited here. It is released under the same GPL-3.0 licence.</string>
-    <string name="about_original_project">Original project (Metrolist)</string>
     <string name="settings_account_signed_out">Not signed in</string>
     <string name="legacy_features">Legacy features</string>
     <string name="legacy_features_overview">Rarely needed features, switched off completely until you enable them</string>
@@ -653,8 +645,6 @@
     <string name="music_video_resolution_desc" tools:ignore="MissingTranslation">Change the resolution for this music video</string>
     <!-- Translators: Label for resolution current in the music video playback. -->
     <string name="music_video_resolution_current" tools:ignore="MissingTranslation">Currently playing</string>
-    <!-- Translators: Label for cache in the music video playback. -->
-    <string name="music_video_cache" tools:ignore="MissingTranslation">Music video cache</string>
     <!-- Translators: Imperative action label for clear music video cache in the settings. -->
     <string name="clear_music_video_cache" tools:ignore="MissingTranslation">Clear music video cache</string>
     <!-- Translators: Supporting text beneath the clear music video cache option in the settings. -->
@@ -755,8 +745,6 @@
     <string name="disable_animated_artwork_on_mobile_data_desc">Show static artwork on mobile data, even when animations are cached</string>
     <!-- Translators: Supporting text beneath the enable animated covers option in the settings. -->
     <string name="enable_animated_covers_desc">Show animated covers from Spotify and Apple Music when available. Uses more storage and mobile data.</string>
-    <!-- Translators: Label for the iTunes (Apple Music) artist artwork source; keep the brand name untranslated. -->
-    <string name="settings_artist_source_itunes" translatable="false">Apple Music</string>
 
     <!-- Translators: Imperative action label for pause listen history in the settings. -->
     <string name="pause_listen_history">Pause listening history</string>
@@ -845,36 +833,11 @@
 
     <!-- Translators: Settings destination containing app information and credits. -->
     <string name="about">About</string>
-    <!-- Translators: Label for app version; retained for translation compatibility but not currently referenced by app code. -->
-    <!-- Translators: Label for credits lead developer; retained for translation compatibility but not currently referenced by app code. -->
-    <!-- Translators: Label for credits android lead in the About screen. -->
-    <string name="credits_android_lead">Lead Android developer</string>
-    <!-- Translators: Label for credits desktop lead in the About screen. -->
-    <string name="credits_desktop_lead">Lead desktop developer</string>
-    <!-- Translators: Label for credits creator in the About screen. -->
-    <string name="credits_creator">Creator of Metrolist</string>
-    <!-- Translators: Heading for Rich Presence in the Discord integration. -->
-    <string name="discord_rpc_title" translatable="false">Discord Rich Presence</string>
-    <!-- Translators: Label for credits android developer in the About screen. -->
-    <string name="credits_android_developer">Android developer</string>
-    <!-- Translators: Label for credits desktop developer in the About screen. -->
-    <string name="credits_desktop_developer">Desktop developer</string>
-    <string name="credits_multiplatform_developer">Multiplatform developer</string>
-    <!-- Translators: Label for credits macOS developer in the About screen. -->
-    <string name="credits_macos_developer">macOS developer</string>
-    <!-- Translators: Label for credits windows developer in the About screen. -->
-    <string name="credits_windows_developer">Windows developer</string>
-    <!-- Translators: Label for credits lyrics ui services in the About screen. -->
-    <string name="credits_lyrics_ui_services">Lyrics UI and services</string>
-    <!-- Translators: Label for credits UI designer in the About screen. -->
-    <string name="credits_android_designer">UI designer</string>
-    <!-- Translators: Label for credits wearos designer in the About screen. -->
-    <string name="credits_wearos_designer">WearOS designer</string>
+    <string name="about_fork_description">Metrolist AHU is a fork of Metrolist for Android head units and tablets in cars.</string>
+    <string name="about_license">Released under the GPL-3.0 licence</string>
     <!-- Translators: Label for sponsor android development; retained for translation compatibility but not currently referenced by app code. -->
     <!-- Translators: Imperative action label for open website in the About screen. -->
     <string name="open_website">Open website</string>
-    <!-- Translators: Imperative action label for open github profile in the About screen. -->
-    <string name="open_github_profile">Open GitHub profile</string>
     <!-- Translators: Label for sponsor developer in the About screen. -->
     <string name="sponsor_developer">Sponsor developer</string>
     <!-- Translators: Label for credits collaborator; retained for translation compatibility but not currently referenced by app code. -->
@@ -887,13 +850,10 @@
     <!-- Translators: Imperative action label for credits view repo in the About screen. -->
     <!-- Translators: Label for credits license name in the About screen. -->
     <string name="credits_license_name">License</string>
-    <!-- Translators: Supporting text beneath the credits license option in the About screen. -->
-    <string name="credits_license_desc">Metrolist is licensed under GPL-3.0</string>
     <!-- Translators: Confirmation prompt for wanna play favorite song; retained for translation compatibility but not currently referenced by app code. -->
     <!-- Translators: Message explaining yeah; retained for translation compatibility but not currently referenced by app code. -->
     <!-- Translators: Label for credits collaborators section in the About screen. -->
     <string name="credits_collaborators_section">Collaborators</string>
-    <string name="credits_leads_section">Leads</string>
     <string name="credits_creator_section">Creator</string>
     <!-- Translators: Label for community and info in the About screen. -->
     <!-- Translators: Label for buy mo a coffee; retained for translation compatibility but not currently referenced by app code. -->
@@ -1021,13 +981,6 @@
     <string name="devtools_disable_title" translatable="false">Disable developer tools?</string>
     <string name="devtools_disable_message" translatable="false">This will turn off developer tools and reset the playback client override and benchmark selection.</string>
     <string name="devtools_switch_description" translatable="false">Turn off to hide Devtools and reset the playback client override</string>
-    <string name="devtools_render_backend">Render backend</string>
-    <string name="devtools_render_backend_description">Changes take effect after a restart. Environment and JVM render API overrides take priority. Skiko may fall back if the selected backend cannot initialize.</string>
-    <string name="devtools_render_backend_auto">Auto</string>
-    <string name="devtools_render_backend_direct3d">Direct3D</string>
-    <string name="devtools_render_backend_opengl">OpenGL</string>
-    <string name="devtools_render_backend_software">Software</string>
-    <string name="devtools_render_backend_metal">Metal</string>
     <!-- Translators: Label for client in the playback developer tools. -->
     <string name="devtools_playback_client" translatable="false">Playback client</string>
     <!-- Translators: Supporting text beneath the client option; retained for translation compatibility but not currently referenced by app code. -->
@@ -1143,23 +1096,6 @@
     <!-- Translators: Supporting text beneath the picker option; retained for translation compatibility but not currently referenced by app code. -->
     <!-- Translators: Font option that uses the Android system font. -->
 
-    <!-- Translators: Option or section label for applied in the font settings. %1$s is the font family name. -->
-    <!-- Translators: Option or section label for invalid in the font settings. -->
-    <!-- Translators: Option or section label for downloads in the font settings. -->
-    <!-- Translators: Progress or status message for checking in the font settings. -->
-    <!-- Translators: Imperative action label for reset in the font settings. -->
-    <!-- Translators: Supporting text beneath the reset option in the font settings. -->
-    <!-- Translators: Progress or status message for downloading in the font settings. %1$s is the font family name. -->
-    <!-- Translators: Option or section label for active in the font settings. -->
-    <!-- Translators: Option or section label for installed in the font settings. -->
-    <!-- Translators: Option or section label for download and use in the font settings. -->
-    <!-- Translators: Error message about download in the font settings. %1$s is the font family name. -->
-    <!-- Translators: Option or section label for google sans in the font settings. -->
-    <string name="app_font_google_sans" translatable="false">Google Sans</string>
-    <!-- Translators: Font family name shown in the font settings. -->
-    <string name="app_font_inter" translatable="false">Inter</string>
-    <!-- Translators: Font family name shown in the font settings. -->
-    <string name="app_font_maple_mono" translatable="false">Maple Mono</string>
     <!-- Translators: Option or section label for mini player in the Appearance settings. -->
     <string name="appearance_mini_player">Mini player</string>
     <!-- Translators: Option or section label for mini player type in the Appearance settings. -->
@@ -1490,7 +1426,6 @@
     <string name="automatic_backup_location">Backups stay on this device. Mobile operating systems may defer them. Desktop backups run while Metrolist is open.</string>
     <string name="automatic_backup_restore">Restore an automatic backup</string>
     <string name="automatic_backup_restore_empty">No automatic backups are available.</string>
-    <string name="automatic_backup_restore_desc">Choose a saved automatic backup to restore.</string>
     <!-- Translators: Title of the Backup & Restore option that imports a backup made by a different YouTube Music app. -->
     <string name="foreign_import_title">Import from another app</string>
     <!-- Translators: Supporting text beneath the import-from-another-app option in the Backup & Restore. App names are product names. -->
@@ -1934,7 +1869,6 @@
     <string name="device_connect_device_type_ios">iOS</string>
     <string name="device_connect_device_type_unknown">Unknown device</string>
     <string name="device_connect_device_type_and_model">%1$s · %2$s</string>
-    <string name="device_connect_picker_title">Connect to a device</string>
     <string name="device_connect_available">Available</string>
 
     <!-- Crash report -->
@@ -2158,8 +2092,6 @@
     <string name="compact_rounded">Compact rounded</string>
     <!-- Translators: Option or section label for configured in the settings. -->
     <string name="configured">Configured</string>
-    <!-- Translators: Error message about could not add to playlist in the multiple app screens. %1$s is the playlist name; %2$s is the error details. -->
-    <string name="could_not_add_to_playlist">Couldn\u0027t add to %1$s: %2$s</string>
     <!-- Translators: Error message about could not finish adding song in the Android app. %1$s is the song title; %2$s is the error details. -->
     <string name="could_not_finish_adding_song">Couldn\u0027t finish adding %1$s: %2$s</string>
     <!-- Translators: Error message about could not finish removing songs in the Android app. %1$s is the error details. -->
@@ -2180,8 +2112,6 @@
     <string name="delete_all_recent_from_searches_question">Delete all songs from recent searches?</string>
     <!-- Translators: Confirmation prompt for delete all recent searches in the Home and browse screens. -->
     <string name="delete_all_recent_searches_question">Delete all recent searches?</string>
-    <!-- Translators: Imperative action label for delete downloaded audio in the media item menus and media item menu. -->
-    <string name="delete_downloaded_audio">Delete downloaded audio</string>
     <!-- Translators: Imperative action label for delete downloaded episodes in the media item menus. -->
     <string name="delete_downloaded_episodes">Delete downloaded episodes</string>
     <!-- Translators: Error message about delete in the playlist screen. -->
@@ -2244,14 +2174,6 @@
     <string name="export_album">Export album</string>
     <!-- Translators: Imperative action label for export collection in the collection export dialog. %1$s is the collection name. -->
     <string name="export_collection">Export %1$s</string>
-    <!-- Translators: Label for export format csv in the collection export dialog. -->
-    <string name="export_format_csv" translatable="false">CSV</string>
-    <!-- Translators: Supporting text beneath the export format csv option in the collection export dialog. -->
-    <string name="export_format_csv_description">Song list for spreadsheets</string>
-    <!-- Translators: Label for export format m3u in the collection export dialog. -->
-    <string name="export_format_m3u" translatable="false">M3U</string>
-    <!-- Translators: Supporting text beneath the export format m3u option in the collection export dialog. -->
-    <string name="export_format_m3u_description">Playlist file with YouTube Music links</string>
     <!-- Translators: Option in the collection export dialog. %1$s is the file extension, e.g. csv or m3u. -->
     <string name="export_as_format">Export as \u0022%1$s\u0022</string>
     <!-- Translators: Progress message while a collection is being exported. %1$s is the collection name. -->
@@ -2467,8 +2389,6 @@
     <string name="move_to_top">Move to top</string>
     <!-- Translators: Imperative action label for move up in the multiple app screens. -->
     <string name="move_up">Move up</string>
-    <!-- Translators: Empty-state message for no editable playlists in the add-to-playlist dialog. -->
-    <string name="no_editable_playlists">No editable playlists</string>
     <!-- Translators: Empty-state message for no lyrics provider results in the lyrics view. -->
     <string name="no_lyrics_provider_results">No provider results found</string>
     <!-- Translators: Empty-state message for no matches in the music recognition. -->
@@ -2677,8 +2597,6 @@
     <!-- Translators: Label for song recognition; retained for translation compatibility but not currently referenced by app code. -->
     <!-- Translators: Label for recognition in the music recognition. -->
     <string name="recognition">Recognition</string>
-    <!-- Translators: Accessibility description for a song’s saved-library state. -->
-    <string name="song_saved_to_library_description">Saved to your library</string>
     <!-- Translators: Label for song updated in the song menu and Home screen. -->
     <string name="song_updated">Song updated</string>
     <!-- Translators: Label for sort value; retained for translation compatibility but not currently referenced by app code. %1$s is the active sort option. -->
@@ -2990,10 +2908,6 @@
     <string name="token_adv_login_description">This is an advanced login method. As an alternative to the web portal, you may directly enter or update your login token here.\nFor example, this can speed up logging in on multiple devices.\nPlease note that any invalid token formats the app fails to parse will not be accepted.\n\nDo not share the token.</string>
     <!-- Translators: Error message about missing auth cookie in the advanced YouTube sign-in. -->
     <string name="token_login_error_missing_auth_cookie">Include a nonempty SAPISID, __Secure-1PAPISID or __Secure-3PAPISID cookie.</string>
-    <!-- Translators: Heading for picker in the account menu. -->
-    <string name="account_picker_title">Choose a YouTube channel</string>
-    <!-- Translators: Supporting label for picker subtitle in the account menu. -->
-    <string name="account_picker_subtitle">This Google account has multiple channels. Pick the one you want to use.</string>
     <!-- Translators: Title of the listening Statistics screen. -->
     <string name="statistics">Statistics</string>
     <!-- Translators: Imperative action label for save changes in the sign-in flow and app-wide dialogs. -->
@@ -3423,7 +3337,6 @@
     <!-- Translators: Label for tagline in the onboarding. -->
     <!-- Translators: Supporting text beneath the welcome option in the onboarding. -->
     <string name="onboarding_welcome_description">Set up privacy and system permissions before your first listen.</string>
-    <string name="onboarding_welcome_privacy_description">Set up your privacy preferences before your first listen.</string>
     <!-- Translators: Heading for migration in the onboarding. -->
     <string name="onboarding_migration_title">Your v13 library is here</string>
     <!-- Translators: Supporting text beneath the migration option in the onboarding. -->
@@ -3529,16 +3442,6 @@
     <!-- Translators: Label for app language group; retained for translation compatibility but not currently referenced by app code. -->
     <!-- Translators: Option or section label for app language system in the settings. -->
     <string name="app_language_system">System default</string>
-    <!-- Translators: Label for charts; retained for translation compatibility but not currently referenced by app code. -->
-    <!-- Translators: Label for album charts; retained for translation compatibility but not currently referenced by app code. -->
-    <!-- Translators: Label for editorial playlists; retained for translation compatibility but not currently referenced by app code. -->
-    <!-- Translators: Label for recap playlists; retained for translation compatibility but not currently referenced by app code. -->
-    <!-- Translators: Input hint for search in the search. -->
-    <string name="search_placeholder">Search music&#8230;</string>
-    <!-- Translators: Imperative action label for clear all; retained for translation compatibility but not currently referenced by app code. -->
-    <!-- Translators: Heading for stats in the account menu. -->
-    <!-- Translators: Imperative action label for import in the playlist import. -->
-    <string name="action_import">Import</string>
     <!-- Translators: Label for user icon in the account menu. -->
     <string name="account_user_icon">User</string>
     <!-- Translators: Heading for menu in the account menu. %1$s is the app version. -->
@@ -3549,118 +3452,27 @@
     <string name="account_logout_confirm">Log out?</string>
     <!-- Translators: Imperative action label for sign in in the account menu. -->
     <string name="account_sign_in">Sign in</string>
-    <string name="account_keyring_required">Metrolist needs access to your system keyring to restore your account. Unlock the keyring. Metrolist will retry automatically.</string>
-    <string name="account_linux_keyring_required">Metrolist needs a system keyring to restore your account. Install libsecret-tools or your distribution's package that provides secret-tool, and make sure your keyring is running and unlocked. Metrolist will retry automatically.</string>
-    <!-- Translators: Error message about logout WebView in the account menu. -->
-    <string name="account_logout_webview_failed">Signed out, but the WebView login profile could not be removed.</string>
-    <!-- Translators: Error message about WebView remove in the account menu. -->
-    <string name="account_webview_remove_failed">The WebView login profile could not be removed.</string>
-    <!-- Translators: Progress or status message for cleaning up; retained for translation compatibility but not currently referenced by app code. -->
-    <!-- Translators: Imperative action label for retry cleanup in the account menu. -->
-    <string name="account_retry_cleanup">Retry cleanup</string>
     <!-- Translators: Label for login with token in the account menu. -->
     <string name="account_login_with_token">Log in with token</string>
     <!-- Translators: Input hint for login with token in the account menu. -->
     <string name="account_login_with_token_hint">Tap to view or edit tokens</string>
-    <!-- Translators: Progress or status message for downloading update in the account menu. %1$s is the app version. -->
-    <string name="account_downloading_update">Downloading v%1$s</string>
-    <!-- Translators: Progress message shown while downloading a nightly app update in the account menu. -->
-    <string name="account_downloading_nightly_update">Downloading nightly update</string>
-    <!-- Translators: Label for update available in the account menu. %1$s is the available app version. -->
-    <string name="account_update_available">v%1$s available</string>
-    <!-- Translators: Label shown when a nightly app update is available in the account menu. -->
-    <string name="account_nightly_update_available">New nightly available</string>
     <!-- Translators: Label for control playback position in the mini player and desktop player. -->
     <string name="cd_playback_position">Playback position</string>
-    <!-- Translators: Label for control account menu in the desktop app. -->
-    <string name="cd_account_menu">Account menu</string>
     <!-- Translators: Label for control devtools in the desktop app. -->
     <string name="cd_devtools" translatable="false">Developer tools</string>
-    <!-- Translators: Error message about playback in the playback. -->
-    <string name="playback_error">Playback error</string>
-    <!-- Translators: Heading for login in the Spotify playlist import. -->
-    <string name="spotify_login_title">Sign in to Spotify</string>
-    <!-- Translators: Error message about login unavailable in the Spotify playlist import. -->
-    <string name="spotify_login_unavailable">Spotify sign-in unavailable</string>
-    <!-- Translators: Message explaining WebView not writable in the Spotify playlist import. -->
-    <string name="spotify_webview_not_writable">Spotify sign-in cannot start because its WebView profile is not writable.</string>
-    <!-- Translators: Error message shown when the Windows embedded browser (Microsoft Edge WebView2) cannot start. Keep the product name "Microsoft Edge WebView2 Runtime" untranslated. -->
-    <string name="webview_runtime_unavailable">The embedded browser could not start. Install or repair Microsoft Edge WebView2 Runtime, then restart Metrolist.</string>
-    <!-- Translators: Error message about session read in the Spotify playlist import. -->
-    <string name="spotify_session_read_failed">Could not read the Spotify session.</string>
-    <!-- Translators: Imperative action label for session sign in in the Spotify playlist import. -->
-    <string name="spotify_session_sign_in">Sign in to Spotify to continue</string>
-    <!-- Translators: Label for login sign in in the Spotify playlist import. -->
-    <string name="spotify_login_sign_in">Spotify sign-in</string>
-    <!-- Translators: Message explaining login ready in the Spotify playlist import. -->
-    <string name="spotify_login_ready">Ready to open Spotify sign-in.</string>
-    <!-- Translators: Progress or status message for login waiting in the Spotify playlist import. -->
-    <string name="spotify_login_waiting">Waiting for Spotify sign-in&#8230;</string>
-    <!-- Translators: Label for login open in the Spotify playlist import. -->
-    <string name="spotify_login_open">Sign-in open</string>
-    <!-- Translators: Imperative action label for login button in the Spotify playlist import. -->
-    <string name="spotify_login_button">Open Spotify sign-in</string>
     <!-- Translators: Heading for picker in the Spotify playlist import. -->
     <string name="spotify_import_picker_title">Choose Spotify playlists</string>
-    <!-- Translators: Supporting text beneath the picker option in the Spotify playlist import. -->
-    <string name="spotify_import_picker_description">Select one playlist to add it to an existing destination, or select several to create them separately.</string>
-    <!-- Translators: Label for selected count in the Spotify playlist import. %1$d is the selected-item count. -->
-    <string name="spotify_import_selected_count">%1$d selected</string>
-    <!-- Translators: Field or option label for playlist in the Spotify playlist import. -->
-    <string name="spotify_import_playlist_label">Spotify playlist</string>
     <!-- Translators: Label for review in the Spotify playlist import. %1$d is the selected playlist count. -->
     <string name="spotify_import_review">Review (%1$d)</string>
-    <!-- Translators: Message explaining limit warning in the Spotify playlist import. -->
-    <string name="spotify_import_limit_warning">Spotify imports are limited to the first 5,000 items in each playlist.</string>
-    <!-- Translators: Imperative action label for choose destination in the Spotify playlist import. -->
-    <string name="spotify_import_choose_destination">Choose destination</string>
-    <!-- Translators: Supporting text beneath the destination option in the Spotify playlist import. -->
-    <string name="spotify_import_destination_description">Create a synced YouTube Music playlist or add these songs to one you can edit.</string>
-    <!-- Translators: Imperative action label for create new playlist in the Spotify playlist import. -->
-    <string name="spotify_import_create_new_playlist">Create a new YouTube Music playlist</string>
-    <!-- Translators: Import destination option that saves the imported songs in a new playlist stored only in Metrolist. -->
-    <string name="spotify_import_create_new_local_playlist">Create a new local playlist</string>
-    <!-- Translators: Label for existing playlists in the Spotify playlist import. -->
-    <string name="spotify_import_existing_playlists">Existing playlists</string>
-    <!-- Translators: Progress or status message for playlist progress; retained for translation compatibility but not currently referenced by app code. %1$d is the current playlist number; %2$d is the total playlist count. -->
-    <!-- Translators: Progress or status message for songs progress; retained for translation compatibility but not currently referenced by app code. %1$d is the processed song count; %2$d is the total song count. -->
-    <!-- Translators: Progress or status message for loading library in the Spotify playlist import. -->
-    <string name="spotify_import_loading_library">Loading your Spotify library</string>
-    <!-- Translators: Progress or status message for loading playlists in the Spotify playlist import. -->
-    <string name="spotify_import_loading_playlists">Loading Spotify playlists</string>
-    <!-- Translators: Label for matching songs; retained for translation compatibility but not currently referenced by app code. -->
-    <!-- Translators: Label for importing songs; retained for translation compatibility but not currently referenced by app code. -->
-    <!-- Translators: Error message about no playlists in the Spotify playlist import. -->
-    <string name="spotify_import_error_no_playlists">No Spotify playlists were found.</string>
     <!-- Translators: Error message about sign in in the Spotify playlist import. -->
     <string name="spotify_import_error_sign_in_failed">Spotify sign-in failed.</string>
-    <!-- Translators: Error message about load playlists in the Spotify playlist import. -->
-    <string name="spotify_import_error_load_playlists">Could not load the selected Spotify playlists.</string>
-    <!-- Translators: Error message about no matched songs in the Spotify playlist import. -->
-    <string name="spotify_import_error_no_matched_songs">No songs from this playlist could be matched.</string>
-    <!-- Translators: Error message about import in the Spotify playlist import. -->
-    <string name="spotify_import_error_import_failed">Spotify playlist import failed.</string>
     <!-- Translators: Pluralized message explaining skipped playlists in the Spotify playlist import. %1$d is the playlist count. -->
     <plurals name="spotify_import_skipped_playlists">
         <item quantity="one">Skipped %1$d Spotify playlist that had no importable songs.</item>
         <item quantity="other">Skipped %1$d Spotify playlists that had no importable songs.</item>
     </plurals>
-    <!-- Translators: Message explaining imported all in the Spotify playlist import. %1$d is the imported playlist count; %2$d is the imported song count. -->
-    <string name="spotify_import_imported_all">Imported %1$d Spotify playlists with %2$d songs.</string>
     <!-- Translators: Message explaining imported partial in the Spotify playlist import. %1$d is the imported playlist count; %2$d is the total playlist count; %3$d is the imported song count; %4$d is the failed playlist count. -->
     <string name="spotify_import_imported_partial">Imported %1$d of %2$d playlists with %3$d songs. %4$d failed.</string>
-    <!-- Translators: Message explaining imported none in the Spotify playlist import. -->
-    <string name="spotify_import_imported_none">Could not import any of the selected Spotify playlists.</string>
-    <!-- Translators: Message explaining canceled in the Spotify playlist import. %1$d is the processed playlist count; %2$d is the total playlist count. -->
-    <string name="spotify_import_canceled">Spotify import canceled after %1$d of %2$d playlists.</string>
-    <!-- Translators: Message explaining all already in destination in the Spotify playlist import. -->
-    <string name="spotify_import_all_already_in_destination">All matched songs were already in the destination playlist.</string>
-    <!-- Translators: Message explaining imported songs in the Spotify playlist import. %1$d is the song count. -->
-    <!-- Translators: Message explaining imported song in the Spotify playlist import. %1$d is the song count. -->
-    <!-- Translators: Heading for alert in the Spotify playlist import. -->
-    <string name="spotify_import_alert_title">Spotify import</string>
-    <!-- Translators: Supporting text beneath the client diagnostics option in the playback developer tools. -->
-    <string name="devtools_playback_client_diagnostics_description" translatable="false">Force a playback client for diagnostics. Downloads and background caching still use Automatic.</string>
 
     <!-- Shared settings UI -->
     <!-- Translators: Option or section label for localization in the settings. -->
@@ -3709,25 +3521,12 @@
     <string name="settings_artist_icon_source">Artist icon source</string>
     <!-- Translators: Option or section label for artist banner source in the settings. -->
     <string name="settings_artist_banner_source">Artist banner source</string>
-    <!-- Translators: Option or section label for artist source YouTube in the settings. -->
-    <string name="settings_artist_source_youtube" translatable="false">YouTube</string>
-    <!-- Translators: Option or section label for artist source itunes in the settings. -->
-    <!-- Translators: Option or section label for artist source Last.fm in the settings. -->
-    <string name="settings_artist_source_lastfm" translatable="false">Last.fm</string>
-    <!-- Translators: Option or section label for artist source custom in the settings. -->
-    <string name="settings_artist_source_custom">Custom</string>
     <!-- Translators: Option or section label for seconds value in the settings. %1$d is the second count. -->
     <string name="settings_seconds_value">%1$d seconds</string>
-    <!-- Translators: Option or section label for speed locked listen together in the settings. -->
-    <string name="settings_playback_speed_locked_listen_together">Playback speed is fixed while using Listen Together</string>
     <!-- Translators: Option or section label for diagnostic logging in the settings. -->
     <string name="settings_diagnostic_logging">Diagnostic logging</string>
     <!-- Translators: Supporting text beneath the diagnostic logging option in the settings. -->
     <string name="settings_diagnostic_logging_description">Save app diagnostics to the local log file</string>
-    <!-- Translators: Imperative action label for view application logs in the settings. -->
-    <string name="settings_view_application_logs">View application logs</string>
-    <!-- Translators: Imperative action label for open log folder in the settings. -->
-    <string name="settings_open_log_folder">Open log folder</string>
     <!-- Translators: Option or section label for color in the settings. -->
     <string name="settings_theme_color">Theme color</string>
     <!-- Translators: Supporting text beneath the color option in the settings. -->
@@ -3747,151 +3546,22 @@
     <!-- Translators: Label for manage blocklists; retained for translation compatibility but not currently referenced by app code. -->
     <!-- Translators: Supporting text beneath the manage blocklists option; retained for translation compatibility but not currently referenced by app code. -->
 
-    <!-- macOS Application Menu Bar strings -->
-    <!-- Translators: Label for file in the desktop application menu. -->
-    <string name="menu_file">File</string>
-    <!-- Translators: Imperative action label for edit in the desktop application menu. -->
-    <string name="menu_edit">Edit</string>
     <!-- Translators: Label for controls in the desktop application menu. -->
     <string name="menu_controls">Controls</string>
-    <!-- Translators: Label for account in the desktop application menu. -->
-    <string name="menu_account">Account</string>
-    <!-- Translators: Imperative action label for view in the desktop application menu. -->
-    <string name="menu_view">View</string>
-    <!-- Translators: Label for window in the desktop application menu. -->
-    <string name="menu_window">Window</string>
-    <!-- Translators: Label for help in the desktop application menu. -->
-    <string name="menu_help">Help</string>
-    <!-- Translators: Label for reload in the desktop application menu. -->
-    <string name="menu_reload">Reload</string>
-    <!-- Translators: Imperative action label for close window in the desktop application menu. -->
-    <string name="menu_close_window">Close window</string>
-    <!-- Translators: Label for undo in the desktop application menu. -->
-    <string name="menu_undo">Undo</string>
-    <!-- Translators: Label for redo in the desktop application menu. -->
-    <string name="menu_redo">Redo</string>
-    <!-- Translators: Label for cut in the desktop application menu. -->
-    <string name="menu_cut">Cut</string>
-    <!-- Translators: Imperative action label for copy in the desktop application menu. -->
-    <string name="menu_copy">Copy</string>
     <!-- Translators: Label for paste in the desktop application menu. -->
     <string name="menu_paste">Paste</string>
-    <!-- Translators: Imperative action label for select all in the desktop application menu. -->
-    <string name="menu_select_all">Select all</string>
-    <!-- Translators: Imperative action label for play in the desktop application menu. -->
-    <string name="menu_play">Play</string>
-    <!-- Translators: Imperative action label for pause in the desktop application menu. -->
-    <string name="menu_pause">Pause</string>
-    <!-- Translators: Imperative action label for next in the desktop application menu. -->
-    <string name="menu_next">Next</string>
-    <!-- Translators: Imperative action label for previous in the desktop application menu. -->
-    <string name="menu_previous">Previous</string>
     <!-- Translators: Label for seek forward; retained for translation compatibility but not currently referenced by app code. -->
     <string name="menu_seek_forward">Seek forward</string>
     <!-- Translators: Label for seek backward; retained for translation compatibility but not currently referenced by app code. -->
     <string name="menu_seek_backward">Seek backward</string>
-    <!-- Translators: Imperative action label for shuffle in the desktop application menu. -->
-    <string name="menu_shuffle">Shuffle</string>
-    <!-- Translators: Label for repeat in the desktop application menu. -->
-    <string name="menu_repeat">Repeat</string>
     <!-- Translators: Label for repeat off in the desktop application menu. -->
     <string name="menu_repeat_off">Off</string>
     <!-- Translators: Label for repeat all in the desktop application menu. -->
     <string name="menu_repeat_all">All</string>
     <!-- Translators: Label for repeat one in the desktop application menu. -->
     <string name="menu_repeat_one">One</string>
-    <!-- Translators: Label for increase volume in the desktop application menu. -->
-    <string name="menu_increase_volume">Increase volume</string>
-    <!-- Translators: Label for decrease volume in the desktop application menu. -->
-    <string name="menu_decrease_volume">Decrease volume</string>
-    <!-- Translators: Label for mute in the desktop application menu. -->
-    <string name="menu_mute">Mute</string>
-    <!-- Translators: Imperative action label for unmute in the desktop application menu. -->
-    <string name="menu_unmute">Unmute</string>
-    <!-- Translators: Label for signed in as; retained for translation compatibility but not currently referenced by app code. %1$s is the account name. -->
-    <!-- Translators: Progress or status message for switch account in the desktop application menu. -->
-    <string name="menu_switch_account">Switch account…</string>
-    <!-- Translators: Imperative action label for sign out in the desktop application menu. -->
-    <string name="menu_sign_out">Sign out</string>
-    <!-- Translators: Progress or status message for sign in in the desktop application menu. -->
-    <string name="menu_sign_in">Sign in…</string>
-    <!-- Translators: Imperative action label for show lyrics in the desktop application menu. -->
-    <string name="menu_show_lyrics">Show lyrics</string>
-    <!-- Translators: Imperative action label for hide lyrics in the desktop application menu. -->
-    <string name="menu_hide_lyrics">Hide lyrics</string>
-    <!-- Translators: Imperative action label for show playing next in the desktop application menu. -->
-    <string name="menu_show_playing_next">Show playing next</string>
-    <!-- Translators: Imperative action label for hide playing next in the desktop application menu. -->
-    <string name="menu_hide_playing_next">Hide playing next</string>
-    <!-- Translators: Label for fullscreen player in the desktop application menu. -->
-    <string name="menu_fullscreen_player">Fullscreen player</string>
-    <!-- Translators: Label for explore; retained for translation compatibility but not currently referenced by app code. -->
-    <!-- Translators: Label for library in the desktop application menu. -->
-    <string name="menu_library">Library</string>
-    <!-- Translators: Imperative action label for enter full screen in the desktop application menu. -->
-    <string name="menu_enter_full_screen">Enter full screen</string>
-    <!-- Translators: Label for exit full screen in the desktop application menu. -->
-    <string name="menu_exit_full_screen">Exit full screen</string>
-    <!-- Translators: Label for minimize in the desktop application menu. -->
-    <string name="menu_minimize">Minimize</string>
-    <!-- Translators: Label for zoom in the desktop application menu. -->
-    <string name="menu_zoom">Zoom</string>
-    <!-- Translators: Label for miniplayer in the desktop application menu. -->
-    <string name="menu_miniplayer">Miniplayer</string>
-    <!-- Translators: Label for keyboard shortcuts in the desktop application menu. -->
-    <string name="menu_keyboard_shortcuts">Keyboard shortcuts</string>
-    <!-- Translators: Label for application logs in the desktop application menu. -->
-    <string name="menu_application_logs">Application logs</string>
-    <!-- Translators: Progress or status message for report issue in the desktop application menu. -->
-    <string name="menu_report_issue">Report an issue…</string>
-    <!-- Translators: Label for about metrolist in the desktop application menu. -->
-    <string name="menu_about_metrolist">About Metrolist AHU</string>
-    <!-- Translators: Label for song in the desktop application menu. -->
-    <string name="menu_song">Song</string>
     <!-- Translators: Imperative action label for stop in the desktop application menu. -->
     <string name="menu_stop">Stop</string>
-    <!-- Translators: Label for go to current song in the desktop application menu. -->
-    <string name="menu_go_to_current_song">Go to current song</string>
-    <!-- Translators: Label for set volume maximum in the desktop application menu. -->
-    <string name="menu_set_volume_maximum">Set volume to maximum</string>
-    <!-- Translators: Label for set volume minimum in the desktop application menu. -->
-    <string name="menu_set_volume_minimum">Set volume to minimum</string>
-    <!-- Translators: Label for shuffle on in the desktop application menu. -->
-    <string name="menu_shuffle_on">On</string>
-    <!-- Translators: Label for shuffle off in the desktop application menu. -->
-    <string name="menu_shuffle_off">Off</string>
-    <!-- Translators: Label for back in the desktop application menu. -->
-    <string name="menu_back">Back</string>
-    <!-- Translators: Label for forward in the desktop application menu. -->
-    <string name="menu_forward">Forward</string>
-    <!-- Translators: Label for new playlist in the desktop application menu. -->
-    <string name="menu_new_playlist">New playlist</string>
-    <!-- Translators: Imperative action label for add to playlist in the desktop application menu. -->
-    <string name="menu_add_to_playlist">Add to playlist</string>
-    <!-- Translators: Imperative action label for share in the desktop application menu. -->
-    <string name="menu_share">Share</string>
-    <!-- Translators: Imperative action label for copy link in the desktop application menu. -->
-    <string name="menu_copy_link">Copy link</string>
-    <!-- Translators: Imperative action label for create station in the desktop application menu. -->
-    <string name="menu_create_station">Create station</string>
-    <!-- Translators: Imperative action label for play next in the desktop application menu. -->
-    <string name="menu_play_next">Play next</string>
-    <!-- Translators: Imperative action label for add to queue in the desktop application menu. -->
-    <string name="menu_add_to_queue">Add to queue</string>
-    <!-- Translators: Imperative action label for show artist in library in the desktop application menu. -->
-    <string name="menu_show_artist_in_library">Show artist in library</string>
-    <!-- Translators: Imperative action label for show album in library in the desktop application menu. -->
-    <string name="menu_show_album_in_library">Show album in library</string>
-    <!-- Translators: Imperative action label for show in YouTube music in the desktop application menu. -->
-    <string name="menu_show_in_youtube_music">Show in YouTube Music</string>
-    <!-- Translators: Imperative action label for love song in the desktop application menu. -->
-    <string name="menu_love_song">Add to liked songs</string>
-    <!-- Translators: Imperative action label for unlove song in the desktop application menu. -->
-    <string name="menu_unlove_song">Remove from liked songs</string>
-    <!-- Translators: Imperative action label for download in the desktop application menu. -->
-    <string name="menu_download">Download</string>
-    <!-- Translators: Imperative action label for remove download in the desktop application menu. -->
-    <string name="menu_remove_download">Remove download</string>
     <!-- Translators: Label for history in the desktop application menu. -->
     <string name="menu_history">History</string>
     <!-- Translators: Label for stats in the desktop application menu. -->
@@ -3899,32 +3569,12 @@
     <!-- Desktop: player / sleep timer -->
     <!-- Translators: Label for end of song in the sleep timer. -->
     <string name="sleep_timer_end_of_song">End of song</string>
-    <!-- Translators: Progress or status message for loading details; retained for translation compatibility but not currently referenced by app code. -->
-    <!-- Translators: Imperative action label for sign in to add playlists in the add-to-playlist dialog. -->
-    <string name="sign_in_to_add_playlists">Sign in to add to playlists</string>
     <!-- Translators: Imperative action label for sign in in the add-to-playlist dialog. -->
     <string name="sign_in">Sign in</string>
-    <!-- Translators: Label for stats for nerds in the music video player. -->
-    <string name="stats_for_nerds">Stats for nerds</string>
-    <!-- Translators: Imperative action label for copy debug info in the music video player. -->
-    <string name="copy_debug_info">Copy debug info</string>
-    <!-- Translators: Imperative action label for copy URL at current time in the music video player. -->
-    <string name="copy_url_at_current_time">Copy URL at current time</string>
     <!-- Translators: Label for offset ms in the player menu. %1$d is the lyrics timing offset in milliseconds. -->
     <string name="offset_ms">%1$d ms</string>
-    <!-- Translators: Label for positive values delay lyrics in the player menu. -->
-    <!-- Translators: Imperative action label for retry cleanup in the sign-in flow. -->
-    <string name="retry_cleanup">Retry cleanup</string>
-    <!-- Translators: Label for windows login helper in the sign-in flow. -->
-    <string name="windows_login_helper">Windows login helper</string>
-    <!-- Translators: Imperative action label for start login process in the sign-in flow. -->
-    <string name="start_login_process">Start login process</string>
     <!-- Translators: Label for complete sign in in the sign-in flow. -->
     <string name="complete_sign_in">Complete sign-in</string>
-    <!-- Translators: Message explaining YouTube login WebView unwritable in the sign-in flow. -->
-    <string name="youtube_login_webview_unwritable">YouTube login cannot start because its WebView data directory is not writable.</string>
-    <!-- Translators: Message explaining login WebView unwritable in the Discord integration. -->
-    <string name="discord_login_webview_unwritable">Discord login cannot start because its WebView data directory is not writable.</string>
     <!-- Translators: Message explaining confirm delete stored audio in the downloaded and cached songs. -->
     <string name="confirm_delete_stored_audio">The selected stored audio files will be deleted.</string>
     <!-- Translators: Confirmation prompt for clear collection in the downloaded and cached songs. %1$s is the collection name. -->
@@ -4007,40 +3657,16 @@
     <!-- Translators: Label for custom ws URL; retained for translation compatibility but not currently referenced by app code. -->
     <!-- Translators: Imperative action label for add custom server; retained for translation compatibility but not currently referenced by app code. -->
 
-    <!-- Desktop: storage settings -->
-    <!-- Translators: Imperative action label for enable song cache in the settings. -->
-    <string name="enable_song_cache">Song cache</string>
-    <!-- Translators: Supporting text beneath the enable song cache option in the settings. -->
-    <string name="enable_song_cache_desc">Automatically cache songs during playback</string>
 
-    <!-- Desktop: application logs -->
-    <!-- Translators: Label for app logs in the desktop app. -->
-    <string name="app_logs">Application logs</string>
-    <!-- Translators: Empty-state message for no logs available in the desktop app. -->
-    <string name="no_logs_available">No logs available</string>
-    <!-- Translators: Imperative action label for export logs in the desktop app. -->
-    <string name="export_logs">Export logs</string>
 
     <!-- Desktop: backup & restore -->
     <!-- Translators: Label for restore; retained for translation compatibility but not currently referenced by app code. -->
     <!-- Translators: Imperative action label for create backup in the Backup & Restore. -->
     <string name="create_backup">Create backup</string>
-    <!-- Translators: Supporting text beneath the create backup option in the Backup & Restore. -->
-    <string name="create_backup_desc">Export all settings, accounts, credentials, and library data</string>
     <!-- Translators: Imperative action label for backup in the Backup & Restore. -->
     <string name="restore_backup">Restore backup</string>
-    <!-- Translators: Supporting text beneath the backup option in the Backup & Restore. -->
-    <string name="restore_backup_desc">Import an Android or desktop Metrolist backup and restart</string>
-    <!-- Translators: Imperative action label for from spotify; retained for translation compatibility but not currently referenced by app code. -->
-    <!-- Translators: Supporting text beneath the from spotify option; retained for translation compatibility but not currently referenced by app code. -->
-    <!-- Translators: Label for sensitive backup in the Backup & Restore. -->
-    <string name="sensitive_backup">Sensitive backup</string>
-    <!-- Translators: Confirmation prompt for backup in the Backup & Restore. -->
-    <string name="restore_backup_confirm">Restore backup?</string>
     <!-- Translators: Imperative action label for restore in the Library and Backup & Restore. -->
     <string name="restore">Restore</string>
-    <!-- Translators: Message explaining restoring backup in the Backup & Restore. -->
-    <string name="restoring_backup">Restoring your backup…\nMetrolist will restart automatically.</string>
 
     <!-- Desktop: history -->
     <!-- Translators: Imperative action label for cannot undone; retained for translation compatibility but not currently referenced by app code. -->
@@ -4049,13 +3675,6 @@
     <!-- Translators: Legacy confirmation text for removing a song from listening history; retained for translation compatibility but not currently referenced by app code. %1$s is the song title. -->
     <!-- Translators: Error message about remote deletion unavailable; retained for translation compatibility but not currently referenced by app code. -->
 
-    <!-- Desktop: library -->
-    <!-- Translators: Label for hidden items count in the Library. %1$d is the item count. -->
-    <string name="hidden_items_count">Hidden items (%1$d)</string>
-    <!-- Translators: Label for hidden library items in the Library. -->
-    <string name="hidden_library_items">Hidden library items</string>
-    <!-- Translators: Confirmation prompt for delete playlist in the Library and playlist screen. -->
-    <string name="delete_playlist_confirm">Delete playlist?</string>
     <!-- Translators: Supporting text beneath the delete playlist option; retained for translation compatibility but not currently referenced by app code. %1$s is the playlist name. -->
 
     <!-- Desktop: Listen Together -->
@@ -4077,20 +3696,6 @@
     <!-- Translators: Heading for track; retained for translation compatibility but not currently referenced by app code. -->
     <!-- Translators: Label for album optional; retained for translation compatibility but not currently referenced by app code. -->
 
-    <!-- Desktop: onboarding -->
-    <!-- Translators: Option or section label for policy in the Privacy settings. -->
-    <string name="privacy_policy">Read our privacy policy</string>
-    <!-- Translators: Imperative action label for log in in the onboarding. -->
-    <string name="log_in">Log in</string>
-    <!-- Translators: Imperative action label for from backup in the Backup & Restore. -->
-    <string name="restore_from_backup">Restore from backup</string>
-    <!-- Translators: Heading for backup picker in the onboarding. -->
-    <string name="onboarding_backup_picker_title">Restore Metrolist backup</string>
-    <!-- Translators: Error message about backup picker in the onboarding. %1$s is the error details. -->
-    <string name="onboarding_backup_picker_error">Could not open the backup picker: %1$s</string>
-    <!-- Translators: Error message about backup restart in the onboarding. %1$s is the error details. -->
-    <!-- Translators: Error message about backup restore in the onboarding. %1$s is the error details. -->
-    <string name="onboarding_backup_restore_failed">Restore failed: %1$s</string>
 
     <!-- Desktop: misc -->
     <!-- Translators: Empty-state message for no items found; retained for translation compatibility but not currently referenced by app code. -->
@@ -4099,34 +3704,18 @@
     <!-- Translators: Error message about errors; retained for translation compatibility but not currently referenced by app code. -->
     <!-- Translators: Imperative action label for export; retained for translation compatibility but not currently referenced by app code. -->
 
-    <!-- Desktop: ui/components internationalization -->
-    <!-- Product name used for the compact desktop navigation destination. -->
-    <string name="desktop_navigation_together" translatable="false">Together</string>
-    <!-- Translators: Imperative action label for toggle sidebar; retained for translation compatibility but not currently referenced by app code. -->
-    <!-- Translators: Label for done editing; retained for translation compatibility but not currently referenced by app code. -->
-    <!-- Translators: Imperative action label for edit sidebar in the desktop app. -->
-    <string name="edit_sidebar">Edit sidebar</string>
     <!-- Translators: Label for exit fullscreen in the connected-player controls and player menu. -->
     <string name="exit_fullscreen">Exit fullscreen</string>
     <!-- Translators: Label for fullscreen in the connected-player controls and player menu. -->
     <string name="fullscreen">Fullscreen</string>
     <!-- Translators: Label for go back in the desktop app. -->
     <string name="go_back">Go back</string>
-    <!-- Translators: Label for go forward in the desktop app. -->
-    <!-- Translators: Imperative action label for music in the search. -->
-    <string name="search_music">Search music</string>
     <!-- Translators: Imperative action label for clear search in the media headers. -->
     <string name="clear_search">Clear search</string>
-    <!-- Translators: Imperative action label for remove from search history in the search. %1$s is the search query. -->
-    <string name="remove_from_search_history">Remove %1$s from search history</string>
     <!-- Translators: Progress or status message for downloading in the desktop app. -->
     <string name="downloading">Downloading</string>
-    <!-- Translators: Progress or status message for downloading count in the desktop app. %1$d is the download count. -->
-    <string name="downloading_count">Downloading (%1$d)</string>
     <!-- Translators: Label for queued in the desktop app. -->
     <string name="queued">Queued</string>
-    <!-- Translators: Progress or status message for stop downloading in the desktop app. -->
-    <string name="stop_downloading">Stop downloading</string>
     <!-- Translators: Imperative action label for cancel editing and collapse; retained for translation compatibility but not currently referenced by app code. -->
     <!-- Translators: Imperative action label for collapse navigation rail; retained for translation compatibility but not currently referenced by app code. -->
     <!-- Translators: Label for done editing navigation; retained for translation compatibility but not currently referenced by app code. -->
@@ -4136,21 +3725,6 @@
     <!-- Translators: Imperative action label for move x down; retained for translation compatibility but not currently referenced by app code. %1$s is the item name. -->
     <!-- Translators: Label for drag to reorder x in the app navigation. %1$s is the item name. -->
     <string name="drag_to_reorder_x">Drag to reorder %1$s</string>
-    <!-- Translators: Imperative action label for refresh home in the desktop app. -->
-    <string name="refresh_home">Refresh Home</string>
-    <!-- Translators: Progress or status message for ellipsis in the search. -->
-    <string name="search_ellipsis">Search…</string>
-    <!-- Translators: Imperative action label for close fullscreen player in the desktop player. -->
-    <string name="close_fullscreen_player">Close fullscreen player</string>
-    <!-- Translators: Label for exit expanded mode in the desktop player. -->
-    <string name="exit_expanded_mode">Exit expanded mode</string>
-    <!-- Translators: Empty-state message for no recommendations in the playback queue and desktop player. -->
-    <!-- Translators: Imperative action label for close search in the search. -->
-    <string name="close_search">Close search</string>
-    <!-- Translators: Progress or status message for for music in the search. -->
-    <string name="search_for_music">Search for music…</string>
-    <!-- Translators: Imperative action label for close video fullscreen in the music video player. -->
-    <string name="close_video_fullscreen">Close video fullscreen</string>
     <string name="switch_to_audio">Switch to audio</string>
     <!-- Translators: Player menu action that plays the music video of the current song. -->
     <string name="switch_to_video">Switch to video</string>
@@ -4158,118 +3732,20 @@
     <string name="prefer_word_synced_lyrics_description">Search enabled sources for word timings before using line-synced or plain lyrics</string>
     <!-- Translators: Label for thumbnail in the music video player. -->
     <string name="thumbnail">Thumbnail</string>
-    <!-- Translators: Label for miniplayer in the mini player. -->
-    <string name="miniplayer">Miniplayer</string>
-    <!-- Translators: Empty-state message for no track playing in the mini player and player menu. -->
-    <string name="no_track_playing">Not playing</string>
-    <!-- Translators: Imperative action label for enter focus mode in the mini player. -->
-    <string name="enter_focus_mode">Enter focus mode</string>
-    <!-- Translators: Imperative action label for close miniplayer in the mini player and connected-player controls. -->
-    <string name="close_miniplayer">Close miniplayer</string>
-    <!-- Translators: Label for exit focus mode in the mini player. -->
-    <string name="exit_focus_mode">Exit focus mode</string>
-    <!-- Translators: Label for more options for in the desktop app. %1$s is the item name. -->
-    <string name="more_options_for">More options for %1$s</string>
-    <!-- Translators: Label for keyboard shortcuts sheet in the desktop app. -->
-    <string name="keyboard_shortcuts_sheet">Keyboard shortcuts sheet</string>
-    <!-- Translators: Label for keyboard shortcuts in the desktop app. -->
-    <string name="keyboard_shortcuts">Keyboard shortcuts</string>
-    <!-- Translators: Label for press x or esc to dismiss in the desktop app. %1$s is the keyboard shortcut. -->
-    <string name="press_x_or_esc_to_dismiss">Press %1$s ` or Esc to dismiss</string>
-    <!-- Translators: Progress or status message for shortcuts in the search. -->
-    <string name="search_shortcuts">Search shortcuts…</string>
-    <!-- Translators: Empty-state message for no shortcuts matching in the desktop app. %1$s is the search query. -->
-    <string name="no_shortcuts_matching">No shortcuts matching "%1$s"</string>
     <!-- Translators: Label for or in the Backup & Restore. -->
     <string name="or">or</string>
-    <!-- Translators: Empty-state message for no lyrics for this track in the lyrics view. -->
-    <string name="no_lyrics_for_this_track">No lyrics for this track</string>
 
-    <!-- Desktop: keyboard shortcuts sheet -->
-    <!-- Translators: Label for shortcuts playback in the desktop app. -->
-    <string name="shortcuts_playback">Playback</string>
-    <!-- Translators: Label for shortcuts volume in the desktop app. -->
-    <string name="shortcuts_volume">Volume</string>
-    <!-- Translators: Label for shortcuts music video in the desktop app. -->
-    <string name="shortcuts_music_video">Music video</string>
-    <!-- Translators: Label for shortcuts navigation interface in the desktop app. -->
-    <string name="shortcuts_navigation_interface">Navigation &amp; interface</string>
-    <!-- Translators: Imperative action label for play pause in the desktop keyboard shortcuts. -->
-    <string name="shortcut_play_pause">Play / pause</string>
-    <!-- Translators: Label for seek backward forward in the desktop keyboard shortcuts. -->
-    <string name="shortcut_seek_backward_forward">Seek backward / forward 5s</string>
-    <!-- Translators: Label for jump percent in the desktop keyboard shortcuts. -->
-    <string name="shortcut_jump_percent" formatted="false">Jump to 0\u0025 – 90\u0025</string>
-    <!-- Translators: Imperative action label for next track in the desktop keyboard shortcuts. -->
-    <string name="shortcut_next_track">Next track</string>
-    <!-- Translators: Imperative action label for previous track in the desktop keyboard shortcuts. -->
-    <string name="shortcut_previous_track">Previous track</string>
-    <!-- Translators: Imperative action label for toggle shuffle in the desktop keyboard shortcuts. -->
-    <string name="shortcut_toggle_shuffle">Toggle shuffle</string>
-    <!-- Translators: Label for cycle repeat in the desktop keyboard shortcuts. -->
-    <string name="shortcut_cycle_repeat">Cycle repeat mode</string>
-    <!-- Translators: Label for volume up down in the desktop keyboard shortcuts. -->
-    <string name="shortcut_volume_up_down">Volume up / down 10\u0025</string>
-    <!-- Translators: Label for volume step in the desktop keyboard shortcuts. -->
-    <string name="shortcut_volume_step">Volume step up / down</string>
-    <!-- Translators: Label for mute unmute in the desktop keyboard shortcuts. -->
-    <string name="shortcut_mute_unmute">Mute / unmute</string>
-    <!-- Translators: Imperative action label for toggle video in the desktop keyboard shortcuts. -->
-    <string name="shortcut_toggle_video">Toggle video mode / viewer</string>
-    <!-- Translators: Imperative action label for toggle fullscreen video in the desktop keyboard shortcuts. -->
-    <string name="shortcut_toggle_fullscreen_video">Toggle fullscreen video</string>
-    <!-- Translators: Imperative action label for toggle captions in the desktop keyboard shortcuts. -->
-    <string name="shortcut_toggle_captions">Toggle captions / subtitles</string>
-    <!-- Translators: Imperative action label for open search in the desktop keyboard shortcuts. -->
-    <string name="shortcut_open_search">Open search</string>
-    <!-- Translators: Imperative action label for toggle lyrics in the desktop keyboard shortcuts. -->
-    <string name="shortcut_toggle_lyrics">Toggle lyrics panel / drawer</string>
-    <!-- Translators: Imperative action label for toggle queue in the desktop keyboard shortcuts. -->
-    <string name="shortcut_toggle_queue">Toggle queue panel / drawer</string>
-    <!-- Translators: Imperative action label for showing or hiding the Device Connect panel. -->
-    <string name="shortcut_toggle_device_connect">Toggle Device Connect panel</string>
     <!-- Translators: Imperative action label for open settings in the desktop keyboard shortcuts. -->
     <string name="shortcut_open_settings">Open settings</string>
-    <!-- Translators: Imperative action label for toggle shortcuts in the desktop keyboard shortcuts. -->
-    <string name="shortcut_toggle_shortcuts">Toggle shortcuts sheet</string>
-    <!-- Translators: Label for developer log in the desktop keyboard shortcuts. -->
-    <string name="shortcut_developer_log">Developer log viewer</string>
-    <!-- Translators: Imperative action label for dismiss dialogs in the desktop keyboard shortcuts. -->
-    <string name="shortcut_dismiss_dialogs">Dismiss / close dialogs or fullscreen</string>
-    <!-- Translators: Label for reload app in the desktop keyboard shortcuts. -->
-    <string name="shortcut_reload_app">Reload application</string>
 
-    <!-- Desktop player & lyrics menu -->
-    <!-- Translators: Imperative action label for add romanization below lyrics in the player menu. -->
-    <string name="add_romanization_below_lyrics">Add romanization below lyrics</string>
-    <!-- Translators: Option or section label for translation in the AI lyrics translation settings. -->
-    <string name="ai_translation">AI translation</string>
     <!-- Translators: Label for allow song to be liked again in the player menu. -->
     <string name="allow_song_to_be_liked_again">Allow this song to be liked again</string>
-    <!-- Translators: Label for automatic mode in the player menu. -->
-    <string name="automatic_mode">Automatic mode</string>
-    <!-- Translators: Label for display gaps between sections in the player menu. -->
-    <string name="display_gaps_between_sections">Display gaps between lyric sections</string>
     <!-- Translators: Imperative action label for album; retained for translation compatibility but not currently referenced by app code. -->
     <!-- Translators: Imperative action label for all in the downloads. -->
     <!-- Translators: Imperative action label for episodes; retained for translation compatibility but not currently referenced by app code. -->
     <!-- Translators: Imperative action label for playlist; retained for translation compatibility but not currently referenced by app code. -->
     <!-- Translators: Progress or status message for downloading percent in the media item menus and media item menu. %1$d is the percentage; %2$s is the percent symbol. -->
     <string name="downloading_percent">Downloading… %1$d%2$s</string>
-    <!-- Translators: Label for follow agent positioning hints in the player menu. -->
-    <string name="follow_agent_positioning_hints">Follow agent positioning hints</string>
-    <!-- Translators: Imperative action label for hide lyrics in the player menu. -->
-    <string name="hide_lyrics">Hide lyrics</string>
-    <!-- Translators: Imperative action label for hide queue in the player menu. -->
-    <string name="hide_queue">Hide queue</string>
-    <!-- Translators: Label for menu in the lyrics. -->
-    <string name="lyrics_menu">Lyrics menu</string>
-    <!-- Translators: Label for manual translate this track in the player menu. -->
-    <string name="manual_translate_this_track">Manual: translate this track</string>
-    <!-- Translators: Label for make available offline in the media item menu. -->
-    <string name="make_available_offline">Make available for offline playback</string>
-    <!-- Translators: Label for media details in the desktop player. -->
-    <string name="media_details">Media details</string>
     <!-- Translators: Empty-state message for no provider results found in the player menu. -->
     <string name="no_provider_results_found">No provider results found</string>
     <!-- Translators: Label for offset in the player menu. -->
@@ -4277,24 +3753,8 @@
     <string name="remove_from_playlist">Remove from playlist</string>
     <!-- Translators: Confirmation message about remove from saved podcasts in the media item menus. -->
     <string name="remove_from_saved_podcasts">Remove from saved podcasts</string>
-    <!-- Translators: Label for romanize track in the player menu. -->
-    <string name="romanize_track">Romanize track</string>
     <!-- Translators: Imperative action label for save podcast in the media item menus. -->
     <string name="save_podcast">Save podcast</string>
-    <!-- Translators: Imperative action label for select to cancel in the player menu. -->
-    <string name="select_to_cancel">Select to cancel</string>
-    <!-- Translators: Imperative action label for show interval indicator in the player menu. -->
-    <string name="show_interval_indicator">Interval indicator</string>
-    <!-- Translators: Imperative action label for show lyrics in the player menu. -->
-    <string name="show_lyrics">Show lyrics</string>
-    <!-- Translators: Imperative action label for show queue in the player menu. -->
-    <string name="show_queue">Show queue</string>
-    <!-- Translators: Field or option label for sleep in the player menu. -->
-    <string name="sleep_label">Sleep</string>
-    <!-- Translators: Label for stopping after current song in the player menu. -->
-    <string name="stopping_after_current_song">Stopping after current song</string>
-    <!-- Translators: Imperative action label for stop music after set time in the player menu. -->
-    <string name="stop_music_after_set_time">Stop music after a set time</string>
     <!-- Translators: Label for unsubscribe in the media item menus. -->
     <string name="unsubscribe">Unsubscribe</string>
 
@@ -4312,8 +3772,6 @@
     <!-- Translators: Label for thumbnail URL in the desktop player. -->
     <!-- Translators: Label for dislike this song on YouTube music in the player menu. -->
     <string name="dislike_this_song_on_youtube_music">Dislike this song on YouTube Music</string>
-    <!-- Translators: Label for technical information in the desktop player. -->
-    <string name="technical_information">Technical information</string>
 
     <!-- Desktop queue / context menu descriptions -->
     <!-- Translators: Imperative action label for add to bottom of queue in the media item menu. -->
@@ -4333,21 +3791,6 @@
         <item quantity="other">%1$d songs</item>
     </plurals>
 
-    <!-- Desktop: misc additions for i18n -->
-    <!-- Translators: Label for app data in the Backup & Restore. -->
-    <string name="app_data">App data</string>
-    <!-- Translators: Heading for picker in the Backup & Restore. -->
-    <string name="backup_picker_title">Restore Metrolist backup</string>
-    <!-- Translators: Heading for create backup dialog in the Backup & Restore. -->
-    <string name="create_backup_dialog_title">Create Metrolist backup</string>
-    <!-- Translators: Label for created in the Backup & Restore. -->
-    <string name="backup_created">Backup created</string>
-    <!-- Translators: Error message about backup in the Backup & Restore. %1$s is the error details. -->
-    <string name="backup_failed">Backup failed: %1$s</string>
-    <!-- Translators: Error message about could not open file picker in the Backup & Restore. %1$s is the error details. -->
-    <string name="could_not_open_file_picker">Could not open file picker: %1$s</string>
-    <!-- Translators: Message explaining replaces data in the Backup & Restore. -->
-    <string name="restore_replaces_data">This replaces your current settings, credentials, accounts, and library data. Metrolist will restart automatically.</string>
     <!-- Translators: Imperative action label for sign in before spotify import; retained for translation compatibility but not currently referenced by app code. -->
     <!-- Translators: Error message about unknown; retained for translation compatibility but not currently referenced by app code. -->
     <!-- Translators: Label for filename in the Backup & Restore. -->
@@ -4415,12 +3858,6 @@
     <string name="listenbrainz_description">Connect ListenBrainz and adjust scrobble settings</string>
     <!-- Translators: Option or section label for connected as in the ListenBrainz settings. %1$s is the ListenBrainz username. -->
     <string name="listenbrainz_connected_as">Connected as %1$s</string>
-    <!-- Translators: Option or section label for not connected in the ListenBrainz settings. -->
-    <!-- Translators: Imperative action label for update settings in the app updates. -->
-    <!-- Translators: Progress or status message for downloading manager in the app updates. -->
-    <string name="update_downloading_manager">Downloading update manager</string>
-    <!-- Translators: Error message about update in the app updates. -->
-    <string name="update_failed">Update failed</string>
     <!-- Translators: Label for version available in the app updates. %1$s is the available app version. -->
     <!-- Translators: Progress or status message for connect to ListenBrainz in progress; retained for translation compatibility but not currently referenced by app code. -->
     <!-- Translators: Error message about connect in the ListenBrainz settings. -->
@@ -4460,79 +3897,9 @@
     <!-- Translators: Label for subscribe with count; retained for translation compatibility but not currently referenced by app code. %1$s is the optional subscriber count. -->
     <!-- Translators: Option or section label for photo source; retained for translation compatibility but not currently referenced by app code. -->
 
-    <!-- Desktop: library screen -->
-    <!-- Translators: Label for filter playlists; retained for translation compatibility but not currently referenced by app code. -->
-    <!-- Translators: Label for filter albums; retained for translation compatibility but not currently referenced by app code. -->
-    <!-- Translators: Label for filter podcasts; retained for translation compatibility but not currently referenced by app code. -->
-    <!-- Translators: Confirmation message about sort recently added; retained for translation compatibility but not currently referenced by app code. -->
-    <!-- Translators: Label for sort name; retained for translation compatibility but not currently referenced by app code. -->
-    <!-- Translators: Empty-state message for empty; retained for translation compatibility but not currently referenced by app code. -->
-    <!-- Translators: Label for grid; retained for translation compatibility but not currently referenced by app code. -->
-    <!-- Translators: Label for list; retained for translation compatibility but not currently referenced by app code. -->
-    <!-- Translators: Heading for auto playlist liked; retained for translation compatibility but not currently referenced by app code. -->
-    <!-- Translators: Supporting label for auto playlist liked subtitle; retained for translation compatibility but not currently referenced by app code. -->
-    <!-- Translators: Heading for auto playlist downloaded; retained for translation compatibility but not currently referenced by app code. -->
-    <!-- Translators: Supporting label for auto playlist downloaded subtitle; retained for translation compatibility but not currently referenced by app code. -->
-    <!-- Translators: Heading for auto playlist top; retained for translation compatibility but not currently referenced by app code. -->
-    <!-- Translators: Supporting label for auto playlist top subtitle; retained for translation compatibility but not currently referenced by app code. -->
-    <!-- Translators: Heading for auto playlist cached; retained for translation compatibility but not currently referenced by app code. -->
-    <!-- Translators: Supporting label for auto playlist cached subtitle; retained for translation compatibility but not currently referenced by app code. -->
-    <!-- Translators: Heading for auto playlist uploaded; retained for translation compatibility but not currently referenced by app code. -->
-    <!-- Translators: Supporting label for auto playlist uploaded subtitle; retained for translation compatibility but not currently referenced by app code. -->
-    <!-- Translators: Heading for create playlist dialog in the Library. -->
-    <string name="create_playlist_dialog_title">Create playlist</string>
-    <!-- Translators: Heading for rename playlist dialog in the Library and playlist screen. -->
-    <string name="rename_playlist_dialog_title">Rename playlist</string>
-    <!-- Translators: Imperative action label for playlist create in the Library. -->
-    <string name="playlist_create_action">Create</string>
-    <!-- Translators: Imperative action label for playlist rename in the Library and playlist screen. -->
-    <string name="playlist_rename_action">Rename</string>
 
-    <!-- Desktop: local playlist screens -->
-    <!-- Translators: Heading for liked songs in the playlist screen. -->
-    <string name="liked_songs_title">Liked songs</string>
-    <!-- Translators: Supporting label for liked songs subtitle in the playlist screen. -->
-    <string name="liked_songs_subtitle">Your favorite songs</string>
     <!-- Translators: Empty-state message for liked songs empty in the playlist screen. -->
     <string name="liked_songs_empty">No liked songs</string>
-    <!-- Translators: Empty-state guidance for liked songs in the playlist screen. -->
-    <string name="liked_songs_empty_hint">Songs you like will appear here.\nTap the heart icon on any song to add it to your liked songs.</string>
-    <!-- Translators: Heading for top playlist in the playlist screen. -->
-    <string name="top_playlist_title">My top 100</string>
-    <!-- Translators: Supporting label for top playlist subtitle in the playlist screen. -->
-    <string name="top_playlist_subtitle">Based on your play history</string>
-    <!-- Translators: Empty-state message for top playlist empty in the playlist screen. -->
-    <string name="top_playlist_empty">No songs yet</string>
-    <!-- Translators: Empty-state guidance for top playlist in the playlist screen. -->
-    <string name="top_playlist_empty_hint">Play some music to build your top 100.</string>
-    <!-- Translators: Heading for downloaded songs in the playlist screen and settings. -->
-    <string name="downloaded_songs_title">Downloaded songs</string>
-    <!-- Translators: Supporting label for downloaded songs subtitle in the playlist screen. -->
-    <string name="downloaded_songs_subtitle">Available offline</string>
-    <!-- Translators: Empty-state message for downloaded songs empty in the playlist screen. -->
-    <string name="downloaded_songs_empty">No downloaded songs</string>
-    <!-- Translators: Empty-state guidance for downloaded songs in the playlist screen. -->
-    <string name="downloaded_songs_empty_hint">Click the download button on any song to save it for offline playback.</string>
-    <!-- Translators: Heading for cached songs in the playlist screen. -->
-    <string name="cached_songs_title">Cached songs</string>
-    <!-- Translators: Supporting label for cached songs subtitle in the playlist screen. %1$s is the cache size in megabytes. -->
-    <string name="cached_songs_subtitle">%1$s MB cached while streaming</string>
-    <!-- Translators: Empty-state message for cached songs empty in the playlist screen. -->
-    <string name="cached_songs_empty">No cached songs</string>
-    <!-- Translators: Empty-state guidance for cached songs in the playlist screen. -->
-    <string name="cached_songs_empty_hint">Songs cached during playback will appear here.</string>
-    <!-- Translators: Heading for uploaded songs in the playlist screen. -->
-    <string name="uploaded_songs_title">Uploaded songs</string>
-    <!-- Translators: Supporting label for uploaded songs subtitle in the playlist screen. -->
-    <string name="uploaded_songs_subtitle">Songs you\u0027ve uploaded to YouTube Music</string>
-    <!-- Translators: Empty-state message for uploaded songs empty in the playlist screen. -->
-    <string name="uploaded_songs_empty">No uploaded songs</string>
-    <!-- Translators: Empty-state guidance for uploaded songs in the playlist screen. -->
-    <string name="uploaded_songs_empty_hint">Songs you upload to YouTube Music will appear here.</string>
-    <!-- Translators: Imperative action label for upload in the song upload. -->
-    <string name="upload_action">Upload</string>
-    <!-- Translators: Progress or status message for uploading in the playlist screen. -->
-    <string name="uploading_action">Uploading</string>
     <!-- Translators: Error message about failed simple in the song upload. -->
     <!-- Translators: Label for menu in the downloaded and cached songs. -->
     <string name="menu">Menu</string>
@@ -4565,89 +3932,15 @@
     <!-- Translators: Accessibility label for the back to categories control in the desktop app. -->
     <!-- Translators: Label for searching for in the desktop app. %1$s is the search query. -->
 
-    <!-- Desktop: tray menu / system (limited: requires @Composable) -->
-    <!-- Translators: Label for playing; retained for translation compatibility but not currently referenced by app code. -->
-    <!-- Translators: Label for paused; retained for translation compatibility but not currently referenced by app code. -->
-    <!-- Translators: Label for unknown in the desktop system tray. -->
-    <string name="tray_unknown">Unknown</string>
-    <!-- Translators: Heading for unknown in the desktop system tray. -->
-    <string name="tray_unknown_title">Unknown title</string>
-    <!-- Translators: Label for by in the desktop system tray. %1$s is the artist name. -->
-    <string name="tray_by">by %1$s</string>
-    <!-- Translators: Label for tooltip playing in the desktop system tray. %1$s is the song title; %2$s is the artist name. -->
-    <string name="tray_tooltip_playing">Playing: %1$s • %2$s</string>
-    <!-- Translators: Label for tooltip paused in the desktop system tray. %1$s is the song title; %2$s is the artist name. -->
-    <string name="tray_tooltip_paused">Paused: %1$s • %2$s</string>
-    <!-- Translators: Desktop window title while a song is loaded. %1$s is the song title; %2$s is the artist name. -->
-    <string name="window_title_now_playing">%1$s • %2$s</string>
-    <!-- Translators: Imperative action label for pause in the desktop system tray. -->
-    <string name="tray_pause">Pause</string>
-    <!-- Translators: Imperative action label for play in the desktop system tray. -->
-    <string name="tray_play">Play</string>
-    <!-- Translators: Imperative action label for next track in the desktop system tray. -->
-    <string name="tray_next_track">Next track</string>
-    <!-- Translators: Imperative action label for previous track in the desktop system tray. -->
-    <string name="tray_previous_track">Previous track</string>
-    <!-- Translators: Imperative action label for hide window in the desktop system tray. -->
-    <string name="tray_hide_window">Hide window</string>
-    <!-- Translators: Imperative action label for show window in the desktop system tray. -->
-    <string name="tray_show_window">Show window</string>
     <string name="desktop_minimize_to_tray">Minimize to tray</string>
     <string name="desktop_minimize_to_tray_desc">Closing the window will minimize Metrolist to the tray instead</string>
     <string name="desktop_tray_toggle_on_click">Hide or show on tray click</string>
     <string name="desktop_tray_toggle_on_click_desc">Left-clicking the tray icon will open or close the Metrolist window</string>
     <string name="desktop_tray_toggle_on_click_desc_mac">Right-clicking the tray icon will open or close the Metrolist window</string>
-    <!-- Translators: Imperative action label for show miniplayer in the desktop system tray. -->
-    <string name="tray_show_miniplayer">Show miniplayer</string>
-    <!-- Translators: Imperative action label for hide miniplayer in the desktop system tray. -->
-    <string name="tray_hide_miniplayer">Hide miniplayer</string>
-    <!-- Translators: Label for tray settings in the desktop system tray. -->
-    <string name="tray_settings">Settings</string>
-    <!-- Translators: Label for quit metrolist in the desktop system tray. -->
-    <string name="tray_quit_metrolist">Quit Metrolist</string>
 
-    <!-- Desktop: Discord login -->
-    <!-- Translators: Imperative action label for sign in discord in the sign-in flow. -->
-    <string name="sign_in_discord">Sign in to Discord</string>
-    <string name="discord_continue_in_browser">Continue signing in to Discord in your browser. Return to Metrolist when you are done.</string>
-    <string name="discord_open_browser_again">Open again</string>
-    <string name="discord_browser_open_failed">The browser could not be opened. Try opening it again.</string>
-    <!-- Translators: Error message about sign in unavailable in the Discord integration. -->
-    <string name="discord_sign_in_unavailable">Discord sign-in unavailable</string>
 
-    <!-- Desktop: YouTube login -->
-    <!-- Translators: Imperative action label for sign in YouTube music in the sign-in flow. -->
-    <string name="sign_in_youtube_music">Sign in to YouTube Music</string>
-    <!-- Translators: Error message about WebView cleanup in the sign-in flow. -->
-    <string name="webview_cleanup_failed">The WebView login profile could not be removed.</string>
-    <!-- Translators: Progress or status message for clearing signin session in the sign-in flow. -->
-    <string name="clearing_signin_session">Clearing the unfinished sign-in session…</string>
-    <!-- Translators: Error message about signin cleanup in the sign-in flow. -->
-    <string name="signin_cleanup_failed">Sign-in session cleanup failed.</string>
-    <!-- Translators: Error message about channel switch unavailable in the sign-in flow. -->
-    <string name="channel_switch_unavailable">Channel switch unavailable</string>
-    <!-- Translators: Windows recovery instructions when the YouTube channel list cannot load. -->
-    <string name="channel_switch_recovery_hint">Could not load your YouTube channels. Sign in again to refresh your session, then choose a channel.</string>
-    <!-- Translators: Windows action that refreshes the session before choosing a YouTube channel. -->
-    <string name="channel_switch_sign_in_again">Sign in again</string>
     <!-- Translators: Browser channel-switch instructions. %1$s is the localized Complete sign-in action. -->
     <string name="channel_switch_browse_hint">Open the profile picture menu on the YouTube Music page and choose your channel, then select %1$s.</string>
-    <!-- Translators: Error message about YouTube signin unavailable in the sign-in flow. -->
-    <string name="youtube_signin_unavailable">YouTube sign-in unavailable</string>
-    <!-- Translators: Message explaining ready to start login in the sign-in flow. -->
-    <string name="ready_to_start_login">Ready to start login.</string>
-    <!-- Translators: Progress or status message for launching external login in the sign-in flow. -->
-    <string name="launching_external_login">Launching external login window…</string>
-    <!-- Translators: Empty-state message for login helper not found in the sign-in flow. -->
-    <string name="login_helper_not_found">Error: Helper not found. Searched in resources and fallback paths.</string>
-    <!-- Translators: Confirmation message about login successful syncing in the sign-in flow. -->
-    <string name="login_successful_syncing">Signed in. Syncing…</string>
-    <!-- Translators: Message explaining login window closed unfinished in the sign-in flow. -->
-    <string name="login_window_closed_unfinished">Login window closed without finishing.</string>
-    <!-- Translators: Error message about login window closed or in the sign-in flow. -->
-    <string name="login_window_closed_or_failed">Login window closed or failed.</string>
-    <!-- Translators: Error message about login helper in the sign-in flow. %1$s is the helper error details. -->
-    <string name="login_helper_failed">Helper failed: %1$s</string>
 
     <!-- Desktop: Listen Together -->
     <!-- Translators: Confirmation message about saved as paired room; retained for translation compatibility but not currently referenced by app code. -->
@@ -4664,12 +3957,6 @@
     <string name="select_download_directory">Select download directory</string>
     <!-- Translators: Imperative action label for change folder in the settings. -->
     <string name="change_folder">Change folder</string>
-    <!-- Translators: Option or section label for limit with value in the settings. %1$s is the formatted storage limit. -->
-    <!-- Translators: Option or section label for current usage with values in the settings. %1$s is the current storage use; %2$s is the storage limit. -->
-    <!-- Translators: Option or section label for cached images count in the settings. %1$d is the image count. -->
-    <!-- Translators: Field or option label for total size in the settings. %1$s is the formatted total size. -->
-    <!-- Translators: Option or section label for cached resolutions in the settings. %1$d is the resolution count. -->
-    <string name="cached_resolutions">Cached resolutions: %1$d</string>
 
     <!-- Shared UI components -->
     <!-- Translators: Label for pinned in the media badges. -->
@@ -4706,28 +3993,7 @@
     <string name="playback_error_unknown_resolution">Unknown stream resolution error.</string>
     <!-- Translators: Error message about unknown in the playback. -->
     <string name="playback_error_unknown">Unknown playback error.</string>
-    <!-- Translators: Error message about track not found in the playback. -->
-    <string name="playback_error_track_not_found">The requested track could not be found.</string>
-    <!-- Translators: Error message about unable to play link in the playback. -->
-    <string name="playback_error_unable_to_play_link">Unable to play the requested link.</string>
 
-    <!-- Desktop state / cache / update / sidebar / logs -->
-    <!-- Translators: Heading for liked song in the desktop app. -->
-    <!-- Translators: Error message about could not download update manager in the desktop app. -->
-    <string name="could_not_download_update_manager">Could not download the update manager</string>
-    <!-- Translators: Label for not published stable in the app updates. -->
-    <string name="update_not_published_stable">The selected update is not a published stable release</string>
-    <!-- Translators: Progress or status message for fetching stream in the download and cache management. %1$s is the media title. -->
-    <!-- Translators: Progress or status message for downloading in the download and cache management. %1$s is the media title. -->
-    <!-- Translators: Label for cached in the download and cache management. %1$s is the media title; %2$s is the cached file size. -->
-    <!-- Translators: Error message about with in the desktop app. %1$s is the error details. -->
-    <string name="error_with_message">Error: %1$s</string>
-    <!-- Translators: Error message about failed to load logs in the desktop app. %1$s is the error details. -->
-    <string name="failed_to_load_logs">Failed to load logs: %1$s</string>
-    <!-- Translators: Label for logs exported to in the desktop app. %1$s is the destination path. -->
-    <string name="logs_exported_to">Logs exported to: %1$s</string>
-    <!-- Translators: Error message about failed to export logs in the desktop app. -->
-    <string name="failed_to_export_logs">Failed to export logs</string>
     <!-- Translators: Imperative action label for collapse sidebar in the desktop app. -->
     <!-- Translators: Imperative action label for expand sidebar in the app navigation. -->
     <string name="expand_sidebar">Expand sidebar</string>
@@ -4805,50 +4071,17 @@
     <string name="apple_music_sign_in">Apple Music sign-in</string>
     <!-- Translators: Error message about login in the Apple Music playlist import. -->
     <string name="apple_music_login_failed">Apple Music sign-in failed</string>
-    <!-- Translators: Message explaining login ready; retained for translation compatibility but not currently referenced by app code. -->
-    <!-- Translators: Progress or status message for login waiting; retained for translation compatibility but not currently referenced by app code. -->
-    <!-- Translators: Imperative action label for login button; retained for translation compatibility but not currently referenced by app code. -->
-    <!-- Translators: Message explaining WebView not writable; retained for translation compatibility but not currently referenced by app code. -->
-    <!-- Translators: Imperative action label for session sign in in the Apple Music playlist import. -->
-    <string name="apple_music_session_sign_in">Sign in with your Apple ID in the window above to continue.</string>
     <!-- Translators: Error message about session read; retained for translation compatibility but not currently referenced by app code. -->
     <!-- Translators: Imperative action label for connect deezer account in the playlist import. -->
     <string name="import_connect_deezer_account">Sign in with Deezer account</string>
-    <!-- Translators: Imperative action label for deezer account playlists; retained for translation compatibility but not currently referenced by app code. -->
-    <!-- Translators: Imperative action label for deezer session sign in in the playlist import. -->
-    <string name="import_deezer_session_sign_in">Sign in with your Deezer account in the window above to continue.</string>
-    <!-- Translators: Heading for deezer picker in the playlist import. -->
-    <string name="import_deezer_picker_title">Choose from Deezer library</string>
-    <!-- Translators: Supporting text beneath the deezer picker option in the playlist import. -->
-    <string name="import_deezer_picker_description">Select the playlists you want to import</string>
-    <!-- Translators: Label for deezer selected count in the playlist import. %1$d is the selected-item count. -->
-    <string name="import_deezer_selected_count">%1$d selected</string>
     <!-- Translators: Error message about login in the Deezer playlist import. -->
     <string name="deezer_login_failed">Deezer sign-in failed</string>
     <!-- Translators: Imperative action label for connect tidal account in the playlist import. -->
     <string name="import_connect_tidal_account">Sign in with Tidal account</string>
-    <!-- Translators: Imperative action label for tidal account playlists; retained for translation compatibility but not currently referenced by app code. -->
-    <!-- Translators: Imperative action label for tidal session sign in in the playlist import. -->
-    <string name="import_tidal_session_sign_in">Sign in with your Tidal account in the window above to continue.</string>
-    <!-- Translators: Heading for tidal picker in the playlist import. -->
-    <string name="import_tidal_picker_title">Choose from Tidal library</string>
-    <!-- Translators: Supporting text beneath the tidal picker option in the playlist import. -->
-    <string name="import_tidal_picker_description">Select the playlists you want to import</string>
-    <!-- Translators: Label for tidal selected count in the playlist import. %1$d is the selected-item count. -->
-    <string name="import_tidal_selected_count">%1$d selected</string>
     <!-- Translators: Error message about login in the Tidal playlist import. -->
     <string name="tidal_login_failed">Tidal sign-in failed</string>
     <!-- Translators: Imperative action label for connect amazon music account in the playlist import. -->
     <string name="import_connect_amazon_music_account">Sign in with Amazon Music account</string>
-    <!-- Translators: Imperative action label for amazon music account playlists; retained for translation compatibility but not currently referenced by app code. -->
-    <!-- Translators: Imperative action label for amazon music session sign in in the playlist import. -->
-    <string name="import_amazon_music_session_sign_in">Sign in with your Amazon account in the window above to continue.</string>
-    <!-- Translators: Heading for amazon picker in the playlist import. -->
-    <string name="import_amazon_picker_title">Choose from Amazon Music library</string>
-    <!-- Translators: Supporting text beneath the amazon picker option in the playlist import. -->
-    <string name="import_amazon_picker_description">Select the playlists you want to import</string>
-    <!-- Translators: Label for amazon selected count in the playlist import. %1$d is the selected-item count. -->
-    <string name="import_amazon_selected_count">%1$d selected</string>
     <!-- Translators: Error message about login in the Amazon Music playlist import. -->
     <string name="amazon_music_login_failed">Amazon Music sign-in failed</string>
     <!-- Translators: Heading for notifier; retained for translation compatibility but not currently referenced by app code. -->
@@ -4884,12 +4117,8 @@
     <string name="import_error_unsupported_link">This link is not recognized or not supported.</string>
     <!-- Translators: Error message about empty playlist in the playlist import. -->
     <string name="import_error_empty_playlist">The playlist has no importable songs.</string>
-    <!-- Translators: Error message about load in the playlist import. %1$s is the error details. -->
-    <string name="import_error_load_failed">Failed to load playlist: %1$s</string>
     <!-- Translators: Heading for details in the playlist import. -->
     <string name="import_error_details_title">Import details &amp; errors</string>
-    <!-- Translators: Error message about details summary in the playlist import. %1$d is the failed or unmatched track count. -->
-    <string name="import_error_details_summary">%1$d tracks could not be loaded or matched:</string>
     <!-- Translators: Heading for duplicate playlist in the playlist import. -->
     <string name="import_duplicate_playlist_title">Playlist already exists</string>
     <!-- Translators: Confirmation prompt for duplicate playlist in the playlist import. %1$s is the playlist name; %2$d is the existing song count. -->
@@ -4901,13 +4130,8 @@
     <!-- Translators: Heading for review tracks; retained for translation compatibility but not currently referenced by app code. %1$d is the track count. -->
     <!-- Translators: Imperative action label for action start in the playlist import. -->
     <string name="import_action_start">Start import</string>
-    <!-- Translators: Imperative action label for action choose file in the playlist import. -->
-    <string name="import_action_choose_file">Choose file</string>
     <!-- Translators: Imperative action label for cancel; retained for translation compatibility but not currently referenced by app code. -->
     <string name="import_cancel">Cancel import</string>
-    <!-- Translators: Error message about view errors; retained for translation compatibility but not currently referenced by app code. -->
-    <!-- Translators: Label for tracks found in the playlist import. %1$d is the track count. -->
-    <string name="import_tracks_found">%1$d tracks found</string>
     <!-- Translators: Label for destination favorites in the playlist import. -->
     <string name="import_destination_favorites">Favorites</string>
     <!-- Translators: Error message about empty input in the playlist import. -->
@@ -4933,44 +4157,13 @@
     <string name="video_viewer">Video viewer</string>
     <!-- Translators: Label for subtitles in the connected-player controls. -->
     <string name="subtitles">Subtitles</string>
-    <!-- Translators: Imperative action label for open miniplayer in the connected-player controls. -->
-    <string name="open_miniplayer">Open miniplayer</string>
     <!-- Translators: Label for active in the connected-player controls. -->
     <string name="active">Active</string>
 
-    <!-- Video stats for nerds labels -->
-    <!-- Translators: Label for stats video ID cpn in the music video playback. -->
-    <string name="video_stats_video_id_cpn">Video ID / CPN</string>
-    <!-- Translators: Label for stats na in the music video playback. -->
-    <string name="video_stats_na">N/A</string>
-    <!-- Translators: Label for stats close in the music video playback. -->
-    <string name="video_stats_close">[x]</string>
-    <!-- Translators: Label for stats mv source in the music video playback. -->
-    <string name="video_stats_mv_source">MV source</string>
     <!-- Translators: Label for stats video codec in the music video playback. -->
     <string name="video_stats_video_codec">Video codec</string>
-    <!-- Translators: Label for stats container format in the music video playback. -->
-    <string name="video_stats_container_format">Container format</string>
     <!-- Translators: Label for stats resolution in the music video playback. -->
     <string name="video_stats_resolution">Resolution</string>
-    <!-- Translators: Label for stats current fps in the music video playback. -->
-    <string name="video_stats_current_fps">Current FPS</string>
-    <!-- Translators: Label for stats dropped frames in the music video playback. -->
-    <string name="video_stats_dropped_frames">Dropped frames</string>
-    <!-- Translators: Label for stats av sync in the music video playback. -->
-    <string name="video_stats_av_sync">A/V sync (drift)</string>
-    <!-- Translators: Label for stats render latency in the music video playback. -->
-    <string name="video_stats_render_latency">Render latency</string>
-    <!-- Translators: Label for stats color space in the music video playback. -->
-    <string name="video_stats_color_space">Color space</string>
-    <!-- Translators: Label for stats stream source in the music video playback. -->
-    <string name="video_stats_stream_source">Stream source</string>
-    <!-- Translators: Label for stats media stream in the music video playback. -->
-    <string name="video_stats_media_stream">Media stream</string>
-    <!-- Translators: Label for stats position vol in the music video playback. -->
-    <string name="video_stats_position_vol">Position / volume</string>
-    <!-- Translators: Label for stats date in the music video playback. -->
-    <string name="video_stats_date">Date</string>
 
     <!-- Album / item type fallbacks -->
     <!-- Translators: Label for album type in the media cards. -->
@@ -4981,8 +4174,6 @@
     <string name="video_type">Video</string>
     <!-- Translators: Label for artist type in the media cards. -->
     <string name="artist_type">Artist</string>
-    <!-- Translators: Label for playlist type in the Backup & Restore. -->
-    <string name="playlist_type">Playlist</string>
     <!-- Translators: Label for favorites in the playlist import. -->
     <string name="favorites">Favorites</string>
     <!-- Translators: Label for user in the macOS application menu and desktop application menu. -->
@@ -5029,9 +4220,7 @@
     <string name="lyrics_share_failed">Could not create or export the image. Try again.</string>
     <string name="lyrics_share_story_style">Customize image</string>
     <string name="lyrics_share_color">%1$s: #%2$s</string>
-    <string name="lyrics_share_save_image">Save PNG</string>
     <string name="lyrics_share_text">"%1$s"\n\n%2$s - %3$s\n%4$s</string>
-    <string name="lyrics_share_filename" translatable="false">lyrics.png</string>
     <string name="edit_artist">Edit artist</string>
     <string name="artist_name">Artist name</string>
     <string name="clear_artist_alias">Clear artist alias</string>
@@ -5107,8 +4296,6 @@
     <!-- Translators: Imperative action label for re-listen in the music recognition. -->
     <string name="re_listen">Re-listen</string>
 
-    <!-- Translators: Snackbar shown after long-pressing a contributor in the About screen. -->
-    <string name="about_play_favorite_song">Do you want to play their favorite song?</string>
     <!-- Translators: Label for about mini player follow artist in the mini player. -->
     <string name="mini_player_subscribe_artist">Subscribe to artist</string>
     <!-- Translators: Content description for the artist subscription button in the mini player. -->
@@ -5128,7 +4315,6 @@
     <string name="file_size_unit_gigabyte">GB</string>
     <string name="file_size_unit_terabyte">TB</string>
     <string name="partial_song_count">≥ %1$s</string>
-    <string name="http_status_code">HTTP %1$d</string>
     <string name="recognition_match_found">Match found</string>
     <string name="recognition_listening_hint">Hold your phone near the music</string>
     <string name="no_recognized_songs_hint">Songs you identify will show up here.</string>
@@ -5143,9 +4329,6 @@
     <!-- Translators: Status under the lyrics offset value when no offset is applied. -->
     <string name="lyrics_offset_in_sync">In sync</string>
     <string name="milliseconds_unit">ms</string>
-    <string name="playlist_add_progress">Processed %1$d of %2$d tracks</string>
-    <string name="playlist_add_stopped">%1$d tracks completed or already present; %2$d tracks remain unconfirmed. Completed additions were kept.</string>
-    <string name="playlist_add_uncertain">The last request may have succeeded. Check the playlist before retrying.</string>
     <string name="upload_sign_in_required">Sign in to YouTube Music before uploading songs.</string>
     <string name="upload_unsupported_type">YouTube Music does not support this file format. Convert it to MP3, M4A, WMA, FLAC, or OGG before uploading. Ogg Opus files (.opus) are also supported.</string>
     <string name="upload_empty_file">The selected file is empty or its size is unavailable.</string>
@@ -5204,10 +4387,7 @@
 <string name="album_charts">Top Albums</string>
 <string name="recap_playlists">Recap playlists</string>
 <string name="apply">Apply</string>
-<string name="max_delay">Maximum Delay: %1$ds</string>
-<string name="blocked_users">Blocked users</string>
 <string name="server">Server</string>
-<string name="auto_approve_suggestions">Auto-approve song suggestions</string>
 <string name="leave">Leave</string>
 <string name="room_code">Room Code</string>
 <string name="create_room">Create Room</string>
@@ -5269,27 +4449,6 @@
     <string name="import_error_track_limit">Choose fewer playlists. One import can contain up to %1$d tracks.</string>
     <string name="updates_notification_settings">Android notification settings</string>
     <string name="widget_recognizer_open_result">Open identified song</string>
-    <string name="statistics_load_failed">Could not refresh statistics. Try again.</string>
-    <string name="desktop_platform_unsupported">This operating system is not supported by Metrolist. Use Windows 10 or later, macOS, or a Linux distribution other than Omarchy.</string>
-    <string name="desktop_omarchy_unsupported">Metrolist does not run on Omarchy. Use another Linux distribution, Windows 10 or later, or macOS.</string>
-    <string name="learn_more">Learn more</string>
-    <string name="shortcut_toggle_expanded">Toggle expanded player</string>
-    <string name="desktop_display_unavailable">Metrolist could not connect to this session’s X display. Launch it from your desktop session with DISPLAY set.</string>
-    <string name="webkit_install_hint">Embedded sign-in requires WebKitGTK 4.1 (%1$s). Install it using your system package manager.</string>
-    <string name="webkit_install_command">Install it with:\n%1$s</string>
-    <string name="webkit_appimage_hint">AppImage builds also use the system WebKitGTK libraries for sign-in.</string>
-    <string name="search_history_keyboard_hint">Use ↑/↓ to select, Enter to search, or Delete to remove.</string>
-    <string name="video_stats_codec_bitrate_value">%1$s (%2$d kbps)</string>
-    <string name="video_stats_resolution_optimal_value">%1$s (Optimal: %2$s)</string>
-    <string name="video_stats_fps_value">%1$s / %2$s nominal</string>
-    <string name="video_stats_dropped_frames_value">%1$d / %2$d dropped (%3$s%)</string>
-    <string name="video_stats_av_sync_value">%1$s ms (PTS: %2$s | Audio: %3$s)</string>
-    <string name="video_stats_latency_value">%1$s ms</string>
-    <string name="video_stats_media_stream_value">%1$s / %2$s MB (%3$s%)</string>
-    <string name="video_stats_position_volume_value">%1$s | Vol: %2$s</string>
-    <string name="download_folder_unavailable">Could not use this folder. Choose a writable folder that your system or sandbox allows Metrolist to access.</string>
-    <string name="window_maximize">Maximize</string>
-    <string name="window_restore">Restore window</string>
     <string name="equalizer_stream_unavailable">Equalizer and preamp are unavailable for this stream. Changes apply when a supported track plays.</string>
     <string name="sleep_timer_end_current_song_description">Sleep timer: end of current song</string>
     <string name="repeat_mode_description">Repeat: %1$s</string>
@@ -5348,9 +4507,6 @@
     <string name="crash_logs" translatable="false">Crash logs</string>
     <string name="crash_restart" translatable="false">Restart app</string>
     <string name="database_downgrade" translatable="false">Database downgrades are never supported because they would cause data loss. Install the newer version of Metrolist again.</string>
-    <string name="crash_imminent_title" translatable="false">Metrolist is about to crash</string>
-    <string name="crash_imminent_message" translatable="false">What would you like to do?</string>
-    <string name="crash_let_it_crash" translatable="false">Let it crash</string>
     <string name="chip_content_description">%1$s, chip</string>
     <string name="global_lyrics_offset">Global lyrics offset</string>
     <string name="global_lyrics_offset_description">This offset applies to all songs in addition to each song's adjustment. Positive values show lyrics earlier. Negative values show them later.</string>
@@ -5363,7 +4519,6 @@
     <string name="download_filter_in_playlist">In playlist</string>
     <string name="download_filter_not_in_playlist">Not in playlist</string>
     <string name="download_filter_unavailable">Could not load the complete playlist. Showing all downloads. Retry to apply the playlist filter.</string>
-    <string name="statistics_save_image">Save statistics image</string>
     <string name="queue_move">Move</string>
     <string name="queue_multi_select">Multi-select</string>
     <string name="queue_move_hint">Move: press OK to pick up or place a track, Up/Down to move it, and Back to finish.</string>
@@ -5428,7 +4583,6 @@
     <string name="crash_file_size_unit_kilobyte" translatable="false">kB</string>
     <string name="crash_file_size_unit_megabyte" translatable="false">MB</string>
     <string name="crash_file_size_unit_terabyte" translatable="false">TB</string>
-    <string name="crash_menu_reload" translatable="false">Reload</string>
     <string name="crash_retry" translatable="false">Retry</string>
     <string name="crash_updates_action" translatable="false">Update</string>
     <string name="crash_updates_prompt_title" translatable="false">A newer build is available</string>
@@ -5454,7 +4608,6 @@
     <string name="crash_updates_size" translatable="false">Update size</string>
     <string name="crash_updates_version" translatable="false">Metrolist version</string>
     <string name="crash_upload" translatable="false">Upload</string>
-    <string name="error_audio_output_unavailable">The audio output is unavailable. Check your system audio settings, then try playing again.</string>
     <string name="playlist_removed_from_youtube">This playlist is no longer available on YouTube Music and was removed from your library. Downloaded songs are still available.</string>
     <string name="mini_player_cookie_artwork">Cookie-shaped artwork</string>
     <string name="mini_player_shape_motion">Rotate cookie shape while playing</string>
@@ -5537,12 +4690,7 @@
     <string name="settings_room_help_summary">Room codes, host controls and song suggestions</string>
     <string name="settings_room_address_summary">Add and manage custom room servers</string>
     <string name="settings_download_folder_summary">Choose where downloaded songs are saved</string>
-    <string name="settings_reset_download_folder_summary">Use the default folder for downloaded songs</string>
-    <string name="settings_diagnostic_logs_summary">Read and copy the app's diagnostic log</string>
-    <string name="settings_log_directory_summary">Browse saved log files in your file manager</string>
-    <string name="settings_check_releases_summary">Check GitHub for a newer Metrolist release</string>
     <string name="settings_share_apk_summary">Share the installed app package as a file</string>
-    <string name="settings_system_font_summary">Use the font supplied by your operating system</string>
     <string name="settings_audio_quality_summary">Higher quality uses more data and storage</string>
     <!-- Translators: %1$s describes the page; %2$s is its current status or account. -->
     <string name="settings_page_status_summary" translatable="false">%1$s · %2$s</string>
