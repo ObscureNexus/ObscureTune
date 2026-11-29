@@ -315,3 +315,10 @@ Aussehen > „Large screens and cars“ und „Night and screen“, Player > „
 - Codecs-Tab: Die Beschriftungen brechen nicht mehr um, der Wert bekommt den Rest der Zeile.
 
 - Der Player im Dreispaltenlayout läuft wie der Vollbildplayer randlos: kein Seitenrand, keine Abstände zwischen den Blöcken, keine Rahmen um Codecs- und Related-Liste. Titel und Künstler behalten einen Innenabstand von `AhuSpacing.M`.
+
+## Doppelte Linien, Tastatur, Erkennen-Button
+
+- Der Erkennen-Button (Musikerkennung) steht nicht mehr in der Kopfzeile von Startseite und Bibliothek; erreichbar bleibt er über den Button in der Suche (nur mit Legacy, Musikerkennung).
+- Linien: `ahuEdges` zeichnet gezielt einzelne Kanten (über dem Inhalt). Die Buttonzellen im Player haben nur noch eine Linie am unteren und rechten Rand, die Seekbar oben und unten, die Suchleiste der Warteschlange nur oben. So liegen an Nahtstellen und neben den Pane-Trennern keine zwei Linien nebeneinander.
+- Tastatur: Warteschlange und Player im Dreispaltenlayout berücksichtigen den Tastatur-Inset nicht mehr. Die Tastatur deckt den unteren Teil ab, statt alle Elemente zusammenzuschieben.
+- Die Fuzzy-Suche der Warteschlange filtert nur die Ansicht: Ein Treffer spielt den Titel an seiner Stelle in der vollständigen Warteschlange und leert die Suche; ausgeblendete Titel bleiben in der Warteschlange und werden danach normal gespielt.

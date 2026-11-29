@@ -96,7 +96,7 @@ fun AhuQueueSearchBar(
                 .fillMaxWidth()
                 .height(Ahu.MIN_TOUCH_DP.dp)
                 .background(MaterialTheme.colorScheme.surfaceContainer)
-                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RectangleShape),
+                .ahuEdges(MaterialTheme.colorScheme.outlineVariant, top = true),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(

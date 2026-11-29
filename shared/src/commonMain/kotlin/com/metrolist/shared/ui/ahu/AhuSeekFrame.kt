@@ -72,7 +72,7 @@ fun AhuSeekFrame(
             modifier
                 .fillMaxWidth()
                 .height(height)
-                .border(1.dp, frameColor)
+                .ahuEdges(frameColor, top = true, bottom = true)
                 .semantics { contentDescription = label }
                 .pointerInput(songId, total) {
                     if (total <= 0) return@pointerInput

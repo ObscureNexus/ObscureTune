@@ -1634,18 +1634,6 @@ fun MetrolistApp(
                                                             )
                                                         }
                                                     }
-                                                    if (Ahu.listLayout && Legacy.recognition) {
-                                                        TopBarIconButton(
-                                                            floating = useFloatingTopBar,
-                                                            onClick = { navigator.navigate(Screen.Recognition) },
-                                                        ) {
-                                                            Icon(
-                                                                MetrolistIcons.Outlined.AudioCapture,
-                                                                contentDescription = stringResource(Res.string.recognize_music),
-                                                                modifier = Modifier.size(24.dp),
-                                                            )
-                                                        }
-                                                    }
                                                     if (Legacy.listenTogether && Settings.shared.listenTogetherEnabled &&
                                                         Screen.ListenTogether !in railScreens
                                                     ) {

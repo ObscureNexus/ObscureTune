@@ -445,6 +445,6 @@ private fun AhuSeekButton(
     }
 }
 
-/** With no gap between the buttons, a thin line keeps them apart. */
+/** With no gap between the buttons, one thin line on the end and bottom edge of each keeps them apart. */
 @Composable
-private fun Modifier.ahuCellBorder(): Modifier = border(1.dp, MaterialTheme.colorScheme.outline)
+private fun Modifier.ahuCellBorder(): Modifier = ahuEdges(MaterialTheme.colorScheme.outline, bottom = true, end = true)

@@ -20,8 +20,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -37,6 +39,26 @@ fun Modifier.ahuRowDivider(): Modifier {
         drawRect(color, topLeft = Offset(0f, size.height - thickness), size = Size(size.width, thickness))
     }
 }
+
+/**
+ * One pixel lines on chosen edges only, drawn over the content so a filled button does not cover them. Blocks that touch each other or the pane divider draw just one side of their
+ * shared edge, so no line is drawn twice and shows up thicker than the others.
+ */
+fun Modifier.ahuEdges(
+    color: Color,
+    top: Boolean = false,
+    bottom: Boolean = false,
+    start: Boolean = false,
+    end: Boolean = false,
+): Modifier =
+    drawWithContent {
+        drawContent()
+        val t = 1.dp.toPx()
+        if (top) drawRect(color, topLeft = Offset(0f, 0f), size = Size(size.width, t))
+        if (bottom) drawRect(color, topLeft = Offset(0f, size.height - t), size = Size(size.width, t))
+        if (start) drawRect(color, topLeft = Offset(0f, 0f), size = Size(t, size.height))
+        if (end) drawRect(color, topLeft = Offset(size.width - t, 0f), size = Size(t, size.height))
+    }
 
 /** Carbon skeleton: flat layer-coloured blocks in the shape of the list rows that will replace them. */
 @Composable
