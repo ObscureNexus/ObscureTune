@@ -38,6 +38,32 @@ private const val SCORE_CONSECUTIVE = 15
 private const val SCORE_WORD_START = 20
 private const val SCORE_GAP = -1
 
+private val ACCENT_GROUPS =
+    mapOf(
+        'a' to "àáâãäåāą",
+        'c' to "çćč",
+        'd' to "ď",
+        'e' to "èéêëēęě",
+        'g' to "ğ",
+        'i' to "ìíîïīı",
+        'l' to "ł",
+        'n' to "ñńň",
+        'o' to "òóôõöøōő",
+        'r' to "ř",
+        's' to "śšş",
+        't' to "ť",
+        'u' to "ùúûüūůű",
+        'y' to "ýÿ",
+        'z' to "źżž",
+    )
+private val ACCENT_TO_PLAIN: Map<Char, Char> = ACCENT_GROUPS.flatMap { (plain, accented) -> accented.map { it to plain } }.toMap()
+
+/** Replaces accented Latin letters by their plain form, one character for one character, so positions stay valid. */
+internal fun foldAccents(text: String): String =
+    buildString(text.length) {
+        for (c in text) append(ACCENT_TO_PLAIN[c] ?: c)
+    }
+
 /**
  * Subsequence match like a fuzzy finder: the characters of [query] must appear in [text] in order, not
  * necessarily next to each other. Consecutive hits and hits at the start of a word score higher.
@@ -47,8 +73,8 @@ internal fun fuzzyScore(
     query: String,
     text: String,
 ): Int? {
-    val q = query.trim().lowercase()
-    val t = text.lowercase()
+    val q = foldAccents(query.trim().lowercase())
+    val t = foldAccents(text.lowercase())
     if (q.isEmpty()) return 0
     var score = 0
     var from = 0

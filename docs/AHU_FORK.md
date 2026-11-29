@@ -333,3 +333,5 @@ Aussehen > „Large screens and cars“ und „Night and screen“, Player > „
 - Infoseite reduziert: Kopf (Logo, Name, Version, Architektur, Build-Typ), ein Satz „Metrolist AHU is a fork of Metrolist for Android head units and tablets in cars.“ und die Lizenzzeile (GPL-3.0, verweist auf gnu.org). Entfernt: Mitwirkenden-Listen, Platzhalter-Entwickler, Community-Links, Texte zum Originalprojekt, Datei `AboutContent.kt`.
 - 406 weitere ungenutzte Strings entfernt (Reste von Desktop, Tray, Menüleiste, Spotify-Import, Tastenkürzel u. a.).
 - Player, untere Buttonreihe: Die erste Zelle ist nicht mehr das Herz, sondern „Start radio“. Das Herz („Like“/„Unlike“) steht im Dreipunktmenü des Vollbildplayers (eigene Gruppe unter den Primäraktionen) und im Songaktionen-Menü hinter dem Playlist-Button, also auch im Dreispaltenlayout.
+
+- Fuzzy-Suche der Warteschlange ignoriert Akzente (`foldAccents`, Zeichen für Zeichen, damit die Positionen stimmen): „egal“ findet „égal“. Anlass: Upstream-Issues #5366 und #2033.
