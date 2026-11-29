@@ -343,3 +343,7 @@ Aussehen > „Large screens and cars“ und „Night and screen“, Player > „
 - „Play next in Reihenfolge des Hinzufügens“ (`Settings.playNextInOrder`, Playback, Gruppe Queue): `MusicQueue.playNext(inOrder = true)` reiht neue Titel hinter die zuvor mit „Play next“ eingereihten ein.
 - Suche, leerer Zustand: Der Hinweistext hat seitlichen Abstand und ist zentriert (Upstream-Issue #5445).
 - Pause durch das Auto (Upstream-Issue #5408): Im Code gibt es zwei Wege, auf denen die Wiedergabe nach einer äußeren Pause wieder anlaufen kann, beide standardmäßig aus: „Pause bei Stummschaltung“ (setzt beim Aufheben der Stummschaltung fort) und „Bei Bluetooth-Verbindung fortsetzen“. Die Ansagen-Pause pausiert nur, solange Navigationsansagen laufen. Nicht reproduziert, kein Auto vorhanden.
+
+- Tests auf dem Emulator: Android 8.0 (API 26, x86_64) startet die App ohne Absturz bis zum Einrichtungsassistenten (nur dort geprüft, Wiedergabe und Hauptoberfläche nicht). Fokusnavigation (D-Pad) funktioniert im Dreispaltenlayout, der Fokus ist an den Player-Schaltflächen als grüner Rahmen sichtbar; an den Tabs ist er nur schwach zu erkennen.
+- Auffällig im Einrichtungsassistenten: Er heißt noch „Welcome to Metrolist“ und enthält „Read our privacy policy“ (verweist vermutlich auf das Originalprojekt); beides ist noch nicht an den Fork angepasst.
+- Infoseite: Beschreibung als Stichpunkte (Dreispaltenansicht, IBM-Carbon-Design, Querformat first für Tablets, Head Units und Handys, informationsdicht).
