@@ -533,7 +533,6 @@
     <string name="speed_dial_surprise_action">開啟隨機項目</string>
     <string name="playback_position_time">%1$s / %2$s</string>
     <string name="listen_together_invitation_leave_message">您目前在房間 %1$s。要離開並開啟房間 %2$s 的加入表單嗎？</string>
-    <string name="onboarding_privacy_open_failed">無法開啟隱私權政策。您可以複製下方網址並在瀏覽器中開啟。</string>
     <string name="deselect_track_by_artist">取消選取 %2$s 的 %1$s</string>
     <string name="pause_track_by_artist">暫停 %2$s 的 %1$s</string>
     <string name="settings_requires_enabled">請啟用 %1$s 以變更這個設定</string>
@@ -567,7 +566,6 @@
     <string name="onboarding_sentry_opt_in">Sentry 回報功能為選用項目，只有在您選擇「是」時才會開啟。</string>
     <string name="onboarding_sentry_diagnostics">回報資料可協助我們診斷當機、應用程式錯誤和播放失敗的問題。</string>
     <string name="onboarding_sentry_private">回報資料不包含憑證、權杖、Cookie 和已簽署的 URL。</string>
-    <string name="onboarding_privacy_policy">閱讀我們的隱私權政策</string>
     <string name="onboarding_notification_downloads">下載進度</string>
     <string name="onboarding_notification_playback">可靠的背景播放</string>
     <string name="onboarding_step_of">第 %1$d 步，共 %2$d 步</string>

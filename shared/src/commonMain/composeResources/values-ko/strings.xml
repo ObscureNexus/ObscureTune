@@ -370,7 +370,6 @@
     <string name="speed_dial_surprise_action">임의의 항목 열기</string>
     <string name="playback_position_time">%1$s / %2$s</string>
     <string name="listen_together_invitation_leave_message">현재 %1$s 방에 있습니다. 이 방을 나가고 %2$s 방의 참가 양식을 열까요?</string>
-    <string name="onboarding_privacy_open_failed">개인정보 처리방침을 열지 못했습니다. 아래 주소를 복사해 브라우저에서 열 수 있습니다.</string>
     <string name="deselect_track_by_artist">%2$s의 %1$s 선택 해제</string>
     <string name="pause_track_by_artist">%2$s의 %1$s 일시중지</string>
     <string name="settings_requires_enabled">이 설정을 변경하려면 %1$s을(를) 켜세요</string>
@@ -404,7 +403,6 @@
     <string name="onboarding_sentry_opt_in">Sentry 보고는 선택 사항이며 예를 선택한 경우에만 활성화됩니다.</string>
     <string name="onboarding_sentry_diagnostics">보고서는 비정상 종료, 앱 오류 및 재생 실패의 원인을 파악하는 데 도움이 됩니다.</string>
     <string name="onboarding_sentry_private">인증 정보, 토큰, 쿠키 및 서명된 URL은 보고서에서 제외됩니다.</string>
-    <string name="onboarding_privacy_policy">개인정보 처리방침 읽기</string>
     <string name="onboarding_notification_downloads">다운로드 진행 상황</string>
     <string name="onboarding_notification_playback">안정적인 백그라운드 재생</string>
     <string name="onboarding_step_of">%1$d / %2$d단계</string>

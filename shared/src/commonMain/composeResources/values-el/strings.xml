@@ -374,7 +374,6 @@
     <string name="speed_dial_surprise_action">Άνοιγμα τυχαίου στοιχείου</string>
     <string name="playback_position_time">%1$s από %2$s</string>
     <string name="listen_together_invitation_leave_message">Βρίσκεστε στο δωμάτιο %1$s. Να αποχωρήσετε για να ανοίξετε τη φόρμα συμμετοχής στο δωμάτιο %2$s;</string>
-    <string name="onboarding_privacy_open_failed">Δεν ήταν δυνατό το άνοιγμα της πολιτικής απορρήτου. Μπορείτε να αντιγράψετε την παρακάτω διεύθυνση και να την ανοίξετε στο πρόγραμμα περιήγησής σας.</string>
     <string name="deselect_track_by_artist">Αποεπιλογή του %1$s από %2$s</string>
     <string name="pause_track_by_artist">Παύση του %1$s από %2$s</string>
     <string name="settings_requires_enabled">Ενεργοποιήστε το %1$s για να αλλάξετε αυτή τη ρύθμιση</string>
@@ -408,7 +407,6 @@
     <string name="onboarding_sentry_opt_in">Η αποστολή αναφορών μέσω Sentry είναι προαιρετική και ενεργοποιείται μόνο όταν επιλέξετε Ναι.</string>
     <string name="onboarding_sentry_diagnostics">Οι αναφορές μάς βοηθούν να διαγνώσουμε καταρρεύσεις, σφάλματα της εφαρμογής και αποτυχίες αναπαραγωγής.</string>
     <string name="onboarding_sentry_private">Τα διαπιστευτήρια, τα διακριτικά, τα cookie και οι υπογεγραμμένες διευθύνσεις URL εξαιρούνται από τις αναφορές.</string>
-    <string name="onboarding_privacy_policy">Διαβάστε την πολιτική απορρήτου μας</string>
     <string name="onboarding_notification_downloads">Πρόοδος λήψης</string>
     <string name="onboarding_notification_playback">Αξιόπιστη αναπαραγωγή στο παρασκήνιο</string>
     <string name="onboarding_step_of">Βήμα %1$d από %2$d</string>

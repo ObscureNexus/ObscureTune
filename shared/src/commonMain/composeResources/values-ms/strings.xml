@@ -571,7 +571,6 @@
     <string name="device_connect_account_mismatch">Akaun berbeza</string>
     <string name="device_connect_permission_needed">Kebenaran peranti berdekatan diperlukan untuk penemuan LAN</string>
     <string name="device_connect_grant_permission">Berikan kebenaran</string>
-    <string name="side_menu_welcome">Selamat datang ke Metrolist</string>
     <string name="action_cannot_be_undone">Tindakan ini tidak boleh dibatalkan.</string>
     <string name="add">Tambah</string>
     <string name="add_a_song">Tambah lagu</string>
@@ -1054,7 +1053,6 @@
     <string name="speed_dial_surprise_action">Buka item rawak</string>
     <string name="playback_position_time">%1$s daripada %2$s</string>
     <string name="listen_together_invitation_leave_message">Anda berada dalam bilik %1$s. Keluar untuk membuka borang penyertaan bilik %2$s?</string>
-    <string name="onboarding_privacy_open_failed">Tidak dapat membuka dasar privasi. Anda boleh menyalin alamat di bawah dan membukanya dalam pelayar.</string>
     <string name="deselect_track_by_artist">Nyahpilih %1$s oleh %2$s</string>
     <string name="pause_track_by_artist">Jeda %1$s oleh %2$s</string>
     <string name="settings_requires_enabled">Dayakan %1$s untuk menukar tetapan ini</string>
@@ -1088,7 +1086,6 @@
     <string name="onboarding_sentry_opt_in">Pelaporan Sentry adalah pilihan dan hanya dihidupkan apabila anda memilih Ya.</string>
     <string name="onboarding_sentry_diagnostics">Laporan membantu kami mendiagnosis ranap, ralat aplikasi dan kegagalan main balik.</string>
     <string name="onboarding_sentry_private">Maklumat log masuk, token, kuki dan URL bertandatangan tidak disertakan dalam laporan.</string>
-    <string name="onboarding_privacy_policy">Baca dasar privasi kami</string>
     <string name="onboarding_notification_downloads">Kemajuan muat turun</string>
     <string name="onboarding_notification_playback">Main balik latar belakang yang boleh dipercayai</string>
     <string name="onboarding_step_of">Langkah %1$d daripada %2$d</string>

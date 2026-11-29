@@ -1068,7 +1068,7 @@ private fun LibrarySortType.isAvailableFor(filter: LibraryFilter?): Boolean =
 
         LibrarySortType.PLAYTIME -> {
             filter in
-                setOf(LibraryFilter.ARTISTS, LibraryFilter.ALBUMS, LibraryFilter.PLAYLISTS, null)
+                setOf(LibraryFilter.TRACKS, LibraryFilter.ARTISTS, LibraryFilter.ALBUMS, LibraryFilter.PLAYLISTS, null)
         }
 
         else -> {
@@ -1386,7 +1386,7 @@ internal fun <T : Comparable<T>> List<YTItem>.sortedByLibraryMetadata(
 internal val LibrarySortType.defaultDirection: SortDirection
     get() =
         if (this in
-            setOf(LibrarySortType.RECENTLY_ADDED, LibrarySortType.LAST_UPDATED, LibrarySortType.DOWNLOADED)
+            setOf(LibrarySortType.RECENTLY_ADDED, LibrarySortType.LAST_UPDATED, LibrarySortType.DOWNLOADED, LibrarySortType.PLAYTIME)
         ) {
             SortDirection.DESCENDING
         } else {
@@ -1406,6 +1406,7 @@ private fun libraryPlaytime(item: YTItem): Long? =
         is ArtistItem -> item.playtime
         is AlbumItem -> item.playtime
         is PlaylistItem -> item.playtime
+        is SongItem -> item.playtime
         else -> null
     }
 

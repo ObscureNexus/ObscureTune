@@ -658,7 +658,6 @@
     <string name="device_connect_device_type_and_model">%1$s · %2$s</string>
     <string name="device_connect_picker_title">Connecter un appareil</string>
     <string name="device_connect_available">Disponible</string>
-    <string name="side_menu_welcome">Bienvenue sur Metrolist</string>
     <string name="action_cannot_be_undone">Cette action est irréversible.</string>
     <string name="add">Ajouter</string>
     <string name="add_a_song">Ajouter un titre</string>
@@ -1388,7 +1387,6 @@
     <string name="device_connect_sync_too_large">La file d\u0027attente est trop longue pour être synchronisée.</string>
     <string name="device_connect_sync_stale_queue">La file d\u0027attente a changé. Réessayez.</string>
     <string name="token_login_show_token">Afficher le jeton</string>
-    <string name="onboarding_privacy_policy">Lire notre politique de confidentialité</string>
     <string name="onboarding_welcome_description">Réglez les paramètres de confidentialité et les permissions de l\u0027application avant votre première écoute.</string>
     <string name="onboarding_crash_reports_title">Contribuez à améliorer Metrolist</string>
     <string name="onboarding_migration_title">Importez votre bibliothèque Metrolist v13</string>
@@ -2094,7 +2092,6 @@
     <string name="speed_dial_surprise_action">Ouvrir un élément au hasard</string>
     <string name="playback_position_time">%1$s sur %2$s</string>
     <string name="listen_together_invitation_leave_message">Vous êtes dans le salon %1$s. Le quitter pour ouvrir le formulaire d'accès au salon %2$s ?</string>
-    <string name="onboarding_privacy_open_failed">Impossible d'ouvrir la politique de confidentialité. Vous pouvez copier l'adresse ci-dessous et l'ouvrir dans votre navigateur.</string>
     <string name="deselect_track_by_artist">Désélectionner %1$s de %2$s</string>
     <string name="pause_track_by_artist">Mettre en pause %1$s de %2$s</string>
     <string name="settings_requires_enabled">Activez %1$s pour modifier ce paramètre</string>

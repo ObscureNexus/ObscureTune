@@ -208,7 +208,6 @@
     <string name="speed_dial_surprise_action">Open a random item</string>
     <string name="playback_position_time">%1$s of %2$s</string>
     <string name="listen_together_invitation_leave_message">You are in room %1$s. Leave it to open the join form for room %2$s?</string>
-    <string name="onboarding_privacy_open_failed">Could not open the privacy policy. You can copy the address below and open it in your browser.</string>
     <string name="deselect_track_by_artist">Deselect %1$s by %2$s</string>
     <string name="pause_track_by_artist">Pause %1$s by %2$s</string>
     <string name="settings_requires_enabled">Enable %1$s to change this setting</string>
@@ -242,7 +241,6 @@
     <string name="onboarding_sentry_opt_in">Sentry reporting is optional and only turns on when you choose Yes.</string>
     <string name="onboarding_sentry_diagnostics">Reports help us diagnose crashes, app errors, and playback failures.</string>
     <string name="onboarding_sentry_private">Credentials, tokens, cookies, and signed URLs are excluded from reports.</string>
-    <string name="onboarding_privacy_policy">Read our privacy policy</string>
     <string name="onboarding_notification_downloads">Download progress</string>
     <string name="onboarding_notification_playback">Reliable background playback</string>
     <string name="onboarding_step_of">Step %1$d of %2$d</string>

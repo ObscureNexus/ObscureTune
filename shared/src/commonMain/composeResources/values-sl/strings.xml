@@ -490,7 +490,6 @@
     <string name="speed_dial_surprise_action">Odpri naključni element</string>
     <string name="playback_position_time">%1$s od %2$s</string>
     <string name="listen_together_invitation_leave_message">Ste v sobi %1$s. Jo želite zapustiti in odpreti obrazec za pridružitev sobi %2$s?</string>
-    <string name="onboarding_privacy_open_failed">Pravilnika o zasebnosti ni bilo mogoče odpreti. Spodnji naslov lahko kopirate in ga odprete v brskalniku.</string>
     <string name="deselect_track_by_artist">Prekliči izbiro skladbe %1$s izvajalca %2$s</string>
     <string name="pause_track_by_artist">Zaustavi skladbo %1$s izvajalca %2$s</string>
     <string name="settings_requires_enabled">Omogočite %1$s, da spremenite to nastavitev</string>
@@ -524,7 +523,6 @@
     <string name="onboarding_sentry_opt_in">Pošiljanje poročil prek storitve Sentry je izbirno in se vklopi le, ko izberete Da.</string>
     <string name="onboarding_sentry_diagnostics">Poročila nam pomagajo diagnosticirati sesutja, napake aplikacije in težave s predvajanjem.</string>
     <string name="onboarding_sentry_private">Prijavni podatki, žetoni, piškotki in podpisani naslovi URL niso vključeni v poročila.</string>
-    <string name="onboarding_privacy_policy">Preberite naš pravilnik o zasebnosti</string>
     <string name="onboarding_notification_downloads">Napredek prenosa</string>
     <string name="onboarding_notification_playback">Zanesljivo predvajanje v ozadju</string>
     <string name="onboarding_step_of">Korak %1$d od %2$d</string>

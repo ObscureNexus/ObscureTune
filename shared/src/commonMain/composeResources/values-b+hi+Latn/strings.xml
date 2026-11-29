@@ -601,7 +601,6 @@
     <string name="device_connect_rescan">Fir se scan kare</string>
     <string name="device_connect_account_mismatch">Alag khata</string>
     <string name="device_connect_grant_permission">Anumati de</string>
-    <string name="side_menu_welcome">Metrolist me aapka swagat hai</string>
     <string name="action_cannot_be_undone">Karya purvvat nahi ki jaa sakti.</string>
     <string name="add">Jode</string>
     <string name="add_a_song">Gaana jode</string>
@@ -800,7 +799,6 @@
     <string name="speed_dial_surprise_action">Koi random item kholein</string>
     <string name="playback_position_time">%2$s mein se %1$s</string>
     <string name="listen_together_invitation_leave_message">Aap kamre %1$s mein hain. Kamre %2$s mein judne ka form kholne ke liye ise chhodein?</string>
-    <string name="onboarding_privacy_open_failed">Nijta neeti nahi khul saki. Neeche diya pata copy karke apne browser mein khol sakte hain.</string>
     <string name="deselect_track_by_artist">%2$s ke gaane %1$s ka chayan hatayein</string>
     <string name="pause_track_by_artist">%2$s ka gaana %1$s rokein</string>
     <string name="settings_requires_enabled">Yeh setting badalne ke liye %1$s chalu karein</string>
@@ -834,7 +832,6 @@
     <string name="onboarding_sentry_opt_in">Sentry reporting vaikalpik hai aur sirf Haan chunne par chalu hoti hai.</string>
     <string name="onboarding_sentry_diagnostics">Reports se hamein crashes, app ki gadbadiyon aur gaane chalne ki samasyaon ka pata lagane mein madad milti hai.</string>
     <string name="onboarding_sentry_private">Login ki jaankari, tokens, cookies aur signed URLs reports mein shaamil nahi hote.</string>
-    <string name="onboarding_privacy_policy">Hamari gopniyata neeti padhein</string>
     <string name="onboarding_notification_downloads">Download ki pragati</string>
     <string name="onboarding_notification_playback">Background mein bharosemand playback</string>
     <string name="onboarding_step_of">Kadam %1$d, kul %2$d</string>

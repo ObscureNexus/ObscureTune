@@ -603,7 +603,6 @@
     <string name="device_connect_rescan">Etsi uudestaan</string>
     <string name="device_connect_account_mismatch">Eri tili</string>
     <string name="device_connect_grant_permission">Myönnä lupa</string>
-    <string name="side_menu_welcome">Tervetuloa Metrolistiin</string>
     <string name="action_cannot_be_undone">Tätä toimintoa ei voi peruuttaa.</string>
     <string name="add">Lisää</string>
     <string name="add_a_song">Lisää kappale</string>
@@ -1166,7 +1165,6 @@
     <string name="onboarding_settings_hint">Muuta Metrolistin asetuksia oikean yläkulman valikosta.</string>
     <string name="continue_action">Jatka</string>
     <string name="onboarding_sentry_private">Kirjautumistiedot, tokenit, evästeet ja allekirjoitetut URL-osoitteet eivät sisälly raportteihin.</string>
-    <string name="onboarding_privacy_policy">Lue yksityisyyskäytäntömme</string>
     <string name="finish">Lopeta</string>
     <string name="ai_deepl_formality_less">Rennompi</string>
     <string name="listening">Kuunnellaan…</string>
@@ -2080,7 +2078,6 @@
     <string name="speed_dial_surprise_action">Avaa satunnainen kohde</string>
     <string name="playback_position_time">%1$s / %2$s</string>
     <string name="listen_together_invitation_leave_message">Olet huoneessa %1$s. Poistutaanko siitä ja avataanko huoneen %2$s liittymislomake?</string>
-    <string name="onboarding_privacy_open_failed">Tietosuojakäytäntöä ei voitu avata. Voit kopioida alla olevan osoitteen ja avata sen selaimessa.</string>
     <string name="deselect_track_by_artist">Poista kappaleen %1$s ● %2$s valinta</string>
     <string name="pause_track_by_artist">Keskeytä %1$s ● %2$s</string>
     <string name="settings_requires_enabled">Ota %1$s käyttöön muuttaaksesi tätä asetusta</string>

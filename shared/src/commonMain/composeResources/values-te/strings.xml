@@ -590,7 +590,6 @@
     <string name="speed_dial_surprise_action">యాదృచ్ఛిక అంశాన్ని తెరవండి</string>
     <string name="playback_position_time">%2$sలో %1$s</string>
     <string name="listen_together_invitation_leave_message">మీరు %1$s గదిలో ఉన్నారు. %2$s గదిలో చేరే ఫారమ్‌ను తెరవడానికి ఈ గది నుంచి బయటకు రావాలా?</string>
-    <string name="onboarding_privacy_open_failed">గోప్యతా విధానాన్ని తెరవలేకపోయాము. దిగువ చిరునామాను కాపీ చేసి మీ బ్రౌజర్‌లో తెరవవచ్చు.</string>
     <string name="deselect_track_by_artist">%2$s పాడిన %1$s ఎంపికను తీసివేయండి</string>
     <string name="pause_track_by_artist">%2$s పాడిన %1$sను పాజ్ చేయండి</string>
     <string name="settings_requires_enabled">ఈ సెట్టింగ్‌ను మార్చడానికి %1$s ప్రారంభించండి</string>
@@ -624,7 +623,6 @@
     <string name="onboarding_sentry_opt_in">Sentry నివేదికలు పంపడం ఐచ్ఛికం; మీరు అవును ఎంచుకున్నప్పుడే ప్రారంభమవుతుంది.</string>
     <string name="onboarding_sentry_diagnostics">క్రాష్‌లు, యాప్ లోపాలు, ప్లేబ్యాక్ వైఫల్యాలను నిర్ధారించడంలో నివేదికలు మాకు సహాయపడతాయి.</string>
     <string name="onboarding_sentry_private">లాగిన్ వివరాలు, టోకెన్‌లు, కుకీలు, సంతకం చేసిన URLలు నివేదికలలో చేర్చబడవు.</string>
-    <string name="onboarding_privacy_policy">మా గోప్యతా విధానాన్ని చదవండి</string>
     <string name="onboarding_notification_downloads">డౌన్‌లోడ్ పురోగతి</string>
     <string name="onboarding_notification_playback">నమ్మదగిన నేపథ్య ప్లేబ్యాక్</string>
     <string name="onboarding_step_of">దశ %1$d, మొత్తం %2$d</string>

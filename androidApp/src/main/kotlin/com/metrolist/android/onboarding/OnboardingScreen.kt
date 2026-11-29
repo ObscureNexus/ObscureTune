@@ -51,9 +51,9 @@ import com.metrolist.shared.generated.resources.onboarding_notifications_descrip
 import com.metrolist.shared.generated.resources.onboarding_notifications_title
 import com.metrolist.shared.generated.resources.onboarding_playback_description
 import com.metrolist.shared.generated.resources.onboarding_welcome_description
+import com.metrolist.shared.generated.resources.onboarding_welcome_title
 import com.metrolist.shared.generated.resources.settings_localization
 import com.metrolist.shared.generated.resources.settings_playback
-import com.metrolist.shared.generated.resources.side_menu_welcome
 import com.metrolist.shared.generated.resources.yes
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.ahu.Ahu
@@ -388,7 +388,7 @@ internal fun OnboardingScreen(
 private fun OnboardingPage.title(): String =
     stringResource(
         when (this) {
-            OnboardingPage.WELCOME -> Res.string.side_menu_welcome
+            OnboardingPage.WELCOME -> Res.string.onboarding_welcome_title
             OnboardingPage.MIGRATION -> Res.string.onboarding_migration_title
             OnboardingPage.MIGRATION_COMPLETE -> Res.string.onboarding_migration_complete_title
             OnboardingPage.CRASH_REPORTS -> Res.string.onboarding_crash_reports_title

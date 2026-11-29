@@ -617,7 +617,6 @@
     <string name="device_connect_account_mismatch">Cuenta diferente</string>
     <string name="device_connect_permission_needed">Se requiere permiso de red local para encontrar y conectar dispositivos.</string>
     <string name="device_connect_grant_permission">Conceder permiso</string>
-    <string name="side_menu_welcome">Te damos la bienvenida a Metrolist</string>
     <string name="action_cannot_be_undone">Esta acción no puede deshacerse.</string>
     <string name="add">Agregar</string>
     <string name="add_a_song">Agregar una canción</string>
@@ -1218,7 +1217,6 @@
     <string name="onboarding_sentry_opt_in">Los reportes de Sentry son opcionales y solo se activan cuando eliges Sí.</string>
     <string name="onboarding_sentry_diagnostics">Los reportes nos ayudan a diagnosticar cierres inesperados, errores de la app y fallos de reproducción.</string>
     <string name="onboarding_sentry_private">Las credenciales, tokens, cookies y URLs firmadas se excluyen de los reportes.</string>
-    <string name="onboarding_privacy_policy">Lee nuestra política de privacidad</string>
     <string name="onboarding_notification_downloads">Progreso de descargas</string>
     <string name="onboarding_notification_playback">Reproducción en segundo plano confiable</string>
     <string name="onboarding_step_of">Paso %1$d de %2$d</string>
@@ -2054,7 +2052,6 @@
     <string name="speed_dial_surprise_action">Abrir un elemento al azar</string>
     <string name="playback_position_time">%1$s de %2$s</string>
     <string name="listen_together_invitation_leave_message">Estás en la sala %1$s. ¿Salir para abrir el formulario de ingreso a la sala %2$s?</string>
-    <string name="onboarding_privacy_open_failed">No se pudo abrir la política de privacidad. Puedes copiar la dirección de abajo y abrirla en tu navegador.</string>
     <string name="deselect_track_by_artist">Deseleccionar %1$s de %2$s</string>
     <string name="pause_track_by_artist">Pausar %1$s de %2$s</string>
     <string name="settings_requires_enabled">Activa %1$s para cambiar esta configuración</string>

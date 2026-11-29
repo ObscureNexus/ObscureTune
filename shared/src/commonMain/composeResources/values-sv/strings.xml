@@ -602,7 +602,6 @@
     <string name="device_connect_account_mismatch">Annat konto</string>
     <string name="device_connect_permission_needed">Åtkomst till det lokala nätverket krävs för att hitta och ansluta till enheter.</string>
     <string name="device_connect_grant_permission">Bevilja tillstånd</string>
-    <string name="side_menu_welcome">Välkommen till Metrolist</string>
     <string name="action_cannot_be_undone">Denna åtgärd kan inte ångras.</string>
     <string name="add">Lägg till</string>
     <string name="add_a_song">Lägg till en låt</string>
@@ -1180,7 +1179,6 @@
     <string name="onboarding_sentry_opt_in">Sentry-rapportering är valfri och aktiveras endast när du väljer Ja.</string>
     <string name="onboarding_sentry_diagnostics">Rapporter hjälper oss att identifiera krascher, appfel och problem med uppspelning.</string>
     <string name="onboarding_sentry_private">Inloggningsuppgifter, tokens, cookies och signerade URL-adresser exkluderas från rapporterna.</string>
-    <string name="onboarding_privacy_policy">Läs vår integritetspolicy</string>
     <string name="onboarding_notification_downloads">Nedladdningsframsteg</string>
     <string name="onboarding_notification_playback">Pålitlig bakgrundsupspelning</string>
     <string name="onboarding_step_of">Steg %1$d av %2$d</string>
@@ -1560,7 +1558,6 @@
     <string name="speed_dial_surprise_action">Öppna ett slumpmässigt objekt</string>
     <string name="playback_position_time">%1$s av %2$s</string>
     <string name="listen_together_invitation_leave_message">Du är i rum %1$s. Vill du lämna det för att öppna formuläret för att gå med i rum %2$s?</string>
-    <string name="onboarding_privacy_open_failed">Det gick inte att öppna integritetspolicyn. Du kan kopiera adressen nedan och öppna den i webbläsaren.</string>
     <string name="deselect_track_by_artist">Avmarkera %1$s av %2$s</string>
     <string name="pause_track_by_artist">Pausa %1$s av %2$s</string>
     <string name="settings_requires_enabled">Aktivera %1$s för att ändra den här inställningen</string>

@@ -355,7 +355,6 @@
     <string name="speed_dial_surprise_action">Адкрыць выпадковы элемент</string>
     <string name="playback_position_time">%1$s з %2$s</string>
     <string name="listen_together_invitation_leave_message">Вы ў пакоі %1$s. Пакінуць яго, каб адкрыць форму далучэння да пакоя %2$s?</string>
-    <string name="onboarding_privacy_open_failed">Не ўдалося адкрыць палітыку прыватнасці. Вы можаце скапіраваць адрас ніжэй і адкрыць яго ў браўзеры.</string>
     <string name="deselect_track_by_artist">Зняць выбар з песні %1$s выканаўцы %2$s</string>
     <string name="pause_track_by_artist">Прыпыніць %1$s выканаўцы %2$s</string>
     <string name="settings_requires_enabled">Уключыце %1$s, каб змяніць гэтую наладу</string>
@@ -389,7 +388,6 @@
     <string name="onboarding_sentry_opt_in">Справаздачы Sentry неабавязковыя і ўключаюцца толькі тады, калі вы выбіраеце «Так».</string>
     <string name="onboarding_sentry_diagnostics">Справаздачы дапамагаюць нам выяўляць збоі, памылкі праграмы і праблемы прайгравання.</string>
     <string name="onboarding_sentry_private">Уліковыя даныя, токены, файлы cookie і падпісаныя URL-адрасы не трапляюць у справаздачы.</string>
-    <string name="onboarding_privacy_policy">Прачытаць нашу палітыку прыватнасці</string>
     <string name="onboarding_notification_downloads">Ход спампоўкі</string>
     <string name="onboarding_notification_playback">Надзейнае фонавае прайграванне</string>
     <string name="onboarding_step_of">Крок %1$d з %2$d</string>

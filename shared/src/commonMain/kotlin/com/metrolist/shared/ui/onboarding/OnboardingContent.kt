@@ -80,8 +80,7 @@ import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.app_name
 import com.metrolist.shared.generated.resources.onboarding_notification_downloads
 import com.metrolist.shared.generated.resources.onboarding_notification_playback
-import com.metrolist.shared.generated.resources.onboarding_privacy_open_failed
-import com.metrolist.shared.generated.resources.onboarding_privacy_policy
+import com.metrolist.shared.generated.resources.onboarding_privacy_local
 import com.metrolist.shared.generated.resources.onboarding_sentry_diagnostics
 import com.metrolist.shared.generated.resources.onboarding_sentry_opt_in
 import com.metrolist.shared.generated.resources.onboarding_sentry_private
@@ -302,7 +301,7 @@ private fun OnboardingPageLayout(
                                 }
                                 if (pageContent.page == OnboardingPage.CRASH_REPORTS || pageWelcome) {
                                     Spacer(Modifier.height(16.dp))
-                                    PrivacyLink()
+                                    PrivacyNote()
                                 }
                                 featureContent(pageContent.page)
                                 pageContent.error?.let {
@@ -331,26 +330,12 @@ private fun OnboardingPageLayout(
 }
 
 @Composable
-private fun PrivacyLink() {
-    val uriHandler = LocalUriHandler.current
-    val privacyUrl = "https://metrolist.cc/privacy"
-    var openFailed by remember { mutableStateOf(false) }
-    Column {
-        TextButton(
-            onClick = { openFailed = runCatching { uriHandler.openUri(privacyUrl) }.isFailure },
-            shapes = ahuButtonShapes(),
-        ) {
-            Text(stringResource(Res.string.onboarding_privacy_policy))
-        }
-        if (openFailed) {
-            Text(
-                stringResource(Res.string.onboarding_privacy_open_failed),
-                color = MaterialTheme.colorScheme.error,
-                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-            )
-            SelectionContainer { Text(privacyUrl) }
-        }
-    }
+private fun PrivacyNote() {
+    Text(
+        stringResource(Res.string.onboarding_privacy_local),
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
 }
 
 @Composable

@@ -576,7 +576,6 @@
     <string name="device_connect_rescan">Rescan</string>
     <string name="device_connect_account_mismatch">Ibang account</string>
     <string name="device_connect_grant_permission">Magbigay ng pahintulot</string>
-    <string name="side_menu_welcome">Maligayang pagdating sa Metrolist</string>
     <string name="action_cannot_be_undone">Hindi mababalik ang aksyong ito.</string>
     <string name="add">Idagdag</string>
     <string name="add_a_song">Idagdag ang kanta</string>
@@ -1187,7 +1186,6 @@
     <string name="onboarding_sentry_opt_in">Opsyonal ang Sentry reporting at mapapagana lang kapag pinili mo ang Oo.</string>
     <string name="onboarding_sentry_diagnostics">Nakakatulong ang mga report sa pagtukoy ng mga crash, error sa app, at problema sa playback.</string>
     <string name="onboarding_sentry_private">Hindi isinasama sa mga report ang credentials, token, cookie, at signed URL.</string>
-    <string name="onboarding_privacy_policy">Basahin ang aming patakaran sa privacy</string>
     <string name="onboarding_notification_downloads">Progreso ng pag-download</string>
     <string name="onboarding_notification_playback">Maaasahang playback sa background</string>
     <string name="onboarding_step_of">Hakbang %1$d sa %2$d</string>
@@ -1876,7 +1874,6 @@
     <string name="speed_dial_surprise_action">Magbukas ng sapalarang item</string>
     <string name="playback_position_time">%1$s ng %2$s</string>
     <string name="listen_together_invitation_leave_message">Nasa room %1$s ka. Umalis dito para buksan ang form ng pagsali sa room %2$s?</string>
-    <string name="onboarding_privacy_open_failed">Hindi mabuksan ang patakaran sa privacy. Puwede mong kopyahin ang address sa ibaba at buksan ito sa browser mo.</string>
     <string name="deselect_track_by_artist">Alisin sa pagkakapili ang %1$s ni %2$s</string>
     <string name="pause_track_by_artist">I-pause ang %1$s ni %2$s</string>
     <string name="settings_requires_enabled">I-on ang %1$s para mabago ang setting na ito</string>

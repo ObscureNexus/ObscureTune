@@ -201,7 +201,6 @@
     <string name="speed_dial_surprise_action">අහඹු අයිතමයක් විවෘත කරන්න</string>
     <string name="playback_position_time">%2$s න් %1$s</string>
     <string name="listen_together_invitation_leave_message">ඔබ සිටින්නේ %1$s කාමරයේය. %2$s කාමරයට එක්වීමේ පෝරමය විවෘත කිරීමට එයින් ඉවත් වන්නද?</string>
-    <string name="onboarding_privacy_open_failed">රහස්‍යතා ප්‍රතිපත්තිය විවෘත කළ නොහැකි විය. පහත ලිපිනය පිටපත් කර ඔබගේ බ්‍රවුසරයෙන් විවෘත කළ හැක.</string>
     <string name="deselect_track_by_artist">%2$s ගේ %1$s තේරීම ඉවත් කරන්න</string>
     <string name="pause_track_by_artist">%2$s ගේ %1$s විරාම කරන්න</string>
     <string name="settings_requires_enabled">මෙම සැකසුම වෙනස් කිරීමට %1$s සක්‍රිය කරන්න</string>
@@ -235,7 +234,6 @@
     <string name="onboarding_sentry_opt_in">Sentry වාර්තාකරණය අනිවාර්ය නොවන අතර ඔබ ඔව් තෝරාගත් විට පමණක් සක්‍රිය වේ.</string>
     <string name="onboarding_sentry_diagnostics">බිඳවැටීම්, යෙදුම් දෝෂ සහ ධාවන අසාර්ථකවීම්වල හේතු හඳුනාගැනීමට වාර්තා අපට උපකාරී වේ.</string>
     <string name="onboarding_sentry_private">පිවිසුම් තොරතුරු, ටෝකන, කුකීස් සහ අත්සන් කළ URL වාර්තාවල ඇතුළත් නොවේ.</string>
-    <string name="onboarding_privacy_policy">අපගේ පෞද්ගලිකත්ව ප්‍රතිපත්තිය කියවන්න</string>
     <string name="onboarding_notification_downloads">බාගැනීමේ ප්‍රගතිය</string>
     <string name="onboarding_notification_playback">විශ්වාසදායක පසුබිම් ධාවනය</string>
     <string name="onboarding_step_of">පියවර %1$d, මුළු පියවර %2$d</string>

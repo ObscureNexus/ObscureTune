@@ -951,7 +951,6 @@
     <string name="onboarding_migrate_library">Zet mijn bibliotheek over</string>
     <string name="onboarding_sentry_diagnostics">Rapporten helpen ons bij het opsporen van crashes, app-fouten en afspeelfouten.</string>
     <string name="onboarding_sentry_private">Inloggegevens, tokens, cookies en ondertekende URL\u0027s worden niet in de rapporten opgenomen.</string>
-    <string name="onboarding_privacy_policy">Lees ons privacybeleid</string>
     <string name="onboarding_notification_downloads">Voortgang van de download</string>
     <string name="onboarding_notification_playback">Betrouwbare afspeling op de achtergrond</string>
     <string name="onboarding_step_of">Stap %1$d van de %2$d</string>
@@ -1228,7 +1227,6 @@
     <string name="speed_dial_surprise_action">Een willekeurig item openen</string>
     <string name="playback_position_time">%1$s van %2$s</string>
     <string name="listen_together_invitation_leave_message">Je zit in kamer %1$s. Wil je deze verlaten om het deelnameformulier voor kamer %2$s te openen?</string>
-    <string name="onboarding_privacy_open_failed">Het privacybeleid kon niet worden geopend. Je kunt het onderstaande adres kopiëren en in je browser openen.</string>
     <string name="deselect_track_by_artist">%1$s van %2$s deselecteren</string>
     <string name="pause_track_by_artist">%1$s van %2$s pauzeren</string>
     <string name="settings_requires_enabled">Schakel %1$s in om deze instelling te wijzigen</string>

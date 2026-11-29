@@ -345,5 +345,12 @@ Aussehen > „Large screens and cars“ und „Night and screen“, Player > „
 - Pause durch das Auto (Upstream-Issue #5408): Im Code gibt es zwei Wege, auf denen die Wiedergabe nach einer äußeren Pause wieder anlaufen kann, beide standardmäßig aus: „Pause bei Stummschaltung“ (setzt beim Aufheben der Stummschaltung fort) und „Bei Bluetooth-Verbindung fortsetzen“. Die Ansagen-Pause pausiert nur, solange Navigationsansagen laufen. Nicht reproduziert, kein Auto vorhanden.
 
 - Tests auf dem Emulator: Android 8.0 (API 26, x86_64) startet die App ohne Absturz bis zum Einrichtungsassistenten (nur dort geprüft, Wiedergabe und Hauptoberfläche nicht). Fokusnavigation (D-Pad) funktioniert im Dreispaltenlayout, der Fokus ist an den Player-Schaltflächen als grüner Rahmen sichtbar; an den Tabs ist er nur schwach zu erkennen.
-- Auffällig im Einrichtungsassistenten: Er heißt noch „Welcome to Metrolist“ und enthält „Read our privacy policy“ (verweist vermutlich auf das Originalprojekt); beides ist noch nicht an den Fork angepasst.
+- Einrichtungsassistent: Titel „Welcome to Metrolist AHU“; der Link auf die Datenschutzerklärung des Originalprojekts ist durch einen kurzen Hinweistext ersetzt (keine Analyse- oder Absturzdaten, nur YouTube Music und selbst aktivierte Dienste).
 - Infoseite: Beschreibung als Stichpunkte (Dreispaltenansicht, IBM-Carbon-Design, Querformat first für Tablets, Head Units und Handys, informationsdicht).
+
+## Schnellaktionen, Sortierung, langsames Netz
+
+- Songaktionen des Players (Playlist-Zelle): neuer Eintrag Download / Download entfernen (`AhuHostDownloads`, Android-Umsetzung in `AhuHostAudio.kt`, gleiche Logik wie im ⋮-Menü).
+- Library, Tracks: Sortierung „Listening time“ (Most played), absteigend als Standard; `SongItem.playtime` aus `totalPlayTime`. Die Sortierung „Updated“ (zuletzt verwendet) gab es für Playlists schon.
+- Langsames Netz (Upstream-Issue #5280): Playlist-Seiten warten höchstens 8 s auf das Netz, wenn eine lokale Kopie existiert, und zeigen sonst diese (`SLOW_NETWORK_LOCAL_FALLBACK_MS`). Alben nutzen eine vollständige lokale Kopie ohnehin sofort. Nicht auf einem langsamen Netz getestet.
+- Gapless/Crossfade: im Code vorhanden (`crossfadeGapless`: Album-Übergänge ohne Überblendung, Crossfade-Controller); eine Messung mit langen Alben steht aus, auf dem Emulator nicht aussagekräftig.

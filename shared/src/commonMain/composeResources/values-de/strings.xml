@@ -606,7 +606,6 @@
     <string name="device_connect_account_mismatch">Anderer Account</string>
     <string name="device_connect_permission_needed">Zugriff auf das lokale Netzwerk ist erforderlich, um Geräte zu finden und sich zu verbinden.</string>
     <string name="device_connect_grant_permission">Berechtigung gewähren</string>
-    <string name="side_menu_welcome">Willkommen bei Metrolist</string>
     <string name="action_cannot_be_undone">Diese Aktion kann nicht rückgängig gemacht werden.</string>
     <string name="add">Hinzufügen</string>
     <string name="add_a_song">Einen Song hinzufügen</string>
@@ -1182,7 +1181,6 @@
     <string name="onboarding_sentry_opt_in">Sentry-Berichte sind optional und werden nur aktiviert, wenn du \u0022Ja\u0022 wählst.</string>
     <string name="onboarding_sentry_diagnostics">Meldungen helfen uns Abstürze, Appfehler und Wiedergabeprobleme zu diagnostizieren.</string>
     <string name="onboarding_sentry_private">Anmeldeinformationen, Tokens, Cookies und signierte URLs sind aus Meldungen ausgeschlossen.</string>
-    <string name="onboarding_privacy_policy">Lies unsere Datenschutzerklärung</string>
     <string name="onboarding_notification_downloads">Download-Fortschritt</string>
     <string name="onboarding_notification_playback">Zuverlässige Hintergrundwiedergabe</string>
     <string name="onboarding_step_of">Schritt %1$d von %2$d</string>
@@ -2099,7 +2097,6 @@
     <string name="speed_dial_surprise_action">Zufälligen Eintrag öffnen</string>
     <string name="playback_position_time">%1$s von %2$s</string>
     <string name="listen_together_invitation_leave_message">Du bist im Raum %1$s. Möchtest du ihn verlassen, um das Beitrittsformular für Raum %2$s zu öffnen?</string>
-    <string name="onboarding_privacy_open_failed">Die Datenschutzerklärung konnte nicht geöffnet werden. Du kannst die Adresse unten kopieren und in deinem Browser öffnen.</string>
     <string name="deselect_track_by_artist">Auswahl %1$s von %2$s aufheben</string>
     <string name="pause_track_by_artist">%1$s von %2$s pausieren</string>
     <string name="settings_requires_enabled">Aktiviere %1$s, um diese Einstellung zu ändern</string>

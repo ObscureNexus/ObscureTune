@@ -369,7 +369,6 @@
     <string name="speed_dial_surprise_action">Opne eit tilfeldig element</string>
     <string name="playback_position_time">%1$s av %2$s</string>
     <string name="listen_together_invitation_leave_message">Du er i rom %1$s. Vil du gå ut av det for å opne skjemaet for å bli med i rom %2$s?</string>
-    <string name="onboarding_privacy_open_failed">Klarte ikkje å opne personvernfråsegna. Du kan kopiere adressa nedanfor og opne henne i nettlesaren.</string>
     <string name="deselect_track_by_artist">Fjern merkinga av %1$s av %2$s</string>
     <string name="pause_track_by_artist">Set %1$s av %2$s på pause</string>
     <string name="settings_requires_enabled">Slå på %1$s for å endre denne innstillinga</string>
@@ -403,7 +402,6 @@
     <string name="onboarding_sentry_opt_in">Sentry-rapportering er valfritt og blir berre slått på når du vel Ja.</string>
     <string name="onboarding_sentry_diagnostics">Rapportane hjelper oss med å diagnostisere krasj, appfeil og avspelingsfeil.</string>
     <string name="onboarding_sentry_private">Innloggingsopplysningar, token, informasjonskapslar og signerte nettadresser blir utelatne frå rapportane.</string>
-    <string name="onboarding_privacy_policy">Les personvernfråsegna vår</string>
     <string name="onboarding_notification_downloads">Nedlastingsframdrift</string>
     <string name="onboarding_notification_playback">Påliteleg avspeling i bakgrunnen</string>
     <string name="onboarding_step_of">Steg %1$d av %2$d</string>

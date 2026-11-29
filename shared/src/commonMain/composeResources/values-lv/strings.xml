@@ -202,7 +202,6 @@
     <string name="speed_dial_surprise_action">Atvērt nejaušu vienumu</string>
     <string name="playback_position_time">%1$s no %2$s</string>
     <string name="listen_together_invitation_leave_message">Jūs atrodaties telpā %1$s. Vai atstāt to, lai atvērtu pievienošanās veidlapu telpai %2$s?</string>
-    <string name="onboarding_privacy_open_failed">Neizdevās atvērt privātuma politiku. Varat nokopēt tālāk norādīto adresi un atvērt to pārlūkprogrammā.</string>
     <string name="deselect_track_by_artist">Noņemt atlasi dziesmai %1$s (izpildītājs: %2$s)</string>
     <string name="pause_track_by_artist">Pauzēt dziesmu %1$s (izpildītājs: %2$s)</string>
     <string name="settings_requires_enabled">Ieslēdziet %1$s, lai mainītu šo iestatījumu</string>
@@ -236,7 +235,6 @@
     <string name="onboarding_sentry_opt_in">Sentry pārskatu sūtīšana nav obligāta un tiek ieslēgta tikai tad, ja izvēlaties Jā.</string>
     <string name="onboarding_sentry_diagnostics">Pārskati palīdz mums diagnosticēt avārijas, lietotnes kļūdas un atskaņošanas kļūmes.</string>
     <string name="onboarding_sentry_private">Pieteikšanās dati, pilnvaras, sīkdatnes un parakstītie URL netiek iekļauti pārskatos.</string>
-    <string name="onboarding_privacy_policy">Lasīt mūsu privātuma politiku</string>
     <string name="onboarding_notification_downloads">Lejupielādes norise</string>
     <string name="onboarding_notification_playback">Uzticama atskaņošana fonā</string>
     <string name="onboarding_step_of">%1$d. darbība no %2$d</string>

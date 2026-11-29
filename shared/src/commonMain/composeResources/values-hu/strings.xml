@@ -378,7 +378,6 @@
     <string name="speed_dial_surprise_action">Véletlenszerű elem megnyitása</string>
     <string name="playback_position_time">%1$s / %2$s</string>
     <string name="listen_together_invitation_leave_message">A(z) %1$s szobában vagy. Kilépsz belőle a(z) %2$s szoba csatlakozási űrlapjának megnyitásához?</string>
-    <string name="onboarding_privacy_open_failed">Nem sikerült megnyitni az adatvédelmi tájékoztatót. Az alábbi címet kimásolhatod és megnyithatod a böngésződben.</string>
     <string name="deselect_track_by_artist">%1$s – %2$s kijelölésének megszüntetése</string>
     <string name="pause_track_by_artist">%1$s – %2$s szüneteltetése</string>
     <string name="settings_requires_enabled">A beállítás módosításához engedélyezd ezt: %1$s</string>
@@ -412,7 +411,6 @@
     <string name="onboarding_sentry_opt_in">A Sentry-jelentések küldése önkéntes, és csak az Igen választásakor kapcsol be.</string>
     <string name="onboarding_sentry_diagnostics">A jelentések segítenek az összeomlások, alkalmazáshibák és lejátszási hibák okának feltárásában.</string>
     <string name="onboarding_sentry_private">A jelentések nem tartalmaznak hitelesítő adatokat, tokeneket, sütiket és aláírt URL-eket.</string>
-    <string name="onboarding_privacy_policy">Adatvédelmi tájékoztatónk elolvasása</string>
     <string name="onboarding_notification_downloads">Letöltés állapota</string>
     <string name="onboarding_notification_playback">Megbízható lejátszás a háttérben</string>
     <string name="onboarding_step_of">%1$d. lépés / %2$d</string>

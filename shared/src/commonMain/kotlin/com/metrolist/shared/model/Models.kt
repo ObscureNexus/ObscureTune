@@ -56,6 +56,7 @@ data class SongItem(
     val playbackProgressPercent: Int? = null,
     override val isUnavailable: Boolean = false,
     val downloadedAt: Long? = null,
+    val playtime: Long? = null,
 ) : YTItem()
 
 val SongItem.artworkExplicitness: Boolean?

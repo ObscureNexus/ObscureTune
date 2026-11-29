@@ -366,7 +366,6 @@
     <string name="speed_dial_surprise_action">ஒரு சீரற்ற உருப்படியைத் திற</string>
     <string name="playback_position_time">%2$s இல் %1$s</string>
     <string name="listen_together_invitation_leave_message">நீங்கள் %1$s அறையில் உள்ளீர்கள். %2$s அறையில் இணைவதற்கான படிவத்தைத் திறக்க இந்த அறையை விட்டு வெளியேறவா?</string>
-    <string name="onboarding_privacy_open_failed">தனியுரிமைக் கொள்கையைத் திறக்க முடியவில்லை. கீழுள்ள முகவரியை நகலெடுத்து உங்கள் உலாவியில் திறக்கலாம்.</string>
     <string name="deselect_track_by_artist">%2$s வழங்கிய %1$s பாடலின் தேர்வை நீக்கு</string>
     <string name="pause_track_by_artist">%2$s வழங்கிய %1$s பாடலை இடைநிறுத்து</string>
     <string name="settings_requires_enabled">இந்த அமைப்பை மாற்ற %1$s என்பதை இயக்கவும்</string>
@@ -400,7 +399,6 @@
     <string name="onboarding_sentry_opt_in">Sentry அறிக்கையிடல் விருப்பத்திற்குரியது; ஆம் என்பதைத் தேர்ந்தெடுக்கும்போது மட்டுமே இயக்கப்படும்.</string>
     <string name="onboarding_sentry_diagnostics">செயலிழப்புகள், செயலிப் பிழைகள் மற்றும் இயக்கத் தோல்விகளைக் கண்டறிய அறிக்கைகள் உதவுகின்றன.</string>
     <string name="onboarding_sentry_private">உள்நுழைவுச் சான்றுகள், டோக்கன்கள், குக்கீகள் மற்றும் கையொப்பமிட்ட URL-கள் அறிக்கைகளில் சேர்க்கப்படாது.</string>
-    <string name="onboarding_privacy_policy">எங்கள் தனியுரிமைக் கொள்கையைப் படிக்கவும்</string>
     <string name="onboarding_notification_downloads">பதிவிறக்க முன்னேற்றம்</string>
     <string name="onboarding_notification_playback">நம்பகமான பின்னணி இயக்கம்</string>
     <string name="onboarding_step_of">படி %1$d, மொத்தம் %2$d</string>

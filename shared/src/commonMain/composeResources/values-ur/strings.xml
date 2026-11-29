@@ -200,7 +200,6 @@
     <string name="speed_dial_surprise_action">بے ترتیب منتخب کردہ آئٹم کھولیں</string>
     <string name="playback_position_time">%2$s میں سے %1$s</string>
     <string name="listen_together_invitation_leave_message">آپ کمرے %1$s میں ہیں۔ کمرے %2$s میں شمولیت کا فارم کھولنے کے لیے اسے چھوڑ دیں؟</string>
-    <string name="onboarding_privacy_open_failed">رازداری کی پالیسی نہیں کھل سکی۔ آپ نیچے دیا گیا پتہ کاپی کر کے اپنے براؤزر میں کھول سکتے ہیں۔</string>
     <string name="deselect_track_by_artist">%2$s کے %1$s کا انتخاب ہٹائیں</string>
     <string name="pause_track_by_artist">%2$s کا %1$s روکیں</string>
     <string name="settings_requires_enabled">یہ ترتیب بدلنے کے لیے %1$s فعال کریں۔</string>
@@ -234,7 +233,6 @@
     <string name="onboarding_sentry_opt_in">Sentry رپورٹنگ اختیاری ہے اور صرف ہاں منتخب کرنے پر فعال ہوتی ہے۔</string>
     <string name="onboarding_sentry_diagnostics">رپورٹس کریشز، ایپ کی خرابیوں اور پلے بیک کی ناکامیوں کی تشخیص میں ہماری مدد کرتی ہیں۔</string>
     <string name="onboarding_sentry_private">لاگ ان کی معلومات، ٹوکنز، کوکیز اور دستخط شدہ URLs رپورٹس میں شامل نہیں کیے جاتے۔</string>
-    <string name="onboarding_privacy_policy">ہماری رازداری کی پالیسی پڑھیں</string>
     <string name="onboarding_notification_downloads">ڈاؤن لوڈ کی پیش رفت</string>
     <string name="onboarding_notification_playback">قابل اعتماد پس منظر پلے بیک</string>
     <string name="onboarding_step_of">مرحلہ %1$d، کل %2$d</string>

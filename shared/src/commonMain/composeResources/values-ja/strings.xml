@@ -370,7 +370,6 @@
     <string name="speed_dial_surprise_action">ランダムな項目を開く</string>
     <string name="playback_position_time">%1$s / %2$s</string>
     <string name="listen_together_invitation_leave_message">現在ルーム %1$s に参加しています。退出してルーム %2$s の参加フォームを開きますか？</string>
-    <string name="onboarding_privacy_open_failed">プライバシーポリシーを開けませんでした。下のアドレスをコピーしてブラウザーで開くことができます。</string>
     <string name="deselect_track_by_artist">%2$s の %1$s の選択を解除</string>
     <string name="pause_track_by_artist">%2$s の %1$s を一時停止</string>
     <string name="settings_requires_enabled">この設定を変更するには、%1$s を有効にしてください</string>
@@ -404,7 +403,6 @@
     <string name="onboarding_sentry_opt_in">Sentry への報告は任意で、「はい」を選択した場合にのみ有効になります。</string>
     <string name="onboarding_sentry_diagnostics">レポートはクラッシュ、アプリのエラー、再生の失敗の原因を調べるのに役立ちます。</string>
     <string name="onboarding_sentry_private">認証情報、トークン、Cookie、署名付き URL はレポートに含まれません。</string>
-    <string name="onboarding_privacy_policy">プライバシーポリシーを読む</string>
     <string name="onboarding_notification_downloads">ダウンロードの進行状況</string>
     <string name="onboarding_notification_playback">安定したバックグラウンド再生</string>
     <string name="onboarding_step_of">ステップ %1$d / %2$d</string>

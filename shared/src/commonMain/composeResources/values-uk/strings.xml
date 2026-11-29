@@ -394,7 +394,6 @@
     <string name="speed_dial_surprise_action">Відкрити випадковий елемент</string>
     <string name="playback_position_time">%1$s із %2$s</string>
     <string name="listen_together_invitation_leave_message">Ви в кімнаті %1$s. Вийти з неї, щоб відкрити форму приєднання до кімнати %2$s?</string>
-    <string name="onboarding_privacy_open_failed">Не вдалося відкрити політику конфіденційності. Можна скопіювати адресу нижче й відкрити її в браузері.</string>
     <string name="deselect_track_by_artist">Скасувати вибір %1$s від %2$s</string>
     <string name="pause_track_by_artist">Призупинити %1$s від %2$s</string>
     <string name="settings_requires_enabled">Увімкніть %1$s, щоб змінити цей параметр</string>
@@ -428,7 +427,6 @@
     <string name="onboarding_sentry_opt_in">Надсилання звітів через Sentry необов'язкове й вмикається лише тоді, коли ви обираєте Так.</string>
     <string name="onboarding_sentry_diagnostics">Звіти допомагають нам діагностувати збої, помилки застосунку та проблеми з відтворенням.</string>
     <string name="onboarding_sentry_private">Облікові дані, токени, файли cookie та підписані URL-адреси не включаються до звітів.</string>
-    <string name="onboarding_privacy_policy">Прочитати нашу політику конфіденційності</string>
     <string name="onboarding_notification_downloads">Перебіг завантаження</string>
     <string name="onboarding_notification_playback">Надійне фонове відтворення</string>
     <string name="onboarding_step_of">Крок %1$d з %2$d</string>

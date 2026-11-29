@@ -630,7 +630,6 @@
     <string name="device_connect_rescan">Znovu prohledat</string>
     <string name="device_connect_account_mismatch">Jiný účet</string>
     <string name="device_connect_grant_permission">Udělit oprávnění</string>
-    <string name="side_menu_welcome">Vítejte v aplikaci Metrolist</string>
     <string name="action_cannot_be_undone">Tuto akci nelze vrátit zpět.</string>
     <string name="add">Přidat</string>
     <string name="add_a_song">Přidat skladbu</string>
@@ -1249,7 +1248,6 @@
     <string name="onboarding_sentry_opt_in">Hlášení Sentry je dobrovolné a zapne se pouze, když zvolíte „Ano“.</string>
     <string name="onboarding_sentry_diagnostics">Hlášení pomáhají zjišťovat selhání, chyby v aplikaci a problémy s přehráváním.</string>
     <string name="onboarding_sentry_private">Přihlašovací údaje, tokeny, cookies a podepsané adresy URL jsou z hlášení vynechané.</string>
-    <string name="onboarding_privacy_policy">Přečtěte si naše zásady ochrany osobních údajů</string>
     <string name="onboarding_notification_downloads">Průběh stahování</string>
     <string name="onboarding_notification_playback">Spolehlivé přehrávání na pozadí</string>
     <string name="onboarding_step_of">Krok %1$d z %2$d</string>
@@ -2190,7 +2188,6 @@
     <string name="speed_dial_surprise_action">Otevřít náhodnou položku</string>
     <string name="playback_position_time">%1$s z %2$s</string>
     <string name="listen_together_invitation_leave_message">Jsi v místnosti %1$s. Chceš ji opustit a otevřít formulář pro připojení k místnosti %2$s?</string>
-    <string name="onboarding_privacy_open_failed">Nepodařilo se otevřít zásady ochrany soukromí. Můžete zkopírovat adresu níže a otevřít ji v prohlížeči.</string>
     <string name="deselect_track_by_artist">Zrušit výběr skladby %1$s od %2$s</string>
     <string name="pause_track_by_artist">Pozastavit skladbu %1$s od %2$s</string>
     <string name="settings_requires_enabled">Pro změnu tohoto nastavení zapněte %1$s</string>

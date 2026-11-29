@@ -609,7 +609,6 @@
     <string name="device_connect_rescan">Torna a cercar</string>
     <string name="device_connect_account_mismatch">Compte diferent</string>
     <string name="device_connect_grant_permission">Concedir permís</string>
-    <string name="side_menu_welcome">Benvingut a Metrolist</string>
     <string name="action_cannot_be_undone">Aquesta acció no es pot desfer.</string>
     <string name="add">Afegeix</string>
     <string name="add_a_song">Afegeix una cançó</string>
@@ -1206,7 +1205,6 @@
     <string name="onboarding_sentry_opt_in">L’informe de Sentry és opcional i només s’activa quan trieu Sí.</string>
     <string name="onboarding_sentry_diagnostics">Els informes ens ajuden a diagnosticar les fallades, els errors de l’aplicació i els errors de reproducció.</string>
     <string name="onboarding_sentry_private">Les credencials, els tokens, les cookies i les URL signades s’exclouen dels informes.</string>
-    <string name="onboarding_privacy_policy">Llegeix la nostra política de privadesa</string>
     <string name="onboarding_notification_downloads">Progrés de descàrrega</string>
     <string name="onboarding_notification_playback">Reproducció en segon pla fiable</string>
     <string name="onboarding_step_of">Pas %1$d de %2$d</string>
@@ -2126,7 +2124,6 @@
     <string name="speed_dial_surprise_action">Obre un element aleatori</string>
     <string name="playback_position_time">%1$s de %2$s</string>
     <string name="listen_together_invitation_leave_message">Ets a la sala %1$s. Vols sortir-ne per obrir el formulari d’accés a la sala %2$s?</string>
-    <string name="onboarding_privacy_open_failed">No s’ha pogut obrir la política de privadesa. Pots copiar l’adreça següent i obrir-la al navegador.</string>
     <string name="deselect_track_by_artist">Desselecciona %1$s de %2$s</string>
     <string name="pause_track_by_artist">Pausa %1$s de %2$s</string>
     <string name="settings_requires_enabled">Activa %1$s per canviar aquesta opció</string>

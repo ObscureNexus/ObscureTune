@@ -123,6 +123,7 @@ import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
@@ -929,13 +930,16 @@ class YouTubeRepository(
         }
         return try {
             requireCurrentSession(requestSession)
+            // On a slow connection a stored copy is shown instead of waiting for the network (#5280).
+            val hasLocalCopy =
+                databaseProvider()?.loadOfflinePlaylist(playlistId, offlineSongAvailabilityProvider()?.songIds()) != null
+            val browse = suspend { innerTube.browse(YouTubeClient.WEB_REMIX, browseId = id, setLogin = true) }
             val httpResponse =
-                innerTube
-                    .browse(
-                        YouTubeClient.WEB_REMIX,
-                        browseId = id,
-                        setLogin = true,
-                    )
+                if (hasLocalCopy) {
+                    withTimeoutOrNull(SLOW_NETWORK_LOCAL_FALLBACK_MS) { browse() } ?: error("Playlist browse timed out")
+                } else {
+                    browse()
+                }
             requireCurrentSession(requestSession)
             if (!httpResponse.status.isSuccess()) Logger.w(TAG, "Playlist browse failed browseId=$id HTTP ${httpResponse.status.value}")
             if (httpResponse.status.value == 404 && innerTube.hasSapCookieAuth(requestSession) && playlistId.isEditablePlaylistId()) {
@@ -2921,3 +2925,6 @@ internal fun JsonObject.isYouTubeLoggedOut(): Boolean {
         } == true
     }
 }
+
+/** How long a playlist waits for the network before a stored copy is shown instead. */
+private const val SLOW_NETWORK_LOCAL_FALLBACK_MS = 8_000L

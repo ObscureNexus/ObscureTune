@@ -785,7 +785,6 @@
     <string name="speed_dial_surprise_action">Abrir um item aleatório</string>
     <string name="playback_position_time">%1$s de %2$s</string>
     <string name="listen_together_invitation_leave_message">Estás na sala %1$s. Sair para abrir o formulário de entrada na sala %2$s?</string>
-    <string name="onboarding_privacy_open_failed">Não foi possível abrir a política de privacidade. Podes copiar o endereço abaixo e abri-lo no teu navegador.</string>
     <string name="deselect_track_by_artist">Desmarcar %1$s de %2$s</string>
     <string name="pause_track_by_artist">Pausar %1$s de %2$s</string>
     <string name="settings_requires_enabled">Ativa %1$s para alterar esta definição</string>
@@ -819,7 +818,6 @@
     <string name="onboarding_sentry_opt_in">O envio de relatórios para o Sentry é opcional e só é ativado quando escolhes Sim.</string>
     <string name="onboarding_sentry_diagnostics">Os relatórios ajudam-nos a diagnosticar falhas, erros da aplicação e problemas de reprodução.</string>
     <string name="onboarding_sentry_private">As credenciais, os tokens, os cookies e os URL assinados são excluídos dos relatórios.</string>
-    <string name="onboarding_privacy_policy">Ler a nossa política de privacidade</string>
     <string name="onboarding_notification_downloads">Progresso das transferências</string>
     <string name="onboarding_notification_playback">Reprodução fiável em segundo plano</string>
     <string name="onboarding_step_of">Passo %1$d de %2$d</string>

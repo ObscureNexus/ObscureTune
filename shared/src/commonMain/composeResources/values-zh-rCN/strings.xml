@@ -635,7 +635,6 @@
     <string name="speed_dial_surprise_action">随机打开一个项目</string>
     <string name="playback_position_time">%1$s / %2$s</string>
     <string name="listen_together_invitation_leave_message">您当前在房间 %1$s。是否离开并打开房间 %2$s 的加入表单？</string>
-    <string name="onboarding_privacy_open_failed">无法打开隐私政策。您可以复制下方地址并在浏览器中打开。</string>
     <string name="deselect_track_by_artist">取消选择 %2$s 的《%1$s》</string>
     <string name="pause_track_by_artist">暂停播放 %2$s 的《%1$s》</string>
     <string name="settings_requires_enabled">请启用 %1$s 以更改此设置</string>
@@ -669,7 +668,6 @@
     <string name="onboarding_sentry_opt_in">Sentry 报告是可选的，仅在您选择“是”时才会开启。</string>
     <string name="onboarding_sentry_diagnostics">报告可帮助我们诊断崩溃、应用错误和播放故障。</string>
     <string name="onboarding_sentry_private">报告中不会包含凭据、令牌、Cookie 和签名 URL。</string>
-    <string name="onboarding_privacy_policy">阅读我们的隐私政策</string>
     <string name="onboarding_notification_downloads">下载进度</string>
     <string name="onboarding_notification_playback">可靠的后台播放</string>
     <string name="onboarding_step_of">第 %1$d 步，共 %2$d 步</string>

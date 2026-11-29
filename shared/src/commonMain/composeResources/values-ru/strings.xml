@@ -632,7 +632,6 @@
     <string name="device_connect_account_mismatch">Другой аккаунт</string>
     <string name="device_connect_permission_needed">Для поиска и подключения к устройствам требуется разрешение на локальную сеть.</string>
     <string name="device_connect_grant_permission">Предоставить разрешение</string>
-    <string name="side_menu_welcome">Добро пожаловать в Metrolist</string>
     <string name="action_cannot_be_undone">Данное действие необратимо.</string>
     <string name="add">Добавить</string>
     <string name="add_a_song">Добавить песню</string>
@@ -1254,7 +1253,6 @@
     <string name="onboarding_sentry_opt_in">Отправка отчетов Sentry необязательна и включается только если вы выберете Да.</string>
     <string name="onboarding_sentry_diagnostics">Отчеты помогают нам диагностировать вылеты, ошибки приложения и сбои воспроизведения.</string>
     <string name="onboarding_sentry_private">Учётные данные, токены, файлы cookie и подписанные URL исключены из отчётов.</string>
-    <string name="onboarding_privacy_policy">Прочитать нашу политику конфиденциальности</string>
     <string name="onboarding_notification_downloads">Прогресс скачивания</string>
     <string name="onboarding_notification_playback">Надёжное фоновое воспроизведение</string>
     <string name="onboarding_step_of">Шаг %1$d из %2$d</string>
@@ -2019,7 +2017,6 @@
     <string name="speed_dial_surprise_action">Открыть случайный элемент</string>
     <string name="playback_position_time">%1$s из %2$s</string>
     <string name="listen_together_invitation_leave_message">Вы в комнате %1$s. Покинуть её, чтобы открыть форму входа в комнату %2$s?</string>
-    <string name="onboarding_privacy_open_failed">Не удалось открыть политику конфиденциальности. Вы можете скопировать адрес ниже и открыть его в браузере.</string>
     <string name="deselect_track_by_artist">Снять выделение с песни %1$s исполнителя %2$s</string>
     <string name="pause_track_by_artist">Приостановить %1$s исполнителя %2$s</string>
     <string name="settings_requires_enabled">Включите %1$s, чтобы изменить эту настройку</string>

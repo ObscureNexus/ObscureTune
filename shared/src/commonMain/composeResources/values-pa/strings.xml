@@ -344,7 +344,6 @@
     <string name="speed_dial_surprise_action">ਬੇਤਰਤੀਬ ਚੁਣੀ ਆਈਟਮ ਖੋਲ੍ਹੋ</string>
     <string name="playback_position_time">%2$s ਵਿੱਚੋਂ %1$s</string>
     <string name="listen_together_invitation_leave_message">ਤੁਸੀਂ ਕਮਰੇ %1$s ਵਿੱਚ ਹੋ। ਕਮਰੇ %2$s ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਣ ਦਾ ਫਾਰਮ ਖੋਲ੍ਹਣ ਲਈ ਇਹ ਕਮਰਾ ਛੱਡਣਾ ਹੈ?</string>
-    <string name="onboarding_privacy_open_failed">ਗੋਪਨੀਯਤਾ ਨੀਤੀ ਖੋਲ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕੀ। ਤੁਸੀਂ ਹੇਠਾਂ ਦਿੱਤਾ ਪਤਾ ਕਾਪੀ ਕਰਕੇ ਆਪਣੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਖੋਲ੍ਹ ਸਕਦੇ ਹੋ।</string>
     <string name="deselect_track_by_artist">%2$s ਦੇ %1$s ਦੀ ਚੋਣ ਹਟਾਓ</string>
     <string name="pause_track_by_artist">%2$s ਦਾ %1$s ਰੋਕੋ</string>
     <string name="settings_requires_enabled">ਇਹ ਸੈਟਿੰਗ ਬਦਲਣ ਲਈ %1$s ਚਾਲੂ ਕਰੋ</string>
@@ -378,7 +377,6 @@
     <string name="onboarding_sentry_opt_in">Sentry ਰਿਪੋਰਟਿੰਗ ਚੋਣਵੀਂ ਹੈ ਅਤੇ ਸਿਰਫ਼ ਹਾਂ ਚੁਣਨ 'ਤੇ ਹੀ ਚਾਲੂ ਹੁੰਦੀ ਹੈ।</string>
     <string name="onboarding_sentry_diagnostics">ਰਿਪੋਰਟਾਂ ਕ੍ਰੈਸ਼, ਐਪ ਦੀਆਂ ਗਲਤੀਆਂ ਅਤੇ ਪਲੇਬੈਕ ਦੀਆਂ ਅਸਫਲਤਾਵਾਂ ਦਾ ਕਾਰਨ ਲੱਭਣ ਵਿੱਚ ਸਾਡੀ ਮਦਦ ਕਰਦੀਆਂ ਹਨ।</string>
     <string name="onboarding_sentry_private">ਲੌਗਇਨ ਜਾਣਕਾਰੀ, ਟੋਕਨ, ਕੂਕੀਜ਼ ਅਤੇ ਦਸਤਖ਼ਤ ਕੀਤੇ URL ਰਿਪੋਰਟਾਂ ਵਿੱਚ ਸ਼ਾਮਲ ਨਹੀਂ ਹੁੰਦੇ।</string>
-    <string name="onboarding_privacy_policy">ਸਾਡੀ ਨਿੱਜਤਾ ਨੀਤੀ ਪੜ੍ਹੋ</string>
     <string name="onboarding_notification_downloads">ਡਾਊਨਲੋਡ ਦੀ ਤਰੱਕੀ</string>
     <string name="onboarding_notification_playback">ਭਰੋਸੇਯੋਗ ਬੈਕਗ੍ਰਾਊਂਡ ਪਲੇਬੈਕ</string>
     <string name="onboarding_step_of">ਪੜਾਅ %1$d, ਕੁੱਲ %2$d</string>

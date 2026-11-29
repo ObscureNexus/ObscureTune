@@ -366,7 +366,6 @@
     <string name="speed_dial_surprise_action">ക്രമരഹിതമായി ഒരു ഇനം തുറക്കുക</string>
     <string name="playback_position_time">%2$s-ൽ %1$s</string>
     <string name="listen_together_invitation_leave_message">നിങ്ങൾ %1$s എന്ന മുറിയിലാണ്. %2$s എന്ന മുറിയിൽ ചേരാനുള്ള ഫോം തുറക്കാൻ ഈ മുറി വിടണോ?</string>
-    <string name="onboarding_privacy_open_failed">സ്വകാര്യതാ നയം തുറക്കാനായില്ല. താഴെയുള്ള വിലാസം പകർത്തി ബ്രൗസറിൽ തുറക്കാം.</string>
     <string name="deselect_track_by_artist">%2$s-ന്റെ %1$s എന്ന പാട്ടിന്റെ തിരഞ്ഞെടുപ്പ് ഒഴിവാക്കുക</string>
     <string name="pause_track_by_artist">%2$s-ന്റെ %1$s എന്ന പാട്ട് താൽക്കാലികമായി നിർത്തുക</string>
     <string name="settings_requires_enabled">ഈ ക്രമീകരണം മാറ്റാൻ %1$s പ്രവർത്തനക്ഷമമാക്കുക</string>
@@ -400,7 +399,6 @@
     <string name="onboarding_sentry_opt_in">Sentry റിപ്പോർട്ടിംഗ് നിർബന്ധമല്ല; അതെ തിരഞ്ഞെടുക്കുമ്പോൾ മാത്രമേ പ്രവർത്തനക്ഷമമാകൂ.</string>
     <string name="onboarding_sentry_diagnostics">ക്രാഷുകൾ, ആപ്പിലെ പിശകുകൾ, പ്ലേബാക്ക് തകരാറുകൾ എന്നിവയുടെ കാരണം കണ്ടെത്താൻ റിപ്പോർട്ടുകൾ സഹായിക്കുന്നു.</string>
     <string name="onboarding_sentry_private">ലോഗിൻ വിവരങ്ങൾ, ടോക്കണുകൾ, കുക്കികൾ, ഒപ്പിട്ട URL-കൾ എന്നിവ റിപ്പോർട്ടുകളിൽ ഉൾപ്പെടില്ല.</string>
-    <string name="onboarding_privacy_policy">ഞങ്ങളുടെ സ്വകാര്യതാ നയം വായിക്കുക</string>
     <string name="onboarding_notification_downloads">ഡൗൺലോഡ് പുരോഗതി</string>
     <string name="onboarding_notification_playback">വിശ്വസനീയമായ പശ്ചാത്തല പ്ലേബാക്ക്</string>
     <string name="onboarding_step_of">ഘട്ടം %1$d, ആകെ %2$d</string>

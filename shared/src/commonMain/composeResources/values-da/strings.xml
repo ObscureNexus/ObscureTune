@@ -205,7 +205,6 @@
     <string name="speed_dial_surprise_action">Åbn et tilfældigt element</string>
     <string name="playback_position_time">%1$s af %2$s</string>
     <string name="listen_together_invitation_leave_message">Du er i rum %1$s. Vil du forlade det for at åbne tilmeldingsformularen til rum %2$s?</string>
-    <string name="onboarding_privacy_open_failed">Kunne ikke åbne privatlivspolitikken. Du kan kopiere adressen nedenfor og åbne den i din browser.</string>
     <string name="deselect_track_by_artist">Fravælg %1$s af %2$s</string>
     <string name="pause_track_by_artist">Sæt %1$s af %2$s på pause</string>
     <string name="settings_requires_enabled">Slå %1$s til for at ændre denne indstilling</string>
@@ -239,7 +238,6 @@
     <string name="onboarding_sentry_opt_in">Rapportering via Sentry er valgfri og aktiveres kun, når du vælger Ja.</string>
     <string name="onboarding_sentry_diagnostics">Rapporterne hjælper os med at diagnosticere nedbrud, appfejl og afspilningsfejl.</string>
     <string name="onboarding_sentry_private">Loginoplysninger, tokens, cookies og signerede URL-adresser udelades fra rapporterne.</string>
-    <string name="onboarding_privacy_policy">Læs vores privatlivspolitik</string>
     <string name="onboarding_notification_downloads">Downloadstatus</string>
     <string name="onboarding_notification_playback">Pålidelig afspilning i baggrunden</string>
     <string name="onboarding_step_of">Trin %1$d af %2$d</string>

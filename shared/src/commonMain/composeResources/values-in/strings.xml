@@ -522,7 +522,6 @@
     <string name="device_connect_account_mismatch">Beda akun</string>
     <string name="device_connect_permission_needed">Izin jaringan lokal diperlukan untuk menemukan dan menghubungkan ke perangkat.</string>
     <string name="device_connect_grant_permission">Berikan izin</string>
-    <string name="side_menu_welcome">Selamat datang di Metrolist</string>
     <string name="action_cannot_be_undone">Aksi ini tidak dapat dikembalikan.</string>
     <string name="add">Tambah</string>
     <string name="add_a_song">Tambahkan lagu</string>
@@ -1481,7 +1480,6 @@
     <string name="ai_test_connection_success">Koneksi berhasil.</string>
     <string name="ai_test_connection_failed">Koneksi gagal. Periksa kredensial dan model Anda.</string>
     <string name="ai_test_missing_credentials">Tambahkan kredensial sebelum pengujian.</string>
-    <string name="onboarding_privacy_policy">Baca kebijakan privasi kami</string>
     <string name="onboarding_notification_downloads">Progress unduhan</string>
     <string name="onboarding_notification_playback">Pemutaran latar belakang yang andal</string>
     <string name="onboarding_step_of">Langkah %1$d dari %2$d</string>
@@ -1644,7 +1642,6 @@
     <string name="speed_dial_surprise_action">Buka item acak</string>
     <string name="playback_position_time">%1$s dari %2$s</string>
     <string name="listen_together_invitation_leave_message">Anda berada di ruangan %1$s. Tinggalkan ruangan ini untuk membuka formulir bergabung ke ruangan %2$s?</string>
-    <string name="onboarding_privacy_open_failed">Tidak dapat membuka kebijakan privasi. Anda dapat menyalin alamat di bawah dan membukanya di browser.</string>
     <string name="deselect_track_by_artist">Batalkan pilihan %1$s oleh %2$s</string>
     <string name="pause_track_by_artist">Jeda %1$s oleh %2$s</string>
     <string name="settings_requires_enabled">Aktifkan %1$s untuk mengubah setelan ini</string>

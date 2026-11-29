@@ -369,7 +369,6 @@
     <string name="lyrics_timing_line_synced">Text synchronizovaný po riadkoch</string>
     <string name="lyrics_timing_word_synced">Text synchronizovaný po slovách</string>
     <string name="device_connect_account_mismatch">Iný účet</string>
-    <string name="side_menu_welcome">Vítaj v Metrolist</string>
     <string name="add">Pridaj</string>
     <string name="add_a_song">Pridaj skladbu</string>
     <string name="added_song">Pridané: %1$s</string>
@@ -405,7 +404,6 @@
     <string name="approve">Schváliť</string>
     <string name="reject">Odmietnuť</string>
     <string name="ai_deepl_formality_default">Predvolené</string>
-    <string name="onboarding_privacy_policy">Prečítajte si naše zásady ochrany osobných údajov</string>
     <string name="finish">Dokončiť</string>
     <string name="onboarding_restore_backup">Obnoviť zo zálohy</string>
     <string name="discord_logout">Odhlásiť</string>
@@ -866,7 +864,6 @@
     <string name="speed_dial_surprise_action">Otvoriť náhodnú položku</string>
     <string name="playback_position_time">%1$s z %2$s</string>
     <string name="listen_together_invitation_leave_message">Ste v miestnosti %1$s. Chcete ju opustiť a otvoriť formulár na pripojenie k miestnosti %2$s?</string>
-    <string name="onboarding_privacy_open_failed">Zásady ochrany osobných údajov sa nepodarilo otvoriť. Môžete skopírovať adresu nižšie a otvoriť ju v prehliadači.</string>
     <string name="deselect_track_by_artist">Zrušiť výber skladby %1$s od %2$s</string>
     <string name="pause_track_by_artist">Pozastaviť skladbu %1$s od %2$s</string>
     <string name="settings_requires_enabled">Ak chcete zmeniť toto nastavenie, zapnite %1$s</string>

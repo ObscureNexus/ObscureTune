@@ -468,7 +468,6 @@
     <string name="speed_dial_surprise_action">باز کردن یک مورد تصادفی</string>
     <string name="playback_position_time">%1$s از %2$s</string>
     <string name="listen_together_invitation_leave_message">در اتاق %1$s هستید. برای باز کردن فرم پیوستن به اتاق %2$s، از آن خارج می‌شوید؟</string>
-    <string name="onboarding_privacy_open_failed">باز کردن سیاست حریم خصوصی ممکن نشد. می‌توانید نشانی زیر را کپی کنید و در مرورگر خود باز کنید.</string>
     <string name="deselect_track_by_artist">لغو انتخاب %1$s از %2$s</string>
     <string name="pause_track_by_artist">مکث %1$s از %2$s</string>
     <string name="settings_requires_enabled">برای تغییر این تنظیم، %1$s را فعال کنید</string>
@@ -502,7 +501,6 @@
     <string name="onboarding_sentry_opt_in">گزارش‌دهی Sentry اختیاری است و تنها با انتخاب «بله» روشن می‌شود.</string>
     <string name="onboarding_sentry_diagnostics">گزارش‌ها به ما در تشخیص توقف‌های ناگهانی، خطاهای برنامه و مشکلات پخش کمک می‌کنند.</string>
     <string name="onboarding_sentry_private">اطلاعات ورود، توکن‌ها، کوکی‌ها و نشانی‌های امضاشده در گزارش‌ها گنجانده نمی‌شوند.</string>
-    <string name="onboarding_privacy_policy">سیاست حریم خصوصی ما را بخوانید</string>
     <string name="onboarding_notification_downloads">پیشرفت بارگیری</string>
     <string name="onboarding_notification_playback">پخش قابل‌اعتماد در پس‌زمینه</string>
     <string name="onboarding_step_of">مرحلهٔ %1$d از %2$d</string>

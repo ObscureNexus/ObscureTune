@@ -504,7 +504,6 @@
     <string name="speed_dial_surprise_action">Ava juhuslik üksus</string>
     <string name="playback_position_time">%1$s / %2$s</string>
     <string name="listen_together_invitation_leave_message">Oled ruumis %1$s. Kas lahkuda sellest, et avada ruumi %2$s liitumisvorm?</string>
-    <string name="onboarding_privacy_open_failed">Privaatsuspoliitikat ei õnnestunud avada. Võid alloleva aadressi kopeerida ja brauseris avada.</string>
     <string name="deselect_track_by_artist">Tühista loo %1$s esitajalt %2$s valik</string>
     <string name="pause_track_by_artist">Peata lugu %1$s esitajalt %2$s</string>
     <string name="settings_requires_enabled">Selle seade muutmiseks luba %1$s</string>
@@ -538,7 +537,6 @@
     <string name="onboarding_sentry_opt_in">Sentry aruandlus on vabatahtlik ja lülitub sisse ainult siis, kui valid Jah.</string>
     <string name="onboarding_sentry_diagnostics">Aruanded aitavad meil diagnoosida kokkujooksmisi, rakenduse vigu ja taasesituse tõrkeid.</string>
     <string name="onboarding_sentry_private">Sisselogimisandmeid, pääsuloamärke, küpsiseid ega allkirjastatud URL-e aruannetesse ei lisata.</string>
-    <string name="onboarding_privacy_policy">Loe meie privaatsuspoliitikat</string>
     <string name="onboarding_notification_downloads">Allalaadimise edenemine</string>
     <string name="onboarding_notification_playback">Töökindel taustal taasesitus</string>
     <string name="onboarding_step_of">Samm %1$d/%2$d</string>

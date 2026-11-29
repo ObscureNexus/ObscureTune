@@ -489,7 +489,6 @@
     <string name="speed_dial_surprise_action">فتح عنصر عشوائي</string>
     <string name="playback_position_time">%1$s من %2$s</string>
     <string name="listen_together_invitation_leave_message">أنت في الغرفة %1$s. هل تريد مغادرتها لفتح نموذج الانضمام إلى الغرفة %2$s؟</string>
-    <string name="onboarding_privacy_open_failed">تعذر فتح سياسة الخصوصية. يمكنك نسخ العنوان أدناه وفتحه في المتصفح.</string>
     <string name="deselect_track_by_artist">إلغاء تحديد %1$s للفنان %2$s</string>
     <string name="pause_track_by_artist">إيقاف %1$s للفنان %2$s مؤقتًا</string>
     <string name="settings_requires_enabled">فعّل %1$s لتغيير هذا الإعداد</string>
@@ -523,7 +522,6 @@
     <string name="onboarding_sentry_opt_in">إرسال التقارير عبر Sentry اختياري ولا يُفعّل إلا عند اختيار نعم.</string>
     <string name="onboarding_sentry_diagnostics">تساعدنا التقارير في تشخيص الأعطال وأخطاء التطبيق ومشكلات التشغيل.</string>
     <string name="onboarding_sentry_private">تُستبعد بيانات تسجيل الدخول والرموز وملفات تعريف الارتباط وعناوين URL الموقّعة من التقارير.</string>
-    <string name="onboarding_privacy_policy">اقرأ سياسة الخصوصية</string>
     <string name="onboarding_notification_downloads">تقدم التنزيل</string>
     <string name="onboarding_notification_playback">تشغيل موثوق في الخلفية</string>
     <string name="onboarding_step_of">الخطوة %1$d من %2$d</string>

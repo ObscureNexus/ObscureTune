@@ -616,7 +616,6 @@
     <string name="device_connect_rescan">Re-escanear</string>
     <string name="device_connect_account_mismatch">Conta diferente</string>
     <string name="device_connect_grant_permission">Conceder permissão</string>
-    <string name="side_menu_welcome">Bem-vindo ao Metrolist</string>
     <string name="action_cannot_be_undone">Essa ação não pode ser desfeita.</string>
     <string name="add">Adicionar</string>
     <string name="add_a_song">Adicionar uma música</string>
@@ -1213,7 +1212,6 @@
     <string name="onboarding_sentry_opt_in">O envio de relatórios do Sentry é opcional e só é ativado quando você escolher Sim.</string>
     <string name="onboarding_sentry_diagnostics">Os relatórios nos ajudam a diagnosticar travamentos, erros do aplicativo e falhas de reprodução.</string>
     <string name="onboarding_sentry_private">Credenciais, tokens, cookies e URLs assinadas são excluídos dos relatórios.</string>
-    <string name="onboarding_privacy_policy">Leia nossa política de privacidade</string>
     <string name="onboarding_notification_downloads">Progresso do download</string>
     <string name="onboarding_notification_playback">Reprodução em segundo plano confiável</string>
     <string name="onboarding_step_of">Passo %1$d de %2$d</string>
@@ -2143,7 +2141,6 @@
     <string name="speed_dial_surprise_action">Abrir um item aleatório</string>
     <string name="playback_position_time">%1$s de %2$s</string>
     <string name="listen_together_invitation_leave_message">Você está na sala %1$s. Sair dela para abrir o formulário de entrada na sala %2$s?</string>
-    <string name="onboarding_privacy_open_failed">Não foi possível abrir a política de privacidade. Você pode copiar o endereço abaixo e abri-lo no navegador.</string>
     <string name="deselect_track_by_artist">Desmarcar %1$s de %2$s</string>
     <string name="pause_track_by_artist">Pausar %1$s de %2$s</string>
     <string name="settings_requires_enabled">Ative %1$s para alterar esta configuração</string>

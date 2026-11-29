@@ -1896,7 +1896,6 @@
 
     <!-- Side Menu -->
     <!-- Translators: Label for welcome; retained for translation compatibility but not currently referenced by app code. -->
-    <string name="side_menu_welcome">Welcome to Metrolist</string>
     <!-- Translators: Imperative action label for sign in prompt; retained for translation compatibility but not currently referenced by app code. -->
     <!-- Translators: Imperative action label for view token; retained for translation compatibility but not currently referenced by app code. -->
     <!-- Translators: Confirmation prompt for view token; retained for translation compatibility but not currently referenced by app code. -->
@@ -3379,8 +3378,9 @@
     <!-- Translators: Message explaining sentry private in the onboarding. -->
     <string name="onboarding_sentry_private">Credentials, tokens, cookies, and signed URLs are excluded from reports.</string>
     <!-- Translators: Label for privacy policy in the onboarding. -->
-    <string name="onboarding_privacy_policy">Read our privacy policy</string>
     <!-- Translators: Imperative action label for notification downloads in the onboarding. -->
+    <string name="onboarding_welcome_title" translatable="false">Welcome to Metrolist AHU</string>
+    <string name="onboarding_privacy_local">This fork sends no analytics or crash reports. Your data stays on this device; the app only talks to YouTube Music and to services you switch on yourself.</string>
     <string name="onboarding_notification_downloads">Download progress</string>
     <!-- Translators: Label for notification playback in the onboarding. -->
     <string name="onboarding_notification_playback">Reliable background playback</string>
@@ -4497,7 +4497,6 @@
     <string name="speed_dial_surprise_action">Open a random item</string>
     <string name="playback_position_time">%1$s of %2$s</string>
     <string name="listen_together_invitation_leave_message">You are in room %1$s. Leave it to open the join form for room %2$s?</string>
-    <string name="onboarding_privacy_open_failed">Could not open the privacy policy. You can copy the address below and open it in your browser.</string>
     <string name="deselect_track_by_artist">Deselect %1$s by %2$s</string>
     <string name="pause_track_by_artist">Pause %1$s by %2$s</string>
     <string name="settings_requires_enabled">Enable %1$s to change this setting</string>

@@ -423,7 +423,6 @@
     <string name="speed_dial_surprise_action">এলোমেলোভাবে একটি আইটেম খুলুন</string>
     <string name="playback_position_time">%2$s-এর মধ্যে %1$s</string>
     <string name="listen_together_invitation_leave_message">আপনি %1$s রুমে আছেন। %2$s রুমে যোগ দেওয়ার ফর্ম খুলতে বর্তমান রুম ছাড়বেন?</string>
-    <string name="onboarding_privacy_open_failed">গোপনীয়তার নীতি খোলা যায়নি। নিচের ঠিকানা কপি করে ব্রাউজারে খুলতে পারেন।</string>
     <string name="deselect_track_by_artist">%2$s-এর %1$s গানটি অনির্বাচিত করুন</string>
     <string name="pause_track_by_artist">%2$s-এর %1$s গানটি পজ করুন</string>
     <string name="settings_requires_enabled">এই সেটিং বদলাতে %1$s চালু করুন</string>
@@ -457,7 +456,6 @@
     <string name="onboarding_sentry_opt_in">Sentry-তে রিপোর্ট পাঠানো ঐচ্ছিক এবং আপনি হ্যাঁ বেছে নিলেই শুধু চালু হয়।</string>
     <string name="onboarding_sentry_diagnostics">রিপোর্ট আমাদের ক্র্যাশ, অ্যাপের ত্রুটি ও প্লেব্যাকের সমস্যা নির্ণয় করতে সাহায্য করে।</string>
     <string name="onboarding_sentry_private">লগইনের তথ্য, টোকেন, কুকি ও স্বাক্ষরিত URL রিপোর্টে অন্তর্ভুক্ত করা হয় না।</string>
-    <string name="onboarding_privacy_policy">আমাদের গোপনীয়তা নীতি পড়ুন</string>
     <string name="onboarding_notification_downloads">ডাউনলোডের অগ্রগতি</string>
     <string name="onboarding_notification_playback">নির্ভরযোগ্য ব্যাকগ্রাউন্ড প্লেব্যাক</string>
     <string name="onboarding_step_of">ধাপ %1$d, মোট %2$d</string>

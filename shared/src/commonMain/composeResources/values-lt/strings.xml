@@ -207,7 +207,6 @@
     <string name="speed_dial_surprise_action">Atverti atsitiktinį elementą</string>
     <string name="playback_position_time">%1$s iš %2$s</string>
     <string name="listen_together_invitation_leave_message">Esate kambaryje %1$s. Išeiti iš jo ir atverti prisijungimo prie kambario %2$s formą?</string>
-    <string name="onboarding_privacy_open_failed">Nepavyko atverti privatumo politikos. Galite nukopijuoti toliau pateiktą adresą ir atverti jį naršyklėje.</string>
     <string name="deselect_track_by_artist">Atžymėti %1$s, atlieka %2$s</string>
     <string name="pause_track_by_artist">Pristabdyti %1$s, atlieka %2$s</string>
     <string name="settings_requires_enabled">Įjunkite %1$s, kad pakeistumėte šią nuostatą</string>
@@ -241,7 +240,6 @@
     <string name="onboarding_sentry_opt_in">Ataskaitų siuntimas per „Sentry“ neprivalomas ir įjungiamas tik pasirinkus „Taip“.</string>
     <string name="onboarding_sentry_diagnostics">Ataskaitos padeda mums nustatyti strigčių, programėlės klaidų ir atkūrimo trikčių priežastis.</string>
     <string name="onboarding_sentry_private">Prisijungimo duomenys, prieigos raktai, slapukai ir pasirašyti URL į ataskaitas neįtraukiami.</string>
-    <string name="onboarding_privacy_policy">Skaityti mūsų privatumo politiką</string>
     <string name="onboarding_notification_downloads">Atsisiuntimo eiga</string>
     <string name="onboarding_notification_playback">Patikimas atkūrimas fone</string>
     <string name="onboarding_step_of">%1$d žingsnis iš %2$d</string>

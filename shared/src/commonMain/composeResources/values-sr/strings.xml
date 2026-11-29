@@ -1004,7 +1004,6 @@
     <string name="speed_dial_surprise_action">Otvori nasumičnu stavku</string>
     <string name="playback_position_time">%1$s od %2$s</string>
     <string name="listen_together_invitation_leave_message">U sobi ste %1$s. Napustiti je da otvorite obrazac za pridruživanje sobi %2$s?</string>
-    <string name="onboarding_privacy_open_failed">Nije moguće otvoriti politiku privatnosti. Možete kopirati adresu ispod i otvoriti je u pregledaču.</string>
     <string name="deselect_track_by_artist">Poništi izbor pesme %1$s izvođača %2$s</string>
     <string name="pause_track_by_artist">Pauziraj pesmu %1$s izvođača %2$s</string>
     <string name="settings_requires_enabled">Uključite %1$s da promenite ovo podešavanje</string>
@@ -1036,7 +1035,6 @@
     <string name="onboarding_sentry_opt_in">Slanje izveštaja putem Sentryja nije obavezno i uključuje se samo kada izaberete Da.</string>
     <string name="onboarding_sentry_diagnostics">Izveštaji nam pomažu da dijagnostikujemo rušenja, greške aplikacije i probleme sa reprodukcijom.</string>
     <string name="onboarding_sentry_private">Podaci za prijavu, tokeni, kolačići i potpisani URL-ovi izostavljaju se iz izveštaja.</string>
-    <string name="onboarding_privacy_policy">Pročitajte našu politiku privatnosti</string>
     <string name="onboarding_notification_playback">Pouzdana reprodukcija u pozadini</string>
     <string name="onboarding_step_of">Korak %1$d od %2$d</string>
     <string name="onboarding_finish_title">Sve je spremno</string>

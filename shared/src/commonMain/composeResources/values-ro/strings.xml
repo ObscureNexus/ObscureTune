@@ -619,7 +619,6 @@
     <string name="device_connect_account_mismatch">Cont diferit</string>
     <string name="device_connect_permission_needed">Permisiunea pentru rețeaua locală este necesară pentru a găsi și a te conecta la dispozitive.</string>
     <string name="device_connect_grant_permission">Acordă permisiunea</string>
-    <string name="side_menu_welcome">Bun venit în Metrolist</string>
     <string name="action_cannot_be_undone">Această acțiune nu poate fi anulată.</string>
     <string name="add">Adaugă</string>
     <string name="add_a_song">Adaugă o melodie</string>
@@ -1221,7 +1220,6 @@
     <string name="onboarding_sentry_opt_in">Raportarea folosind Sentry este opțională și va fi pornită doar dacă alegi Da.</string>
     <string name="onboarding_sentry_diagnostics">Rapoartele ne ajută să diagnosticăm crash-uri, erori ale aplicației și probleme privind redarea.</string>
     <string name="onboarding_sentry_private">Credențialele, tokenurile, cookie-urile și URL-urile semnate sunt excluse din rapoarte.</string>
-    <string name="onboarding_privacy_policy">Citește-ne politica de confidențialitate</string>
     <string name="onboarding_notification_downloads">Progres descărcare</string>
     <string name="onboarding_notification_playback">Redare în fundal fiabilă</string>
     <string name="onboarding_step_of">Pasul %1$d din %2$d</string>
@@ -2159,7 +2157,6 @@
     <string name="speed_dial_surprise_action">Deschide un element aleatoriu</string>
     <string name="playback_position_time">%1$s din %2$s</string>
     <string name="listen_together_invitation_leave_message">Ești în camera %1$s. Vrei să o părăsești pentru a deschide formularul de alăturare la camera %2$s?</string>
-    <string name="onboarding_privacy_open_failed">Nu s-a putut deschide politica de confidențialitate. Poți copia adresa de mai jos și să o deschizi în browser.</string>
     <string name="deselect_track_by_artist">Deselectează %1$s de %2$s</string>
     <string name="pause_track_by_artist">Întrerupe %1$s de %2$s</string>
     <string name="settings_requires_enabled">Activează %1$s pentru a modifica această setare</string>

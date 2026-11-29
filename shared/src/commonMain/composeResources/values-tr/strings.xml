@@ -610,7 +610,6 @@
     <string name="device_connect_account_mismatch">Farklı hesap</string>
     <string name="device_connect_permission_needed">Yerel ağda cihaz bulma için yakındaki cihazlar izni gereklidir.</string>
     <string name="device_connect_grant_permission">İzin ver</string>
-    <string name="side_menu_welcome">Metrolist’e hoş geldiniz</string>
     <string name="action_cannot_be_undone">Bu işlem geri alınamaz.</string>
     <string name="add">Ekle</string>
     <string name="add_a_song">Şarkı ekle</string>
@@ -1189,7 +1188,6 @@
     <string name="onboarding_sentry_opt_in">Sentry raporlaması isteğe bağlıdır ve yalnızca Evet’i seçtiğinizde açılır.</string>
     <string name="onboarding_sentry_diagnostics">Raporlar çökmeleri, uygulama hatalarını ve oynatma sorunlarını teşhis etmemize yardımcı olur.</string>
     <string name="onboarding_sentry_private">Kimlik bilgileri, belirteçler, çerezler ve imzalı bağlantılar raporlara dahil edilmez.</string>
-    <string name="onboarding_privacy_policy">Gizlilik politikamızı okuyun</string>
     <string name="onboarding_notification_downloads">İndirme ilerlemesi</string>
     <string name="onboarding_notification_playback">Güvenilir arka plan oynatma</string>
     <string name="onboarding_step_of">Adım %1$d / %2$d</string>
@@ -1921,7 +1919,6 @@
     <string name="speed_dial_surprise_action">Rastgele bir öğe aç</string>
     <string name="playback_position_time">%1$s / %2$s</string>
     <string name="listen_together_invitation_leave_message">%1$s odasındasınız. Bu odadan ayrılıp %2$s odasının katılma formunu açmak ister misiniz?</string>
-    <string name="onboarding_privacy_open_failed">Gizlilik politikası açılamadı. Aşağıdaki adresi kopyalayıp tarayıcınızda açabilirsiniz.</string>
     <string name="deselect_track_by_artist">%2$s sanatçısının %1$s parçasının seçimini kaldır</string>
     <string name="pause_track_by_artist">%2$s sanatçısının %1$s parçasını duraklat</string>
     <string name="settings_requires_enabled">Bu ayarı değiştirmek için %1$s seçeneğini etkinleştirin</string>

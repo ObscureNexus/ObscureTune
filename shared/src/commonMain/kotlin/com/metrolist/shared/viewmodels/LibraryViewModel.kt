@@ -752,6 +752,7 @@ class LibraryViewModel(
                     downloadedAt = if (downloadDates != null) downloadDates[song.id] else item.downloadedAt,
                     libraryAddedAt = song.song.inLibrary.toEpochMilliseconds(),
                     libraryUpdatedAt = song.song.inLibrary.toEpochMilliseconds(),
+                    playtime = song.song.totalPlayTime.takeIf { it > 0 },
                 )
             }
         val episodes =

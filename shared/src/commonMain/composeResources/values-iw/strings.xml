@@ -386,7 +386,6 @@
     <string name="speed_dial_surprise_action">פתיחת פריט אקראי</string>
     <string name="playback_position_time">%1$s מתוך %2$s</string>
     <string name="listen_together_invitation_leave_message">אתה בחדר %1$s. לצאת ממנו כדי לפתוח את טופס ההצטרפות לחדר %2$s?</string>
-    <string name="onboarding_privacy_open_failed">לא ניתן לפתוח את מדיניות הפרטיות. אפשר להעתיק את הכתובת למטה ולפתוח אותה בדפדפן.</string>
     <string name="deselect_track_by_artist">בטל את הבחירה ב-%1$s של %2$s</string>
     <string name="pause_track_by_artist">השהה את %1$s של %2$s</string>
     <string name="settings_requires_enabled">הפעל את %1$s כדי לשנות את ההגדרה הזו</string>
@@ -420,7 +419,6 @@
     <string name="onboarding_sentry_opt_in">הדיווח ל-Sentry הוא רשות ומופעל רק בבחירה בכן.</string>
     <string name="onboarding_sentry_diagnostics">הדוחות עוזרים לנו לאבחן קריסות, שגיאות באפליקציה וכשלים בהשמעה.</string>
     <string name="onboarding_sentry_private">פרטי גישה, אסימונים, עוגיות וכתובות URL חתומות אינם נכללים בדוחות.</string>
-    <string name="onboarding_privacy_policy">קריאת מדיניות הפרטיות שלנו</string>
     <string name="onboarding_notification_downloads">התקדמות ההורדה</string>
     <string name="onboarding_notification_playback">השמעה אמינה ברקע</string>
     <string name="onboarding_step_of">שלב %1$d מתוך %2$d</string>

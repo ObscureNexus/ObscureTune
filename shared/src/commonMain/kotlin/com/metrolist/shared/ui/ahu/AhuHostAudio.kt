@@ -23,6 +23,19 @@ class AhuHostAudio(
     val systemVolume: AhuSystemVolume?,
     val rememberProfilePicker: (@Composable (onPicked: (fileName: String, content: String) -> Unit) -> () -> Unit)?,
     val addToPlaylist: ((List<SongItem>) -> Unit)? = null,
+    val downloads: AhuHostDownloads? = null,
 )
+
+/** Download state and toggle of a single song, provided by the host platform. */
+interface AhuHostDownloads {
+    suspend fun isDownloaded(songId: String): Boolean
+
+    /** Downloads the song, or removes the download when it already exists; [onDone] runs afterwards. */
+    fun toggle(
+        song: SongItem,
+        downloaded: Boolean,
+        onDone: () -> Unit,
+    )
+}
 
 val LocalAhuHostAudio = staticCompositionLocalOf<AhuHostAudio?> { null }

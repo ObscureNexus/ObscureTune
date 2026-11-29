@@ -601,7 +601,6 @@
     <string name="device_connect_rescan">फिर से स्कैन करें</string>
     <string name="device_connect_account_mismatch">अलग खाता</string>
     <string name="device_connect_grant_permission">अनुमति दें</string>
-    <string name="side_menu_welcome">Metrolist में आपका स्वागत है</string>
     <string name="action_cannot_be_undone">यह क्रिया पूर्ववत नहीं की जा सकती।</string>
     <string name="add">डाले</string>
     <string name="add_a_song">गाना डाले</string>
@@ -1046,7 +1045,6 @@
     <string name="speed_dial_surprise_action">बेतरतीब चुना गया आइटम खोलें</string>
     <string name="playback_position_time">%2$s में से %1$s</string>
     <string name="listen_together_invitation_leave_message">आप रूम %1$s में हैं। रूम %2$s में जुड़ने का फ़ॉर्म खोलने के लिए इसे छोड़ें?</string>
-    <string name="onboarding_privacy_open_failed">गोपनीयता नीति नहीं खुल सकी। नीचे दिया गया पता कॉपी करके अपने ब्राउज़र में खोल सकते हैं।</string>
     <string name="deselect_track_by_artist">%2$s के %1$s का चयन हटाएँ</string>
     <string name="pause_track_by_artist">%2$s का %1$s रोकें</string>
     <string name="settings_requires_enabled">इस सेटिंग को बदलने के लिए %1$s चालू करें</string>
@@ -1077,7 +1075,6 @@
     <string name="onboarding_sentry_opt_in">Sentry रिपोर्टिंग वैकल्पिक है और केवल हाँ चुनने पर चालू होती है।</string>
     <string name="onboarding_sentry_diagnostics">रिपोर्ट से हमें क्रैश, ऐप की त्रुटियों और प्लेबैक की समस्याओं का निदान करने में मदद मिलती है।</string>
     <string name="onboarding_sentry_private">लॉगिन की जानकारी, टोकन, कुकी और हस्ताक्षरित URL रिपोर्ट में शामिल नहीं होते।</string>
-    <string name="onboarding_privacy_policy">हमारी गोपनीयता नीति पढ़ें</string>
     <string name="onboarding_notification_downloads">डाउनलोड की प्रगति</string>
     <string name="onboarding_notification_playback">भरोसेमंद बैकग्राउंड प्लेबैक</string>
     <string name="onboarding_step_of">चरण %1$d, कुल %2$d</string>

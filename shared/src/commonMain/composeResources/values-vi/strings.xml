@@ -370,7 +370,6 @@
     <string name="speed_dial_surprise_action">Mở một mục ngẫu nhiên</string>
     <string name="playback_position_time">%1$s trên %2$s</string>
     <string name="listen_together_invitation_leave_message">Bạn đang ở phòng %1$s. Rời phòng này để mở biểu mẫu tham gia phòng %2$s?</string>
-    <string name="onboarding_privacy_open_failed">Không thể mở chính sách quyền riêng tư. Bạn có thể sao chép địa chỉ bên dưới và mở trong trình duyệt.</string>
     <string name="deselect_track_by_artist">Bỏ chọn %1$s của %2$s</string>
     <string name="pause_track_by_artist">Tạm dừng %1$s của %2$s</string>
     <string name="settings_requires_enabled">Bật %1$s để thay đổi cài đặt này</string>
@@ -404,7 +403,6 @@
     <string name="onboarding_sentry_opt_in">Gửi báo cáo qua Sentry là tùy chọn và chỉ được bật khi bạn chọn Có.</string>
     <string name="onboarding_sentry_diagnostics">Báo cáo giúp chúng tôi chẩn đoán sự cố ứng dụng bị dừng, lỗi ứng dụng và lỗi phát nhạc.</string>
     <string name="onboarding_sentry_private">Thông tin đăng nhập, mã thông báo, cookie và URL có chữ ký không được đưa vào báo cáo.</string>
-    <string name="onboarding_privacy_policy">Đọc chính sách quyền riêng tư của chúng tôi</string>
     <string name="onboarding_notification_downloads">Tiến trình tải xuống</string>
     <string name="onboarding_notification_playback">Phát nhạc nền ổn định</string>
     <string name="onboarding_step_of">Bước %1$d trên %2$d</string>
@@ -1069,7 +1067,6 @@
     <string name="device_connect_device_type_and_model">%1$s · %2$s</string>
     <string name="device_connect_picker_title">Kết nối với thiết bị</string>
     <string name="device_connect_available">Khả dụng</string>
-    <string name="side_menu_welcome">Chào mừng đến với Metrolist</string>
     <string name="action_cannot_be_undone">Không thể hoàn tác thao tác này.</string>
     <string name="add">Thêm</string>
     <string name="add_a_song">Thêm bài hát</string>

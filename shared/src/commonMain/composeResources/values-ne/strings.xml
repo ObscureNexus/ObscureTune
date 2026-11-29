@@ -603,7 +603,6 @@
     <string name="device_connect_rescan">फेरि स्कैन गर्नुहोस्</string>
     <string name="device_connect_account_mismatch">भिन्न खाता</string>
     <string name="device_connect_grant_permission">अनुमति दिनुहोस्</string>
-    <string name="side_menu_welcome">Metrolist मा स्वागत छ</string>
     <string name="action_cannot_be_undone">यो कार्य पूर्ववत गर्न सकिँदैन।</string>
     <string name="add">थप्नुहोस्</string>
     <string name="add_a_song">गीत थप्नुहोस्</string>
@@ -1082,7 +1081,6 @@
     <string name="speed_dial_surprise_action">अनियमित वस्तु खोल्नुहोस्</string>
     <string name="playback_position_time">%2$s मध्ये %1$s</string>
     <string name="listen_together_invitation_leave_message">तपाईं रुम %1$s मा हुनुहुन्छ। रुम %2$s मा सामेल हुने फारम खोल्न यसलाई छोड्ने हो?</string>
-    <string name="onboarding_privacy_open_failed">गोपनीयता नीति खोल्न सकिएन। तलको ठेगाना प्रतिलिपि गरेर ब्राउजरमा खोल्न सक्नुहुन्छ।</string>
     <string name="deselect_track_by_artist">%2$s को %1$s को चयन हटाउनुहोस्</string>
     <string name="pause_track_by_artist">%2$s को %1$s पज गर्नुहोस्</string>
     <string name="settings_requires_enabled">यो सेटिङ बदल्न %1$s सक्रिय गर्नुहोस्</string>
@@ -1112,7 +1110,6 @@
     <string name="onboarding_sentry_opt_in">Sentry रिपोर्टिङ वैकल्पिक हो र तपाईंले हो छान्दा मात्र सक्रिय हुन्छ।</string>
     <string name="onboarding_sentry_diagnostics">रिपोर्टहरूले हामीलाई क्र्यास, एपका त्रुटि र प्लेब्याक विफलताहरूको निदान गर्न मद्दत गर्छन्।</string>
     <string name="onboarding_sentry_private">लगइन विवरण, टोकन, कुकी र हस्ताक्षर गरिएका URL रिपोर्टमा समावेश गरिँदैनन्।</string>
-    <string name="onboarding_privacy_policy">हाम्रो गोपनीयता नीति पढ्नुहोस्</string>
     <string name="onboarding_notification_playback">भरपर्दो पृष्ठभूमि प्लेब्याक</string>
     <string name="onboarding_step_of">चरण %1$d, जम्मा %2$d</string>
     <string name="onboarding_finish_title">सबै तयार छ</string>

@@ -378,7 +378,6 @@
     <string name="speed_dial_surprise_action">Отваряне на случаен елемент</string>
     <string name="playback_position_time">%1$s от %2$s</string>
     <string name="listen_together_invitation_leave_message">Намирате се в стая %1$s. Да я напуснете ли, за да отворите формуляра за присъединяване към стая %2$s?</string>
-    <string name="onboarding_privacy_open_failed">Правилата за поверителност не можаха да бъдат отворени. Можете да копирате адреса по-долу и да го отворите в браузъра си.</string>
     <string name="deselect_track_by_artist">Премахване на избора на %1$s от %2$s</string>
     <string name="pause_track_by_artist">Пауза на %1$s от %2$s</string>
     <string name="settings_requires_enabled">Включете %1$s, за да промените тази настройка</string>
@@ -412,7 +411,6 @@
     <string name="onboarding_sentry_opt_in">Изпращането на отчети чрез Sentry е по желание и се включва само когато изберете Да.</string>
     <string name="onboarding_sentry_diagnostics">Отчетите ни помагат да установяваме причините за сривове, грешки в приложението и проблеми с възпроизвеждането.</string>
     <string name="onboarding_sentry_private">Данните за вход, токените, бисквитките и подписаните URL адреси не се включват в отчетите.</string>
-    <string name="onboarding_privacy_policy">Прочетете нашата политика за поверителност</string>
     <string name="onboarding_notification_downloads">Напредък на изтеглянето</string>
     <string name="onboarding_notification_playback">Надеждно възпроизвеждане във фонов режим</string>
     <string name="onboarding_step_of">Стъпка %1$d от %2$d</string>
