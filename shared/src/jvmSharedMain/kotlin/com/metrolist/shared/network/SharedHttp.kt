@@ -17,7 +17,9 @@ import okhttp3.Call
 import okhttp3.ConnectionPool
 import okhttp3.Dns
 import okhttp3.EventListener
+import okhttp3.Interceptor
 import okhttp3.OkHttpClient
+import okhttp3.Response
 import java.io.IOException
 import java.io.InterruptedIOException
 import java.net.Inet4Address
@@ -29,18 +31,27 @@ actual val sharedHttpTransportHandlesFailures = true
 
 actual fun Throwable.isHttpTransportException(): Boolean = this is IOException
 
+/** Offline mode: no request leaves the app; cached and downloaded songs play from storage. */
+private object OfflineModeInterceptor : Interceptor {
+    override fun intercept(chain: Interceptor.Chain): Response {
+        if (Settings.shared.offlineMode) throw IOException("Offline mode is on")
+        return chain.proceed(chain.request())
+    }
+}
+
 val sharedOkHttpClient: OkHttpClient by lazy {
     OkHttpClient
         .Builder()
         .connectionPool(ConnectionPool(10, 5, TimeUnit.MINUTES))
         .dns(PreferIpv4Dns)
+        .addInterceptor(OfflineModeInterceptor)
         .eventListenerFactory {
             object : EventListener() {
                 override fun callFailed(
                     call: Call,
                     ioe: IOException,
                 ) {
-                    if (!shouldLogHttpCallFailure(call.isCanceled(), ioe)) return
+                    if (Settings.shared.offlineMode || !shouldLogHttpCallFailure(call.isCanceled(), ioe)) return
                     PlaybackEventLog.error(
                         PlaybackEventKind.NETWORK,
                         "HttpClient",

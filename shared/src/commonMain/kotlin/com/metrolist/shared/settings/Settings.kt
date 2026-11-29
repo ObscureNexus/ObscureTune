@@ -353,6 +353,8 @@ class Settings(
     var uiProfile by preference(UiProfile.AUTO)
     var bufferAhead by preference(BufferAhead.LARGE)
     var preferIpv4 by preference(false)
+    var offlineMode by preference(false)
+    var playNextInOrder by preference(false)
     var listDensity by preference(ListDensity.STANDARD)
     var homeShelfItems by preference(Ahu.HOME_SHELF_ITEMS)
     var homeShowAllShelves by preference(false)

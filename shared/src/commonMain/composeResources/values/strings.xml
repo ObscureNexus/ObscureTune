@@ -561,6 +561,10 @@
     <string name="ahu_tech_boost">Boost</string>
     <string name="ahu_tech_network">Network</string>
     <string name="ahu_tech_download_rate">Download rate</string>
+    <string name="ahu_offline_mode">Offline mode</string>
+    <string name="ahu_offline_mode_desc">Blocks all network access of the app. Only downloaded and cached songs play. Switch it off to browse again</string>
+    <string name="ahu_play_next_in_order">Play next in order of addition</string>
+    <string name="ahu_play_next_in_order_desc">Songs added with Play next queue up behind the earlier ones instead of jumping in front</string>
     <string name="ahu_prefer_ipv4">Prefer IPv4</string>
     <string name="ahu_prefer_ipv4_desc">Resolve addresses to IPv4 first. Helps when streams stall on routers or networks with broken IPv6</string>
     <string name="show_status_icons">Small status icons in lists</string>
@@ -833,7 +837,8 @@
 
     <!-- Translators: Settings destination containing app information and credits. -->
     <string name="about">About</string>
-    <string name="about_fork_description">Metrolist AHU is a fork of Metrolist for Android head units and tablets in cars.</string>
+    <string name="about_fork_description">Metrolist AHU is a fork of Metrolist.</string>
+    <string name="about_fork_points">• Three-pane view: content, queue and player side by side\n• IBM Carbon design: flat, calm, ruled lists\n• Landscape first: tablets, head units and phones\n• Information dense: technical details and status at a glance</string>
     <string name="about_license">Released under the GPL-3.0 licence</string>
     <!-- Translators: Label for sponsor android development; retained for translation compatibility but not currently referenced by app code. -->
     <!-- Translators: Imperative action label for open website in the About screen. -->
@@ -941,6 +946,14 @@
 
     <!-- Settings Screen -->
     <!-- Translators: Option or section label for interface in the settings. -->
+    <string name="settings_display_title">Display</string>
+    <string name="settings_display_description">Theme, layout, size, density</string>
+    <string name="settings_driving_title">Car</string>
+    <string name="settings_driving_description">Night dimming, screensaver, resume, buffer</string>
+    <string name="settings_playback_description">Audio, equalizer, crossfade, queue</string>
+    <string name="settings_ytm_description">Account, language, filters, library</string>
+    <string name="settings_data_title">Data</string>
+    <string name="settings_data_description">Storage, backup, history, diagnostics</string>
     <string name="settings_interface">Interface</string>
     <!-- Translators: Settings-home section containing playback-related destinations. -->
     <string name="settings_playback">Playback</string>
@@ -4638,7 +4651,7 @@
     <!-- Settings page contents and explanations for controls. -->
     <string name="settings_appearance_overview">Theme and player appearance</string>
     <string name="settings_android_auto_overview">Driving playlists and quick-add destination</string>
-    <string name="settings_about_overview">This fork, contributors and license</string>
+    <string name="settings_about_overview">Version, fork and licence</string>
     <string name="settings_supported_links_overview">Choose which YouTube links open in Metrolist</string>
     <string name="settings_equalizer_overview">Sound presets, frequency bands and profiles</string>
     <string name="settings_artwork_overview">Animated covers, artwork sources and video quality</string>

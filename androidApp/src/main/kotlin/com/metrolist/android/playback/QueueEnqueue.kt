@@ -4,6 +4,7 @@ import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.playback.MusicQueue
 import com.metrolist.shared.playback.QUEUE_SOURCE_ADDED_MANUALLY
 import com.metrolist.shared.playback.isRecommendationGeneratedQueueSource
+import com.metrolist.shared.settings.Settings
 
 internal fun enqueueSongs(
     queue: MusicQueue,
@@ -23,7 +24,7 @@ internal fun enqueueSongs(
             }
         }
     if (playNext) {
-        queue.playNext(prepared, preventDuplicates)
+        queue.playNext(prepared, preventDuplicates, inOrder = Settings.shared.playNextInOrder)
     } else {
         val (recommended, manual) = prepared.partition { it.queueSourceTitle.isRecommendationGeneratedQueueSource() }
         if (preventDuplicates) queue.removeSongs(prepared.mapTo(mutableSetOf()) { it.id }, keepCurrent = true)

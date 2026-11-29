@@ -2,78 +2,142 @@ package com.metrolist.shared.ui.settings
 
 import androidx.compose.runtime.Composable
 import com.metrolist.shared.generated.resources.Res
-import com.metrolist.shared.generated.resources.queue
-import com.metrolist.shared.generated.resources.settings_home_library
-import com.metrolist.shared.generated.resources.settings_home_library_description
-import com.metrolist.shared.generated.resources.settings_more_options
-import com.metrolist.shared.generated.resources.settings_navigation_gestures
-import com.metrolist.shared.generated.resources.settings_navigation_gestures_description
-import com.metrolist.shared.generated.resources.settings_queue_description
+import com.metrolist.shared.generated.resources.driving_group
+import com.metrolist.shared.generated.resources.settings_data_description
+import com.metrolist.shared.generated.resources.settings_data_title
+import com.metrolist.shared.generated.resources.settings_display_description
+import com.metrolist.shared.generated.resources.settings_display_title
+import com.metrolist.shared.generated.resources.settings_driving_description
+import com.metrolist.shared.generated.resources.settings_driving_title
+import com.metrolist.shared.generated.resources.settings_playback
+import com.metrolist.shared.generated.resources.settings_playback_description
+import com.metrolist.shared.generated.resources.settings_ytm_description
+import com.metrolist.shared.generated.resources.youtube_music
+import com.metrolist.shared.ui.icons.MetrolistIcons
 import org.jetbrains.compose.resources.stringResource
 
+/** The order of the rows on the settings start page; pages that are not registered are left out. */
+private val ROOT_ORDER =
+    listOf(
+        SettingsPageId.APPEARANCE,
+        SettingsPageId.DRIVING,
+        SettingsPageId.PLAYER,
+        SettingsPageId.CONTENT,
+        SettingsPageId.LYRICS,
+        SettingsPageId.PRIVACY,
+        SettingsPageId.LEGACY_FEATURES,
+        SettingsPageId.ANDROID_AUTO,
+        SettingsPageId.UPDATES,
+        SettingsPageId.SUPPORTED_LINKS,
+        SettingsPageId.ABOUT,
+        SettingsPageId.DEVTOOLS,
+    )
+
+/** Options that belong to the car page, wherever the original registration put them. */
+private val DRIVING_ITEM_IDS =
+    setOf(
+        "offlineMode",
+        "autoResumeOnStart",
+        "startVolumePercent",
+        "pauseForPrompts",
+        "pauseOnMute",
+        "resumeOnBluetoothConnect",
+        "keepScreenOnMode",
+        "bufferAhead",
+        "prefetchPlaylists",
+        "downloadWifiOnly",
+        "preferIpv4",
+    )
+
+/**
+ * Reduces the settings to a short list of pages without section headings and to two levels, page and group:
+ * Display, Car, Playback, YouTube Music, Data and the additional features. The groups that the original app
+ * tucked away on a "more settings" subpage stay on their page; account, blocklists and storage are folded in.
+ */
 @Composable
 internal fun organizeSettingsRegistry(registry: SettingsUiRegistry): SettingsUiRegistry {
-    val moreSettings = stringResource(Res.string.settings_more_options)
-    return registry
-        .withSubpage(
-            SettingsPageId.APPEARANCE,
-            SettingsPageId.APPEARANCE_NAVIGATION,
-            stringResource(Res.string.settings_navigation_gestures),
-            stringResource(Res.string.settings_navigation_gestures_description),
-            moreSettings,
-            groupIds = setOf("tabs", "gestures", "misc"),
-        ).withSubpage(
-            SettingsPageId.PLAYER,
-            SettingsPageId.PLAYER_QUEUE,
-            stringResource(Res.string.queue),
-            stringResource(Res.string.settings_queue_description),
-            moreSettings,
-            groupIds = setOf("queue"),
-        ).withSubpage(
-            SettingsPageId.CONTENT,
-            SettingsPageId.CONTENT_HOME,
-            stringResource(Res.string.settings_home_library),
-            stringResource(Res.string.settings_home_library_description),
-            moreSettings,
-            groupIds = setOf("homeSections", "autoPlaylists"),
-        )
-}
+    val drivingGroupTitle = stringResource(Res.string.driving_group)
+    val displayTitle = stringResource(Res.string.settings_display_title)
+    val displaySubtitle = stringResource(Res.string.settings_display_description)
+    val drivingTitle = stringResource(Res.string.settings_driving_title)
+    val drivingSubtitle = stringResource(Res.string.settings_driving_description)
+    val playbackTitle = stringResource(Res.string.settings_playback)
+    val playbackSubtitle = stringResource(Res.string.settings_playback_description)
+    val contentTitle = stringResource(Res.string.youtube_music)
+    val contentSubtitle = stringResource(Res.string.settings_ytm_description)
+    val dataTitle = stringResource(Res.string.settings_data_title)
+    val dataSubtitle = stringResource(Res.string.settings_data_description)
 
-internal fun SettingsUiRegistry.withSubpage(
-    parentId: SettingsPageId,
-    id: SettingsPageId,
-    title: String,
-    subtitle: String,
-    navigationGroupTitle: String,
-    groupIds: Set<String> = emptySet(),
-    itemIds: Set<String> = emptySet(),
-): SettingsUiRegistry {
-    val parent = get(parentId) ?: return this
-    val moved = mutableListOf<SettingsGroupRegistration>()
-    val remaining = mutableListOf<SettingsGroupRegistration>()
-    parent.groups.forEach { group ->
-        val (selected, retained) = group.items.partition { group.id in groupIds || it.id in itemIds }
-        if (selected.isNotEmpty()) moved += group.copy(items = selected)
-        if (retained.isNotEmpty()) remaining += group.copy(items = retained)
+    val pages = registry.pages.associateBy { it.id }.toMutableMap()
+
+    // Car page: the driving options of the playback page and the night and screen group of the appearance page.
+    val takenItems = mutableListOf<SettingsItemRegistration>()
+    listOf(SettingsPageId.PLAYER).forEach { id ->
+        val page = pages[id] ?: return@forEach
+        pages[id] =
+            page.copy(
+                groups =
+                    page.groups.mapNotNull { group ->
+                        val (taken, kept) = group.items.partition { it.id in DRIVING_ITEM_IDS }
+                        takenItems += taken
+                        group.takeIf { kept.isNotEmpty() }?.copy(items = kept)
+                    },
+            )
     }
-    if (moved.isEmpty()) return this
-    require(get(id) == null) { "Settings page already registered: $id" }
-    val navigation =
-        SettingsItemRegistration(
-            id = "subpage:$id",
-            title = title,
-            description = subtitle,
-            control = SettingsControl.NAVIGATION,
-            destination = id,
-        )
-    val navigationGroup = remaining.firstOrNull { it.id == "subpages" }
-    remaining.removeAll { it.id == "subpages" }
-    remaining +=
-        SettingsGroupRegistration(
-            id = "subpages",
-            title = navigationGroupTitle,
-            items = navigationGroup?.items.orEmpty() + navigation,
-        )
-    val subpage = SettingsPageRegistration(id, title, subtitle, parent.icon, parent.tone, moved)
-    return copy(pages = pages.map { if (it.id == parentId) it.copy(groups = remaining) else it } + subpage)
+    val order = DRIVING_ITEM_IDS.toList()
+    val drivingItems = takenItems.sortedBy { order.indexOf(it.id) }
+    val nightGroups = pages[SettingsPageId.APPEARANCE]?.groups.orEmpty().filter { it.id == "nightAndScreen" }
+    pages[SettingsPageId.APPEARANCE]?.let { page ->
+        pages[page.id] = page.copy(groups = page.groups.filterNot { it.id == "nightAndScreen" })
+    }
+    val reference = pages[SettingsPageId.PLAYER] ?: pages[SettingsPageId.APPEARANCE]
+    if (reference != null && (drivingItems.isNotEmpty() || nightGroups.isNotEmpty())) {
+        pages[SettingsPageId.DRIVING] =
+            SettingsPageRegistration(
+                id = SettingsPageId.DRIVING,
+                title = drivingTitle,
+                subtitle = drivingSubtitle,
+                icon = MetrolistIcons.Outlined.DirectionsCar,
+                tone = SettingsTone.ORANGE,
+                groups =
+                    listOfNotNull(
+                        SettingsGroupRegistration("driving", drivingGroupTitle, items = drivingItems).takeIf { drivingItems.isNotEmpty() },
+                    ) + nightGroups,
+            )
+    }
+
+    // YouTube Music page: the account on top, the hidden and blocked lists at the end.
+    val accountGroups = pages.remove(SettingsPageId.ACCOUNT)?.groups.orEmpty()
+    val blocklists = pages[SettingsPageId.PRIVACY]?.groups.orEmpty().filter { it.id == "blocklists" }
+    pages[SettingsPageId.PRIVACY]?.let { page -> pages[page.id] = page.copy(groups = page.groups.filterNot { it.id == "blocklists" }) }
+    pages[SettingsPageId.CONTENT]?.let { page ->
+        pages[page.id] = page.copy(title = contentTitle, subtitle = contentSubtitle, groups = accountGroups + page.groups + blocklists)
+    }
+
+    // Data page: history and diagnostics, with the storage and backup pages one tap away.
+    val dataNavigation =
+        listOf(SettingsPageId.STORAGE, SettingsPageId.BACKUP_RESTORE).mapNotNull { id ->
+            pages[id]?.let { target ->
+                SettingsItemRegistration(
+                    id = "data:$id",
+                    title = target.title,
+                    description = target.subtitle,
+                    control = SettingsControl.NAVIGATION,
+                    destination = id,
+                )
+            }
+        }
+    pages[SettingsPageId.PRIVACY]?.let { page ->
+        val storage = SettingsGroupRegistration("storageData", dataTitle, items = dataNavigation).takeIf { dataNavigation.isNotEmpty() }
+        pages[page.id] = page.copy(title = dataTitle, subtitle = dataSubtitle, groups = listOfNotNull(storage) + page.groups)
+    }
+
+    pages[SettingsPageId.APPEARANCE]?.let { pages[it.id] = it.copy(title = displayTitle, subtitle = displaySubtitle) }
+    pages[SettingsPageId.PLAYER]?.let { pages[it.id] = it.copy(title = playbackTitle, subtitle = playbackSubtitle) }
+
+    // Storage and backup are reached through the data page; they no longer stand on the start page.
+    val rootPages = ROOT_ORDER.filter { it in pages }
+    val sorted =
+        pages.values.sortedBy { page -> rootPages.indexOf(page.id).takeIf { it >= 0 } ?: Int.MAX_VALUE }
+    return SettingsUiRegistry(sorted, listOf(SettingsRootGroupRegistration("", rootPages)))
 }

@@ -310,6 +310,12 @@ internal fun SettingsUiRegistryBuilder.registerPlaybackSettings(host: SharedSett
                     description = stringResource(Res.string.buffer_ahead_description),
                 ) { settings.bufferAhead = BufferAhead.valueOf(it) }
                 switch(
+                    id = "offlineMode",
+                    title = stringResource(Res.string.ahu_offline_mode),
+                    description = stringResource(Res.string.ahu_offline_mode_desc),
+                    checked = settings.offlineMode,
+                ) { settings.offlineMode = it }
+                switch(
                     id = "preferIpv4",
                     title = stringResource(Res.string.ahu_prefer_ipv4),
                     description = stringResource(Res.string.ahu_prefer_ipv4_desc),
@@ -361,6 +367,12 @@ internal fun SettingsUiRegistryBuilder.registerPlaybackSettings(host: SharedSett
             }
         }
         group("queue", stringResource(Res.string.queue)) {
+            switch(
+                id = "playNextInOrder",
+                title = stringResource(Res.string.ahu_play_next_in_order),
+                description = stringResource(Res.string.ahu_play_next_in_order_desc),
+                checked = settings.playNextInOrder,
+            ) { settings.playNextInOrder = it }
             switch(
                 id = "legacyShuffle",
                 title = stringResource(Res.string.legacy_shuffle),

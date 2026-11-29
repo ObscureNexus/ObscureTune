@@ -226,9 +226,13 @@ class MusicQueue {
         insertIndex: Int? = null,
     ) = addToQueue(listOf(song), preventDuplicates, insertIndex)
 
+    /** Entries that were put next in the order of addition; a later one goes behind them instead of in front. */
+    private val playNextEntries = mutableSetOf<Entry>()
+
     fun playNext(
         songs: List<SongItem>,
         preventDuplicates: Boolean = false,
+        inOrder: Boolean = false,
     ) {
         val playableSongs = songs.filterNot { it.isUnavailable }
         if (preventDuplicates) removeSongs(playableSongs.mapTo(mutableSetOf()) { it.id }, keepCurrent = true)
@@ -236,8 +240,18 @@ class MusicQueue {
         val newSongs = if (preventDuplicates) playableSongs.distinctBy { it.id }.filterNot { it.id == current?.song?.id } else playableSongs
         if (newSongs.isEmpty()) return
         val entries = newSongs.map { Entry(nextEntryKey++, it) }
-        val insertAt = (_currentIndex.value + 1).coerceIn(0, displayedEntries.size)
-        val originalInsertAt = if (isShuffled) originalEntries.indexOf(current) + 1 else insertAt
+        val firstFree = (_currentIndex.value + 1).coerceIn(0, displayedEntries.size)
+        val queuedAhead =
+            if (inOrder) displayedEntries.drop(firstFree).takeWhile { it in playNextEntries }.size else 0
+        val insertAt = (firstFree + queuedAhead).coerceIn(0, displayedEntries.size)
+        val originalInsertAt =
+            if (isShuffled) {
+                val currentPosition = originalEntries.indexOf(current) + 1
+                (currentPosition + queuedAhead).coerceIn(0, originalEntries.size)
+            } else {
+                insertAt
+            }
+        if (inOrder) playNextEntries += entries
         displayedEntries = displayedEntries.toMutableList().apply { addAll(insertAt, entries) }
         originalEntries = originalEntries.toMutableList().apply { addAll(originalInsertAt, entries) }
         publishItems()

@@ -39,6 +39,7 @@ enum class SettingsPageId {
     LYRICS,
     PRIVACY,
     LEGACY_FEATURES,
+    DRIVING,
     ANDROID_AUTO,
     PLAYER_STYLE,
     PLAYER_ARTWORK,

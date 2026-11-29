@@ -77,6 +77,7 @@ import com.metrolist.shared.BuildConfig
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.about
 import com.metrolist.shared.generated.resources.about_fork_description
+import com.metrolist.shared.generated.resources.about_fork_points
 import com.metrolist.shared.generated.resources.about_license
 import com.metrolist.shared.generated.resources.app_name
 import com.metrolist.shared.generated.resources.back
@@ -192,9 +193,16 @@ fun AboutScreen(
 
             Text(
                 text = stringResource(Res.string.about_fork_description),
-                style = MaterialTheme.typography.bodyLarge,
+                style = MaterialTheme.typography.titleMedium,
                 textAlign = TextAlign.Center,
                 color = colorScheme.onSurface,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
+            )
+
+            Text(
+                text = stringResource(Res.string.about_fork_points),
+                style = MaterialTheme.typography.bodyLarge,
+                color = colorScheme.onSurfaceVariant,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
             )
 
