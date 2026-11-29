@@ -912,7 +912,10 @@ fun QueueScreen(
                     if (searchQuery.isNotBlank()) {
                         // Search results replace the list while a query is typed; reordering is off then.
                         val results = remember(searchQuery, allTracks) { fuzzyRankTracks(searchQuery, allTracks) }
-                        Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
+                        Surface(
+                            Modifier.fillMaxSize(),
+                            color = if (Ahu.carbon) MaterialTheme.colorScheme.background else MaterialTheme.colorScheme.surface,
+                        ) {
                             LazyColumn(Modifier.fillMaxSize()) {
                                 items(results, key = { it.uniqueKey }) { track ->
                                     val active = track.entryKey == state.currentEntryKey

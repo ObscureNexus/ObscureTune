@@ -93,7 +93,7 @@ internal fun AhuPanes(
         modifier =
             modifier
                 .fillMaxHeight()
-                .background(MaterialTheme.colorScheme.surfaceContainerLow)
+                .background(MaterialTheme.colorScheme.background)
                 // The keyboard is left out on purpose: it covers the lower part of these panes instead of squeezing them.
                 .windowInsetsPadding(WindowInsets.systemBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.Vertical + edge)),
     ) {
