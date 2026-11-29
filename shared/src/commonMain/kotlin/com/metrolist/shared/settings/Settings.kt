@@ -353,6 +353,12 @@ class Settings(
     var uiProfile by preference(UiProfile.AUTO)
     var bufferAhead by preference(BufferAhead.LARGE)
     var preferIpv4 by preference(false)
+
+    /** Keys bound to actions as `keyCode:ACTION;…`; empty means the defaults. */
+    var ahuKeyBindings by preference("")
+
+    /** The five buttons of the player's bottom row as `CELL,CELL,…`; empty means the defaults. */
+    var ahuPlayerCells by preference("")
     var offlineMode by preference(false)
     var playNextInOrder by preference(false)
     var listDensity by preference(ListDensity.STANDARD)

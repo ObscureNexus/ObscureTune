@@ -58,6 +58,7 @@ import com.metrolist.android.playback.resolveIncomingPlaybackSong
 import com.metrolist.android.playback.toAndroidContentHints
 import com.metrolist.android.ui.IncomingDestination
 import com.metrolist.android.ui.MetrolistApp
+import com.metrolist.android.ui.ahu.AhuKeyDispatch
 import com.metrolist.android.ui.screens.settings.DiscordLoginFlow
 import com.metrolist.android.ui.theme.MetrolistTheme
 import com.metrolist.android.ui.toIncomingDestination
@@ -382,7 +383,7 @@ class MainActivity : ComponentActivity() {
     override fun dispatchKeyEvent(event: android.view.KeyEvent): Boolean {
         com.metrolist.android.ui.ahu.AhuIdle
             .touched()
-        return super.dispatchKeyEvent(event)
+        return AhuKeyDispatch.dispatch(event) { super.dispatchKeyEvent(it) }
     }
 
     private fun endStartupTrace() {

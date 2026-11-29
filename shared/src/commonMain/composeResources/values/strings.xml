@@ -4770,4 +4770,18 @@
     <string name="discord_example_artist_name" translatable="false">Rick Astley</string>
     <string name="discord_example_album_name" translatable="false">Whenever You Need Somebody</string>
     <string name="wrapped">Metrolist Wrapped</string>
+    <string name="ahu_player_buttons">Player buttons</string>
+    <string name="ahu_player_buttons_desc">Tap a button to choose what it does. The five buttons of the bottom row of the player follow this choice.</string>
+    <string name="ahu_keys_title">Keys and steering wheel buttons</string>
+    <string name="ahu_keys_desc">Tap an action, then press the key or steering wheel button to assign. The navigation keys work wherever no text is being typed. W, A, S and D move, E selects and Q goes back by default.</string>
+    <string name="ahu_keys_press">Press a key now</string>
+    <string name="ahu_keys_none">Not assigned</string>
+    <string name="ahu_keys_clear">Clear</string>
+    <string name="ahu_keys_reset">Restore defaults</string>
+    <string name="ahu_nav_up">Move up</string>
+    <string name="ahu_nav_down">Move down</string>
+    <string name="ahu_nav_left">Move left</string>
+    <string name="ahu_nav_right">Move right</string>
+    <string name="ahu_nav_select">Select</string>
+    <string name="ahu_nav_back">Back</string>
 </resources>

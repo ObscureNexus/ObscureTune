@@ -2,6 +2,8 @@ package com.metrolist.shared.ui.settings
 
 import androidx.compose.runtime.Composable
 import com.metrolist.shared.generated.resources.Res
+import com.metrolist.shared.generated.resources.ahu_keys_title
+import com.metrolist.shared.generated.resources.ahu_player_buttons
 import com.metrolist.shared.generated.resources.driving_group
 import com.metrolist.shared.generated.resources.settings_data_description
 import com.metrolist.shared.generated.resources.settings_data_title
@@ -13,6 +15,8 @@ import com.metrolist.shared.generated.resources.settings_playback
 import com.metrolist.shared.generated.resources.settings_playback_description
 import com.metrolist.shared.generated.resources.settings_ytm_description
 import com.metrolist.shared.generated.resources.youtube_music
+import com.metrolist.shared.ui.ahu.AhuKeyBindingsEditor
+import com.metrolist.shared.ui.ahu.AhuPlayerButtonsEditor
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import org.jetbrains.compose.resources.stringResource
 
@@ -60,6 +64,8 @@ internal fun organizeSettingsRegistry(registry: SettingsUiRegistry): SettingsUiR
     val displayTitle = stringResource(Res.string.settings_display_title)
     val displaySubtitle = stringResource(Res.string.settings_display_description)
     val drivingTitle = stringResource(Res.string.settings_driving_title)
+    val keysTitle = stringResource(Res.string.ahu_keys_title)
+    val playerButtonsTitle = stringResource(Res.string.ahu_player_buttons)
     val drivingSubtitle = stringResource(Res.string.settings_driving_description)
     val playbackTitle = stringResource(Res.string.settings_playback)
     val playbackSubtitle = stringResource(Res.string.settings_playback_description)
@@ -102,7 +108,20 @@ internal fun organizeSettingsRegistry(registry: SettingsUiRegistry): SettingsUiR
                 groups =
                     listOfNotNull(
                         SettingsGroupRegistration("driving", drivingGroupTitle, items = drivingItems).takeIf { drivingItems.isNotEmpty() },
-                    ) + nightGroups,
+                    ) + nightGroups +
+                        SettingsGroupRegistration(
+                            "keys",
+                            keysTitle,
+                            items =
+                                listOf(
+                                    SettingsItemRegistration(
+                                        id = "keyBindings",
+                                        title = keysTitle,
+                                        control = SettingsControl.CUSTOM,
+                                        customContent = { AhuKeyBindingsEditor() },
+                                    ),
+                                ),
+                        ),
             )
     }
 
@@ -132,7 +151,23 @@ internal fun organizeSettingsRegistry(registry: SettingsUiRegistry): SettingsUiR
         pages[page.id] = page.copy(title = dataTitle, subtitle = dataSubtitle, groups = listOfNotNull(storage) + page.groups)
     }
 
-    pages[SettingsPageId.APPEARANCE]?.let { pages[it.id] = it.copy(title = displayTitle, subtitle = displaySubtitle) }
+    pages[SettingsPageId.APPEARANCE]?.let {
+        val buttons =
+            SettingsGroupRegistration(
+                "playerButtons",
+                playerButtonsTitle,
+                items =
+                    listOf(
+                        SettingsItemRegistration(
+                            id = "playerButtons",
+                            title = playerButtonsTitle,
+                            control = SettingsControl.CUSTOM,
+                            customContent = { AhuPlayerButtonsEditor() },
+                        ),
+                    ),
+            )
+        pages[it.id] = it.copy(title = displayTitle, subtitle = displaySubtitle, groups = it.groups + buttons)
+    }
     pages[SettingsPageId.PLAYER]?.let { pages[it.id] = it.copy(title = playbackTitle, subtitle = playbackSubtitle) }
 
     // Storage and backup are reached through the data page; they no longer stand on the start page.

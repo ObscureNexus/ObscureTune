@@ -331,46 +331,67 @@ fun AhuPlayerPane(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             val cell = Modifier.weight(1f).height(cellHeight)
-                            AhuIconCell(
-                                icon = MetrolistIcons.Outlined.Sensors,
-                                description = stringResource(Res.string.start_radio),
-                                onClick = { viewModel.startRadio(song.toSongItem()) },
-                                modifier = cell,
-                            )
-                            AhuIconCell(
-                                icon = MetrolistIcons.AutoMirrored.Outlined.PlaylistAdd,
-                                description = stringResource(Res.string.add_to_playlist),
-                                onClick = { showSongActions = true },
-                                modifier = cell,
-                            )
-                            AhuToggle(
-                                checked = uiState.isShuffleOn,
-                                onCheckedChange = { viewModel.toggleShuffle() },
-                                description = stringResource(Res.string.shuffle),
-                                icon = MetrolistIcons.Rounded.Shuffle,
-                                modifier = cell,
-                            )
-                            AhuToggle(
-                                checked = uiState.repeatMode != REPEAT_OFF,
-                                onCheckedChange = { viewModel.toggleRepeat() },
-                                description = stringResource(Res.string.repeat),
-                                icon =
-                                    if (uiState.repeatMode ==
-                                        REPEAT_ONE
-                                    ) {
-                                        MetrolistIcons.Rounded.RepeatOne
-                                    } else {
-                                        MetrolistIcons.Rounded.Repeat
-                                    },
-                                modifier = cell,
-                            )
-                            AhuToggle(
-                                checked = Settings.shared.audioBoostDb > 0f,
-                                onCheckedChange = { showAudio = true },
-                                description = stringResource(Res.string.volume_boost),
-                                icon = MetrolistIcons.AutoMirrored.Filled.VolumeUp,
-                                modifier = cell,
-                            )
+                            AhuPlayerCells.current().forEach { kind ->
+                                when (kind) {
+                                    AhuCell.RADIO -> {
+                                        AhuIconCell(
+                                            icon = kind.icon,
+                                            description = kind.title(),
+                                            onClick = { viewModel.startRadio(song.toSongItem()) },
+                                            modifier = cell,
+                                        )
+                                    }
+
+                                    AhuCell.SONG_ACTIONS -> {
+                                        AhuIconCell(
+                                            icon = kind.icon,
+                                            description = kind.title(),
+                                            onClick = { showSongActions = true },
+                                            modifier = cell,
+                                        )
+                                    }
+
+                                    AhuCell.LIKE -> {
+                                        AhuToggle(
+                                            checked = uiState.isLiked,
+                                            onCheckedChange = { viewModel.toggleLike() },
+                                            description = kind.title(),
+                                            icon = if (uiState.isLiked) MetrolistIcons.Filled.Favorite else kind.icon,
+                                            modifier = cell,
+                                        )
+                                    }
+
+                                    AhuCell.SHUFFLE -> {
+                                        AhuToggle(
+                                            checked = uiState.isShuffleOn,
+                                            onCheckedChange = { viewModel.toggleShuffle() },
+                                            description = kind.title(),
+                                            icon = kind.icon,
+                                            modifier = cell,
+                                        )
+                                    }
+
+                                    AhuCell.REPEAT -> {
+                                        AhuToggle(
+                                            checked = uiState.repeatMode != REPEAT_OFF,
+                                            onCheckedChange = { viewModel.toggleRepeat() },
+                                            description = kind.title(),
+                                            icon = if (uiState.repeatMode == REPEAT_ONE) MetrolistIcons.Rounded.RepeatOne else kind.icon,
+                                            modifier = cell,
+                                        )
+                                    }
+
+                                    AhuCell.AUDIO -> {
+                                        AhuToggle(
+                                            checked = Settings.shared.audioBoostDb > 0f,
+                                            onCheckedChange = { showAudio = true },
+                                            description = kind.title(),
+                                            icon = kind.icon,
+                                            modifier = cell,
+                                        )
+                                    }
+                                }
+                            }
                         }
                     }
                 }

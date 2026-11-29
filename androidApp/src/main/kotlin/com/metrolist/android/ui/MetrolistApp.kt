@@ -183,9 +183,11 @@ import com.metrolist.android.playback.resolveIncomingPlaybackSong
 import com.metrolist.android.playback.voiceSearchRequest
 import com.metrolist.android.ui.ahu.AHU_SIDE_MENU_MAX_WIDTH_DP
 import com.metrolist.android.ui.ahu.AHU_THREE_PANE_MIN_WIDTH_DP
+import com.metrolist.android.ui.ahu.AhuKeyActionRunner
 import com.metrolist.android.ui.ahu.AhuNavTabs
 import com.metrolist.android.ui.ahu.AhuPanes
 import com.metrolist.android.ui.ahu.AhuScreenOverlays
+import com.metrolist.android.ui.ahu.AndroidKeyHost
 import com.metrolist.android.ui.ahu.LocalAhuHeaderNav
 import com.metrolist.android.ui.ahu.ahuPanesWidthDp
 import com.metrolist.android.ui.ahu.rememberAhuHostAudio
@@ -325,6 +327,7 @@ import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.Legacy
 import com.metrolist.shared.ui.ahu.LocalAhuHostAudio
+import com.metrolist.shared.ui.ahu.LocalAhuKeyHost
 import com.metrolist.shared.ui.ahu.LocalAhuSidePanelWidth
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
@@ -748,6 +751,7 @@ fun MetrolistApp(
                 AndroidPlayerPlatform(context.findActivity(), playerConnection, listenTogetherManager)
             }
         val playerViewModel: PlayerViewModel = koinInject()
+        AhuKeyActionRunner(playerViewModel)
         val downloadManager: SongDownloadManager = koinInject()
         val database: MusicDatabase = koinInject()
         val downloadedSongIds by
@@ -1023,6 +1027,7 @@ fun MetrolistApp(
             LocalDownloadedSongIds provides downloadedSongIds,
             LocalPlayerConnection provides playerConnection,
             LocalAhuHostAudio provides rememberAhuHostAudio(addToPlaylist),
+            LocalAhuKeyHost provides AndroidKeyHost,
             LocalPlayerSession provides playerConnection,
             LocalPlayerPlatform provides playerPlatform,
             LocalListenTogetherManager provides listenTogetherManager,
