@@ -20,6 +20,7 @@ import com.metrolist.shared.discord.openDiscordUrl
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.app_name
 import com.metrolist.shared.generated.resources.logo
+import com.metrolist.shared.generated.resources.logo_color
 import com.metrolist.shared.generated.resources.youtube_music
 import com.metrolist.shared.state.GlobalYouTubeRepository
 import com.metrolist.shared.ui.screens.AboutScreen
@@ -37,6 +38,7 @@ fun AndroidAboutScreen(
 
     AboutScreen(
         logo = painterResource(Res.drawable.logo),
+        logoColor = painterResource(Res.drawable.logo_color),
         appName = stringResource(Res.string.app_name),
         version = BuildConfig.VERSION_NAME,
         isDebug = BuildConfig.DEBUG,

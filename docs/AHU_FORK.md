@@ -429,3 +429,14 @@ Auch die Sprachdateien `values-*/strings.xml` wurden per Skript angepasst („Me
 
 Neue Funktionen für die Player-Tasten: Teilen (`shareSong`), Sleep-Timer (öffnet `SleepTimerDialog`, an solange ein Timer läuft), Video ein/aus (`toggleVideoMode`, an im Videomodus), Download (an wenn geladen; `AhuHostDownloads`) und Geschwindigkeit (wechselt 1x, 1,25x, 1,5x, 0,75x über `PlayerSession.setPlaybackSpeed`, zeigt den Wert als Text, an bei ≠ 1x). Zusammen 16 Funktionen für 10 Plätze.
 Getestet auf dem Emulator (Android 16): Auswahlmenü mit allen 16 Funktionen, Sleep-Timer-Dialog, Geschwindigkeitswechsel (nur mit laufender Wiedergabe wirksam). Video-Taste ist ausgegraut, wenn der Titel kein Video hat. Nicht ausgeführt: Teilen und Download.
+
+## App-Symbol
+
+- Neues Symbol aus `AppIcons.zip`: adaptives Symbol mit dunkelviolettem Hintergrund (`ic_launcher_background` = `#290048`, fest, nicht mehr dynamisch), Vordergrund `drawable-nodpi/ic_launcher_foreground.png` (die schwarzen Ecken des Entwurfs sind transparent gemacht) und Monochrom-Fassung `ic_launcher_monochrome.png` (helle Teile weiß) für themed icons. Die alten Vektoren sind entfernt; Splash-Screen und Vor-API-26-Symbol nutzen dieselbe Ebene.
+- `fastlane/.../images/icon.png` ist das 512-px-Store-Symbol (`playstore.png`), im README eingebunden.
+- Nicht übernommen: die iOS-Teile des Pakets (`AppIcon.icon`, `Assets.xcassets`, `appstore.png`) und die fertigen `mipmap-*`-PNGs (die adaptive Variante ersetzt sie).
+- Auch ersetzt: `composeResources/drawable/logo.png` (Info-Seite, Platzhalter von Playlist-Covern, Lyrics-Teilen) durch die einfarbige weiße Fassung des Symbols mit transparentem Grund, damit die vorhandene Einfärbung weiter funktioniert, und `mipmap-xhdpi/tv_banner.png` (320×180, Symbol auf Violett).
+- Info-Seite zeigt das Symbol in Originalfarben (`logo_color.png`, `AboutScreen(logoColor=…)`); das Hintergrundmuster bleibt die eingefärbte einfarbige Fassung (`logo.png`).
+- Die Ebenen des adaptiven Symbols liegen je Dichte vor (`drawable-mdpi` bis `-xxxhdpi`, 108 bis 432 px), nicht mehr als ein großes `nodpi`-Bild: Launcher mussten es sonst stark verkleinern und zeigten gezackte Kanten.
+- Das Hintergrundmuster hinter dem Logo der Info-Seite ist entfernt (`logoStripes`).
+- Symbol überarbeitet (`AppIcons (1).zip`): ohne grünen Rahmen. Der Vordergrund ist nur das Motiv (der violette Grund des Entwurfs ist transparent, der Hintergrund der adaptiven Ebene liefert `#290048`), auf 48 % der Breite vergrößert (mehr passt nicht in die runde Sicherheitszone); Monochrom-Fassung, Store-Symbol (`playstore.png`), Info-Logo (farbig auf abgerundetem Quadrat, einfarbige Fassung für Platzhalter) und TV-Banner sind daraus abgeleitet.

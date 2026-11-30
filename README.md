@@ -1,3 +1,5 @@
+<img src="fastlane/metadata/android/en-US/images/icon.png" alt="ObscureTune app icon" width="128" height="128" align="right" />
+
 # ObscureTune
 
 **A YouTube Music player for Android that puts everything essential in view at once.**

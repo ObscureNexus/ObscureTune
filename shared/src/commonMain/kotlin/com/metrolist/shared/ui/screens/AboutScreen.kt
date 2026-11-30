@@ -116,6 +116,7 @@ import org.jetbrains.compose.resources.stringResource
 fun AboutScreen(
     logo: Painter,
     modifier: Modifier = Modifier,
+    logoColor: Painter? = null,
     appName: String = "",
     version: String = BuildConfig.APP_VERSION,
     architecture: String = remember { getAppArchitecture().uppercase() },
@@ -199,6 +200,7 @@ fun AboutScreen(
         ) {
             AppHeaderCard(
                 logo = logo,
+                logoColor = logoColor,
                 appName = appName,
                 version = version,
                 architecture = architecture,
@@ -270,6 +272,7 @@ private fun AboutLink(
 @Composable
 private fun AppHeaderCard(
     logo: Painter,
+    logoColor: Painter?,
     appName: String,
     version: String,
     architecture: String,
@@ -287,21 +290,25 @@ private fun AppHeaderCard(
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    .logoStripes(logo, colorScheme.primary.copy(alpha = 0.08f))
                     .padding(horizontal = 24.dp, vertical = 28.dp),
         ) {
             Surface(
                 onClick = onLogoClick,
                 shape = ahuRounded(28.dp),
-                color = colorScheme.primaryContainer,
+                color = if (logoColor != null) Color.Transparent else colorScheme.primaryContainer,
                 modifier = Modifier.size(112.dp),
             ) {
-                Image(
-                    painter = logo,
-                    contentDescription = stringResource(Res.string.app_name),
-                    colorFilter = ColorFilter.tint(colorScheme.onPrimaryContainer, BlendMode.SrcIn),
-                    modifier = Modifier.padding(12.dp),
-                )
+                if (logoColor != null) {
+                    // The full-colour symbol keeps its own colours instead of following the theme.
+                    Image(painter = logoColor, contentDescription = stringResource(Res.string.app_name))
+                } else {
+                    Image(
+                        painter = logo,
+                        contentDescription = stringResource(Res.string.app_name),
+                        colorFilter = ColorFilter.tint(colorScheme.onPrimaryContainer, BlendMode.SrcIn),
+                        modifier = Modifier.padding(12.dp),
+                    )
+                }
             }
 
             Spacer(Modifier.height(16.dp))
@@ -336,35 +343,6 @@ private fun AppHeaderCard(
         }
     }
 }
-
-private fun Modifier.logoStripes(
-    logo: Painter,
-    tint: Color,
-): Modifier =
-    drawWithCache {
-        val iconSize = 20.dp.toPx()
-        val columnSpacing = 36.dp.toPx()
-        val rowSpacing = 56.dp.toPx()
-        val colorFilter = ColorFilter.tint(tint, BlendMode.SrcIn)
-        val reach = size.width + size.height
-        onDrawBehind {
-            clipRect {
-                rotate(-45f) {
-                    var row = 0
-                    var y = center.y - reach
-                    while (y < center.y + reach) {
-                        var x = center.x - reach + if (row % 2 == 0) 0f else columnSpacing / 2
-                        while (x < center.x + reach) {
-                            translate(x, y) { with(logo) { draw(Size(iconSize, iconSize), colorFilter = colorFilter) } }
-                            x += columnSpacing
-                        }
-                        y += rowSpacing
-                        row++
-                    }
-                }
-            }
-        }
-    }
 
 @Composable
 private fun InfoBadge(
