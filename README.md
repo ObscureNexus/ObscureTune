@@ -1,281 +1,237 @@
-<div style="display: flex; gap: 1rem;">
-  <img src="fastlane/metadata/android/en-US/images/icon.png" alt="Metrolist app icon" width="200" height="200" />
-  <div>
-      <h1>Metrolist</h1>
-      <h3>A Material Design YouTube Music client for Android, iOS and desktop</h3>
-      <div style="display: flex; gap: 1rem;">
-        <a href="https://github.com/MetrolistGroup/Metrolist/releases"><img src="https://img.shields.io/github/v/release/MetrolistGroup/Metrolist?style=for-the-badge&labelColor=0d1117" alt="Latest release" /></a>
-        <a href="https://github.com/MetrolistGroup/Metrolist/blob/main/LICENSE"><img src="https://img.shields.io/github/license/MetrolistGroup/metrolist?style=for-the-badge&labelColor=0d1117" alt="License" /></a>
-        <a href="https://github.com/MetrolistGroup/Metrolist/releases"><img src="https://img.shields.io/github/downloads/MetrolistGroup/Metrolist/total?style=for-the-badge&labelColor=0d1117" alt="Downloads" /></a>
-      </div>
-  </div>
-</div>
+# ObscureTune
 
-> **Fork notice:** this is an independent fork of [Metrolist](https://github.com/MetrolistGroup/Metrolist), tuned for tablets and car head units. It is not affiliated with the Metrolist maintainers. See [docs/AHU_FORK.md](docs/AHU_FORK.md).
+**A YouTube Music player for Android that puts everything essential in view at once.**
 
-<br>
+- **Information density first:** flat, ruled lists with title, artist and duration, and technical details one tab away.
+- **Debloated:** fewer menus and fewer levels, with extras switched off until you want them.
+- **Everything essential at a glance:** content, queue and player side by side on wide screens, not behind taps.
+- **IBM Carbon inspired:** square, calm, one accent colour for the main action.
+- **For every screen:** built for tablets and car head units, with keyboard control, and just as at home on a phone, where the dense lists and short menus show more at once.
 
-<div style="display: flex; gap: 0.5rem; align-items: center;">
-  <a href="https://www.blacksmith.sh"><img src="assets/blacksmith-powered.svg" alt="CI powered by Blacksmith" height="32" /></a>
-  <a href="https://dsc.gg/metrolist"><img src="https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord" height="32" /></a>
-  <a href="https://t.me/metrolistapp"><img src="https://img.shields.io/badge/Telegram-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram" height="32" /></a>
-</div>
+![Three panes: browse the library, play tracks, switch player tabs, star a playlist](docs/media/three-panes-tour.webp)
 
-<br>
+> **Status: pre-release.** The first release is being prepared. Everything below describes the current source tree. Release downloads will be listed in this README once the first release is published.
 
 > [!WARNING]
-> <details>
->   <summary>The use of Metrolist to access YouTube Music may violate YouTube's Terms of Service.</summary>
->   <p>You use Metrolist at your own risk. You are solely responsible for any consequences. Metrolist's contributors are not liable for damages, claims or actions against your account. We have received no reports of bans or restrictions for using Metrolist, but that does not guarantee your account's safety.</p>
-> </details>
+> Using a third-party client to access YouTube Music may violate YouTube's Terms of Service. You use ObscureTune at your own risk and are solely responsible for any consequences. The contributors are not liable for damages, claims or actions against your account.
 >
-> YouTube Music is region-restricted. If the service is unavailable in your region, you need a [VPN or proxy in a supported region](https://one.one.one.one/) to use the app. [Changing your DNS](https://developers.cloudflare.com/1.1.1.1/setup/) can bypass some blocks.
+> YouTube Music is region-restricted. Where it is not available you need a VPN or proxy in a supported region.
 
-<!---
+ObscureTune is an independent fork of [Metrolist](https://github.com/MetrolistGroup/Metrolist). It is **not affiliated with, endorsed by or sponsored by** YouTube, Google or the Metrolist project.
 
-DO NOT REMOVE THIS SECTION, I WANT TO ADD IT LATER!!!
----
-<div align="center">
+## Contents
 
-<h1><a id="screenshots"></a>Screenshots</h1>
+- [What it is](#what-it-is)
+- [Features](#features)
+- [Layout and design](#layout-and-design)
+- [Themes](#themes)
+- [Keyboard control](#keyboard-control)
+- [Privacy](#privacy)
+- [Playback engineering](#playback-engineering)
+- [Optional features](#optional-features)
+- [Requirements and install](#requirements-and-install)
+- [Build from source](#build-from-source)
+- [Known limitations](#known-limitations)
+- [How it relates to other projects](#how-it-relates-to-other-projects)
+- [Licence and attribution](#licence-and-attribution)
 
-<img src="fastlane/metadata/android/en-US/images/screenshots/screenshot_1.png" alt="Home screen" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/screenshots/screenshot_2.png" alt="Artist screen" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/screenshots/screenshot_3.png" alt="Recognize music screen" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/screenshots/screenshot_4.png" alt="Listen together screen" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/screenshots/screenshot_5.png" alt="Player screen" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/screenshots/screenshot_6.png" alt="Player lyrics screen" width="30%" />
+## What it is
 
-</div>
--->
+ObscureTune lets you search, play and queue music from YouTube Music, with or without signing in, and download it for offline listening. Playback, the YouTube Music connection and most of the library code come from Metrolist. What ObscureTune changes is the interface and the defaults:
 
-<div align="center">
-<h1>Features</h1>
-</div>
+- it shows content, queue and player at the same time on windows at least 800 dp wide, and keeps lists dense and menus short on every screen;
+- it is designed to be operated with big touch targets, or a keyboard;
+- it ships with the extras switched off and sends nothing to anyone except YouTube Music unless you turn a service on.
 
-- YouTube Music playback with or without signing in
-- Android 7+, iOS 15+, Windows 10+, macOS 15+ and Linux support
-- Material 3 Expressive design
-- Discord Rich Presence and scrobbling through Last.fm and ListenBrainz
-- No ads
-- Listen Together for shared playback online
-- Casting to Google Cast, F-Cast and SONOS devices, and over DLNA (Android and desktop)
-- Backup and playlist imports from 30+ clients and 6 services
-- Music recognition through Shazam
-- Lyrics with translation and romanization
-- Translations in over 15 languages
-- Video playback (Android and desktop)
-- Content filters for AI-generated content, explicit-only playback and SFW-only playback
-- Canvas from Apple Music, Spotify and YouTube Music
-- Player, thumbnail, miniplayer and background styles
-- Custom fonts and app icons
+On a phone you get the same flat, dense lists, the same themes and the same short settings in a single column with a bottom bar and a player sheet. The three panes need a wide window; a phone in landscape can use them by switching *Layout profile* under Display to the large-screen option.
 
-> [!TIP]
-> <p>See the <a href="https://metrolist.cc/#faq">FAQ</a> for common questions.</p>
+## Features
 
-<br>
+### Playback
 
-<div align="center">
+- Search YouTube Music and play songs, albums, playlists and artists, with background playback and no ads.
+- Sign in to see your library, playlists, liked songs and history; or use the app without an account.
+- Queue with drag handles, swipe-to-remove with undo, and a search field for the queue.
+- Equalizer (MetroEQ, with presets and AutoEQ), volume boost of up to +12 dB, loudness normalisation and crossfade.
+- Large buffer option for dropouts such as tunnels. The song cache is on by default so tracks you have played stay available when the signal is lost.
+- Music video tab in the player for tracks that have a video.
 
-<h1><a id="download-now"></a>Download now</h1>
+### Library and offline use
 
-<p>Setup guides: <a href="docs/install/android.md">Android</a> · <a href="docs/install/ios.md">iOS</a> · <a href="docs/install/windows.md">Windows</a> · <a href="docs/install/macos.md">macOS</a> · <a href="docs/install/linux.md">Linux</a></p>
+- The library is kept on the device and shown immediately; a sync symbol shows whether the copy is stored, refreshing, current or failed.
+- Playlists open from the stored copy first. When the network is slow the stored copy is shown after a short wait instead of an empty screen.
+- Offline mode, downloads from the song actions and a "download only on Wi-Fi" switch.
+- Downloads can go to the app's private storage, the shared music folder or a folder you choose.
+- Library sorting includes the listening time of each track.
 
-<h3>Android</h3>
-<p><sub>Android 7+ · updates itself from inside the app</sub></p>
-<p>
-  <a href="https://github.com/MetrolistGroup/Metrolist/releases/latest/download/Metrolist.apk"><img alt="Download the stable Android APK" src="assets/badges/platform/android-stable.svg"></a>
-  <a href="https://github.com/MetrolistGroup/Metrolist/releases/download/nightly/Metrolist.apk"><img alt="Download the nightly Android APK" src="assets/badges/platform/android-nightly.svg"></a>
-</p>
-<p>
-  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/MetrolistGroup/Metrolist/"><img alt="Add Metrolist to Obtainium" src="assets/badges/platform/store-obtainium.svg"></a>
-  <a href="https://apt.izzysoft.de/fdroid/index/apk/com.metrolist.music"><img alt="Get Metrolist from IzzyOnDroid" src="assets/badges/platform/store-izzyondroid.svg"></a>
-  <a href="https://www.openapk.net/metrolist/com.metrolist.music/"><img alt="Get Metrolist on OpenAPK" src="assets/badges/platform/store-openapk.svg"></a>
-</p>
+### Interface
 
-<h3>iOS</h3>
-<p><sub>iPhone and iPad · iOS 15+ · sideload with AltStore, SideStore, TrollStore or Sideloadly</sub></p>
-<p>
-  <a href="https://github.com/MetrolistGroup/Metrolist/releases/latest/download/Metrolist.ipa"><img alt="Download the iOS IPA" src="assets/badges/platform/ios-ipa.svg"></a>
-</p>
-<p><sub>For updates, add the <a href="https://github.com/MetrolistGroup/Metrolist/releases/latest/download/metrolist-altstore.json">AltStore and SideStore source</a></sub></p>
+- Three panes on wide screens: content on the left, queue in the middle, player on the right. They stay in place, empty, when nothing is playing.
+- Context menus open as a side panel instead of a bottom sheet on wide screens.
+- A configurable bottom row in the player: choose which of radio, like, playlist, shuffle, repeat and volume sit on which button, with a preview in the settings.
+- Adjustable list density, touch target size and text size.
+- A split-screen player for narrow windows.
 
-<h3>Windows</h3>
-<p><sub>Windows 10+</sub></p>
-<p>
-  <a href="https://github.com/MetrolistGroup/Metrolist/releases/latest"><img alt="Download the Windows x64 installer" src="assets/badges/platform/windows-installer.svg"></a>
-  <a href="https://github.com/MetrolistGroup/Metrolist/releases/latest/download/Metrolist-Desktop-windows.zip"><img alt="Download the portable Windows x64 ZIP" src="assets/badges/platform/windows-portable.svg"></a>
-  <a href="https://github.com/MetrolistGroup/Metrolist/releases/latest"><img alt="Download the portable Windows ARM64 ZIP" src="assets/badges/platform/windows-arm64.svg"></a>
-</p>
-<p><b>Scoop</b></p>
+### Settings
 
-```powershell
-scoop bucket add metrolist https://github.com/MetrolistGroup/scoop-bucket
-scoop install metrolist/metrolist
-```
+Settings are grouped into Display, Car, Playback, YouTube Music, Data and Legacy features. The Car page collects the options for driving: night dimming, screen saver, resume on start, buffer and key bindings.
 
-<h3>macOS</h3>
-<p><sub>macOS 15+ · unsigned, so you need to trust it on first launch</sub></p>
-<p>
-  <a href="https://github.com/MetrolistGroup/Metrolist/releases/latest"><img alt="Download the macOS DMG for Apple silicon" src="assets/badges/platform/macos-apple-silicon.svg"></a>
-  <a href="https://github.com/MetrolistGroup/Metrolist/releases/latest"><img alt="Download the macOS DMG for Intel" src="assets/badges/platform/macos-intel.svg"></a>
-</p>
-<p><b>Homebrew</b></p>
+## Layout and design
+
+The look follows a flat, IBM-Carbon-like design language: square corners, ruled lists, 56 dp rows, one accent colour used for the main action only, and IBM Plex Sans as the default typeface. Rows show title, artist and duration and nothing decorative; technical details such as codecs are one tab away in the player pane.
+
+| Window | Layout |
+| --- | --- |
+| 800 dp wide or more, a track loaded or not | Content, queue and player side by side |
+| Narrower windows (split screen, phone) | One column, bottom navigation, player as a sheet; the same flat design and themes |
+
+The large-screen layout is chosen from the physical display, not from the current window, so entering split screen does not rebuild the whole interface. You can force it on or off under Display → Layout profile.
+
+## Themes
+
+Every theme is a fixed palette; there are no colours generated from the album art.
+
+![Switching themes and the light variant under Display](docs/media/themes.webp)
+
+| Theme | Light variant |
+| --- | --- |
+| Mutagen Ooze (default) | – |
+| Carbon | yes |
+| GitHub | yes |
+| Gruvbox Material | yes |
+| Tokyo Night | yes |
+| Dracula | – |
+| MS-DOS Editor | – |
+| FakeDonald's | – |
+| GameBoy Classic Light | – |
+| Hacker Green (Matrix) | – |
+| E-Ink | – |
+
+Themes that have a light and a dark half appear once in the list. A **Light variant** switch under Display → Theme changes between the two. The retro themes bring a monospace or serif typeface; a switch lets you keep IBM Plex Sans instead.
+
+Colour values of the GitHub, Gruvbox Material, Tokyo Night and Dracula themes follow the VS Code themes of the same name (MIT licensed). See [docs/THIRD_PARTY_THEMES.md](docs/THIRD_PARTY_THEMES.md).
+
+## Keyboard control
+
+Settings → Car → *Keys* lets you bind keyboard keys to actions. Tap an action, press the key.
+
+- Default navigation: **W A S D** move the focus, **E** selects, **Q** goes back.
+- Actions you can bind: play/pause, next, previous, seek, like, radio, shuffle and repeat.
+- Letters, digits and the space bar go to a focused text field first, so typing is never swallowed.
+- Keys that are not bound pass through unchanged.
+
+
+## Privacy
+
+- No analytics and no crash reports. The app does not check for updates.
+- The app talks to YouTube Music for search, playback and downloads. If you sign in, the account cookies stay on the device.
+- Library, history, downloads, cache and settings are stored in the app's private storage.
+- Lyrics, scrobbling, Discord status and the other online extras are off until you switch them on under *Legacy features*. When lyrics are enabled, the title, artist, album and duration of the playing track are sent to the lyrics services you have enabled.
+
+The full statement is in the app under Settings → Data → *Privacy statement*.
+
+## Playback engineering
+
+Technical measures for steady playback on a moving, unreliable connection. Items marked *fork* were added or changed here; the others come from Metrolist.
+
+- **Next track is loaded ahead** (Metrolist): shortly after a track starts, the following track is resolved and buffered, so the change does not wait for the network.
+- **Gapless and crossfade** (Metrolist): consecutive tracks of one album can be joined without a gap, otherwise a second player crossfades. A prepared next track is discarded if the audio mode changed in the meantime.
+- **Large buffer by default** (*fork*): the player reloads below 60 s and buffers up to 240 s ahead, with a 6 MB allocator cap. A "Normal" setting restores the upstream values (20 s, 90 s, 2 MB). The change applies live, and the prepared next track uses the same limits.
+- **Song cache on by default** (*fork*): tracks you have played remain available when the signal drops.
+- **Playlist refresh on Wi-Fi** (*fork*): every 30 minutes, up to ten library playlists older than six hours are refreshed on an unmetered connection.
+- **Stored copy first** (*fork*): library and playlists open from the device copy; if the network is slow, a playlist falls back to the stored copy after 8 seconds.
+- **Offline mode and "download only on Wi-Fi"** (*fork* settings).
+- **Prefer IPv4** (*fork*, off by default): sorts IPv4 addresses first for networks where IPv6 is flaky.
+- **Live status** (*fork*): the Codecs tab shows the buffer ahead, the recent download rate, the boost and the network type.
+- **Not done on purpose:** tunnelled playback (video only and in conflict with the equalizer) and a different network stack (no measurable gain, one more dependency).
+
+## Optional features
+
+These come from Metrolist and are switched off by default. Enable them under Settings → *Legacy features*:
+
+- Lyrics (synced lyrics from several providers, translation)
+- Listen Together
+- Device Connect
+- Discord Rich Presence
+- Scrobbling to Last.fm and ListenBrainz
+- Playlist import
+- Statistics
+- Music recognition
+- SponsorBlock
+
+With a feature off, its entry points disappear and its background service is stopped. The code is still part of the app.
+
+## Requirements and install
+
+- Android 7.0 (API 24) or newer.
+- Any phone or tablet. The three panes appear on windows at least 800 dp wide; a head unit with a short side below 600 dp is recognised by its landscape shape.
+
+Release builds will be published as APK files. Until then, build from source.
+
+## Build from source
+
+You need a JDK (the project builds with JDK 25) and the Android SDK.
 
 ```sh
-brew trust metrolistgroup/tap
-brew install --cask metrolistgroup/tap/metrolist
-brew install metrolistgroup/tap/metrolist
+git clone <repository-url>
+cd <repository-folder>
+./gradlew :androidApp:assembleDebug
 ```
 
-<h3>Linux</h3>
-<p><sub>glibc · x86_64 and ARM64</sub></p>
-<p>
-  <a href="https://github.com/MetrolistGroup/Metrolist/releases/latest"><img alt="Download the Linux AppImage" src="assets/badges/platform/linux-appimage.svg"></a>
-</p>
-<p><b>Flatpak</b> <sub>from <a href="https://flatpark.org/apps/com.metrolist.desktop/">flatpark</a></sub></p>
+The debug APK is written to `androidApp/build/outputs/apk/debug/`. A release build needs a signing key, read from environment variables:
 
 ```sh
-flatpak install https://dl.flatpark.org/com.metrolist.desktop.flatpakref
+KEYSTORE_PATH=/path/to/keystore \
+KEYSTORE_PASSWORD=... KEY_ALIAS=... KEY_PASSWORD=... \
+./gradlew :androidApp:assembleRelease
 ```
 
-<p><b>Arch Linux</b> <sub>community <a href="https://aur.archlinux.org/packages/metrolist-desktop-bin">AUR package</a>, x86_64 only</sub></p>
+Code style is checked with ktlint:
 
 ```sh
-yay -S metrolist-desktop-bin
+./gradlew :shared:ktlintCheck :androidApp:ktlintCheck
 ```
 
-<p><b>Nix</b></p>
+The module layout, build notes and change log of this fork are in [docs/](docs/); start with [docs/AHU_FORK.md](docs/AHU_FORK.md) and [docs/development.md](docs/development.md).
 
-```sh
-nix profile install github:MetrolistGroup/Metrolist
-```
+## Known limitations
 
-<p><b>Homebrew</b></p>
+- Only the debug build has been tested on an emulator at 1280×720; real head units and phones are untested, including the single-column layout and the landscape switch described above.
+- The strip of buttons above the seek bar (previous, rewind, next, forward) cannot be rearranged; only the bottom row can.
+- Apps that send Android intents (instead of key events) cannot control it yet.
+- Focus outlines for keyboard navigation are weak on some tabs.
+- New texts are English only for now.
+- Optional features inherited from Metrolist have not all been tested in this fork.
 
-```sh
-brew trust metrolistgroup/tap
-brew install --cask metrolistgroup/tap/metrolist
-brew install metrolistgroup/tap/metrolist
-```
+## How it relates to other projects
 
-</div>
+ObscureTune is part of a family of free YouTube Music clients for Android. This overview is based on the projects' own descriptions.
 
-<br>
+| Project | Base | Focus |
+| --- | --- | --- |
+| [Metrolist](https://github.com/MetrolistGroup/Metrolist) | – | YouTube Music client for Android, iOS and desktop; Material 3 Expressive; lyrics, casting, Listen Together, scrobbling |
+| **ObscureTune** | Metrolist | Information-dense interface for tablets, head units and phones, three panes on wide screens, keyboard control, no tracking |
+| [OuterTune](https://github.com/OuterTune/OuterTune) | InnerTune | Local files and YouTube Music; its maintainers have stopped development |
+| [AsterTune](https://github.com/yuuichi-s/AsterTune) | OuterTune | Local files and YouTube Music; tablet and small landscape screen support |
+| [InterTune](https://github.com/ItzSkyeYT/InterTune) | OuterTune | YouTube Music and your own music in one app |
+| [ArchiveTune](https://github.com/rukamori/ArchiveTune) | – | YouTube Music client with many audio, lyrics and customisation options |
 
-<div align="center">
+ObscureTune does not play local audio files; the projects above that do may suit you better for that.
 
-<h1><a id="support-the-project"></a>Support the project</h1>
+## Licence and attribution
 
-Metrolist is free and open-source. Donations support its development.
+ObscureTune is free software under the [GNU General Public License, version 3](LICENSE). It comes with no warranty, to the extent permitted by law.
 
-<p>
-  <a href="https://github.com/sponsors/nyxiereal">
-    <img src="https://img.shields.io/badge/Sponsor-nyxiereal-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="Sponsor nyxiereal" />
-  </a>
-  <a href="https://www.buymeacoffee.com/mostafaalagamy">
-    <img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-mostafaalagamy-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Buy Me a Coffee" />
-  </a>
-  <a href="https://github.com/sponsors/l6t9">
-    <img src="https://img.shields.io/badge/Sponsor-l6t9-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="Sponsor l6t9" />
-  </a>
-  <a href="https://github.com/sponsors/adrielggmotion">
-    <img src="https://img.shields.io/badge/Sponsor-adrielggmotion-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="Sponsor adrielggmotion" />
-  </a>
-</p>
+It is based on Metrolist by the Metrolist contributors, whose copyright notices stay in the source files, and uses InnerTubeX for the YouTube connection. Thanks to everyone who contributed to these projects.
 
-<details>
-  <summary>Donate Monero to Mostafa Alagamy</summary>
-  <p>
-    <img src="assets/XMR.png" alt="Monero QR code" width="150" />
-  </p>
+Included components:
 
-```text
-44XjSELSWcgJTZiCKzjpCQWyXhokrH9RqH3rpp35FkSKi57T25hniHWHQNhLeXyFn3DDYqufmfRB1iEtENerZpJc7xJCcqt
-```
+- IBM Plex Sans, SIL Open Font License 1.1 ([docs/THIRD_PARTY_FONTS.md](docs/THIRD_PARTY_FONTS.md))
+- Colour palettes of the GitHub, Gruvbox Material, Tokyo Night and Dracula themes, MIT ([docs/THIRD_PARTY_THEMES.md](docs/THIRD_PARTY_THEMES.md))
+- Open source libraries under their own licences
 
-</details>
-</div>
+YouTube and YouTube Music are trademarks of Google LLC. This project is not affiliated with Google or YouTube.
 
-<br>
+## Provider and contact
 
-<div align="center">
-
-<h1>Special thanks</h1>
-
-Metrolist uses these projects and services.
-
-<table>
-  <thead>
-    <tr>
-      <th align="center">Project</th>
-      <th align="center">Contribution</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td align="center"><a href="https://github.com/aleksey-saenko/MusicRecognizer">MusicRecognizer</a></td>
-      <td>Music recognition through the Shazam API</td>
-    </tr>
-    <tr>
-      <td align="center"><a href="https://github.com/MetrolistGroup/innertubex">InnerTubeX</a></td>
-      <td>YouTube streaming engine, developed with help from <a href="https://github.com/ZemerTeam/">ZemerTeam</a></td>
-    </tr>
-    <tr>
-      <td align="center">Lyprio</td>
-      <td>Lyrics provider</td>
-    </tr>
-    <tr>
-      <td align="center"><a href="https://github.com/MetrolistGroup/metroserver">metroserver</a></td>
-      <td>Listen Together real-time synchronization backend</td>
-    </tr>
-    <tr>
-      <td align="center"><a href="https://www.blacksmith.sh">Blacksmith</a></td>
-      <td>GitHub Actions runners for CI</td>
-    </tr>
-  </tbody>
-</table>
-</div>
-
-<br>
-
-<div align="center">
-
-<h1><a id="translations"></a>Translations</h1>
-
-[![Translation status](https://img.shields.io/weblate/progress/metrolist?style=for-the-badge&labelColor=0d1117)](https://hosted.weblate.org/engage/metrolist/)
-
-<p>We use Weblate to translate Metrolist. <a href="https://hosted.weblate.org/projects/Metrolist/">Contribute a translation</a>.</p>
-
-<a href="https://hosted.weblate.org/projects/Metrolist/">
-  <img src="https://hosted.weblate.org/widget/Metrolist/horizontal-auto.svg" alt="Translation status" />
-</a>
-</div>
-
-<br>
-
-<div align="center">
-<h1>Contributors</h1>
-<p>To contribute code, start with the <a href="docs/README.md">developer docs</a>.</p>
-<a href="https://github.com/MetrolistGroup/Metrolist/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=MetrolistGroup/Metrolist" alt="Contributors" />
-</a>
-</div>
-
-<br>
-
-> [!WARNING]
-> <h2>Legal disclaimer</h2>
-> <p>This project is not affiliated with, funded, authorized or endorsed by YouTube, Google LLC, MetroList MLS, or their affiliates and subsidiaries.</p>
->
-> <p>All trademarks, service marks, and intellectual property rights referenced in this project belong to their respective owners.</p>
-
-<br/>
-
-<div align="center">
-
-**Developed by [the Metrolist development team](https://github.com/MetrolistGroup)**
-
-**This project stands with Palestine 🇵🇸**
-
-</div>
+To be added before the first release.
