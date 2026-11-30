@@ -236,7 +236,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.metrolist.music.ahu"
+        applicationId = "com.obscure.tune"
         minSdk = 24
         targetSdk = 37
         versionCode = 155
@@ -278,7 +278,7 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             ndk.debugSymbolLevel = "FULL"
-            manifestPlaceholders["appLabel"] = "Metrolist AHU"
+            manifestPlaceholders["appLabel"] = "ObscureTune"
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
@@ -300,7 +300,7 @@ android {
         }
         debug {
             applicationIdSuffix = ".debug"
-            manifestPlaceholders["appLabel"] = "Metrolist AHU Debug"
+            manifestPlaceholders["appLabel"] = "ObscureTune Debug"
         }
     }
 
