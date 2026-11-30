@@ -37,6 +37,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -56,6 +57,7 @@ import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.action_like
 import com.metrolist.shared.generated.resources.add_to_playlist
 import com.metrolist.shared.generated.resources.ahu_audio
+import com.metrolist.shared.generated.resources.ahu_player_empty
 import com.metrolist.shared.generated.resources.collapse
 import com.metrolist.shared.generated.resources.menu_seek_backward
 import com.metrolist.shared.generated.resources.menu_seek_forward
@@ -85,6 +87,7 @@ import com.metrolist.shared.ui.player.LocalPlayerPlatform
 import com.metrolist.shared.ui.player.PlayerProgressSlider
 import com.metrolist.shared.ui.player.QueueScreen
 import com.metrolist.shared.viewmodels.PlayerViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.abs
 
@@ -106,8 +109,13 @@ fun AhuPlayerPane(
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val isLoading by viewModel.isPlaybackLoading.collectAsState()
-    val song = uiState.currentSong ?: return
+    val song =
+        uiState.currentSong ?: run {
+            if (!compact) EmptyPlayerPane(modifier)
+            return
+        }
     var showAudio by remember { mutableStateOf(false) }
+    var showSleepTimer by remember { mutableStateOf(false) }
     val videoTabAvailable = Settings.shared.ahuVideoTab && uiState.isVideoAvailable
     var videoSelected by remember(song.id) { mutableStateOf(false) }
     // The stand-alone (full-screen) pane opens on the queue; next to the queue pane the default is the cover.
@@ -272,55 +280,31 @@ fun AhuPlayerPane(
                         isLive = uiState.isResourceLive,
                         height = cellHeight,
                     )
-                    // Left grid: previous over rewind. Centre: play at twice the height of the lower buttons. Right grid: next over forward.
+                    val cells = AhuPlayerCells.current()
+                    val cellContext =
+                        PlayerCellContext(
+                            viewModel = viewModel,
+                            uiState = uiState,
+                            song = song,
+                            isLoading = isLoading,
+                            seekSeconds = seekSeconds,
+                            onSongActions = { showSongActions = true },
+                            onAudio = { showAudio = true },
+                            onSleepTimer = { showSleepTimer = true },
+                        )
+                    // Transport block: left grid, centre at twice the height of the lower buttons, right grid. Every slot is configurable.
                     Row(
                         modifier = Modifier.fillMaxWidth().height(cellHeight * 2),
                         horizontalArrangement = Arrangement.spacedBy(AHU_GAP),
                     ) {
                         Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(AHU_GAP)) {
-                            AhuIconCell(
-                                icon = MetrolistIcons.Rounded.SkipPrevious,
-                                description = stringResource(Res.string.previous),
-                                onClick = viewModel::previous,
-                                modifier = Modifier.weight(1f).fillMaxWidth(),
-                            )
-                            AhuSeekButton(
-                                seconds = seekSeconds,
-                                forward = false,
-                                description = stringResource(Res.string.menu_seek_backward),
-                                onClick = { viewModel.seekBy(-seekSeconds * MILLIS_PER_SECOND) },
-                                modifier = Modifier.weight(1f).fillMaxWidth(),
-                            )
+                            PlayerCellView(cells[0], cellContext, Modifier.weight(1f).fillMaxWidth())
+                            PlayerCellView(cells[1], cellContext, Modifier.weight(1f).fillMaxWidth())
                         }
-                        FilledIconButton(
-                            onClick = viewModel::togglePlayPause,
-                            shape = if (Ahu.carbon) RectangleShape else IconButtonDefaults.filledShape,
-                            modifier = Modifier.weight(1.6f).fillMaxHeight().ahuCellBorder(),
-                        ) {
-                            if (isLoading) {
-                                ContainedLoadingIndicator(Modifier.size(32.dp))
-                            } else {
-                                Icon(
-                                    if (uiState.isPlaying) MetrolistIcons.Rounded.Pause else MetrolistIcons.Rounded.PlayArrow,
-                                    contentDescription = stringResource(if (uiState.isPlaying) Res.string.pause else Res.string.play),
-                                    modifier = Modifier.size(48.dp),
-                                )
-                            }
-                        }
+                        PlayerCellView(cells[AhuPlayerCells.CENTER_SLOT], cellContext, Modifier.weight(1.6f).fillMaxHeight(), center = true)
                         Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(AHU_GAP)) {
-                            AhuIconCell(
-                                icon = MetrolistIcons.Rounded.SkipNext,
-                                description = stringResource(Res.string.next),
-                                onClick = viewModel::next,
-                                modifier = Modifier.weight(1f).fillMaxWidth(),
-                            )
-                            AhuSeekButton(
-                                seconds = seekSeconds,
-                                forward = true,
-                                description = stringResource(Res.string.menu_seek_forward),
-                                onClick = { viewModel.seekBy(seekSeconds * MILLIS_PER_SECOND) },
-                                modifier = Modifier.weight(1f).fillMaxWidth(),
-                            )
+                            PlayerCellView(cells[3], cellContext, Modifier.weight(1f).fillMaxWidth())
+                            PlayerCellView(cells[4], cellContext, Modifier.weight(1f).fillMaxWidth())
                         }
                     }
                     // The buttons keep equal widths even on a narrow pane instead of growing to their minimum size.
@@ -330,67 +314,8 @@ fun AhuPlayerPane(
                             horizontalArrangement = Arrangement.spacedBy(AHU_GAP),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            val cell = Modifier.weight(1f).height(cellHeight)
-                            AhuPlayerCells.current().forEach { kind ->
-                                when (kind) {
-                                    AhuCell.RADIO -> {
-                                        AhuIconCell(
-                                            icon = kind.icon,
-                                            description = kind.title(),
-                                            onClick = { viewModel.startRadio(song.toSongItem()) },
-                                            modifier = cell,
-                                        )
-                                    }
-
-                                    AhuCell.SONG_ACTIONS -> {
-                                        AhuIconCell(
-                                            icon = kind.icon,
-                                            description = kind.title(),
-                                            onClick = { showSongActions = true },
-                                            modifier = cell,
-                                        )
-                                    }
-
-                                    AhuCell.LIKE -> {
-                                        AhuToggle(
-                                            checked = uiState.isLiked,
-                                            onCheckedChange = { viewModel.toggleLike() },
-                                            description = kind.title(),
-                                            icon = if (uiState.isLiked) MetrolistIcons.Filled.Favorite else kind.icon,
-                                            modifier = cell,
-                                        )
-                                    }
-
-                                    AhuCell.SHUFFLE -> {
-                                        AhuToggle(
-                                            checked = uiState.isShuffleOn,
-                                            onCheckedChange = { viewModel.toggleShuffle() },
-                                            description = kind.title(),
-                                            icon = kind.icon,
-                                            modifier = cell,
-                                        )
-                                    }
-
-                                    AhuCell.REPEAT -> {
-                                        AhuToggle(
-                                            checked = uiState.repeatMode != REPEAT_OFF,
-                                            onCheckedChange = { viewModel.toggleRepeat() },
-                                            description = kind.title(),
-                                            icon = if (uiState.repeatMode == REPEAT_ONE) MetrolistIcons.Rounded.RepeatOne else kind.icon,
-                                            modifier = cell,
-                                        )
-                                    }
-
-                                    AhuCell.AUDIO -> {
-                                        AhuToggle(
-                                            checked = Settings.shared.audioBoostDb > 0f,
-                                            onCheckedChange = { showAudio = true },
-                                            description = kind.title(),
-                                            icon = kind.icon,
-                                            modifier = cell,
-                                        )
-                                    }
-                                }
+                            for (slot in AhuPlayerCells.TRANSPORT_SLOTS until AhuPlayerCells.SLOTS) {
+                                PlayerCellView(cells[slot], cellContext, Modifier.weight(1f).height(cellHeight))
                             }
                         }
                     }
@@ -400,7 +325,158 @@ fun AhuPlayerPane(
     }
     if (showSongActions) AhuSongActionsSheet(viewModel = viewModel, onDismiss = { showSongActions = false })
     if (showAudio) AhuAudioSheet(viewModel = viewModel, onDismiss = { showAudio = false })
+    if (showSleepTimer) AhuSleepTimerDialog(onDismiss = { showSleepTimer = false })
 }
+
+/** The sleep timer dialog, wired to the session the same way the full player does it. */
+@Composable
+private fun AhuSleepTimerDialog(onDismiss: () -> Unit) {
+    val session = LocalPlayerSession.current ?: return
+    val state by session.sleepTimerState.collectAsState()
+    SleepTimerDialog(
+        state = state,
+        onDismiss = onDismiss,
+        onStart = { durationMs, fadeOut, finishCurrentSong -> session.startSleepTimer(durationMs, fadeOut, finishCurrentSong) },
+        onStopAfterCurrentSong = { fadeOut -> session.stopAfterCurrentSong(fadeOut) },
+        onCancelTimer = session::cancelSleepTimer,
+    )
+}
+
+/** What one player button needs to run its function. */
+private class PlayerCellContext(
+    val viewModel: PlayerViewModel,
+    val uiState: PlayerViewModel.PlayerUiState,
+    val song: PlayerViewModel.SongUiModel,
+    val isLoading: Boolean,
+    val seekSeconds: Int,
+    val onSongActions: () -> Unit,
+    val onAudio: () -> Unit,
+    val onSleepTimer: () -> Unit,
+)
+
+/** One player button of any slot. The centre slot is drawn large and filled; any function can sit there. */
+@Composable
+private fun PlayerCellView(
+    kind: AhuCell,
+    context: PlayerCellContext,
+    modifier: Modifier,
+    center: Boolean = false,
+) {
+    val viewModel = context.viewModel
+    val uiState = context.uiState
+    val session = LocalPlayerSession.current
+    val downloads = LocalAhuHostAudio.current?.downloads
+    var downloaded by remember(context.song.id) { mutableStateOf(false) }
+    var downloadRefresh by remember { mutableIntStateOf(0) }
+    if (kind == AhuCell.DOWNLOAD) {
+        LaunchedEffect(context.song.id, downloadRefresh) { downloaded = downloads?.isDownloaded(context.song.id) ?: false }
+    }
+    val speed by (session?.playbackSpeedFlow ?: remember { MutableStateFlow(1f) }).collectAsState()
+    val sleepState by (session?.sleepTimerState ?: remember { MutableStateFlow(SleepTimerState()) }).collectAsState()
+    val shape = if (Ahu.carbon) RectangleShape else IconButtonDefaults.filledShape
+    val seekMillis = context.seekSeconds * MILLIS_PER_SECOND
+    val icon: ImageVector =
+        when (kind) {
+            AhuCell.PLAY_PAUSE -> if (uiState.isPlaying) MetrolistIcons.Rounded.Pause else MetrolistIcons.Rounded.PlayArrow
+            AhuCell.LIKE -> if (uiState.isLiked) MetrolistIcons.Filled.Favorite else kind.icon
+            AhuCell.DOWNLOAD -> if (downloaded) MetrolistIcons.Outlined.OfflinePin else kind.icon
+            AhuCell.REPEAT -> if (uiState.repeatMode == REPEAT_ONE) MetrolistIcons.Rounded.RepeatOne else kind.icon
+            else -> kind.icon
+        }
+    val description =
+        if (kind ==
+            AhuCell.PLAY_PAUSE
+        ) {
+            stringResource(if (uiState.isPlaying) Res.string.pause else Res.string.play)
+        } else {
+            kind.title()
+        }
+    val onClick: () -> Unit =
+        when (kind) {
+            AhuCell.PLAY_PAUSE -> viewModel::togglePlayPause
+            AhuCell.PREVIOUS -> viewModel::previous
+            AhuCell.NEXT -> viewModel::next
+            AhuCell.REWIND -> ({ viewModel.seekBy(-seekMillis) })
+            AhuCell.FORWARD -> ({ viewModel.seekBy(seekMillis) })
+            AhuCell.RADIO -> ({ viewModel.startRadio(context.song.toSongItem()) })
+            AhuCell.SONG_ACTIONS -> context.onSongActions
+            AhuCell.LIKE -> viewModel::toggleLike
+            AhuCell.SHUFFLE -> viewModel::toggleShuffle
+            AhuCell.REPEAT -> viewModel::toggleRepeat
+            AhuCell.AUDIO -> context.onAudio
+            AhuCell.SHARE -> viewModel::shareSong
+            AhuCell.SLEEP_TIMER -> context.onSleepTimer
+            AhuCell.VIDEO -> viewModel::toggleVideoMode
+            AhuCell.DOWNLOAD -> ({ downloads?.toggle(context.song.toSongItem(), downloaded) { downloadRefresh++ } })
+            AhuCell.SPEED -> ({ session?.setPlaybackSpeed(nextSpeed(speed)) })
+        }
+    val checked =
+        when (kind) {
+            AhuCell.LIKE -> uiState.isLiked
+            AhuCell.SHUFFLE -> uiState.isShuffleOn
+            AhuCell.REPEAT -> uiState.repeatMode != REPEAT_OFF
+            AhuCell.AUDIO -> Settings.shared.audioBoostDb > 0f
+            AhuCell.SLEEP_TIMER -> sleepState.isActive
+            AhuCell.VIDEO -> uiState.isVideoModeActive
+            AhuCell.DOWNLOAD -> downloaded
+            AhuCell.SPEED -> speed != 1f
+            else -> false
+        }
+    val seekLabel = if (kind == AhuCell.REWIND || kind == AhuCell.FORWARD) context.seekSeconds else null
+    val content: @Composable () -> Unit = {
+        when {
+            kind == AhuCell.PLAY_PAUSE && context.isLoading -> {
+                ContainedLoadingIndicator(Modifier.size(if (center) 32.dp else 24.dp))
+            }
+
+            kind == AhuCell.SPEED -> {
+                Text(text = speedLabel(speed), style = MaterialTheme.typography.titleMedium)
+            }
+
+            seekLabel != null -> {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Icon(
+                        icon,
+                        contentDescription = description,
+                        modifier = Modifier.size(24.dp).graphicsLayer { scaleX = if (kind == AhuCell.FORWARD) 1f else -1f },
+                    )
+                    Text(text = seekLabel.toString(), style = MaterialTheme.typography.labelSmall)
+                }
+            }
+
+            else -> {
+                Icon(icon, contentDescription = description, modifier = Modifier.size(if (center) 48.dp else 28.dp))
+            }
+        }
+    }
+    if (center) {
+        FilledIconButton(onClick = onClick, shape = shape, modifier = modifier.ahuCellBorder(), content = content)
+    } else if (kind.isToggle) {
+        FilledTonalIconToggleButton(
+            checked = checked,
+            onCheckedChange = { onClick() },
+            enabled = kind != AhuCell.VIDEO || uiState.isVideoAvailable,
+            shape = shape,
+            modifier = modifier.ahuCellBorder().focusOutline(shape),
+            content = content,
+        )
+    } else {
+        FilledTonalIconButton(onClick = onClick, shape = shape, modifier = modifier.ahuCellBorder().focusOutline(shape), content = content)
+    }
+}
+
+private val SPEED_STEPS = listOf(1f, 1.25f, 1.5f, 0.75f)
+
+/** The next playback speed in the cycle 1x, 1.25x, 1.5x, 0.75x. */
+private fun nextSpeed(current: Float): Float =
+    SPEED_STEPS[
+        (SPEED_STEPS.indexOfFirst { abs(it - current) < SPEED_EPSILON } + 1) %
+            SPEED_STEPS.size,
+    ]
+
+private fun speedLabel(speed: Float): String = (if (speed % 1f == 0f) speed.toInt().toString() else speed.toString().trimEnd('0')) + "x"
+
+private const val SPEED_EPSILON = 0.01f
 
 private val SWIPE_TAB_DISTANCE = 72.dp
 private val AHU_GAP = 0.dp
@@ -408,64 +484,24 @@ private val TIGHT_HEIGHT = 480.dp
 private val TIGHT_CELL_HEIGHT = 48.dp
 private const val VIDEO_ASPECT = 16f / 9f
 
-@Composable
-private fun AhuToggle(
-    checked: Boolean,
-    onCheckedChange: (Boolean) -> Unit,
-    description: String,
-    icon: ImageVector,
-    modifier: Modifier = Modifier,
-) {
-    FilledTonalIconToggleButton(
-        checked = checked,
-        onCheckedChange = onCheckedChange,
-        shape = if (Ahu.carbon) RectangleShape else IconButtonDefaults.filledShape,
-        modifier = modifier.ahuCellBorder().focusOutline(if (Ahu.carbon) RectangleShape else IconButtonDefaults.filledShape),
-    ) {
-        Icon(icon, contentDescription = description, modifier = Modifier.size(28.dp))
-    }
-}
-
-@Composable
-private fun AhuIconCell(
-    icon: ImageVector,
-    description: String,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    FilledTonalIconButton(
-        onClick = onClick,
-        shape = if (Ahu.carbon) RectangleShape else IconButtonDefaults.filledShape,
-        modifier = modifier.ahuCellBorder().focusOutline(if (Ahu.carbon) RectangleShape else IconButtonDefaults.filledShape),
-    ) {
-        Icon(icon, contentDescription = description, modifier = Modifier.size(28.dp))
-    }
-}
-
-@Composable
-private fun AhuSeekButton(
-    seconds: Int,
-    forward: Boolean,
-    description: String,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    FilledTonalIconButton(
-        onClick = onClick,
-        shape = if (Ahu.carbon) RectangleShape else IconButtonDefaults.filledShape,
-        modifier = modifier.ahuCellBorder().focusOutline(if (Ahu.carbon) RectangleShape else IconButtonDefaults.filledShape),
-    ) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Icon(
-                MetrolistIcons.Outlined.FastForward,
-                contentDescription = description,
-                modifier = Modifier.size(24.dp).graphicsLayer { scaleX = if (forward) 1f else -1f },
-            )
-            Text(text = seconds.toString(), style = MaterialTheme.typography.labelSmall)
-        }
-    }
-}
-
 /** With no gap between the buttons, one thin line on the end and bottom edge of each keeps them apart. */
 @Composable
 private fun Modifier.ahuCellBorder(): Modifier = ahuEdges(MaterialTheme.colorScheme.outline, bottom = true, end = true)
+
+/** The player pane while nothing is loaded: the tab headers stay, their content is a greyed note. */
+@Composable
+private fun EmptyPlayerPane(modifier: Modifier) {
+    var selected by remember { mutableStateOf(PlayerPaneTab.COVER) }
+    val tabs = listOf(PlayerPaneTab.COVER, PlayerPaneTab.CODECS, PlayerPaneTab.RELATED)
+    Column(modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+        AhuPaneTabs(selected = selected, onSelect = { selected = it }, tabs = tabs)
+        Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
+            Text(
+                text = stringResource(Res.string.ahu_player_empty),
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(AhuSpacing.L),
+            )
+        }
+    }
+}

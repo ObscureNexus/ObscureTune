@@ -1,0 +1,516 @@
+/* ========================================================================
+   HOME — GRAVITY LENS
+
+   The VIEW shell stays structurally separate from the lens. The homepage is:
+
+       TUI header -> stage -> nominal camera -> larger stream field
+
+   The camera is a measuring device, not a visible frame. Individual streams
+   spill a few cells beyond it so left/right never resolve into one rectangle.
+   ======================================================================== */
+body > main > article.main.home-lens-main {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    background: transparent !important;
+}
+
+
+article.main.home-lens-main > .home-lens-stage {
+    --home-lens-mono: "Iosevka", "DejaVu Sans Mono", "Noto Sans Mono", "Liberation Mono", ui-monospace, monospace;
+    --home-poem-color: #889ab3;
+    --home-poem-base-font-size: 13px;
+    --home-poem-font-size: var(--home-poem-base-font-size);
+    --home-poem-line-height: 1.5;
+    /* Shared bilingual measure: the longest EN line is 46 cells. Keep a
+       two-cell safety envelope so glyph edge/rounding never clips the active
+       language at the rail boundary; DE/EN still share identical geometry. */
+    --home-poem-measure: 48ch;
+
+    /* Side-by-side geometry is owned here. JS resolves these same CSS metrics
+       and stacks HOME only when the poem plus an explicitly useful 80-cell
+       Lens can no longer coexist. There is deliberately no pixel breakpoint. */
+    --home-lens-useful-min-columns: 80;
+    --home-lens-side-gap: clamp(1.5rem, 3vw, 4rem);
+    --home-lens-side-padding: clamp(0.65rem, 1.6vw, 1.35rem);
+    --home-poem-side-reserve: clamp(0.75rem, 1.25vw, 1.25rem);
+
+    position: relative !important;
+    flex: 1 1 auto !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) max-content !important;
+    column-gap: var(--home-lens-side-gap) !important;
+    align-items: stretch !important;
+
+    min-width: 0 !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+    background: transparent !important;
+}
+
+/*
+ * The poem is not an overlay. This region is the Lens' actual measuring and
+ * clipping space, so the otherwise invisible right-hand rail genuinely takes
+ * room away from the field. home-gravity-lens.js measures this element via
+ * data-home-lens-stage and adapts the aperture to these real boundaries.
+ */
+article.main.home-lens-main .home-lens-region {
+    position: relative !important;
+    display: grid !important;
+    place-items: center !important;
+
+    min-width: 0 !important;
+    min-height: 0 !important;
+    padding: var(--home-lens-side-padding) !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+    background: transparent !important;
+}
+
+/*
+ * A real but visually absent rail. Its max-content track is determined by the
+ * poem's longest preserved line instead of an arbitrary viewport percentage.
+ * The rail owns its vertical scroll so the Lens keeps its closed VIEW geometry.
+ */
+article.main.home-lens-main .home-poem-shell {
+    position: relative !important;
+    align-self: stretch !important;
+    width: max-content !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+
+    /* `--home-poem-measure` is expressed in `ch`. Keep the sizing owner on
+       exactly the same font metrics as the poem itself; otherwise the rail's
+       48ch is resolved against the surrounding UI font while the <pre> uses
+       Iosevka, making the visible EN layer wider than its clipping rail. */
+    font-family: var(--home-lens-mono) !important;
+    font-size: var(--home-poem-font-size) !important;
+    font-weight: 400 !important;
+    font-variant-ligatures: none !important;
+    font-feature-settings: "liga" 0, "calt" 0 !important;
+}
+
+article.main.home-lens-main .home-poem-language-switch {
+    position: absolute !important;
+    z-index: 4 !important;
+    top: 0.7rem !important;
+    right: 0.75rem !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-end !important;
+    gap: 0.12rem !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+}
+
+article.main.home-lens-main .home-poem-control-button {
+    appearance: none !important;
+    display: block !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    outline: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+
+    color: var(--home-poem-color) !important;
+    font-family: var(--home-lens-mono) !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    font-variant-ligatures: none !important;
+    line-height: 1.15 !important;
+    letter-spacing: 0 !important;
+    text-transform: lowercase !important;
+    text-decoration: none !important;
+
+    opacity: 0.44 !important;
+    cursor: pointer !important;
+    transition: opacity 180ms ease !important;
+}
+
+article.main.home-lens-main .home-poem-control-button:hover,
+article.main.home-lens-main .home-poem-control-button:focus-visible,
+article.main.home-lens-main .home-poem-control-button.is-active {
+    opacity: 1 !important;
+}
+
+article.main.home-lens-main .home-poem-control-button:focus-visible {
+    text-decoration: underline !important;
+    text-underline-offset: 0.16em !important;
+}
+
+article.main.home-lens-main .home-poem-autoscroll-button {
+    margin-top: 0.28rem !important;
+}
+
+article.main.home-lens-main .home-poem-rail {
+    align-self: stretch !important;
+    width: calc(var(--home-poem-measure) + var(--home-poem-side-reserve)) !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-height: 100% !important;
+    padding: clamp(2.6rem, 10vh, 5.5rem)
+             var(--home-poem-side-reserve)
+             clamp(4rem, 18vh, 9rem)
+             0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+    scrollbar-width: none !important;
+    box-sizing: border-box !important;
+    background: transparent !important;
+    border: 0 !important;
+    outline: 0 !important;
+    /* Text enters and leaves gradually at both rail edges instead of being
+       clipped. */
+    --home-poem-fade: clamp(2.6rem, 10vh, 5.5rem);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--home-poem-fade), #000 calc(100% - var(--home-poem-fade)), transparent 100%) !important;
+    mask-image: linear-gradient(to bottom, transparent 0, #000 var(--home-poem-fade), #000 calc(100% - var(--home-poem-fade)), transparent 100%) !important;
+}
+
+/* The poem starts at the bottom of its rail and rises (desktop and stacked). */
+article.main.home-lens-main .home-poem-runway {
+    display: block !important;
+    height: 0;
+}
+
+article.main.home-lens-main .home-poem-rail::-webkit-scrollbar {
+    width: 0 !important;
+    height: 0 !important;
+}
+
+article.main.home-lens-main .home-poem-rail:focus-visible {
+    outline: 1px solid #303744 !important;
+    outline-offset: -1px !important;
+}
+
+article.main.home-lens-main .home-poem-cycle {
+    display: block !important;
+    width: var(--home-poem-measure) !important;
+    min-width: var(--home-poem-measure) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+article.main.home-lens-main .home-poem-pair {
+    position: relative !important;
+    display: block !important;
+    width: var(--home-poem-measure) !important;
+    min-width: var(--home-poem-measure) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Ten deliberately empty poem lines separate the end from the next cycle.
+   At line-height 1.5, ten lines equal 15em of the poem's own font size. */
+article.main.home-lens-main .home-poem-gap {
+    display: block !important;
+    width: 1px !important;
+    height: 15em !important;
+    font-size: var(--home-poem-font-size) !important;
+    line-height: var(--home-poem-line-height) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    pointer-events: none !important;
+}
+
+article.main.home-lens-main pre.home-poem__text,
+article.main.home-lens-main pre.home-poem__text:not(div.highlight pre) {
+    display: block !important;
+    width: var(--home-poem-measure) !important;
+    max-width: none !important;
+    min-width: var(--home-poem-measure) !important;
+    height: auto !important;
+    min-height: 0 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+
+    border: 0 !important;
+    border-radius: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+
+    color: var(--home-poem-color) !important;
+    font-family: var(--home-lens-mono) !important;
+    font-size: var(--home-poem-font-size) !important;
+    font-weight: 400 !important;
+    font-variant-ligatures: none !important;
+    font-feature-settings: "liga" 0, "calt" 0 !important;
+    line-height: var(--home-poem-line-height) !important;
+    letter-spacing: 0 !important;
+    word-spacing: 0 !important;
+    white-space: pre !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+    text-align: center !important;
+    direction: ltr !important;
+    unicode-bidi: isolate !important;
+    user-select: none !important;
+    cursor: default !important;
+
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: opacity 520ms ease !important;
+}
+
+/* German is the flow layer. English is pixel-for-pixel overlaid on the same
+   69-line grid. Both translations deliberately preserve the same line count,
+   so switching language can cross-fade without vertical reflow or drift. */
+article.main.home-lens-main pre.home-poem__text--de {
+    position: relative !important;
+}
+
+article.main.home-lens-main pre.home-poem__text--en {
+    position: absolute !important;
+    inset: 0 auto auto 0 !important;
+}
+
+article.main.home-lens-main pre.home-poem__text.is-active,
+article.main.home-lens-main pre.home-poem__text.is-active:not(div.highlight pre) {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    user-select: text !important;
+    cursor: text !important;
+}
+
+article.main.home-lens-main .home-lens {
+    --lens-a: #28252f;
+    --lens-b: #576576;
+    --lens-c: #8091a9;
+    --lens-d: #b1c6e3;
+    --lens-e: #e7f8ff;
+    --lens-caustic: #feffff;
+    --lens-mono: var(--home-lens-mono);
+
+    position: relative !important;
+    display: block !important;
+
+    /* Runtime sets the exact nominal camera size in measured terminal cells. */
+    width: min(980px, 100%) !important;
+    height: min(735px, 100%) !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+    background: transparent !important;
+}
+
+/*
+ * ROTATION WITHOUT A CONTAINER
+ *
+ * The camera itself is the rotating coordinate system. The home-lens-region is
+ * now the intentional geometric boundary: the invisible poem rail occupies real
+ * VIEW space to its right, while no visible frame is drawn around either field.
+ */
+@keyframes obscure-nexus-home-lens-spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+article.main.home-lens-main .home-lens__camera {
+    position: relative !important;
+    width: 100% !important;
+    height: 100% !important;
+    overflow: visible !important;
+    background: transparent !important;
+    pointer-events: none !important;
+
+    transform-origin: 50% 50% !important;
+    transform: rotate(0deg);
+    will-change: transform !important;
+}
+
+article.main.home-lens-main .home-lens__camera.is-spinning {
+    animation: obscure-nexus-home-lens-spin
+        var(--lens-spin-period, 240s) linear infinite !important;
+}
+
+article.main.home-lens-main pre.home-lens__field,
+article.main.home-lens-main pre.home-lens__field:not(div.highlight pre) {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    display: block !important;
+
+    width: auto !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    height: 100% !important;
+    min-height: 0 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+
+    border: 0 !important;
+    border-radius: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+
+    color: var(--lens-b) !important;
+    font-family: var(--lens-mono) !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    font-variant-ligatures: none !important;
+    font-feature-settings: "liga" 0, "calt" 0 !important;
+    line-height: 1 !important;
+    letter-spacing: 0 !important;
+    word-spacing: 0 !important;
+    white-space: pre !important;
+    text-align: left !important;
+    direction: ltr !important;
+    unicode-bidi: isolate !important;
+    user-select: none !important;
+    cursor: default !important;
+    pointer-events: none !important;
+
+    /*
+     * Runtime may render at 2× character resolution. The glyphs remain 13px
+     * internally and the complete raster is scaled back into the unchanged
+     * camera footprint. This avoids native 6.5px font rasterization.
+     */
+    transform: scale(var(--lens-render-inverse, 1)) !important;
+    transform-origin: top left !important;
+    will-change: contents !important;
+}
+
+article.main.home-lens-main pre.home-lens__field span {
+    font: inherit !important;
+    letter-spacing: 0 !important;
+    word-spacing: 0 !important;
+}
+
+article.main.home-lens-main pre.home-lens__field .a { color: var(--lens-a) !important; }
+article.main.home-lens-main pre.home-lens__field .b { color: var(--lens-b) !important; }
+article.main.home-lens-main pre.home-lens__field .c { color: var(--lens-c) !important; }
+article.main.home-lens-main pre.home-lens__field .d { color: var(--lens-d) !important; }
+article.main.home-lens-main pre.home-lens__field .e { color: var(--lens-e) !important; }
+article.main.home-lens-main pre.home-lens__field .h { color: var(--lens-caustic) !important; }
+
+
+/*
+ * 0.5× text downscaling softens individual strokes. Use pre-brightened field
+ * colours instead of filtering the complete changing text layer. This keeps
+ * the former appearance without an additional full-layer filter pass.
+ */
+article.main.home-lens-main
+pre.home-lens__field[data-render-scale="2"] {
+    --lens-a: #2f2b38;
+    --lens-b: #67778b;
+    --lens-c: #97abc8;
+    --lens-d: #d1eaff;
+    --lens-e: #e6f5ff;
+    --lens-caustic: #ffffff;
+}
+
+article.main.home-lens-main .home-lens__sr {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    clip: rect(0 0 0 0) !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+/*
+ * Compact/portrait HOME composition. The state is applied by
+ * home-gravity-lens.js from measured component geometry: the shared 48ch poem
+ * measure + rail reserve + real CSS gap/padding + an 80-cell useful Lens
+ * minimum. Portrait orientation can also request the same stacked composition.
+ * This avoids a duplicated/magic viewport-width breakpoint.
+ */
+article.main.home-lens-main > .home-lens-stage.is-stacked-composition {
+    --home-poem-font-size: clamp(8.5px, 3vw, var(--home-poem-base-font-size));
+
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: minmax(0, 1fr) clamp(9.5rem, 32vh, 16rem) !important;
+    row-gap: 0 !important;
+}
+
+article.main.home-lens-main > .home-lens-stage.is-stacked-composition .home-lens-region {
+    /* Rotation is symmetric around the Nexus centre. Keep that centre on the
+       actual VIEW centre while giving the compact field almost the full row. */
+    place-items: center center !important;
+    padding: 0.20rem 0.08rem !important;
+    touch-action: none !important;
+}
+
+article.main.home-lens-main > .home-lens-stage.is-stacked-composition .home-poem-shell {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+}
+
+article.main.home-lens-main > .home-lens-stage.is-stacked-composition .home-poem-language-switch {
+    top: 0.45rem !important;
+    right: 0.65rem !important;
+}
+
+article.main.home-lens-main > .home-lens-stage.is-stacked-composition .home-poem-rail {
+    display: block !important;
+    align-self: stretch !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    --home-poem-fade: 1.8rem;
+    padding: 1.8rem 1rem 1.15rem !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    touch-action: pan-y !important;
+    -webkit-overflow-scrolling: touch;
+}
+
+article.main.home-lens-main > .home-lens-stage.is-stacked-composition .home-poem-cycle,
+article.main.home-lens-main > .home-lens-stage.is-stacked-composition .home-poem-pair,
+article.main.home-lens-main > .home-lens-stage.is-stacked-composition pre.home-poem__text,
+article.main.home-lens-main > .home-lens-stage.is-stacked-composition pre.home-poem__text:not(div.highlight pre) {
+    width: min(var(--home-poem-measure), calc(100vw - 2rem)) !important;
+    min-width: min(var(--home-poem-measure), calc(100vw - 2rem)) !important;
+}
+
+article.main.home-lens-main > .home-lens-stage.is-stacked-composition .home-poem-cycle,
+article.main.home-lens-main > .home-lens-stage.is-stacked-composition .home-poem-pair {
+    margin-inline: auto !important;
+}
+
+/* Compact HOME keeps the same terminal glyph size as desktop. The layout
+   adapts by reducing visible columns/rows, not by shrinking Lens characters. */
+article.main.home-lens-main > .home-lens-stage.is-stacked-composition pre.home-lens__field,
+article.main.home-lens-main > .home-lens-stage.is-stacked-composition pre.home-lens__field:not(div.highlight pre) {
+    font-size: 13px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    article.main.home-lens-main .home-lens__camera,
+    article.main.home-lens-main .home-lens__camera.is-spinning {
+        animation: none !important;
+        transform: rotate(0deg) !important;
+    }
+}

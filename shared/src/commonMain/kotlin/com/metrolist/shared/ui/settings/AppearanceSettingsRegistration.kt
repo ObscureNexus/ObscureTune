@@ -42,6 +42,7 @@ import com.metrolist.shared.settings.normalizeDefaultOpenTab
 import com.metrolist.shared.settings.updateDefaultOpenTab
 import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.AhuThemes
+import com.metrolist.shared.ui.ahu.ThemeFont
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
@@ -56,13 +57,15 @@ private fun listDensityLabel(density: ListDensity) =
 private fun themeLabel(mode: ThemeMode) =
     when (mode) {
         ThemeMode.MUTAGEN_OOZE -> Res.string.theme_mode_mutagen_ooze
-        ThemeMode.CARBON_LIGHT -> Res.string.theme_mode_carbon_light
         ThemeMode.MS_DOS -> Res.string.theme_mode_ms_dos
         ThemeMode.FAKEDONALDS -> Res.string.theme_mode_fakedonalds
         ThemeMode.GAMEBOY_LIGHT -> Res.string.theme_mode_gameboy_light
         ThemeMode.MATRIX -> Res.string.theme_mode_matrix
-        ThemeMode.DAGASHI_LIGHT -> Res.string.theme_mode_dagashi_light
         ThemeMode.E_INK -> Res.string.theme_mode_e_ink
+        ThemeMode.GITHUB_DARK, ThemeMode.GITHUB_LIGHT -> Res.string.theme_mode_github
+        ThemeMode.GRUVBOX_DARK, ThemeMode.GRUVBOX_LIGHT -> Res.string.theme_mode_gruvbox
+        ThemeMode.TOKYO_NIGHT, ThemeMode.TOKYO_NIGHT_LIGHT -> Res.string.theme_mode_tokyo_night
+        ThemeMode.DRACULA -> Res.string.theme_mode_dracula
         else -> Res.string.theme_mode_carbon
     }
 
@@ -72,7 +75,7 @@ private val HomeShelfItemChoices = listOf(3, 5, 8, 12)
 internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSettingsHost) {
     val settings = Settings.shared
     val themeChoices =
-        AhuThemes.all.map { spec ->
+        AhuThemes.all.filter { it.listed }.map { spec ->
             SettingsChoice(
                 spec.mode.name,
                 stringResource(themeLabel(spec.mode)),
@@ -80,6 +83,7 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
             )
         }
     val selectedThemeMode = settings.themeMode
+    val pickerMode = AhuThemes.listedMode(selectedThemeMode)
     val paletteChoices =
         listOf(
             SettingsChoice(ThemePaletteStyle.TONAL_SPOT.name, stringResource(Res.string.theme_palette_tonal_spot)),
@@ -103,13 +107,27 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
             choice(
                 id = "themeMode",
                 title = stringResource(Res.string.theme_mode),
-                valueLabel = (themeChoices.firstOrNull { it.id == selectedThemeMode.name } ?: themeChoices.first()).label,
+                valueLabel = (themeChoices.firstOrNull { it.id == pickerMode.name } ?: themeChoices.first()).label,
                 choices = themeChoices,
-                selectedChoiceId = selectedThemeMode.name,
+                selectedChoiceId = pickerMode.name,
             ) { id ->
-                settings.themeMode = ThemeMode.valueOf(id)
+                // Picking a theme keeps the dark or light half that is active.
+                val picked = ThemeMode.valueOf(id)
+                val wantsLight = AhuThemes.of(selectedThemeMode)?.light == true && AhuThemes.of(selectedThemeMode)?.counterpart != null
+                settings.themeMode = if (wantsLight) AhuThemes.of(picked)?.counterpart ?: picked else picked
             }
-            if (Ahu.carbon) {
+            val themeSpec = AhuThemes.of(selectedThemeMode)
+            val counterpart = themeSpec?.counterpart
+            if (themeSpec != null && counterpart != null) {
+                switch(
+                    id = "themeLightVariant",
+                    title = stringResource(Res.string.theme_light_variant),
+                    description = stringResource(Res.string.theme_light_variant_desc),
+                    checked = themeSpec.light,
+                ) { settings.themeMode = counterpart }
+            }
+            // Only a theme that brings its own typeface has anything to switch off.
+            if (AhuThemes.of(selectedThemeMode)?.font.let { it != null && it != ThemeFont.PLEX }) {
                 switch(
                     id = "useThemeFont",
                     title = stringResource(Res.string.use_theme_font),
@@ -414,13 +432,6 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     selectedChoiceId = selectedTab,
                     description = stringResource(Res.string.settings_initial_tab_summary),
                 ) { settings.updateDefaultOpenTab(it) }
-
-                switch(
-                    id = "forceBottomNavBar",
-                    title = stringResource(Res.string.force_bottom_navbar),
-                    checked = settings.forceBottomNavBar,
-                    description = stringResource(Res.string.settings_bottom_navigation_summary),
-                ) { settings.forceBottomNavBar = it }
             }
         }
         if (host.platform == SettingsPlatform.DESKTOP) {
@@ -604,13 +615,16 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     selectedChoiceId = normalized,
                     description = stringResource(Res.string.settings_initial_tab_summary),
                 ) { settings.updateDefaultOpenTab(it) }
-                switch(
-                    id = "slimNavigation",
-                    title = stringResource(Res.string.appearance_slim_bottom_nav),
-                    description = stringResource(Res.string.appearance_slim_bottom_nav_description),
-                    checked = settings.slimNavBar,
-                    enabled = !settings.floatingNavBar,
-                ) { settings.slimNavBar = it }
+                // The labels only exist on the bottom bar; the large-screen layout has its tabs in the header.
+                if (!Ahu.active) {
+                    switch(
+                        id = "slimNavigation",
+                        title = stringResource(Res.string.appearance_slim_bottom_nav),
+                        description = stringResource(Res.string.appearance_slim_bottom_nav_description),
+                        checked = settings.slimNavBar,
+                        enabled = !settings.floatingNavBar,
+                    ) { settings.slimNavBar = it }
+                }
                 switch(
                     id = "floatingNavigation",
                     title = stringResource(Res.string.appearance_floating_bottom_nav),
@@ -626,12 +640,6 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     ) { settings.floatingTopBar = it }
                 }
                 if (host.platform == SettingsPlatform.ANDROID) {
-                    switch(
-                        id = "forceBottomNavBar",
-                        title = stringResource(Res.string.force_bottom_navbar),
-                        checked = settings.forceBottomNavBar,
-                        description = stringResource(Res.string.settings_bottom_navigation_summary),
-                    ) { settings.forceBottomNavBar = it }
                     switch(
                         id = "voiceSearch",
                         title = stringResource(Res.string.voice_search),

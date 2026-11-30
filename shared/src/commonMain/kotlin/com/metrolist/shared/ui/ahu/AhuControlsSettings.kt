@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -36,6 +37,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
@@ -62,32 +64,25 @@ internal fun AhuPlayerButtonsEditor() =
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            val pick: (Int, AhuCell) -> Unit = { slot, option ->
+                AhuPlayerCells.assign(slot, option)
+                cells = AhuPlayerCells.current()
+            }
+            // The preview has the layout of the player: transport block (left grid, large centre, right grid), then the bottom row.
+            Row(Modifier.fillMaxWidth().height(112.dp)) {
+                Column(Modifier.weight(1f).fillMaxHeight()) {
+                    PlayerButtonSlot(0, cells[0], pick, Modifier.weight(1f).fillMaxWidth())
+                    PlayerButtonSlot(1, cells[1], pick, Modifier.weight(1f).fillMaxWidth())
+                }
+                PlayerButtonSlot(AhuPlayerCells.CENTER_SLOT, cells[AhuPlayerCells.CENTER_SLOT], pick, Modifier.weight(1.6f).fillMaxHeight())
+                Column(Modifier.weight(1f).fillMaxHeight()) {
+                    PlayerButtonSlot(3, cells[3], pick, Modifier.weight(1f).fillMaxWidth())
+                    PlayerButtonSlot(4, cells[4], pick, Modifier.weight(1f).fillMaxWidth())
+                }
+            }
             Row(Modifier.fillMaxWidth().height(56.dp)) {
-                cells.forEachIndexed { slot, cell ->
-                    var open by remember { mutableStateOf(false) }
-                    Box(
-                        Modifier
-                            .weight(1f)
-                            .height(56.dp)
-                            .border(1.dp, MaterialTheme.colorScheme.outlineVariant)
-                            .clickable { open = true },
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Icon(cell.icon, contentDescription = cell.title(), modifier = Modifier.size(26.dp))
-                        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-                            AhuCell.entries.forEach { option ->
-                                DropdownMenuItem(
-                                    text = { Text(option.title()) },
-                                    leadingIcon = { Icon(option.icon, contentDescription = null) },
-                                    onClick = {
-                                        AhuPlayerCells.assign(slot, option)
-                                        cells = AhuPlayerCells.current()
-                                        open = false
-                                    },
-                                )
-                            }
-                        }
-                    }
+                for (slot in AhuPlayerCells.TRANSPORT_SLOTS until AhuPlayerCells.SLOTS) {
+                    PlayerButtonSlot(slot, cells[slot], pick, Modifier.weight(1f).fillMaxHeight())
                 }
             }
             TextButton(onClick = {
@@ -96,6 +91,44 @@ internal fun AhuPlayerButtonsEditor() =
             }) { Text(stringResource(Res.string.ahu_keys_reset)) }
         }
     }
+
+@Composable
+private fun PlayerButtonSlot(
+    slot: Int,
+    cell: AhuCell,
+    onPick: (Int, AhuCell) -> Unit,
+    modifier: Modifier,
+) {
+    var open by remember { mutableStateOf(false) }
+    Box(
+        modifier.border(1.dp, MaterialTheme.colorScheme.outlineVariant).clickable { open = true },
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            cell.icon,
+            contentDescription = cell.title(),
+            modifier = Modifier.size(26.dp).graphicsLayer { scaleX = if (cell == AhuCell.REWIND) -1f else 1f },
+        )
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            AhuCell.entries.forEach { option ->
+                DropdownMenuItem(
+                    text = { Text(option.title()) },
+                    leadingIcon = {
+                        Icon(
+                            option.icon,
+                            contentDescription = null,
+                            modifier = Modifier.graphicsLayer { scaleX = if (option == AhuCell.REWIND) -1f else 1f },
+                        )
+                    },
+                    onClick = {
+                        onPick(slot, option)
+                        open = false
+                    },
+                )
+            }
+        }
+    }
+}
 
 /** Settings editor for keys and steering wheel buttons: one row per action, tap to press the key that should trigger it. */
 @Composable

@@ -10,6 +10,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.key.KeyEvent
 import com.metrolist.shared.generated.resources.Res
+import com.metrolist.shared.generated.resources.action_download
 import com.metrolist.shared.generated.resources.action_like
 import com.metrolist.shared.generated.resources.add_to_playlist
 import com.metrolist.shared.generated.resources.ahu_nav_back
@@ -22,10 +23,14 @@ import com.metrolist.shared.generated.resources.menu_seek_backward
 import com.metrolist.shared.generated.resources.menu_seek_forward
 import com.metrolist.shared.generated.resources.next
 import com.metrolist.shared.generated.resources.play
+import com.metrolist.shared.generated.resources.playback_speed
 import com.metrolist.shared.generated.resources.previous
 import com.metrolist.shared.generated.resources.repeat
+import com.metrolist.shared.generated.resources.share
 import com.metrolist.shared.generated.resources.shuffle
+import com.metrolist.shared.generated.resources.sleep_timer
 import com.metrolist.shared.generated.resources.start_radio
+import com.metrolist.shared.generated.resources.video
 import com.metrolist.shared.generated.resources.volume_boost
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.icons.MetrolistIcons
@@ -39,37 +44,76 @@ import org.jetbrains.compose.resources.stringResource
 enum class AhuCell(
     val label: StringResource,
 ) {
+    PREVIOUS(Res.string.previous),
+    REWIND(Res.string.menu_seek_backward),
+    PLAY_PAUSE(Res.string.play),
+    NEXT(Res.string.next),
+    FORWARD(Res.string.menu_seek_forward),
     RADIO(Res.string.start_radio),
     LIKE(Res.string.action_like),
     SONG_ACTIONS(Res.string.add_to_playlist),
     SHUFFLE(Res.string.shuffle),
     REPEAT(Res.string.repeat),
     AUDIO(Res.string.volume_boost),
+    SHARE(Res.string.share),
+    SLEEP_TIMER(Res.string.sleep_timer),
+    VIDEO(Res.string.video),
+    DOWNLOAD(Res.string.action_download),
+    SPEED(Res.string.playback_speed),
     ;
+
+    /** Whether the button shows an on/off state, drawn as a toggle. */
+    val isToggle: Boolean
+        get() = this in setOf(LIKE, SHUFFLE, REPEAT, AUDIO, SLEEP_TIMER, VIDEO, DOWNLOAD, SPEED)
 
     val icon: ImageVector
         get() =
             when (this) {
+                PREVIOUS -> MetrolistIcons.Rounded.SkipPrevious
+                NEXT -> MetrolistIcons.Rounded.SkipNext
+                PLAY_PAUSE -> MetrolistIcons.Rounded.PlayArrow
+                REWIND, FORWARD -> MetrolistIcons.Outlined.FastForward
                 RADIO -> MetrolistIcons.Outlined.Sensors
                 LIKE -> MetrolistIcons.Outlined.FavoriteBorder
                 SONG_ACTIONS -> MetrolistIcons.AutoMirrored.Outlined.PlaylistAdd
                 SHUFFLE -> MetrolistIcons.Rounded.Shuffle
                 REPEAT -> MetrolistIcons.Rounded.Repeat
                 AUDIO -> MetrolistIcons.AutoMirrored.Filled.VolumeUp
+                SHARE -> MetrolistIcons.Outlined.Share
+                SLEEP_TIMER -> MetrolistIcons.Outlined.Bedtime
+                VIDEO -> MetrolistIcons.Filled.Movie
+                DOWNLOAD -> MetrolistIcons.Outlined.Download
+                SPEED -> MetrolistIcons.Filled.Speed
             }
 }
 
-/** The user's choice for the five buttons of the bottom row; every button is used at most once. */
+/**
+ * The user's choice for the ten buttons of the player: slots 0 to 4 are the transport block (top left, bottom left, the large
+ * centre button, top right, bottom right) and slots 5 to 9 the bottom row. Every button is used at most once.
+ */
 object AhuPlayerCells {
-    const val SLOTS = 5
-    private val defaults = listOf(AhuCell.RADIO, AhuCell.SONG_ACTIONS, AhuCell.SHUFFLE, AhuCell.REPEAT, AhuCell.AUDIO)
+    const val TRANSPORT_SLOTS = 5
+    const val SLOTS = 10
+    const val CENTER_SLOT = 2
+    private val defaultTransport = listOf(AhuCell.PREVIOUS, AhuCell.REWIND, AhuCell.PLAY_PAUSE, AhuCell.NEXT, AhuCell.FORWARD)
+    private val defaultRow = listOf(AhuCell.RADIO, AhuCell.SONG_ACTIONS, AhuCell.SHUFFLE, AhuCell.REPEAT, AhuCell.AUDIO)
+    private val defaults = defaultTransport + defaultRow
 
     fun current(): List<AhuCell> {
         val parsed =
             Settings.shared.ahuPlayerCells
                 .split(',')
                 .mapNotNull { name -> AhuCell.entries.firstOrNull { it.name == name.trim() } }
-        return if (parsed.size == SLOTS && parsed.distinct().size == SLOTS) parsed else defaults
+        return when {
+            parsed.distinct().size != parsed.size -> defaults
+
+            parsed.size == SLOTS -> parsed
+
+            // A value saved when only the bottom row could be changed.
+            parsed.size == defaultRow.size && parsed.none { it in defaultTransport } -> defaultTransport + parsed
+
+            else -> defaults
+        }
     }
 
     /** Puts [cell] into [slot]; when it already sits elsewhere the two swap places. */

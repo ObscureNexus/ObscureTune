@@ -15,6 +15,7 @@ import com.metrolist.android.BuildConfig
 import com.metrolist.android.LocalMiniPlayerBottomInset
 import com.metrolist.android.playback.LocalPlayerConnection
 import com.metrolist.android.playback.resolveIncomingPlaybackSong
+import com.metrolist.android.ui.ahu.AhuNexusDialog
 import com.metrolist.shared.discord.openDiscordUrl
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.app_name
@@ -43,5 +44,6 @@ fun AndroidAboutScreen(
         bottomInset = miniPlayerInset,
         onNavigateBack = onNavigateBack.takeUnless { LocalSettingsPageHasTopBar.current },
         onDevtoolsUnlocked = onDevtoolsUnlocked,
+        nexusContent = { onClose -> AhuNexusDialog(onClose) },
     )
 }

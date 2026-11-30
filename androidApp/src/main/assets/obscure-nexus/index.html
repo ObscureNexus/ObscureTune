@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obscure Nexus</title>
+<style>
+:root { --theme-home-surface: #160326; color-scheme: dark; }
+html, body { margin: 0; padding: 0; width: 100%; height: var(--app-h, 100%); background: #160326; overflow: hidden; }
+main { display: flex; width: 100%; height: var(--app-h, 100%); }
+</style>
+<script>
+/* The Android WebView resolves 100vh and percentage heights of the root to 0 here, so the height is set in pixels. */
+(function () {
+    function fit() { document.documentElement.style.setProperty("--app-h", window.innerHeight + "px"); }
+    fit();
+    window.addEventListener("resize", fit);
+})();
+</script>
+<link rel="stylesheet" href="home-gravity-lens.css">
+</head>
+<body>
+<main>
+<article class="main home-lens-main" data-max-width="false" data-content-frame-dark="true">
+<div class="home-lens-stage">
+<div class="home-lens-region" data-home-lens-stage>
+<div class="home-lens" data-home-gravity-lens>
+<div class="home-lens__camera" data-home-lens-camera>
+<pre class="home-lens__field" data-home-lens-field aria-hidden="true"></pre>
+</div>
+<p class="home-lens__sr">Ein zentriertes Feld aus Zeichenströmungen zieht von rechts nach links und bildet eine bis zu hundertzwanzig Zeichen breite, frei im VIEW stehende Apertur. Es wird kein rechteckiger Rahmen gezeichnet: Die Außenkontur ist rundlich, winkelabhängig fraktal gebrochen und löst sich in einer breiten Randzone zunehmend auf. Innen bleiben die Stromlinien fast geschlossen; nach außen entstehen immer mehr statische Lücken und wenige punktförmige Restmarken. Die Bahnen krümmen sich um eine einzelne unsichtbare, anisotrope Masse, deren Kern in jedem Zustand vollständig leer bleibt. Die Linsenphysik bleibt auf dem kalibrierten 90×30-Referenzraum bezogen; die Darstellung wird durchgehend in einem doppelt so feinen Zeichenraster gerastert. Die vollständige Navigation bleibt in den Miller-Spalten verfügbar. Die Animation rotiert sehr langsam im Uhrzeigersinn um ihr eigenes Zentrum. Der Renderpuffer enthält bewusst mehr Zeilen als früher, während die sichtbare Apertur im Grundzustand aus einem physisch nahezu kreisförmigen 1:1-Radius entsteht. Die X- und Y-Ausdehnung der Nexus-Apertur wird aus dem Drehwinkel und den realen freien Abständen im Lens-Bereich berechnet. Auf kleinen Smartphone-Viewports bleibt diese Anpassung proportional gekoppelt, sodass weder Kern noch Lichtflügel beim Drehen gestreckt werden. Eine kurze Vorschau auf kommende Drehwinkel verteilt notwendige Verkleinerungen weich über mehrere Frames. Die vollständige fraktale Ausfransung bleibt als Sicherheitsraum berücksichtigt, ohne Terminalzeichen zu strecken.</p>
+</div>
+</div>
+<div class="home-poem-shell" data-home-poem-shell data-home-poem-default-lang="en">
+<div class="home-poem-language-switch" role="group" aria-label="Language">
+<a href="#de" class="home-poem-control-button home-poem-language-button lang-btn" hreflang="de" lang="de" data-home-poem-language="de" aria-pressed="false">[de]</a>
+<a href="#en" class="home-poem-control-button home-poem-language-button lang-btn is-active" hreflang="en" lang="en" data-home-poem-language="en" aria-pressed="true" aria-current="page">[en]</a>
+<button type="button" class="home-poem-control-button home-poem-autoscroll-button" data-home-poem-autoscroll-toggle aria-pressed="false" aria-label="Pause auto-scroll" title="Pause auto-scroll">[&#8545;]</button>
+</div>
+<div class="home-poem-rail" role="region" aria-label="Poem" tabindex="0" data-home-poem-loop data-home-poem-speed="20">
+<div class="home-poem-runway" data-home-poem-runway aria-hidden="true"></div>
+<div class="home-poem-cycle" data-home-poem-cycle>
+<div class="home-poem-pair">
+<pre class="home-poem__text home-poem__text--de" lang="de" data-home-poem-text="de" aria-hidden="true">Obscure Nexus
+
+
+Was ist dieses Ding,
+das keinen Körper zeigt
+und doch den Raum verändert?
+
+Kein Stern.
+Kein Auge.
+Kein Tor.
+
+Nur Linien,
+die anders laufen,
+seit es da ist.
+
+Vielleicht ist es nichts
+mit zu viel Gewicht.
+
+Vielleicht ein Gedanke,
+den niemand gedacht hat,
+aber alles um ihn herum
+kennt seine Richtung.
+
+Es spricht nicht.
+
+Es verschiebt.
+
+Es sagt nicht:
+Hier bin ich.
+
+Es sagt:
+Sieh, was neben mir geschieht.
+
+Die Bahnen beugen sich.
+Das Licht wird unentschlossen.
+Am Rand sammeln sich Zeichen,
+als wollten sie einen Namen bilden
+und fänden keinen.
+
+Manchmal scheint es zu atmen,
+doch vielleicht atmet nur das Feld.
+
+Manchmal scheint es zu wandern,
+doch vielleicht wandert nur
+unsere Vorstellung von Mitte.
+
+Was verbirgt es?
+
+Nichts.
+
+Was enthält es?
+
+Die Folgen seiner Abwesenheit.
+
+Vielleicht ist das seine Sprache:
+
+eine Krümmung,
+eine Verzögerung,
+eine Verdichtung,
+ein leerer Ort,
+um den alles plötzlich
+Bedeutung bekommt.
+
+Und während wir fragen
+Was ist es?
+
+antwortet es
+mit jeder Linie neu:
+
+Nicht ich.
+
+Das, was ich mit euch mache.</pre>
+<pre class="home-poem__text home-poem__text--en is-active" lang="en" data-home-poem-text="en" aria-hidden="false">Obscure Nexus
+
+
+What is this thing
+that has no body
+and yet reshapes the space around it?
+
+No star.
+No eye.
+No gate.
+
+Only lines,
+moving differently
+since it arrived.
+
+Perhaps it is nothing
+carrying too much weight.
+
+Perhaps a thought
+no one has ever had,
+yet everything around it
+knows which way it points.
+
+It does not speak.
+
+It shifts things.
+
+It does not say:
+Here I am.
+
+It says:
+Look at what happens around me.
+
+Orbits bend.
+Light begins to hesitate.
+At the edges, signs gather,
+as if trying to form a name
+and finding none.
+
+Sometimes it seems to breathe,
+though perhaps it is only the field breathing.
+
+Sometimes it seems to move,
+though perhaps it is only
+our idea of the center that moves.
+
+What does it hide?
+
+Nothing.
+
+What does it contain?
+
+The consequences of its absence.
+
+Perhaps this is its language:
+
+a curve,
+a delay,
+a gathering of density,
+an empty place
+around which everything suddenly
+begins to mean something.
+
+And while we ask
+What is it?
+
+it answers
+with every line anew:
+
+Not me.
+
+What I do to you.</pre>
+</div>
+<div class="home-poem-gap" aria-hidden="true"></div>
+</div>
+<div class="home-poem-cycle" data-home-poem-cycle aria-hidden="true">
+<div class="home-poem-pair">
+<pre class="home-poem__text home-poem__text--de" lang="de" data-home-poem-text="de" aria-hidden="true">Obscure Nexus
+
+
+Was ist dieses Ding,
+das keinen Körper zeigt
+und doch den Raum verändert?
+
+Kein Stern.
+Kein Auge.
+Kein Tor.
+
+Nur Linien,
+die anders laufen,
+seit es da ist.
+
+Vielleicht ist es nichts
+mit zu viel Gewicht.
+
+Vielleicht ein Gedanke,
+den niemand gedacht hat,
+aber alles um ihn herum
+kennt seine Richtung.
+
+Es spricht nicht.
+
+Es verschiebt.
+
+Es sagt nicht:
+Hier bin ich.
+
+Es sagt:
+Sieh, was neben mir geschieht.
+
+Die Bahnen beugen sich.
+Das Licht wird unentschlossen.
+Am Rand sammeln sich Zeichen,
+als wollten sie einen Namen bilden
+und fänden keinen.
+
+Manchmal scheint es zu atmen,
+doch vielleicht atmet nur das Feld.
+
+Manchmal scheint es zu wandern,
+doch vielleicht wandert nur
+unsere Vorstellung von Mitte.
+
+Was verbirgt es?
+
+Nichts.
+
+Was enthält es?
+
+Die Folgen seiner Abwesenheit.
+
+Vielleicht ist das seine Sprache:
+
+eine Krümmung,
+eine Verzögerung,
+eine Verdichtung,
+ein leerer Ort,
+um den alles plötzlich
+Bedeutung bekommt.
+
+Und während wir fragen
+Was ist es?
+
+antwortet es
+mit jeder Linie neu:
+
+Nicht ich.
+
+Das, was ich mit euch mache.</pre>
+<pre class="home-poem__text home-poem__text--en is-active" lang="en" data-home-poem-text="en" aria-hidden="true">Obscure Nexus
+
+
+What is this thing
+that has no body
+and yet reshapes the space around it?
+
+No star.
+No eye.
+No gate.
+
+Only lines,
+moving differently
+since it arrived.
+
+Perhaps it is nothing
+carrying too much weight.
+
+Perhaps a thought
+no one has ever had,
+yet everything around it
+knows which way it points.
+
+It does not speak.
+
+It shifts things.
+
+It does not say:
+Here I am.
+
+It says:
+Look at what happens around me.
+
+Orbits bend.
+Light begins to hesitate.
+At the edges, signs gather,
+as if trying to form a name
+and finding none.
+
+Sometimes it seems to breathe,
+though perhaps it is only the field breathing.
+
+Sometimes it seems to move,
+though perhaps it is only
+our idea of the center that moves.
+
+What does it hide?
+
+Nothing.
+
+What does it contain?
+
+The consequences of its absence.
+
+Perhaps this is its language:
+
+a curve,
+a delay,
+a gathering of density,
+an empty place
+around which everything suddenly
+begins to mean something.
+
+And while we ask
+What is it?
+
+it answers
+with every line anew:
+
+Not me.
+
+What I do to you.</pre>
+</div>
+<div class="home-poem-gap" aria-hidden="true"></div>
+</div>
+</div>
+</div>
+</div>
+</article>
+</main>
+<script src="home-gravity-lens.js"></script>
+<script src="home-poem-loop.js"></script>
+</body>
+</html>

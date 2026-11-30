@@ -1423,10 +1423,13 @@ class Settings(
 
     fun getCurrentThemeIsDark(): Boolean =
         when (themeMode) {
-            ThemeMode.LIGHT, ThemeMode.CARBON_LIGHT, ThemeMode.GAMEBOY_LIGHT, ThemeMode.DAGASHI_LIGHT, ThemeMode.E_INK -> false
+            ThemeMode.LIGHT, ThemeMode.CARBON_LIGHT, ThemeMode.GAMEBOY_LIGHT, ThemeMode.E_INK,
+            ThemeMode.GITHUB_LIGHT, ThemeMode.GRUVBOX_LIGHT, ThemeMode.TOKYO_NIGHT_LIGHT,
+            -> false
 
             ThemeMode.DARK, ThemeMode.PURE_BLACK, ThemeMode.MUTAGEN_OOZE, ThemeMode.CARBON, ThemeMode.MS_DOS,
-            ThemeMode.FAKEDONALDS, ThemeMode.MATRIX,
+            ThemeMode.FAKEDONALDS, ThemeMode.MATRIX, ThemeMode.GITHUB_DARK, ThemeMode.GRUVBOX_DARK, ThemeMode.TOKYO_NIGHT,
+            ThemeMode.DRACULA,
             -> true
 
             ThemeMode.AUTO -> systemInDarkTheme

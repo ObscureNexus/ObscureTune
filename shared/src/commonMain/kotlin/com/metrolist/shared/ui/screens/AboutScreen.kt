@@ -29,6 +29,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
@@ -76,9 +77,21 @@ import androidx.compose.ui.unit.dp
 import com.metrolist.shared.BuildConfig
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.about
-import com.metrolist.shared.generated.resources.about_fork_description
-import com.metrolist.shared.generated.resources.about_fork_points
+import com.metrolist.shared.generated.resources.about_affiliation
+import com.metrolist.shared.generated.resources.about_components
+import com.metrolist.shared.generated.resources.about_components_title
+import com.metrolist.shared.generated.resources.about_features
+import com.metrolist.shared.generated.resources.about_features_title
 import com.metrolist.shared.generated.resources.about_license
+import com.metrolist.shared.generated.resources.about_license_title
+import com.metrolist.shared.generated.resources.about_nexus_button
+import com.metrolist.shared.generated.resources.about_origin
+import com.metrolist.shared.generated.resources.about_origin_link
+import com.metrolist.shared.generated.resources.about_origin_title
+import com.metrolist.shared.generated.resources.about_privacy
+import com.metrolist.shared.generated.resources.about_privacy_title
+import com.metrolist.shared.generated.resources.about_summary
+import com.metrolist.shared.generated.resources.about_summary_title
 import com.metrolist.shared.generated.resources.app_name
 import com.metrolist.shared.generated.resources.back
 import com.metrolist.shared.generated.resources.build_type_debug
@@ -95,6 +108,7 @@ import com.metrolist.shared.ui.utils.toPolygonShape
 import com.metrolist.shared.ui.utils.verticalScrollWithDrag
 import com.metrolist.shared.utils.getAppArchitecture
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -111,8 +125,10 @@ fun AboutScreen(
     bottomInset: Dp = 0.dp,
     onNavigateBack: (() -> Unit)? = null,
     onDevtoolsUnlocked: () -> Unit = {},
+    nexusContent: (@Composable (onClose: () -> Unit) -> Unit)? = null,
 ) {
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+    var showNexus by rememberSaveable { mutableStateOf(false) }
     var logoClickCount by rememberSaveable { mutableIntStateOf(0) }
     var devtoolsUnlocked by remember { mutableStateOf(Settings.shared.devtoolsUnlocked) }
     val coroutineScope = rememberCoroutineScope()
@@ -191,38 +207,65 @@ fun AboutScreen(
                 onLogoClick = ::handleLogoClick,
             )
 
+            if (nexusContent != null) {
+                FilledTonalButton(
+                    onClick = { showNexus = true },
+                    shape = ahuRounded(8.dp),
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
+                ) { Text(stringResource(Res.string.about_nexus_button)) }
+            }
+            AboutSection(Res.string.about_summary_title, Res.string.about_summary, colorScheme)
+            AboutSection(Res.string.about_features_title, Res.string.about_features, colorScheme)
+            AboutSection(Res.string.about_origin_title, Res.string.about_origin, colorScheme) {
+                AboutLink(stringResource(Res.string.about_origin_link), colorScheme) { runCatching { uriHandler.openUri(METROLIST_URL) } }
+            }
             Text(
-                text = stringResource(Res.string.about_fork_description),
-                style = MaterialTheme.typography.titleMedium,
-                textAlign = TextAlign.Center,
-                color = colorScheme.onSurface,
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
-            )
-
-            Text(
-                text = stringResource(Res.string.about_fork_points),
-                style = MaterialTheme.typography.bodyLarge,
-                color = colorScheme.onSurfaceVariant,
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
-            )
-
-            Text(
-                text = stringResource(Res.string.about_license),
+                text = stringResource(Res.string.about_affiliation),
                 style = MaterialTheme.typography.bodyMedium,
-                textAlign = TextAlign.Center,
                 color = colorScheme.onSurfaceVariant,
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .clip(MaterialTheme.shapes.medium)
-                        .clickable(role = Role.Button) { runCatching { uriHandler.openUri(GPL_URL) } }
-                        .padding(16.dp),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
             )
+            AboutSection(Res.string.about_license_title, Res.string.about_license, colorScheme) {
+                AboutLink(stringResource(Res.string.about_license_title), colorScheme) { runCatching { uriHandler.openUri(GPL_URL) } }
+            }
+            AboutSection(Res.string.about_components_title, Res.string.about_components, colorScheme)
+            AboutSection(Res.string.about_privacy_title, Res.string.about_privacy, colorScheme)
         }
     }
+
+    if (showNexus && nexusContent != null) nexusContent { showNexus = false }
 }
 
 private const val GPL_URL = "https://www.gnu.org/licenses/gpl-3.0.html"
+private const val METROLIST_URL = "https://github.com/MetrolistGroup/Metrolist"
+
+@Composable
+private fun AboutSection(
+    title: StringResource,
+    body: StringResource,
+    colorScheme: ColorScheme,
+    extra: @Composable () -> Unit = {},
+) {
+    Column(Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(stringResource(title), style = MaterialTheme.typography.titleSmall, color = colorScheme.primary)
+        Text(stringResource(body), style = MaterialTheme.typography.bodyLarge, color = colorScheme.onSurface)
+        extra()
+    }
+}
+
+@Composable
+private fun AboutLink(
+    label: String,
+    colorScheme: ColorScheme,
+    onClick: () -> Unit,
+) {
+    Text(
+        text = label,
+        style = MaterialTheme.typography.labelLarge,
+        color = colorScheme.primary,
+        modifier = Modifier.clip(MaterialTheme.shapes.small).clickable(role = Role.Button, onClick = onClick).padding(vertical = 8.dp),
+    )
+}
 
 @Composable
 private fun AppHeaderCard(

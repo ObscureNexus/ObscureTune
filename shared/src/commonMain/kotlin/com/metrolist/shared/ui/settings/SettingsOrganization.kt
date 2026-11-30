@@ -5,6 +5,7 @@ import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.ahu_keys_title
 import com.metrolist.shared.generated.resources.ahu_player_buttons
 import com.metrolist.shared.generated.resources.driving_group
+import com.metrolist.shared.generated.resources.privacy_statement_title
 import com.metrolist.shared.generated.resources.settings_data_description
 import com.metrolist.shared.generated.resources.settings_data_title
 import com.metrolist.shared.generated.resources.settings_display_description
@@ -17,6 +18,7 @@ import com.metrolist.shared.generated.resources.settings_ytm_description
 import com.metrolist.shared.generated.resources.youtube_music
 import com.metrolist.shared.ui.ahu.AhuKeyBindingsEditor
 import com.metrolist.shared.ui.ahu.AhuPlayerButtonsEditor
+import com.metrolist.shared.ui.ahu.AhuPrivacyStatement
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import org.jetbrains.compose.resources.stringResource
 
@@ -73,6 +75,7 @@ internal fun organizeSettingsRegistry(registry: SettingsUiRegistry): SettingsUiR
     val contentSubtitle = stringResource(Res.string.settings_ytm_description)
     val dataTitle = stringResource(Res.string.settings_data_title)
     val dataSubtitle = stringResource(Res.string.settings_data_description)
+    val privacyStatementTitle = stringResource(Res.string.privacy_statement_title)
 
     val pages = registry.pages.associateBy { it.id }.toMutableMap()
 
@@ -148,7 +151,21 @@ internal fun organizeSettingsRegistry(registry: SettingsUiRegistry): SettingsUiR
         }
     pages[SettingsPageId.PRIVACY]?.let { page ->
         val storage = SettingsGroupRegistration("storageData", dataTitle, items = dataNavigation).takeIf { dataNavigation.isNotEmpty() }
-        pages[page.id] = page.copy(title = dataTitle, subtitle = dataSubtitle, groups = listOfNotNull(storage) + page.groups)
+        val statement =
+            SettingsGroupRegistration(
+                "privacyStatement",
+                privacyStatementTitle,
+                items =
+                    listOf(
+                        SettingsItemRegistration(
+                            id = "privacyStatement",
+                            title = privacyStatementTitle,
+                            control = SettingsControl.CUSTOM,
+                            customContent = { AhuPrivacyStatement() },
+                        ),
+                    ),
+            )
+        pages[page.id] = page.copy(title = dataTitle, subtitle = dataSubtitle, groups = listOfNotNull(storage) + page.groups + statement)
     }
 
     pages[SettingsPageId.APPEARANCE]?.let {

@@ -362,3 +362,70 @@ Aussehen > „Large screens and cars“ und „Night and screen“, Player > „
 - Tasten und Lenkradtasten (`AhuKeyDispatch.kt`, aufgerufen aus `MainActivity.dispatchKeyEvent`): Eine Zuordnung von Android-Tastencodes auf Aktionen; Standard W/A/S/D = Navigation, E = Auswählen, Q = Zurück. Navigationsaktionen werden als D-Pad-Taste weitergegeben, so dass das Fokussystem die drei Panes bedient. Wiedergabeaktionen laufen über `AhuActionBus` zum `PlayerViewModel` (`AhuKeyActionRunner`). Tasten, die Text eingeben (Buchstaben, Ziffern, Leertaste), gehen zuerst an die fokussierte Ansicht, damit Textfelder weiter funktionieren; alle anderen Tasten (Medientasten, Lenkradtasten, Sondertasten) werden vor der Ansicht ausgewertet. Tasten ohne Zuordnung laufen unverändert durch (Systemmedientasten bleiben beim System).
 - Einstellungen: Car, Gruppe „Keys and steering wheel buttons“ (Aktion antippen, Taste drücken; „Restore defaults“); Display, Gruppe „Player buttons“ (die fünf Tasten der unteren Playerreihe als Vorschau, antippen wählt die Funktion; doppelte Belegung tauscht die Plätze).
 - Nicht umgesetzt: Auswahl eines eigenen Symbols unabhängig von der Funktion, Belegung der oberen Reihe (Vorherige, Rücklauf, Vor, Vorlauf) und Tastenbelegung über Intents von außerhalb der App. Lenkradtasten, die nur als Systemmedientaste ohne Aktivität ankommen (App im Hintergrund), gehen weiter über die Media-Session.
+
+## Umbenennung: ObscureTune
+
+- App-Name `ObscureTune` (`app_name`, Info-Seite, Onboarding, Launcher-Label; Debug: `ObscureTune Debug`).
+- `applicationId` von `com.metrolist.music.ahu` auf `com.obscure.tune` (Debug: `com.obscure.tune.debug`). Das ist eine neue App für Android: Daten, Einstellungen und Anmeldung der alten Installation werden nicht übernommen.
+- Unverändert: Kotlin-Namespace `com.metrolist.android`/`com.metrolist.shared` und die internen Intent-Actions `com.metrolist.music.action.*`.
+- `values-*/strings.xml` nicht angefasst (Weblate); dort kann der alte Name noch vorkommen.
+
+## Datenschutzerklärung in der App
+
+- Einstellungen → Daten → Gruppe „Privacy statement“ (`AhuPrivacyStatement.kt`, Strings `privacy_statement_*` nur in `values/strings.xml`).
+- Inhalt nach Codestand: keine Analyse/Absturzberichte/Update-Prüfung; YouTube Music als Kernverbindung; Lyrics sind im AHU-Profil aus, bis „Legacy features → Lyrics“ eingeschaltet ist (`Legacy.lyrics`); danach sind alle Dienste aktiv (`parseEnabledFromStoredCsv`: leer = alle) und erhalten Titel, Interpret, Album, Dauer; optionale Dienste (Discord, ListenBrainz, Listen Together, SponsorBlock, Übersetzung, Blocklisten-Download) sind aus, bis eingeschaltet.
+- Der Onboarding-Text („nur YouTube Music und selbst eingeschaltete Dienste“) bleibt unverändert; er stimmt im AHU-Profil, weil Lyrics ein Legacy-Schalter sind.
+- Keine Rechtsberatung: Betreiberangaben/Impressum (bei öffentlicher Verteilung) sind nicht enthalten.
+
+## Namen „Metrolist“ im Code
+
+Geändert auf „ObscureTune“: sichtbare Texte in `values/strings.xml` (Schlüsselnamen bleiben, Weblate), Zwischenablage-Labels, Ordner `ObscureTune/Downloads|Cache` und `ObscureTune` für Künstlerfotos, Wake-Lock-Tag, Debug-/Ereignisprotokoll-Kopfzeilen, WebM-Vendor, FCast-Namen, OpenRouter `X-Title`/`key_label`, ListenBrainz `submission_client`.
+
+Bewusst unverändert: Pakete/Namespaces `com.metrolist.*` (Merge-Fähigkeit zum Original), Abhängigkeiten `MetrolistGroup.*`, Lizenz-/Herkunftstexte („fork of Metrolist“, `GPL-3.0 MetrolistGroup`, Migration „standalone Metrolist“), Links auf das Originalprojekt (Update-URLs, Discord-Button, `HTTP-Referer`), PaxSenix-`User-Agent` (Dienst könnte darauf prüfen), `rootProject.name`, `.github`, Trace-Namen, interne Intent-Actions, (`values-*` siehe unten).
+
+Auch die Sprachdateien `values-*/strings.xml` wurden per Skript angepasst („Metrolist“ → „ObscureTune“ in Textwerten, 1524 Ersetzungen in 57 Dateien; ausgenommen Lizenz-/Herkunfts-/Migrations-/Equalizer-Texte, Werte mit URLs und `MetrolistGroup`). Das weicht von der Upstream-Regel ab (Weblate pflegt diese Dateien); bei einer späteren Weblate-Synchronisierung kann es Konflikte geben.
+
+## Themes GitHub, Gruvbox Material, Tokyo Night, Dracula
+
+- Neue `ThemeMode`-Einträge je Variante (`GITHUB_DARK/LIGHT`, `GRUVBOX_DARK/LIGHT`, `TOKYO_NIGHT/_LIGHT`, `DRACULA`); Tokens in `AhuTheme.kt`, Vorschau-Daten in `AhuThemes.kt`.
+- Themes mit Hell/Dunkel-Paar stehen einmal in der Liste; der Schalter „Light variant“ (Anzeige → Theme) wechselt zwischen den beiden Hälften (`AhuThemeSpec.counterpart`, `listed`). Dracula hat keine helle Variante.
+- Umgesetzt: je eine Dunkel- und Hellvariante (GitHub Dark/Light Default, Gruvbox Material medium, Tokyo Night ohne Storm). Nicht enthalten: GitHub Dimmed/High Contrast, Gruvbox hard/soft, Tokyo Night Storm.
+- Farben sind aus den Theme-Repositories abgelesen (Gruvbox, Tokyo Night, Dracula) bzw. aus der Primer-Palette (GitHub); Quellen und Lizenzen in `docs/THIRD_PARTY_THEMES.md`.
+
+## Dagashi entfernt, Carbon als Paar
+
+- Theme „Dagashi Light“ ist entfernt (`ThemeMode.DAGASHI_LIGHT`, Tokens, Texte). Achtung: Themes werden als Ordinalwert gespeichert; wegen der Entfernung in der Mitte der Liste verschieben sich gespeicherte Werte der danach stehenden Einträge (E-Ink und die neuen Themes). Bei einer neuen App-ID ohne vorhandene Daten ist das unkritisch.
+- „Carbon“ und „Carbon Light“ stehen als ein Eintrag „Carbon“ in der Liste; der Schalter „Light variant“ wechselt (wie bei GitHub, Gruvbox, Tokyo Night). `CARBON_LIGHT` bleibt als helle Hälfte (`listed = false`).
+
+## Drei Spalten ohne laufenden Titel
+
+- `ahuThreePane` verlangt kein `hasMedia` mehr: Warteschlangen- und Player-Spalte stehen auch bei leerer Wiedergabe da (Warteschlange: graue Meldung `ahu_queue_empty`; Player: Tabs Cover/Codecs/Related mit grauer Meldung `ahu_player_empty`, `EmptyPlayerPane` in `AhuPlayerPane.kt`). Mini-Player und Player-Sheet entfallen wie bisher in diesem Layout.
+- Die Wiedergabetasten und die untere Reihe fehlen im leeren Zustand (nicht ausgegraut angezeigt).
+
+## Info-Seite
+
+- Abschnitte: Was ist die App, Funktionen (allgemein formuliert), Herkunft (Fork von Metrolist, Link), keine Verbindung zu YouTube/Google/Metrolist, Lizenz (GPL-3.0, Link, keine Gewährleistung), enthaltene Komponenten, Hinweis auf die Datenschutzerklärung. Strings `about_*` in `values/strings.xml`.
+- Noch offen: Anbieter/Kontakt und Link zum Quellcode dieser Fassung (GPL verlangt das Angebot des Quellcodes); bewusst nicht als Platzhalter eingebaut.
+
+## Navigationsleiste: Optionen
+
+- „Force bottom navigation bar“ ist aus den Einstellungen entfernt und wirkt im Großbild-Profil nicht mehr (`MetrolistApp.kt`: `forceBottomNavBar = Settings.forceBottomNavBar && !Ahu.active`). Der gespeicherte Wert und die Migration bleiben bestehen (Test `LegacySettingsMigrationTest`).
+- „Slim bottom navigation bar“ steht nur noch im Standard-Layout (`!Ahu.active`), weil nur die untere Leiste Beschriftungen hat.
+
+## Obscure Nexus in der Info-Seite
+
+- Info-Seite: Button „Obscure Nexus“ über dem Abschnitt „What it is“ (`about_nexus_button`, nicht übersetzbar). Er öffnet einen Vollbild-Dialog (`AhuNexusDialog`, `androidApp/.../ui/ahu/AhuNexusDialog.kt`) mit einer WebView, die die Startseite von obscurenexus.com (Gravity-Lens-Animation und Gedicht) aus den App-Assets zeigt. Die Seite `AboutScreen` in `shared` bekommt den Dialog als Slot (`nexusContent`), bleibt also plattformfrei.
+- Assets in `androidApp/src/main/assets/obscure-nexus/`: `index.html` (aus `layouts/_default/home.html` und `data/home_poem.yaml` zusammengesetzt, Sprachlinks auf `#de`/`#en`), `home-gravity-lens.css`, `home-gravity-lens.js`, `home-poem-loop.js` (Kopien aus dem Theme `obscure-nexus-theme`, Stand der Dateien vom 9. Oktober). Bei Änderungen an der Website müssen sie neu kopiert werden.
+- Kein Netz: Die WebView beantwortet nur Anfragen an den nie aufgelösten Host `obscure-nexus.invalid` aus den Assets, alles andere bekommt 404; `blockNetworkLoads` ist an, Navigation ist gesperrt. Die Datenschutzerklärung bleibt damit richtig.
+- Ohne WebView (manche Head Units) zeigt der Dialog nur einen Hinweis (`about_nexus_unavailable`).
+- Die Schrift der Animation ist `Iosevka` mit Rückfall auf eine systemeigene Monospace-Schrift; sie ist nicht mitgeliefert.
+
+## Alle Player-Tasten frei belegbar
+
+- `AhuCell` kennt jetzt auch Zurück, Rücklauf, Play/Pause, Weiter und Vorlauf. `AhuPlayerCells` hat zehn Plätze: 0–4 der Transportblock (links oben, links unten, **großer Mittelknopf**, rechts oben, rechts unten), 5–9 die untere Reihe. Jede Funktion höchstens einmal; elf Funktionen für zehn Plätze, eine bleibt frei. Ein früher gespeicherter Wert mit nur fünf Einträgen gilt weiter als untere Reihe.
+- Die Vorschau in Anzeige → Player buttons hat den Aufbau des Players. Im Mittelknopf kann jede Funktion stehen (gefüllt, groß); Play/Pause zeigt dort weiter den Ladekreis.
+- Gerendert wird alles über `PlayerCellView` in `AhuPlayerPane.kt` (ersetzt `AhuToggle`, `AhuIconCell`, `AhuSeekButton`).
+- Tastenbelegung (WASD, Lenkrad) ist unabhängig davon und unverändert.
+
+Neue Funktionen für die Player-Tasten: Teilen (`shareSong`), Sleep-Timer (öffnet `SleepTimerDialog`, an solange ein Timer läuft), Video ein/aus (`toggleVideoMode`, an im Videomodus), Download (an wenn geladen; `AhuHostDownloads`) und Geschwindigkeit (wechselt 1x, 1,25x, 1,5x, 0,75x über `PlayerSession.setPlaybackSpeed`, zeigt den Wert als Text, an bei ≠ 1x). Zusammen 16 Funktionen für 10 Plätze.
+Getestet auf dem Emulator (Android 16): Auswahlmenü mit allen 16 Funktionen, Sleep-Timer-Dialog, Geschwindigkeitswechsel (nur mit laufender Wiedergabe wirksam). Video-Taste ist ausgegraut, wenn der Titel kein Video hat. Nicht ausgeführt: Teilen und Download.

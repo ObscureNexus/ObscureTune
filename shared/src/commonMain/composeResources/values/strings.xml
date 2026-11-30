@@ -8,7 +8,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Bottom navigation -->
     <!-- Translators: Label for app name in the multiple app screens. -->
-    <string name="app_name" translatable="false">Metrolist AHU</string>
+    <string name="app_name" translatable="false">ObscureTune</string>
     <string name="account_menu_license" translatable="false">GPL-3.0 MetrolistGroup</string>
     <!-- Translators: Apple mobile platform name displayed in application information. -->
     <!-- Translators: Navigation label for home in the multiple app screens. -->
@@ -508,12 +508,16 @@
     <string name="ui_profile_drive">Large screen / car</string>
     <string name="theme_mode_mutagen_ooze">Mutagen Ooze</string>
     <string name="theme_mode_carbon">Carbon</string>
-    <string name="theme_mode_carbon_light">Carbon Light</string>
     <string name="theme_mode_ms_dos">MS-DOS Editor</string>
     <string name="theme_mode_fakedonalds">FakeDonald's</string>
     <string name="theme_mode_gameboy_light">GameBoy Classic Light</string>
     <string name="theme_mode_matrix">Hacker Green (Matrix)</string>
-    <string name="theme_mode_dagashi_light">Dagashi Light</string>
+    <string name="theme_mode_github">GitHub</string>
+    <string name="theme_mode_gruvbox">Gruvbox Material</string>
+    <string name="theme_mode_tokyo_night">Tokyo Night</string>
+    <string name="theme_mode_dracula">Dracula</string>
+    <string name="theme_light_variant">Light variant</string>
+    <string name="theme_light_variant_desc">Use the light version of this theme</string>
     <string name="theme_mode_e_ink">E-Ink</string>
     <string name="ahu_queue_search_hint">Search the queue</string>
     <string name="queue_search_bar">Search bar in the queue</string>
@@ -607,6 +611,7 @@
     <string name="ahu_seek_bar">Playback position</string>
     <string name="ahu_audio">Sound</string>
     <string name="volume_boost">Volume boost</string>
+    <string name="ahu_player_empty">Nothing is playing.</string>
     <string name="ahu_queue_empty">Queue is empty. Press play to continue.</string>
     <!-- Translators: Small header above the queue title at the top of the classic player. -->
     <string name="now_playing">Now playing</string>
@@ -837,9 +842,23 @@
 
     <!-- Translators: Settings destination containing app information and credits. -->
     <string name="about">About</string>
-    <string name="about_fork_description">Metrolist AHU is a fork of Metrolist.</string>
-    <string name="about_fork_points">• Three-pane view: content, queue and player side by side\n• IBM Carbon design: flat, calm, ruled lists\n• Landscape first: tablets, head units and phones\n• Information dense: technical details and status at a glance</string>
-    <string name="about_license">Released under the GPL-3.0 licence</string>
+    <string name="about_nexus_button" translatable="false">Obscure Nexus</string>
+    <string name="about_nexus_close">Close</string>
+    <string name="about_nexus_unavailable">This device has no web view, so the animation cannot be shown.</string>
+    <string name="about_summary_title">What it is</string>
+    <string name="about_summary">ObscureTune is a YouTube Music player for Android that puts everything essential in view at once. It is built for tablets and car head units, and just as at home on a phone. Lists are flat and dense, menus are few and short, and extras stay switched off until you want them.</string>
+    <string name="about_features_title">What it can do</string>
+    <string name="about_features">• Information density first: title, artist and duration per row, technical details one tab away\n• Content, queue and player side by side on wide screens, not behind taps\n• Flat, IBM-Carbon-inspired design in many themes, most with a light variant\n• Search YouTube Music and play songs, albums, playlists and artists, with or without signing in\n• Library kept on the device, with a sync symbol; downloads for offline listening\n• Large buffer, song cache, gapless playback and crossfade for steady playback on the road\n• Keyboard control and a player button row you arrange yourself\n• No analytics, no crash reports, no update check</string>
+    <string name="about_origin_title">Origin</string>
+    <string name="about_origin">ObscureTune is a fork of Metrolist, a free YouTube Music client made by the Metrolist contributors. Most of the playback and library code comes from there.</string>
+    <string name="about_origin_link">Metrolist on GitHub</string>
+    <string name="about_affiliation">ObscureTune is not affiliated with, endorsed by or sponsored by YouTube, Google or the Metrolist project. YouTube and YouTube Music are trademarks of Google LLC.</string>
+    <string name="about_license_title">Licence</string>
+    <string name="about_license">Free software under the GNU General Public License, version 3. It comes with no warranty, to the extent permitted by law. Tap to read the licence.</string>
+    <string name="about_components_title">Included components</string>
+    <string name="about_components">IBM Plex Sans (SIL Open Font License 1.1), the colour palettes of the GitHub, Gruvbox Material, Tokyo Night and Dracula themes (MIT licence) and open source libraries under their own licences.</string>
+    <string name="about_privacy_title">Privacy</string>
+    <string name="about_privacy">The privacy statement is under Settings, Data.</string>
     <!-- Translators: Label for sponsor android development; retained for translation compatibility but not currently referenced by app code. -->
     <!-- Translators: Imperative action label for open website in the About screen. -->
     <string name="open_website">Open website</string>
@@ -873,7 +892,7 @@
     <!-- Translators: Imperative action label for enable rich presence in the Discord integration. -->
     <string name="discord_enable_rich_presence">Discord Rich Presence</string>
     <!-- Translators: Label for listen to metrolist in the Discord integration. -->
-    <string name="discord_listen_to_metrolist">Listen to Metrolist</string>
+    <string name="discord_listen_to_metrolist">Listen to ObscureTune</string>
     <!-- Translators: Supporting text beneath the login option in the Discord integration. -->
     <string name="discord_login_description">Connect your Discord account</string>
     <!-- Translators: Label for rich presence in the Discord integration. -->
@@ -893,7 +912,7 @@
     <!-- Translators: Error message about denied in the Discord integration. -->
     <string name="discord_error_denied">Authorization denied by Discord.</string>
     <!-- Translators: Error message about connection in the Discord integration. -->
-    <string name="discord_error_connection_failed">Could not connect to Discord. Metrolist will retry automatically.</string>
+    <string name="discord_error_connection_failed">Could not connect to Discord. ObscureTune will retry automatically.</string>
     <!-- Translators: Error message about no browser in the Discord integration. -->
     <string name="discord_error_no_browser">No app available to open Discord authorization.</string>
     <!-- Translators: Error message about token exchange in the Discord integration. -->
@@ -984,9 +1003,9 @@
     <!-- Translators: Heading for updates in the settings. -->
     <string name="settings_updates_title">Updates</string>
     <!-- Translators: Supporting text beneath the available option in the settings. -->
-    <string name="settings_updates_available_description">A new Metrolist update is available</string>
+    <string name="settings_updates_available_description">A new ObscureTune update is available</string>
     <!-- Translators: Heading for about in the settings. -->
-    <string name="settings_about_title">About Metrolist AHU</string>
+    <string name="settings_about_title">About ObscureTune</string>
     <!-- Translators: Heading for devtools in the settings and app-wide dialogs. -->
     <string name="devtools_title" translatable="false">Devtools</string>
     <!-- Translators: Label for devtools enabled in the About screen. -->
@@ -1374,7 +1393,7 @@
     <!-- Translators: Imperative action label for sign in again in the Spotify playlist import. -->
     <string name="spotify_sign_in_again">Sign in again</string>
     <!-- Translators: Imperative action label for choose playlists supporting in the Spotify playlist import. -->
-    <string name="spotify_choose_playlists_supporting">Select the playlists you want to import into Metrolist.</string>
+    <string name="spotify_choose_playlists_supporting">Select the playlists you want to import into ObscureTune.</string>
     <!-- Translators: Pluralized count or status for selected playlist count in the Spotify playlist import. %1$d is the playlist count. -->
     <plurals name="spotify_selected_playlist_count">
         <item quantity="one">%1$d playlist selected</item>
@@ -1427,7 +1446,7 @@
     <!-- Translators: Supporting text beneath the restore export option in the Backup & Restore. -->
     <string name="backup_restore_export_desc">Export settings, library database, playlists, likes, and history to a zip file</string>
     <!-- Translators: Supporting text beneath the restore import option in the Backup & Restore. -->
-    <string name="backup_restore_import_desc">Restore a Metrolist backup. The app will restart after a successful restore.</string>
+    <string name="backup_restore_import_desc">Restore a ObscureTune backup. The app will restart after a successful restore.</string>
     <!-- Translators: Progress or status message for restore busy in the Backup & Restore. -->
     <string name="backup_restore_busy">Working…</string>
     <string name="automatic_backup">Automatic backup</string>
@@ -1436,7 +1455,7 @@
     <string name="automatic_backup_daily">Daily</string>
     <string name="automatic_backup_weekly">Weekly</string>
     <string name="automatic_backup_monthly">Monthly</string>
-    <string name="automatic_backup_location">Backups stay on this device. Mobile operating systems may defer them. Desktop backups run while Metrolist is open.</string>
+    <string name="automatic_backup_location">Backups stay on this device. Mobile operating systems may defer them. Desktop backups run while ObscureTune is open.</string>
     <string name="automatic_backup_restore">Restore an automatic backup</string>
     <string name="automatic_backup_restore_empty">No automatic backups are available.</string>
     <!-- Translators: Title of the Backup & Restore option that imports a backup made by a different YouTube Music app. -->
@@ -1458,7 +1477,7 @@
     <!-- Translators: Dialog or notice body text for sensitive in the Backup & Restore. -->
     <string name="backup_sensitive_message">Backups contain your API keys, account credentials, authentication cookies, session tokens, and other sensitive information. Anyone with this file can access your accounts. Store it securely. Never share it.</string>
     <!-- Translators: Progress or status message for in progress in the Backup & Restore. -->
-    <string name="restore_in_progress">Restoring your backup…\nMetrolist will restart automatically.</string>
+    <string name="restore_in_progress">Restoring your backup…\nObscureTune will restart automatically.</string>
     <!-- Translators: Section heading for scrobbling account and behavior settings. -->
     <!-- Translators: Option or section label for not connected; retained for translation compatibility but not currently referenced by app code. -->
     <!-- Translators: Option or section label for signed in as; retained for translation compatibility but not currently referenced by app code. %1$s is the account name. -->
@@ -1548,7 +1567,7 @@
     <string name="listenbrainz_invalid_server_url">Enter an http or https address</string>
     <string name="scrobble_create_account">Create account</string>
     <!-- Translators: Message explaining database incompatible in the Backup & Restore. %1$d is the backup database version; %2$d is the newest supported database version. -->
-    <string name="restore_database_incompatible">This backup uses database version %1$d, but this app supports up to version %2$d. Update Metrolist and try again.</string>
+    <string name="restore_database_incompatible">This backup uses database version %1$d, but this app supports up to version %2$d. Update ObscureTune and try again.</string>
     <!-- Translators: Error message about failed detail in the Backup & Restore. %1$s is the restore stage; %2$s is the failure reason. -->
     <string name="restore_failed_detail">Could not restore the backup while %1$s.\n\nReason: %2$s</string>
     <!-- Translators: Error message about unknown in the Backup & Restore. -->
@@ -1750,11 +1769,11 @@
     <!-- Translators: Progress or status message for checking in the update settings. -->
     <string name="updates_checking">Checking for updates…</string>
     <!-- Translators: Option or section label for no updates in the update settings. -->
-    <string name="updates_no_updates">Metrolist is up to date</string>
+    <string name="updates_no_updates">ObscureTune is up to date</string>
     <!-- Translators: Error message about updates in the update settings. -->
     <string name="updates_error">Couldn\u0027t check for updates</string>
     <!-- Translators: Option or section label for current in the update settings. %1$s is the installed app version. -->
-    <string name="updates_status_current">Updated to Metrolist %1$s</string>
+    <string name="updates_status_current">Updated to ObscureTune %1$s</string>
     <!-- Translators: Option or section label for auto check in the update settings. -->
     <string name="updates_auto_check">Automatically check for updates</string>
     <!-- Translators: Imperative action label for notifications in the update settings. -->
@@ -1779,7 +1798,7 @@
     <string name="updates_installing_description">Downloading and installing the update</string>
     <!-- Translators: Progress or status message for download progress in the update settings. %1$d is the percentage; %2$s is the percent symbol. -->
     <!-- Translators: Option or section label for version in the update settings. -->
-    <string name="updates_version">Metrolist version</string>
+    <string name="updates_version">ObscureTune version</string>
     <!-- Translators: Imperative action label for size in the update settings. -->
     <string name="updates_size">Update size</string>
     <!-- Translators: Option or section label for date in the update settings. -->
@@ -1795,7 +1814,7 @@
     <!-- Translators: Button that installs a downloaded update without checking its checksum or signature first. -->
     <string name="updates_force_install">Install anyway</string>
     <!-- Translators: Heading for available in the update settings. %1$s is the available app version. -->
-    <string name="updates_available_title">Metrolist %1$s is available</string>
+    <string name="updates_available_title">ObscureTune %1$s is available</string>
     <!-- Translators: Dialog or notice body text for available in the update settings. -->
     <string name="updates_available_message">Tap Update to download the update and continue to Android\u0027s installer.</string>
     <!-- Translators: Option or section label for changelog preview in the update settings. -->
@@ -1807,13 +1826,13 @@
     <!-- Translators: Imperative action label for updates in the update settings. -->
     <string name="updates_action">Update</string>
     <!-- Translators: Heading for notification in the update settings. %1$s is the downloaded app version. -->
-    <string name="updates_notification_title">Metrolist %1$s is ready</string>
+    <string name="updates_notification_title">ObscureTune %1$s is ready</string>
     <!-- Translators: Option or section label for notification text in the update settings. -->
     <string name="updates_notification_text">Tap to download and install the update</string>
     <!-- Translators: Option or section label for channel name in the update settings. -->
     <string name="updates_channel_name">App updates</string>
     <!-- Translators: Supporting text beneath the channel option in the update settings. -->
-    <string name="updates_channel_description">Notifications about new Metrolist versions</string>
+    <string name="updates_channel_description">Notifications about new ObscureTune versions</string>
     <!-- Translators: Error message about download in the update settings. -->
     <string name="updates_download_failed">The update could not be downloaded.</string>
     <!-- Translators: Error message about digest in the update settings. -->
@@ -1823,7 +1842,7 @@
     <!-- Translators: Error message about release unavailable in the update settings. -->
     <string name="updates_release_unavailable">This release does not include a compatible APK.</string>
     <!-- Translators: Heading for release notes in the update settings. %1$s is the app version. -->
-    <string name="updates_release_notes_title">What\u0027s new in Metrolist %1$s</string>
+    <string name="updates_release_notes_title">What\u0027s new in ObscureTune %1$s</string>
 
     <!-- Device Connect (LAN P2P, Spotify Connect-like) -->
     <!-- Translators: Heading for device connect in the Device Connect. -->
@@ -3129,7 +3148,7 @@
     <!-- Translators: Label for not playing in the multiple app screens. -->
     <string name="not_playing">No song playing</string>
     <!-- Translators: Label for tap to play in the Android home-screen widget. -->
-    <string name="tap_to_play">Tap to open Metrolist</string>
+    <string name="tap_to_play">Tap to open ObscureTune</string>
     <!-- Translators: Supporting text beneath the widget option in the Android home-screen widget. -->
     <string name="widget_description">Music player widget with playback controls</string>
     <!-- Translators: Supporting text beneath the turntable widget option in the Android home-screen widget. -->
@@ -3282,7 +3301,7 @@
     <!-- Translators: Heading for share in the crash reporting. -->
     <string name="crash_share_title" translatable="false">Share crash report</string>
     <!-- Translators: Label for report subject in the crash reporting. -->
-    <string name="crash_report_subject" translatable="false">Metrolist crash report</string>
+    <string name="crash_report_subject" translatable="false">ObscureTune crash report</string>
     <!-- Translators: Label for no log in the crash reporting. -->
     <string name="crash_no_log" translatable="false">No crash log available</string>
 
@@ -3356,7 +3375,7 @@
     <!-- Translators: Heading for migration complete in the onboarding. -->
     <string name="onboarding_migration_complete_title">Your account was migrated</string>
     <!-- Translators: Supporting text beneath the migration complete option in the onboarding. -->
-    <string name="onboarding_migration_complete_description">Your account, playlists, history, likes, and library data are ready in this version of Metrolist.</string>
+    <string name="onboarding_migration_complete_description">Your account, playlists, history, likes, and library data are ready in this version of ObscureTune.</string>
     <!-- Translators: Heading for crash reports in the onboarding. -->
     <string name="onboarding_crash_reports_title">Help improve Metrolist</string>
     <!-- Translators: Supporting text beneath the crash reports option in the onboarding. -->
@@ -3379,8 +3398,8 @@
     <string name="onboarding_sentry_private">Credentials, tokens, cookies, and signed URLs are excluded from reports.</string>
     <!-- Translators: Label for privacy policy in the onboarding. -->
     <!-- Translators: Imperative action label for notification downloads in the onboarding. -->
-    <string name="onboarding_welcome_title" translatable="false">Welcome to Metrolist AHU</string>
-    <string name="onboarding_privacy_local">This fork sends no analytics or crash reports. Your data stays on this device; the app only talks to YouTube Music and to services you switch on yourself.</string>
+    <string name="onboarding_welcome_title" translatable="false">Welcome to ObscureTune</string>
+    <string name="onboarding_privacy_local">This app sends no analytics or crash reports. Your data stays on this device; the app only talks to YouTube Music and to services you switch on yourself.</string>
     <string name="onboarding_notification_downloads">Download progress</string>
     <!-- Translators: Label for notification playback in the onboarding. -->
     <string name="onboarding_notification_playback">Reliable background playback</string>
@@ -3396,7 +3415,7 @@
     <!-- Translators: Imperative action label for restore backup in the onboarding. -->
     <string name="onboarding_restore_backup">Restore from backup</string>
     <!-- Translators: Input hint for onboarding settings in the onboarding. -->
-    <string name="onboarding_settings_hint">Open Settings from the menu in the top right to customize Metrolist.</string>
+    <string name="onboarding_settings_hint">Open Settings from the menu in the top right to customize ObscureTune.</string>
     <!-- Translators: Confirmation message about no saved accounts in the onboarding. -->
     <string name="onboarding_no_saved_accounts">No linked accounts were found.</string>
     <!-- Translators: Label for google in the onboarding. -->
@@ -3458,7 +3477,7 @@
     <!-- Translators: Label for user icon in the account menu. -->
     <string name="account_user_icon">User</string>
     <!-- Translators: Heading for menu in the account menu. %1$s is the app version. -->
-    <string name="account_menu_title" translatable="false">Metrolist-KMP (%1$s)</string>
+    <string name="account_menu_title" translatable="false">ObscureTune (%1$s)</string>
     <!-- Translators: Label for not signed in in the account menu. -->
     <!-- Translators: Progress or status message for logging out; retained for translation compatibility but not currently referenced by app code. -->
     <!-- Translators: Confirmation prompt for logout in the account menu. -->
@@ -3946,10 +3965,10 @@
     <!-- Translators: Label for searching for in the desktop app. %1$s is the search query. -->
 
     <string name="desktop_minimize_to_tray">Minimize to tray</string>
-    <string name="desktop_minimize_to_tray_desc">Closing the window will minimize Metrolist to the tray instead</string>
+    <string name="desktop_minimize_to_tray_desc">Closing the window will minimize ObscureTune to the tray instead</string>
     <string name="desktop_tray_toggle_on_click">Hide or show on tray click</string>
-    <string name="desktop_tray_toggle_on_click_desc">Left-clicking the tray icon will open or close the Metrolist window</string>
-    <string name="desktop_tray_toggle_on_click_desc_mac">Right-clicking the tray icon will open or close the Metrolist window</string>
+    <string name="desktop_tray_toggle_on_click_desc">Left-clicking the tray icon will open or close the ObscureTune window</string>
+    <string name="desktop_tray_toggle_on_click_desc_mac">Right-clicking the tray icon will open or close the ObscureTune window</string>
 
 
     <!-- Translators: Browser channel-switch instructions. %1$s is the localized Complete sign-in action. -->
@@ -4273,7 +4292,7 @@
     <string name="no_device_connected">No device connected</string>
     <string name="no_other_devices_nearby">No other devices nearby</string>
     <string name="no_device_found">No device found</string>
-    <string name="no_compatible_devices">No compatible Google Cast, FCast, DLNA, or Metrolist device found.</string>
+    <string name="no_compatible_devices">No compatible Google Cast, FCast, DLNA, or ObscureTune device found.</string>
     <string name="playlist_order_original">Playlist order</string>
     <string name="album_order_original">Album order</string>
     <string name="show_player_cast_button">Cast button</string>
@@ -4305,7 +4324,7 @@
     <!-- Translators: Imperative action label for try again in the music recognition. -->
     <string name="try_again">Try again</string>
     <!-- Translators: Imperative action label for play on app in the music recognition. -->
-    <string name="play_on_app">Play in Metrolist</string>
+    <string name="play_on_app">Play in ObscureTune</string>
     <!-- Translators: Imperative action label for re-listen in the music recognition. -->
     <string name="re_listen">Re-listen</string>
 
@@ -4438,7 +4457,7 @@
     <string name="onboarding_continue_without_migration">Continue with an empty library</string>
     <string name="onboarding_migration_recovery_description">You can try again or continue with an empty library. A recovery copy of your original database will stay on this device. You can restore a backup after setup.</string>
     <string name="onboarding_migration_failed">Could not prepare your library. Your original data has been preserved.</string>
-    <string name="onboarding_library_migrated_description">Your playlists, history, likes, and library data are ready in this version of Metrolist.</string>
+    <string name="onboarding_library_migrated_description">Your playlists, history, likes, and library data are ready in this version of ObscureTune.</string>
     <string name="onboarding_notifications_denied">Notifications are disabled. You can enable them later in Android app settings, or choose No to continue.</string>
     <string name="mini_player_video_prerequisite">Enable Play music videos in Playback settings first</string>
     <string name="download_folder_access_failed">Access to this folder could not be saved. Choose a folder with read and write access.</string>
@@ -4472,7 +4491,7 @@
     <string name="queue_youtube_history_paused_desc">Resume listen history to queue plays while offline</string>
     <string name="search_online_failed">Could not search online. Check your connection and try again.</string>
     <string name="search_load_more_failed">Could not load more results.</string>
-    <string name="discord_error_gateway_configuration">Discord rejected the connection configuration. Update Metrolist before trying again.</string>
+    <string name="discord_error_gateway_configuration">Discord rejected the connection configuration. Update ObscureTune before trying again.</string>
     <string name="discord_preview_buttons_adjusted">Discord shortens long button labels and omits buttons whose links are too long. This preview shows the buttons that will be sent.</string>
     <string name="discord_presence_status_warning">When enabled, rich presence sends Online status to Discord. It may override Invisible or Do Not Disturb, including when playback stops.</string>
     <string name="discord_refresh_queued">Presence refresh queued.</string>
@@ -4506,8 +4525,8 @@
     <string name="theme_color_rose">Rose</string>
     <string name="theme_color_red">Red</string>
     <string name="theme_color_gold">Gold</string>
-    <string name="backup_unsupported_format">This backup format is not supported by this version of Metrolist.</string>
-    <string name="backup_unsupported_database">The database version in this backup is not supported by this version of Metrolist.</string>
+    <string name="backup_unsupported_format">This backup format is not supported by this version of ObscureTune.</string>
+    <string name="backup_unsupported_database">The database version in this backup is not supported by this version of ObscureTune.</string>
     <string name="backup_too_large">The backup exceeds a supported size or entry limit.</string>
     <string name="backup_invalid_data">The backup could not be read or validated. It may be damaged or contain unsupported data.</string>
     <string name="search_history_removal_failed">Could not clear account search history. Please try again when connected.</string>
@@ -4518,7 +4537,7 @@
     <string name="lastfm_service_error">Last.fm sign-in is unavailable. Please try again later.</string>
     <string name="crash_logs" translatable="false">Crash logs</string>
     <string name="crash_restart" translatable="false">Restart app</string>
-    <string name="database_downgrade" translatable="false">Database downgrades are never supported because they would cause data loss. Install the newer version of Metrolist again.</string>
+    <string name="database_downgrade" translatable="false">Database downgrades are never supported because they would cause data loss. Install the newer version of ObscureTune again.</string>
     <string name="chip_content_description">%1$s, chip</string>
     <string name="global_lyrics_offset">Global lyrics offset</string>
     <string name="global_lyrics_offset_description">This offset applies to all songs in addition to each song's adjustment. Positive values show lyrics earlier. Negative values show them later.</string>
@@ -4598,7 +4617,7 @@
     <string name="crash_retry" translatable="false">Retry</string>
     <string name="crash_updates_action" translatable="false">Update</string>
     <string name="crash_updates_prompt_title" translatable="false">A newer build is available</string>
-    <string name="crash_updates_prompt_text" translatable="false">Metrolist %1$s may already fix this crash. Install it now?</string>
+    <string name="crash_updates_prompt_text" translatable="false">ObscureTune %1$s may already fix this crash. Install it now?</string>
     <string name="crash_updates_prompt_later" translatable="false">Not now</string>
     <string name="crash_updates_changelog" translatable="false">Changelog</string>
     <string name="crash_updates_check" translatable="false">Check for updates</string>
@@ -4612,13 +4631,13 @@
     <string name="crash_updates_installing_description" translatable="false">Downloading and installing the update</string>
     <string name="crash_updates_installing_title" translatable="false">Installing the update</string>
     <string name="crash_updates_last_check" translatable="false">Last successful update check</string>
-    <string name="crash_updates_no_updates" translatable="false">Metrolist is up to date</string>
+    <string name="crash_updates_no_updates" translatable="false">ObscureTune is up to date</string>
     <string name="crash_updates_pending_title" translatable="false">Pending update</string>
     <string name="crash_updates_release_unavailable" translatable="false">This release does not include a compatible APK.</string>
     <string name="crash_updates_retry" translatable="false">Try again</string>
     <string name="crash_updates_force_install" translatable="false">Install anyway</string>
     <string name="crash_updates_size" translatable="false">Update size</string>
-    <string name="crash_updates_version" translatable="false">Metrolist version</string>
+    <string name="crash_updates_version" translatable="false">ObscureTune version</string>
     <string name="crash_upload" translatable="false">Upload</string>
     <string name="playlist_removed_from_youtube">This playlist is no longer available on YouTube Music and was removed from your library. Downloaded songs are still available.</string>
     <string name="mini_player_cookie_artwork">Cookie-shaped artwork</string>
@@ -4651,7 +4670,7 @@
     <string name="settings_appearance_overview">Theme and player appearance</string>
     <string name="settings_android_auto_overview">Driving playlists and quick-add destination</string>
     <string name="settings_about_overview">Version, fork and licence</string>
-    <string name="settings_supported_links_overview">Choose which YouTube links open in Metrolist</string>
+    <string name="settings_supported_links_overview">Choose which YouTube links open in ObscureTune</string>
     <string name="settings_equalizer_overview">Sound presets, frequency bands and profiles</string>
     <string name="settings_artwork_overview">Animated covers, artwork sources and video quality</string>
     <string name="settings_mini_player_overview">Layout, artwork and playback buttons</string>
@@ -4666,7 +4685,7 @@
     <string name="settings_listen_together_overview">Server, join requests and song suggestions</string>
     <string name="settings_device_connect_overview">Nearby devices, pairing and remote playback</string>
     <string name="settings_release_overview">Release notes and installation options</string>
-    <string name="settings_notification_access_summary">Choose which notifications Android allows for Metrolist</string>
+    <string name="settings_notification_access_summary">Choose which notifications Android allows for ObscureTune</string>
     <string name="settings_crash_reports_summary">Read and share saved crash reports</string>
     <string name="settings_content_language_summary">Language used for YouTube Music search and recommendations</string>
     <string name="settings_content_country_summary">Region used for YouTube Music charts and recommendations</string>
@@ -4687,7 +4706,7 @@
     <string name="settings_canvas_playback_summary">Play short clips or the full music video behind the player</string>
     <string name="settings_normalization_summary">Balance volume between songs to avoid large changes</string>
     <string name="settings_loudness_target_summary">Set the target loudness when audio normalization is on</string>
-    <string name="settings_stop_on_close_summary">Stop playback when Metrolist is swiped out of recent apps. On Android TV, playback also pauses when you leave the app.</string>
+    <string name="settings_stop_on_close_summary">Stop playback when ObscureTune is swiped out of recent apps. On Android TV, playback also pauses when you leave the app.</string>
     <string name="settings_screen_awake_summary">Choose whether the player or lyrics keep the display awake</string>
     <string name="settings_translation_mode_summary">Translate words or transcribe pronunciation into the target script</string>
     <string name="settings_translation_provider_summary">Choose the service that translates lyrics</string>
@@ -4728,7 +4747,7 @@
     <string name="ai_setup_description">Create an OpenRouter account, sign in and choose a free model.</string>
     <string name="ai_setup_step">Step %1$d of %2$d</string>
     <string name="ai_setup_account">Create an OpenRouter account</string>
-    <string name="ai_setup_account_description">OpenRouter connects Metrolist to AI models that translate lyrics.</string>
+    <string name="ai_setup_account_description">OpenRouter connects ObscureTune to AI models that translate lyrics.</string>
     <string name="ai_setup_limits">Free models allow up to %1$d requests per minute and %2$d per day, or %4$d per day after purchasing at least %3$d credits.</string>
     <string name="ai_setup_create_account">Create account</string>
     <string name="ai_setup_view_limits">Check current limits</string>
@@ -4769,9 +4788,19 @@
     <string name="discord_example_song_title" translatable="false">Never Gonna Give You Up</string>
     <string name="discord_example_artist_name" translatable="false">Rick Astley</string>
     <string name="discord_example_album_name" translatable="false">Whenever You Need Somebody</string>
-    <string name="wrapped">Metrolist Wrapped</string>
+    <string name="wrapped">ObscureTune Wrapped</string>
     <string name="ahu_player_buttons">Player buttons</string>
-    <string name="ahu_player_buttons_desc">Tap a button to choose what it does. The five buttons of the bottom row of the player follow this choice.</string>
+    <string name="ahu_player_buttons_desc">Tap a button to choose what it does. All ten buttons of the player follow this choice, including the large centre button; a function sits on one button at most.</string>
+    <string name="privacy_statement_title">Privacy statement</string>
+    <string name="privacy_statement_intro">ObscureTune has no user account, no tracking and no analytics, and it sends no crash reports. It does not check for updates. Settings, library, history, downloads and sign-in data stay on this device.</string>
+    <string name="privacy_statement_youtube_title">YouTube Music</string>
+    <string name="privacy_statement_youtube">Search, browsing, playback and downloads contact YouTube Music, which receives your requests and your IP address. If you sign in, the account cookies are stored on this device and sent to YouTube Music only. Cover art loads from YouTube image servers.</string>
+    <string name="privacy_statement_lyrics_title">Lyrics</string>
+    <string name="privacy_statement_lyrics">Lyrics are off until you enable them under Legacy features. Once enabled, the title, artist, album and duration of the playing track are sent to the lyrics services in the lyrics settings, all of which are enabled by default. Disable them there to stop these requests.</string>
+    <string name="privacy_statement_optional_title">Optional services</string>
+    <string name="privacy_statement_optional">These stay off until you switch them on: Discord status, ListenBrainz scrobbling, Listen Together, SponsorBlock, lyrics translation and the artist blocklist download. Each one sends only the data it needs to its own server.</string>
+    <string name="privacy_statement_local_title">Stored on this device</string>
+    <string name="privacy_statement_local">Library, listening history, downloads, cache, settings and key bindings live in the private storage of the app. Uninstalling the app removes them. A backup file exists only if you export one.</string>
     <string name="ahu_keys_title">Keys and steering wheel buttons</string>
     <string name="ahu_keys_desc">Tap an action, then press the key or steering wheel button to assign. The navigation keys work wherever no text is being typed. W, A, S and D move, E selects and Q goes back by default.</string>
     <string name="ahu_keys_press">Press a key now</string>

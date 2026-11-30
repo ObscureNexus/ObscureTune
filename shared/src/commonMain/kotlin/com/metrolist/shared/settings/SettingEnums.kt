@@ -19,8 +19,14 @@ enum class ThemeMode {
     FAKEDONALDS,
     GAMEBOY_LIGHT,
     MATRIX,
-    DAGASHI_LIGHT,
     E_INK,
+    GITHUB_DARK,
+    GITHUB_LIGHT,
+    GRUVBOX_DARK,
+    GRUVBOX_LIGHT,
+    TOKYO_NIGHT,
+    TOKYO_NIGHT_LIGHT,
+    DRACULA,
 }
 
 /** How the app reacts to the system night mode: not at all, dimming the whole app, or switching to the night theme. */

@@ -826,10 +826,12 @@ fun MetrolistApp(
             LocalConfiguration.current.uiMode and Configuration.UI_MODE_TYPE_MASK ==
                 Configuration.UI_MODE_TYPE_DESK
         val useDesktopLayout = hasMouseDevice || isDeskMode
+        // The large-screen layout keeps its tabs in the header, so the old "force bottom bar" option no longer applies there.
+        val forceBottomNavBar = Settings.shared.forceBottomNavBar && !Ahu.active
         val adaptiveLayout =
             currentAdaptiveLayout(
                 adaptiveFormFactor,
-                Settings.shared.forceBottomNavBar,
+                forceBottomNavBar,
             ).withPointerInput(useDesktopLayout)
         val useDesktopUi = adaptiveLayout.formFactor == AdaptiveFormFactor.DESKTOP
         val useDesktopMiniPlayer =
@@ -844,7 +846,7 @@ fun MetrolistApp(
         val navigationSuiteType =
             when {
                 adaptiveFormFactor == AdaptiveFormFactor.TOUCH && isLandscape &&
-                    adaptiveLayout.widthBreakpoint >= AdaptiveWidthBreakpoint.MEDIUM && !Settings.shared.forceBottomNavBar -> {
+                    adaptiveLayout.widthBreakpoint >= AdaptiveWidthBreakpoint.MEDIUM && !forceBottomNavBar -> {
                     NavigationSuiteType.WideNavigationRailCollapsed
                 }
 
@@ -866,12 +868,13 @@ fun MetrolistApp(
                 navigationSuiteType.isNavigationBar
         val isImeVisible = WindowInsets.ime.asPaddingValues().calculateBottomPadding() > 0.dp
         val shouldHideMiniPlayerForIme = isLandscape && isImeVisible
-        // AHU: in wide, non-split windows the mini player and player sheet give way to a queue pane and a player pane.
+        // AHU: in wide, non-split windows the mini player and player sheet give way to a queue pane and a player pane,
+        // which stay in place, empty, while nothing is loaded.
         // Window width in the app's effective density; the system configuration ignores the appearance density scaling.
         val ahuDensity = LocalDensity.current
         val ahuScreenWidthDp = (LocalWindowInfo.current.containerSize.width / ahuDensity.density).toInt()
         val ahuThreePane =
-            Ahu.active && hasMedia && ahuScreenWidthDp >= AHU_THREE_PANE_MIN_WIDTH_DP && !LocalIsInPipMode.current && !useDesktopUi
+            Ahu.active && ahuScreenWidthDp >= AHU_THREE_PANE_MIN_WIDTH_DP && !LocalIsInPipMode.current && !useDesktopUi
         val ahuMirrored = ahuThreePane && Settings.shared.ahuMirrorPanes
         val ahuPanesWidth = if (ahuThreePane) ahuPanesWidthDp(ahuScreenWidthDp).dp else 0.dp
         val shouldShowMiniPlayer = hasMedia && !ahuThreePane

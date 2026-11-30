@@ -22,24 +22,46 @@ data class AhuThemeSpec(
     val font: ThemeFont,
     val previewBackground: Color,
     val previewAccent: Color,
+    /** The other half of a dark/light pair; the settings offer a switch between the two instead of two list entries. */
+    val counterpart: ThemeMode? = null,
+    /** False for the light half of a pair: it is reached through the switch, not the list. */
+    val listed: Boolean = true,
 )
+
+private fun pairedSpec(
+    mode: ThemeMode,
+    light: Boolean,
+    background: Long,
+    accent: Long,
+    counterpart: ThemeMode?,
+    listed: Boolean = true,
+) = AhuThemeSpec(mode, light, ThemeFont.PLEX, Color(background), Color(accent), counterpart, listed)
 
 object AhuThemes {
     /** Themes in the order the picker lists them. */
     val all: List<AhuThemeSpec> =
         listOf(
             AhuThemeSpec(ThemeMode.MUTAGEN_OOZE, false, ThemeFont.PLEX, Color(0xFF1D0038), Color(0xFF2AFF87)),
-            AhuThemeSpec(ThemeMode.CARBON, false, ThemeFont.PLEX, Color(0xFF161616), Color(0xFF0F62FE)),
-            AhuThemeSpec(ThemeMode.CARBON_LIGHT, true, ThemeFont.PLEX, Color(0xFFFFFFFF), Color(0xFF0F62FE)),
-            AhuThemeSpec(ThemeMode.MS_DOS, false, ThemeFont.MONOSPACE, Color(0xFF000084), Color(0xFF00A8AC)),
+            pairedSpec(ThemeMode.CARBON, false, 0xFF161616, 0xFF0F62FE, ThemeMode.CARBON_LIGHT),
+            pairedSpec(ThemeMode.CARBON_LIGHT, true, 0xFFFFFFFF, 0xFF0F62FE, ThemeMode.CARBON, listed = false),
+            AhuThemeSpec(ThemeMode.MS_DOS, false, ThemeFont.MONOSPACE, Color(0xFF000084), Color(0xFFFFFF55)),
             AhuThemeSpec(ThemeMode.FAKEDONALDS, false, ThemeFont.PLEX, Color(0xFFC31C2B), Color(0xFFFDAF17)),
             AhuThemeSpec(ThemeMode.GAMEBOY_LIGHT, true, ThemeFont.MONOSPACE, Color(0xFFC0D297), Color(0xFF9A2257)),
             AhuThemeSpec(ThemeMode.MATRIX, false, ThemeFont.MONOSPACE, Color(0xFF000000), Color(0xFF00FF41)),
-            AhuThemeSpec(ThemeMode.DAGASHI_LIGHT, true, ThemeFont.PLEX, Color(0xFFEDF6EC), Color(0xFF2C87C0)),
             AhuThemeSpec(ThemeMode.E_INK, true, ThemeFont.SERIF, Color(0xFFFFFFFF), Color(0xFF000000)),
+            pairedSpec(ThemeMode.GITHUB_DARK, false, 0xFF0D1117, 0xFF2F81F7, ThemeMode.GITHUB_LIGHT),
+            pairedSpec(ThemeMode.GITHUB_LIGHT, true, 0xFFFFFFFF, 0xFF0969DA, ThemeMode.GITHUB_DARK, listed = false),
+            pairedSpec(ThemeMode.GRUVBOX_DARK, false, 0xFF292828, 0xFFA9B665, ThemeMode.GRUVBOX_LIGHT),
+            pairedSpec(ThemeMode.GRUVBOX_LIGHT, true, 0xFFFBF1C7, 0xFF6C782E, ThemeMode.GRUVBOX_DARK, listed = false),
+            pairedSpec(ThemeMode.TOKYO_NIGHT, false, 0xFF1A1B26, 0xFF7AA2F7, ThemeMode.TOKYO_NIGHT_LIGHT),
+            pairedSpec(ThemeMode.TOKYO_NIGHT_LIGHT, true, 0xFFE6E7ED, 0xFF2959AA, ThemeMode.TOKYO_NIGHT, listed = false),
+            pairedSpec(ThemeMode.DRACULA, false, 0xFF282A36, 0xFFBD93F9, null),
         )
 
     fun of(mode: ThemeMode): AhuThemeSpec? = all.firstOrNull { it.mode == mode }
+
+    /** The entry the picker shows for a mode: the dark half when the mode is the hidden light half of a pair. */
+    fun listedMode(mode: ThemeMode): ThemeMode = of(mode)?.takeIf { !it.listed }?.counterpart ?: mode
 
     /** The font to use: the theme's own unless the user keeps Plex. */
     fun font(mode: ThemeMode): ThemeFont = if (Settings.shared.useThemeFont) of(mode)?.font ?: ThemeFont.PLEX else ThemeFont.PLEX

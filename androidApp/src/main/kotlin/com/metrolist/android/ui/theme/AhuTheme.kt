@@ -168,7 +168,7 @@ internal val CarbonWhite =
 /** Tokens of the Carbon theme for the chosen mode. */
 internal fun carbonTokens(light: Boolean): AhuTokens = if (light) CarbonWhite else CarbonGray100
 
-/** MS-DOS Editor Theme (IonicaBizau): blue screen, cyan selection, yellow cursor. */
+/** MS-DOS Editor Theme (IonicaBizau): blue screen; trial: yellow as the main accent, cyan as the second. */
 internal val MsDos =
     AhuTokens(
         dark = true,
@@ -179,9 +179,9 @@ internal val MsDos =
         borderStrong = Color(0xFFBBBBBB),
         text = Color(0xFFFFFFFF),
         textSecondary = Color(0xFFBBBBBB),
-        accent = Color(0xFF00A8AC),
+        accent = Color(0xFFFFFF55),
         onAccent = Color(0xFF000000),
-        accentAlt = Color(0xFFFFFF55),
+        accentAlt = Color(0xFF00A8AC),
         error = Color(0xFFFF5555),
     )
 
@@ -236,23 +236,6 @@ internal val Matrix =
         error = Color(0xFFFF5555),
     )
 
-/** Showa Retro Dagashi (Light) (szktty): pale green paper, yellow and green candy-shop accents, blue buttons. */
-internal val DagashiLight =
-    AhuTokens(
-        dark = false,
-        background = Color(0xFFEDF6EC),
-        layer01 = Color(0xFFF1EEB4),
-        layer02 = Color(0xFFA6E2B7),
-        layer03 = Color(0xFFE3C97A),
-        borderStrong = Color(0xFFA93E09),
-        text = Color(0xFF333333),
-        textSecondary = Color(0xFF717171),
-        accent = Color(0xFF2C87C0),
-        onAccent = Color(0xFFFFFFFF),
-        accentAlt = Color(0xFF00B23C),
-        error = Color(0xFFA1260D),
-    )
-
 /** E-Ink (hui890514): black on white, no greys that an e-paper panel would dither. */
 internal val EInk =
     AhuTokens(
@@ -287,6 +270,125 @@ internal val MutagenOoze =
         error = AhuPalette.red,
     )
 
+/** GitHub Dark (Primer, MIT): near-black canvas, blue accent. */
+internal val GithubDark =
+    AhuTokens(
+        dark = true,
+        background = Color(0xFF0D1117),
+        layer01 = Color(0xFF161B22),
+        layer02 = Color(0xFF21262D),
+        layer03 = Color(0xFF30363D),
+        borderStrong = Color(0xFF6E7681),
+        text = Color(0xFFE6EDF3),
+        textSecondary = Color(0xFF8B949E),
+        accent = Color(0xFF2F81F7),
+        onAccent = Color(0xFF0D1117),
+        accentAlt = Color(0xFFA371F7),
+        error = Color(0xFFF85149),
+    )
+
+/** GitHub Light (Primer, MIT): white canvas, blue accent. */
+internal val GithubLight =
+    AhuTokens(
+        dark = false,
+        background = Color(0xFFFFFFFF),
+        layer01 = Color(0xFFF6F8FA),
+        layer02 = Color(0xFFEAEEF2),
+        layer03 = Color(0xFFD0D7DE),
+        borderStrong = Color(0xFF8C959F),
+        text = Color(0xFF1F2328),
+        textSecondary = Color(0xFF656D76),
+        accent = Color(0xFF0969DA),
+        onAccent = Color(0xFFFFFFFF),
+        accentAlt = Color(0xFF8250DF),
+        error = Color(0xFFCF222E),
+    )
+
+/** Gruvbox Material Dark (sainnhe, MIT): warm greys, green accent. */
+internal val GruvboxMaterialDark =
+    AhuTokens(
+        dark = true,
+        background = Color(0xFF292828),
+        layer01 = Color(0xFF32302F),
+        layer02 = Color(0xFF45403D),
+        layer03 = Color(0xFF5A524C),
+        borderStrong = Color(0xFF7C6F64),
+        text = Color(0xFFD4BE98),
+        textSecondary = Color(0xFFA89984),
+        accent = Color(0xFFA9B665),
+        onAccent = Color(0xFF292828),
+        accentAlt = Color(0xFF89B482),
+        error = Color(0xFFEA6962),
+    )
+
+/** Gruvbox Material Light (sainnhe, MIT): cream paper, green accent. */
+internal val GruvboxMaterialLight =
+    AhuTokens(
+        dark = false,
+        background = Color(0xFFFBF1C7),
+        layer01 = Color(0xFFF4E8BE),
+        layer02 = Color(0xFFE0CFA9),
+        layer03 = Color(0xFFD3C29A),
+        borderStrong = Color(0xFF928374),
+        text = Color(0xFF654735),
+        textSecondary = Color(0xFF7C6F64),
+        accent = Color(0xFF6C782E),
+        onAccent = Color(0xFFFBF1C7),
+        accentAlt = Color(0xFF45707A),
+        error = Color(0xFFC14A4A),
+    )
+
+/** Tokyo Night (enkia, MIT): deep blue-black, blue accent. */
+internal val TokyoNight =
+    AhuTokens(
+        dark = true,
+        background = Color(0xFF1A1B26),
+        layer01 = Color(0xFF202330),
+        layer02 = Color(0xFF292E42),
+        layer03 = Color(0xFF3B4261),
+        borderStrong = Color(0xFF545C7E),
+        text = Color(0xFFC0CAF5),
+        textSecondary = Color(0xFF9AA5CE),
+        accent = Color(0xFF7AA2F7),
+        onAccent = Color(0xFF1A1B26),
+        accentAlt = Color(0xFFBB9AF7),
+        error = Color(0xFFF7768E),
+    )
+
+/** Tokyo Night Light (enkia, MIT): pale lavender grey, blue accent. */
+internal val TokyoNightLight =
+    AhuTokens(
+        dark = false,
+        background = Color(0xFFE6E7ED),
+        layer01 = Color(0xFFD6D8DF),
+        layer02 = Color(0xFFC1C2C7),
+        layer03 = Color(0xFFACB0BF),
+        borderStrong = Color(0xFF707280),
+        text = Color(0xFF343B58),
+        textSecondary = Color(0xFF5A607D),
+        accent = Color(0xFF2959AA),
+        onAccent = Color(0xFFE6E7ED),
+        accentAlt = Color(0xFF5A3E8E),
+        error = Color(0xFF8C4351),
+    )
+
+/** Dracula (Zeno Rocha, MIT): purple accent on a blue-grey canvas. */
+internal val Dracula =
+    AhuTokens(
+        dark = true,
+        background = Color(0xFF282A36),
+        layer01 = Color(0xFF343746),
+        layer02 = Color(0xFF44475A),
+        layer03 = Color(0xFF565A72),
+        borderStrong = Color(0xFF6272A4),
+        text = Color(0xFFF8F8F2),
+        textSecondary = Color(0xFFB4B9D6),
+        accent = Color(0xFFBD93F9),
+        onAccent = Color(0xFF282A36),
+        accentAlt = Color(0xFF8BE9FD),
+        error = Color(0xFFFF5555),
+    )
+
 /** Tokens of any flat theme; Carbon for modes that are not one. */
 internal fun flatTokens(mode: ThemeMode): AhuTokens =
     when (mode) {
@@ -295,9 +397,15 @@ internal fun flatTokens(mode: ThemeMode): AhuTokens =
         ThemeMode.FAKEDONALDS -> FakeDonalds
         ThemeMode.GAMEBOY_LIGHT -> GameBoyLight
         ThemeMode.MATRIX -> Matrix
-        ThemeMode.DAGASHI_LIGHT -> DagashiLight
         ThemeMode.E_INK -> EInk
         ThemeMode.CARBON_LIGHT -> CarbonWhite
+        ThemeMode.GITHUB_DARK -> GithubDark
+        ThemeMode.GITHUB_LIGHT -> GithubLight
+        ThemeMode.GRUVBOX_DARK -> GruvboxMaterialDark
+        ThemeMode.GRUVBOX_LIGHT -> GruvboxMaterialLight
+        ThemeMode.TOKYO_NIGHT -> TokyoNight
+        ThemeMode.TOKYO_NIGHT_LIGHT -> TokyoNightLight
+        ThemeMode.DRACULA -> Dracula
         else -> CarbonGray100
     }
 
