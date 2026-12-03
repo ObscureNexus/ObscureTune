@@ -15,9 +15,12 @@ import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.VerticalDivider
@@ -31,9 +34,13 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
+import com.metrolist.shared.generated.resources.ahu_left_hide
+import com.metrolist.shared.generated.resources.ahu_left_show
 import com.metrolist.shared.generated.resources.ahu_queue_empty
 import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.AhuPlayerPane
+import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
+import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.player.QueueScreen
 import com.metrolist.shared.viewmodels.PlayerViewModel
 import org.jetbrains.compose.resources.stringResource
@@ -63,12 +70,21 @@ internal fun AhuPanes(
     viewModel: PlayerViewModel,
     modifier: Modifier = Modifier,
     mirrored: Boolean = false,
+    leftCollapsed: Boolean = false,
+    onShowLeft: () -> Unit = {},
 ) {
     val edge = if (mirrored) WindowInsetsSides.Start else WindowInsetsSides.End
     val queuePane: @Composable RowScope.() -> Unit = {
         Box(Modifier.weight(QUEUE_PANE_WEIGHT).fillMaxHeight()) {
             val uiState by viewModel.uiState.collectAsState()
             if (uiState.queueItems.isEmpty()) {
+                if (leftCollapsed) {
+                    AhuLeftColumnButton(
+                        collapsed = true,
+                        onClick = onShowLeft,
+                        modifier = Modifier.align(Alignment.TopStart),
+                    )
+                }
                 Text(
                     text = stringResource(Res.string.ahu_queue_empty),
                     style = MaterialTheme.typography.titleMedium,
@@ -83,6 +99,7 @@ internal fun AhuPanes(
                     backHandlerEnabled = false,
                     handleDismissalBack = false,
                     showCollapse = false,
+                    headerLeading = if (leftCollapsed) ({ AhuLeftColumnButton(collapsed = true, onClick = onShowLeft) }) else null,
                 )
             }
         }
@@ -117,5 +134,22 @@ internal fun AhuPanes(
             VerticalDivider(color = MaterialTheme.colorScheme.outlineVariant)
             playerPane()
         }
+    }
+}
+
+/** Folds the content column of the three-pane view away or brings it back; it sits left of the tabs, or left of the queue name once folded. */
+@Composable
+internal fun AhuLeftColumnButton(
+    collapsed: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    IconButton(onClick = onClick, modifier = modifier.size(Ahu.MIN_TOUCH_DP.dp), shapes = ahuIconButtonShapes()) {
+        Icon(
+            imageVector = if (collapsed) MetrolistIcons.Filled.Menu else MetrolistIcons.AutoMirrored.Filled.MenuOpen,
+            contentDescription = stringResource(if (collapsed) Res.string.ahu_left_show else Res.string.ahu_left_hide),
+            // Inside the queue header the content colour is not the theme's text colour.
+            tint = MaterialTheme.colorScheme.onSurface,
+        )
     }
 }

@@ -184,6 +184,7 @@ import com.metrolist.android.playback.voiceSearchRequest
 import com.metrolist.android.ui.ahu.AHU_SIDE_MENU_MAX_WIDTH_DP
 import com.metrolist.android.ui.ahu.AHU_THREE_PANE_MIN_WIDTH_DP
 import com.metrolist.android.ui.ahu.AhuKeyActionRunner
+import com.metrolist.android.ui.ahu.AhuLeftColumnButton
 import com.metrolist.android.ui.ahu.AhuNavTabs
 import com.metrolist.android.ui.ahu.AhuPanes
 import com.metrolist.android.ui.ahu.AhuScreenOverlays
@@ -825,7 +826,9 @@ fun MetrolistApp(
         val isDeskMode =
             LocalConfiguration.current.uiMode and Configuration.UI_MODE_TYPE_MASK ==
                 Configuration.UI_MODE_TYPE_DESK
-        val useDesktopLayout = hasMouseDevice || isDeskMode
+        // The large-screen layout is touch first: a mouse or desk mode (head units often expose a virtual pointer) must not
+        // switch it to the desktop layout, which has no three-pane view.
+        val useDesktopLayout = (hasMouseDevice || isDeskMode) && !Ahu.active
         // The large-screen layout keeps its tabs in the header, so the old "force bottom bar" option no longer applies there.
         val forceBottomNavBar = Settings.shared.forceBottomNavBar && !Ahu.active
         val adaptiveLayout =
@@ -876,7 +879,14 @@ fun MetrolistApp(
         val ahuThreePane =
             Ahu.active && ahuScreenWidthDp >= AHU_THREE_PANE_MIN_WIDTH_DP && !LocalIsInPipMode.current && !useDesktopUi
         val ahuMirrored = ahuThreePane && Settings.shared.ahuMirrorPanes
-        val ahuPanesWidth = if (ahuThreePane) ahuPanesWidthDp(ahuScreenWidthDp).dp else 0.dp
+        val ahuLeftCollapsed = ahuThreePane && Settings.shared.ahuLeftCollapsed
+        // With the content column folded away the queue and player panes take the whole window.
+        val ahuPanesWidth =
+            when {
+                !ahuThreePane -> 0.dp
+                ahuLeftCollapsed -> ahuScreenWidthDp.dp
+                else -> ahuPanesWidthDp(ahuScreenWidthDp).dp
+            }
         val shouldShowMiniPlayer = hasMedia && !ahuThreePane
         // AHU: on a wide window, sheets and context menus open as a panel over the left column instead of at the bottom.
         val ahuSidePanelWidth: Dp? =
@@ -1540,18 +1550,26 @@ fun MetrolistApp(
                                             if (shouldShowTopBar || showAhuTabs) {
                                                 val topBarTitle: @Composable () -> Unit = {
                                                     if (showAhuTabs) {
-                                                        AhuNavTabs(
-                                                            screens = visibleNavigationItems(),
-                                                            showLabels = !ahuThreePane,
-                                                            selected = navigationState.currentRoute,
-                                                            onSelect = { screen ->
-                                                                val scrollToTop =
-                                                                    navigationState.topLevelRoute == screen &&
-                                                                        (screen == Screen.Home || screen == Screen.Library)
-                                                                navigator.navigate(screen)
-                                                                if (scrollToTop) requestScrollToTop(screen)
-                                                            },
-                                                        )
+                                                        Row(verticalAlignment = Alignment.CenterVertically) {
+                                                            if (ahuThreePane) {
+                                                                AhuLeftColumnButton(
+                                                                    collapsed = false,
+                                                                    onClick = { Settings.shared.ahuLeftCollapsed = true },
+                                                                )
+                                                            }
+                                                            AhuNavTabs(
+                                                                screens = visibleNavigationItems(),
+                                                                showLabels = !ahuThreePane,
+                                                                selected = navigationState.currentRoute,
+                                                                onSelect = { screen ->
+                                                                    val scrollToTop =
+                                                                        navigationState.topLevelRoute == screen &&
+                                                                            (screen == Screen.Home || screen == Screen.Library)
+                                                                    navigator.navigate(screen)
+                                                                    if (scrollToTop) requestScrollToTop(screen)
+                                                                },
+                                                            )
+                                                        }
                                                     } else {
                                                         AppTitleWithUpdateWarning(
                                                             title =
@@ -1893,6 +1911,8 @@ fun MetrolistApp(
                             AhuPanes(
                                 viewModel = playerViewModel,
                                 mirrored = ahuMirrored,
+                                leftCollapsed = ahuLeftCollapsed,
+                                onShowLeft = { Settings.shared.ahuLeftCollapsed = false },
                                 modifier = Modifier.align(if (ahuMirrored) Alignment.TopStart else Alignment.TopEnd).width(ahuPanesWidth),
                             )
                         }

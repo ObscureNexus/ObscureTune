@@ -409,6 +409,7 @@ fun QueueScreen(
     showCollapse: Boolean = true,
     headerScrolls: Boolean = false,
     headerActions: @Composable RowScope.() -> Unit = {},
+    headerLeading: (@Composable () -> Unit)? = null,
 ) {
     val lazyListState = session?.listState ?: rememberLazyListState()
     val hapticManager = rememberMetrolistHaptics()
@@ -603,7 +604,16 @@ fun QueueScreen(
                         },
                     )
                 }
-                if (!headerScrolls) headerContent()
+                if (!headerScrolls) {
+                    if (headerLeading != null) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            headerLeading()
+                            Box(Modifier.weight(1f)) { headerContent() }
+                        }
+                    } else {
+                        headerContent()
+                    }
+                }
 
                 if (isTv && (tvMovement.enabled || tvSelecting)) {
                     Text(
@@ -1814,6 +1824,7 @@ fun QueueScreen(
     handleDismissalBack: Boolean = true,
     showCollapse: Boolean = true,
     headerScrolls: Boolean = false,
+    headerLeading: (@Composable () -> Unit)? = null,
 ) {
     val uiState by viewModel.uiState.collectAsState()
     var selectedEntryKeys by session::selectedEntryKeys
@@ -1954,6 +1965,7 @@ fun QueueScreen(
         session = session,
         showCollapse = showCollapse,
         headerScrolls = headerScrolls,
+        headerLeading = headerLeading,
         isListenTogetherGuest = isListenTogetherGuest,
         onEvent = { event ->
             if (!canControlPlayback &&

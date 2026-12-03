@@ -54,13 +54,13 @@ object Ahu {
     const val HOME_SHELF_ITEMS = 5
 
     /** Smallest screen dimension (not window) from which the automatic profile switches to the large-screen layout. */
-    const val AUTO_MIN_SMALLEST_WIDTH_DP = 600
+    const val AUTO_MIN_SMALLEST_WIDTH_DP = 540
 
     /** A landscape-by-nature display at least this long (in dp) is a head unit or tablet even when its short side is smaller. */
-    const val AUTO_MIN_LONGEST_WIDTH_DP = 800
+    const val AUTO_MIN_LONGEST_WIDTH_DP = 640
 
     /** Window width from which the queue and player panes sit next to the tab content. */
-    const val EXPANDED_MIN_WIDTH_DP = 800
+    const val EXPANDED_MIN_WIDTH_DP = 640
 
     /**
      * Smallest width of the physical display in dp, set by the host activity. The device value, not the window,

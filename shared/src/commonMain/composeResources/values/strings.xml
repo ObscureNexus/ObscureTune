@@ -612,6 +612,8 @@
     <string name="ahu_audio">Sound</string>
     <string name="volume_boost">Volume boost</string>
     <string name="ahu_player_empty">Nothing is playing.</string>
+    <string name="ahu_left_hide">Hide the left column</string>
+    <string name="ahu_left_show">Show the left column</string>
     <string name="ahu_queue_empty">Queue is empty. Press play to continue.</string>
     <!-- Translators: Small header above the queue title at the top of the classic player. -->
     <string name="now_playing">Now playing</string>

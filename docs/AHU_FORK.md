@@ -440,3 +440,22 @@ Getestet auf dem Emulator (Android 16): Auswahlmenü mit allen 16 Funktionen, Sl
 - Die Ebenen des adaptiven Symbols liegen je Dichte vor (`drawable-mdpi` bis `-xxxhdpi`, 108 bis 432 px), nicht mehr als ein großes `nodpi`-Bild: Launcher mussten es sonst stark verkleinern und zeigten gezackte Kanten.
 - Das Hintergrundmuster hinter dem Logo der Info-Seite ist entfernt (`logoStripes`).
 - Symbol überarbeitet (`AppIcons (1).zip`): ohne grünen Rahmen. Der Vordergrund ist nur das Motiv (der violette Grund des Entwurfs ist transparent, der Hintergrund der adaptiven Ebene liefert `#290048`), auf 48 % der Breite vergrößert (mehr passt nicht in die runde Sicherheitszone); Monochrom-Fassung, Store-Symbol (`playstore.png`), Info-Logo (farbig auf abgerundetem Quadrat, einfarbige Fassung für Platzhalter) und TV-Banner sind daraus abgeleitet.
+
+## Schwellen für Head Units (Dezember)
+
+Gemessen an einer echten Head Unit (QCM6125, Panel 720×1280 hochformatig, per Software auf Querformat gedreht, Dichte 204): `sw564dp`, Fensterbreite 1003 dp. Das Gerät ist von Natur aus Hochformat, die Querformat-Regel griff daher nicht, und 564 dp lag unter 600 dp. Neu: kleinste Seite ab **540 dp** (`AUTO_MIN_SMALLEST_WIDTH_DP`), lange Seite eines Querformatgeräts ab **640 dp**, Drei Spalten ab **640 dp** Fensterbreite (`EXPANDED_MIN_WIDTH_DP`). Handys bleiben darunter (kleinste Seite höchstens etwa 430 dp).
+
+## Linke Spalte einklappen (Drei Spalten → zwei)
+
+- Knopf links neben dem Startseiten-Tab (`AhuLeftColumnButton`, Symbol „Menü offen“) klappt die linke Spalte weg (`Settings.ahuLeftCollapsed`, wird gespeichert). Dann belegen Warteschlange und Player das ganze Fenster, und der Knopf (Symbol „Menü“) sitzt links vom Warteschlangen-Namen (`QueueScreen(headerLeading=…)`) bzw. bei leerer Warteschlange oben links in der Spalte. Ein Tipp holt die Spalte zurück.
+- Gilt nur in der Drei-Spalten-Ansicht; unter der Schwelle wird der Wert ignoriert. Kontextmenüs öffnen eingeklappt als Panel (480 dp) über dem linken Rand der Warteschlange.
+- Eingeklappt gibt es keine Navigation (Tabs, Bibliothek); sie kommt mit dem Ausklappen zurück.
+
+## Großbild-Profil und Desktop-Layout
+
+- Gefunden beim Lesen des Codes (nicht am Gerät bestätigt): `useDesktopLayout` war wahr, sobald ein Eingabegerät mit Mauszeiger oder der Desk-Modus erkannt wurde. Dann gilt `useDesktopUi`, und die Drei-Spalten-Ansicht (`ahuThreePane` verlangt `!useDesktopUi`) entfällt, auch bei „Large screens“. Manche Head Units melden einen virtuellen Zeiger. Jetzt greift das Desktop-Layout nur noch, wenn das Großbild-Profil nicht aktiv ist (`&& !Ahu.active`).
+- Das Einklapp-Symbol der linken Spalte hat eine feste Farbe (`onSurface`); in der Warteschlangenkopfzeile war der Inhaltston schwarz.
+
+## Neuer Player auch ohne flaches Theme
+
+`PlayerScreen`: `ahuCompact = (Ahu.active || Ahu.carbon) && !isTv` (vorher nur `Ahu.carbon`). Das Großbild-Profil erzwingt damit den flachen Player im Vollbild-Sheet, unabhängig vom Theme. Auf einem TV-Gerät bleibt der Player des Originals (Steuerkreuz).
