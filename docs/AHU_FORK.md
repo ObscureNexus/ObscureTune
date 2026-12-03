@@ -464,3 +464,9 @@ Gemessen an einer echten Head Unit (QCM6125, Panel 720×1280 hochformatig, per S
 
 Im flachen Theme sind Zurück und Weiter schlichte Tasten ohne Füllung (vorher trug Weiter die Sekundärfüllung des Originals), Play ist die einzige gefüllte Taste in der Akzentfarbe (wie im Player-Bereich), der Abstand zwischen den Tasten entfällt. Die übrigen Carbon-Anpassungen waren schon da (1-dp-Rahmen, eckige Formen, Vintage-Aufbau, kein Verlauf).
 - Mini-Player (flache Themes): links vor „Zurück“ eine Playlist-Taste (`mini_player_song_actions`), die dasselbe Fenster wie der Player-Bereich öffnet (`AhuSongActionsSheet`: Add to playlist, Play next, Add to queue, Download). Das `PlayerViewModel` kommt per `koinInject` (ist ein `single`).
+
+## Kopfzeile der linken Spalte: Verlauf und Einstellungen
+
+- In den flachen Themes entfällt das Verlaufssymbol in der Kopfzeile der Startseite; der Verlauf liegt im Kopf der Bibliothek (links neben dem Sync-Symbol, `LibraryContent(onHistory=…)`). Grund: In der schmalen linken Spalte (rund 385 dp) verdrängten Verlauf, Konto und der Einklapp-Knopf den Bibliotheks-Tab.
+- Das Kontosymbol (Profilbild) ist durch ein Einstellungs-Symbol ersetzt (`Screen.Settings` wie vorher; das Konto liegt in den Einstellungen). Im Standard-Layout bleibt das Profilbild.
+- Symbol-Tabs der linken Spalte (Drei-Spalten-Ansicht): Die Tabs teilen sich die Breite (`weight`), statt feste 56 dp zu verlangen. In einer schmalen Spalte (683-dp-Fenster, Spalte ca. 211 dp) wurde der Bibliotheks-Tab vorher auf einen Punkt zusammengedrückt, nachdem Konto- und Einklapp-Knopf ihren Platz genommen hatten. Der Einklapp-Knopf ist 44 dp breit.

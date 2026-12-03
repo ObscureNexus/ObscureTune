@@ -189,6 +189,7 @@ fun LibraryScreen(
     onNavigateToPodcast: (String) -> Unit = {},
     onNavigateToAutoPlaylist: ((String) -> Unit)? = null,
     onNavigateToPlaylistImport: () -> Unit = {},
+    onNavigateToHistory: () -> Unit = {},
     floatingActionsBottomInset: State<Dp>,
     scrollToTopEvents: Flow<Long> = emptyFlow(),
     viewModel: LibraryViewModel = koinViewModel(),
@@ -505,6 +506,7 @@ fun LibraryScreen(
                         else -> PlaylistSyncState.CACHED
                     },
                 onSync = { viewModel.refresh() },
+                onHistory = onNavigateToHistory,
                 isGridView = isGridView,
                 selectedFilter = selectedFilter,
                 manualOrder = manualOrder,

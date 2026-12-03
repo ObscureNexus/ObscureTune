@@ -294,6 +294,7 @@ import com.metrolist.shared.generated.resources.play
 import com.metrolist.shared.generated.resources.profile
 import com.metrolist.shared.generated.resources.recognize_music
 import com.metrolist.shared.generated.resources.search
+import com.metrolist.shared.generated.resources.settings
 import com.metrolist.shared.generated.resources.update_pending
 import com.metrolist.shared.generated.resources.updates_action
 import com.metrolist.shared.generated.resources.updates_available_message
@@ -1073,11 +1074,20 @@ fun MetrolistApp(
                             ).navigationPopupSource(),
                         shapes = ahuIconButtonShapes(),
                     ) {
-                        TopBarProfileAvatar(
-                            accountName = accountName,
-                            accountThumbnail = accountThumbnail,
-                            hasPendingUpdate = hasPendingUpdate,
-                        )
+                        if (Ahu.carbon) {
+                            // The flat themes show a settings symbol; the account is one step further in.
+                            Icon(
+                                MetrolistIcons.Outlined.Settings,
+                                contentDescription = stringResource(Res.string.settings),
+                                modifier = Modifier.size(24.dp),
+                            )
+                        } else {
+                            TopBarProfileAvatar(
+                                accountName = accountName,
+                                accountThumbnail = accountThumbnail,
+                                hasPendingUpdate = hasPendingUpdate,
+                            )
+                        }
                     }
                 }
             }
@@ -1555,6 +1565,7 @@ fun MetrolistApp(
                                                                 AhuLeftColumnButton(
                                                                     collapsed = false,
                                                                     onClick = { Settings.shared.ahuLeftCollapsed = true },
+                                                                    modifier = Modifier.width(44.dp),
                                                                 )
                                                             }
                                                             AhuNavTabs(
@@ -1611,7 +1622,10 @@ fun MetrolistApp(
                                                         emptyList()
                                                     }
                                                 val topBarActions: @Composable RowScope.() -> Unit = {
-                                                    if (navigationState.topLevelRoute == Screen.Home && Screen.History !in railScreens) {
+                                                    // The flat themes keep the history in the library header, where there is room for it.
+                                                    if (navigationState.topLevelRoute == Screen.Home && Screen.History !in railScreens &&
+                                                        !Ahu.carbon
+                                                    ) {
                                                         TopBarIconButton(
                                                             floating = useFloatingTopBar,
                                                             onClick = { navigator.navigate(Screen.History) },
@@ -2652,6 +2666,7 @@ fun getEntryProvider(
                 onNavigateToPlaylist = { id, thumbnail -> navigator.navigate(Screen.Playlist(id, thumbnailHint = thumbnail)) },
                 onNavigateToPodcast = { podcastId -> navigator.navigate(Screen.Podcast(podcastId)) },
                 onNavigateToPlaylistImport = { navigator.navigate(Screen.PlaylistImport) },
+                onNavigateToHistory = { navigator.navigate(Screen.History) },
                 onNavigateToAutoPlaylist = { type ->
                     // Keep podcast auto playlists on the Library stack so Back returns to the podcast library.
                     navigator.navigate(Screen.Library)

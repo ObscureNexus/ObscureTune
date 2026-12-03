@@ -9,6 +9,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -51,7 +52,8 @@ internal fun AhuNavTabs(
     showLabels: Boolean = true,
 ) {
     Row(
-        modifier = modifier,
+        // Icon-only tabs share the width, so a narrow column squeezes none of them down to a dot.
+        modifier = if (showLabels) modifier else modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -63,7 +65,7 @@ internal fun AhuNavTabs(
             val icon = if (isSelected) screen.iconFilled ?: screen.icon else screen.icon ?: screen.iconFilled
             Row(
                 modifier =
-                    Modifier
+                    (if (showLabels) Modifier else Modifier.weight(1f))
                         .heightIn(min = Ahu.MIN_TOUCH_DP.dp)
                         .clip(ahuRounded(8.dp))
                         .background(if (isSelected) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent)
@@ -71,8 +73,8 @@ internal fun AhuNavTabs(
                         .semantics {
                             role = Role.Tab
                             this.selected = isSelected
-                        }.padding(horizontal = if (showLabels) 16.dp else 14.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        }.padding(horizontal = if (showLabels) 16.dp else 0.dp),
+                horizontalArrangement = if (showLabels) Arrangement.spacedBy(8.dp) else Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 if (icon != null) {

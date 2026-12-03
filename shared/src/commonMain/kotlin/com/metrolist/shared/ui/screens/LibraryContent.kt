@@ -105,6 +105,7 @@ import com.metrolist.shared.generated.resources.add_to_favorites
 import com.metrolist.shared.generated.resources.display_density
 import com.metrolist.shared.generated.resources.filter_downloaded
 import com.metrolist.shared.generated.resources.library_load_failed
+import com.metrolist.shared.generated.resources.menu_history
 import com.metrolist.shared.generated.resources.playlist_direction_ascending
 import com.metrolist.shared.generated.resources.playlist_direction_descending
 import com.metrolist.shared.generated.resources.remove_from_favorites
@@ -261,6 +262,7 @@ fun LibraryContent(
     onRetry: (() -> Unit)? = null,
     syncState: PlaylistSyncState? = null,
     onSync: (() -> Unit)? = null,
+    onHistory: (() -> Unit)? = null,
     isGridView: Boolean,
     selectedFilter: LibraryFilter?,
     manualOrder: String,
@@ -550,6 +552,7 @@ fun LibraryContent(
                                     onSearchToggle = toggleSearch,
                                     syncState = syncState,
                                     onSync = onSync,
+                                    onHistory = onHistory,
                                     onFilterChange = onFilterChange,
                                     onGridViewChange = onGridViewChange,
                                 )
@@ -763,6 +766,7 @@ private fun LibraryHeader(
     onSearchToggle: () -> Unit,
     syncState: PlaylistSyncState?,
     onSync: (() -> Unit)?,
+    onHistory: (() -> Unit)?,
     onFilterChange: (LibraryFilter?) -> Unit,
     onGridViewChange: (Boolean) -> Unit,
 ) {
@@ -805,6 +809,14 @@ private fun LibraryHeader(
                                 contentDescription = null,
                                 modifier = Modifier.size(18.dp).graphicsLayer { rotationZ = if (ascending) 180f else 0f },
                             )
+                        }
+                    }
+                    if (onHistory != null) {
+                        Box(
+                            Modifier.width(AhuSpacing.Header - 16.dp).fillMaxHeight().clickable(onClick = onHistory),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(MetrolistIcons.Outlined.MusicHistory, contentDescription = stringResource(Res.string.menu_history))
                         }
                     }
                     if (syncState != null) LibrarySyncSymbol(syncState, onSync)
