@@ -459,3 +459,8 @@ Gemessen an einer echten Head Unit (QCM6125, Panel 720×1280 hochformatig, per S
 ## Neuer Player auch ohne flaches Theme
 
 `PlayerScreen`: `ahuCompact = (Ahu.active || Ahu.carbon) && !isTv` (vorher nur `Ahu.carbon`). Das Großbild-Profil erzwingt damit den flachen Player im Vollbild-Sheet, unabhängig vom Theme. Auf einem TV-Gerät bleibt der Player des Originals (Steuerkreuz).
+
+## Mini-Player im Carbon-Look
+
+Im flachen Theme sind Zurück und Weiter schlichte Tasten ohne Füllung (vorher trug Weiter die Sekundärfüllung des Originals), Play ist die einzige gefüllte Taste in der Akzentfarbe (wie im Player-Bereich), der Abstand zwischen den Tasten entfällt. Die übrigen Carbon-Anpassungen waren schon da (1-dp-Rahmen, eckige Formen, Vintage-Aufbau, kein Verlauf).
+- Mini-Player (flache Themes): links vor „Zurück“ eine Playlist-Taste (`mini_player_song_actions`), die dasselbe Fenster wie der Player-Bereich öffnet (`AhuSongActionsSheet`: Add to playlist, Play next, Add to queue, Download). Das `PlayerViewModel` kommt per `koinInject` (ist ein `single`).

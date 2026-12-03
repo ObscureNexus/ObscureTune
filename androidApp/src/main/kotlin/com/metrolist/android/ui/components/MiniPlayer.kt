@@ -119,6 +119,7 @@ import com.metrolist.shared.constants.ModernMiniPlayerHorizontalPadding
 import com.metrolist.shared.constants.modernMiniPlayerHeight
 import com.metrolist.shared.db.MusicDatabase
 import com.metrolist.shared.generated.resources.Res
+import com.metrolist.shared.generated.resources.add_to_playlist
 import com.metrolist.shared.generated.resources.error_occurred
 import com.metrolist.shared.generated.resources.loading
 import com.metrolist.shared.generated.resources.mute
@@ -145,6 +146,7 @@ import com.metrolist.shared.state.toggleArtistSubscription
 import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.AhuCircle
+import com.metrolist.shared.ui.ahu.AhuSongActionsSheet
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.BlurredArtworkBackground
@@ -1251,6 +1253,21 @@ private fun VintageMiniPlayerContent(
         }
 
         if (Ahu.carbon) {
+            // Same song actions as the player pane (playlist, play next, queue, download), opened as a sheet.
+            var showSongActions by remember { mutableStateOf(false) }
+            IconButton(
+                onClick = { showSongActions = true },
+                modifier = Modifier.then(AhuTouchSize).testTag("mini_player_song_actions"),
+                shapes = ahuIconButtonShapes(),
+            ) {
+                Icon(
+                    imageVector = MetrolistIcons.AutoMirrored.Outlined.PlaylistAdd,
+                    contentDescription = stringResource(Res.string.add_to_playlist),
+                    tint = contentColor,
+                    modifier = Modifier.size(28.dp),
+                )
+            }
+            if (showSongActions) AhuSongActionsSheet(viewModel = koinInject(), onDismiss = { showSongActions = false })
             IconButton(
                 onClick = onSkipPrevious,
                 enabled = canSkipPrevious,
@@ -1265,8 +1282,19 @@ private fun VintageMiniPlayerContent(
                 )
             }
         }
+        // Carbon: the main action is the one filled button, like the play button of the player pane.
+        val playContentColor = if (Ahu.carbon) MaterialTheme.colorScheme.onPrimary else contentColor
         IconButton(
             onClick = onTogglePlayPause,
+            colors =
+                if (Ahu.carbon) {
+                    IconButtonDefaults.iconButtonColors(
+                        containerColor = MaterialTheme.colorScheme.primary,
+                        contentColor = MaterialTheme.colorScheme.onPrimary,
+                    )
+                } else {
+                    IconButtonDefaults.iconButtonColors()
+                },
             modifier = Modifier.then(AhuTouchSize).testTag("mini_player_play").tvFocusHighlight(AhuCircle, scale = 1f),
             shapes = ahuIconButtonShapes(),
         ) {
@@ -1274,7 +1302,7 @@ private fun VintageMiniPlayerContent(
                 val loadingText = stringResource(Res.string.loading)
                 LoadingIndicator(
                     modifier = Modifier.size(32.dp).semantics { contentDescription = loadingText },
-                    color = contentColor,
+                    color = playContentColor,
                 )
             } else {
                 Icon(
@@ -1295,21 +1323,26 @@ private fun VintageMiniPlayerContent(
                             },
                         ),
                     modifier = Modifier.size(28.dp),
-                    tint = contentColor,
+                    tint = playContentColor,
                 )
             }
         }
 
-        Spacer(modifier = Modifier.width(8.dp))
+        Spacer(modifier = Modifier.width(if (Ahu.carbon) 0.dp else 8.dp))
 
         IconButton(
             onClick = onSkipNext,
             enabled = canSkipNext,
             colors =
-                IconButtonDefaults.iconButtonColors(
-                    containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                ),
+                if (Ahu.carbon) {
+                    // Flat like the previous button; only play carries a fill.
+                    IconButtonDefaults.iconButtonColors(contentColor = contentColor)
+                } else {
+                    IconButtonDefaults.iconButtonColors(
+                        containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                        contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                    )
+                },
             modifier = Modifier.then(AhuTouchSize).testTag("mini_player_skip_next").tvFocusHighlight(AhuCircle, scale = 1f),
             shapes = ahuIconButtonShapes(),
         ) {
