@@ -58,6 +58,7 @@ import com.metrolist.shared.equalizer.AudioSpectrumMeter
 import com.metrolist.shared.equalizer.EqualizerProfiles
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.isLive
+import com.metrolist.shared.network.offlineGuarded
 import com.metrolist.shared.playback.MusicQueue
 import com.metrolist.shared.playback.MusicQueueSnapshot
 import com.metrolist.shared.playback.PlaybackFailure
@@ -4035,13 +4036,14 @@ private fun buildDirectDataSourceFactory(
             ).also(onSourceOpened)
         return DataSource.Factory { SeekableMediaDataSource(source) }
     }
-    return DefaultDataSource.Factory(
-        context,
-        StatusReportingHttpDataSourceFactory(
-            DefaultHttpDataSource.Factory().setDefaultRequestProperties(resource.headers),
-            onResponseStatus,
-        ),
-    )
+    return DefaultDataSource
+        .Factory(
+            context,
+            StatusReportingHttpDataSourceFactory(
+                DefaultHttpDataSource.Factory().setDefaultRequestProperties(resource.headers),
+                onResponseStatus,
+            ),
+        ).offlineGuarded()
 }
 
 internal fun buildMediaSource(

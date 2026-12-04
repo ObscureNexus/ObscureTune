@@ -58,6 +58,7 @@ import com.metrolist.shared.api.artwork.CanvasPlaybackWatchdog
 import com.metrolist.shared.api.artwork.YouTubeCanvasClip
 import com.metrolist.shared.api.artwork.runYouTubeCanvasPlaybackClock
 import com.metrolist.shared.api.artwork.youtubeCanvasSeekPrerollMs
+import com.metrolist.shared.network.offlineGuarded
 import com.metrolist.shared.playback.SeekableMediaSource
 import com.metrolist.shared.playback.ffmpeg.SabrInputStream
 import com.metrolist.shared.settings.Settings
@@ -369,7 +370,7 @@ private class ArtworkVideoSession {
                             cacheKey != null && playbackResource == null -> {
                                 CanvasCache.get(context).factory(
                                     cacheKey,
-                                    DefaultHttpDataSource.Factory().setDefaultRequestProperties(headers),
+                                    DefaultHttpDataSource.Factory().setDefaultRequestProperties(headers).offlineGuarded(),
                                     identity = url,
                                 )
                             }
@@ -380,7 +381,8 @@ private class ArtworkVideoSession {
                                         .Factory()
                                         .setConnectTimeoutMs(30_000)
                                         .setReadTimeoutMs(60_000)
-                                        .setDefaultRequestProperties(headers),
+                                        .setDefaultRequestProperties(headers)
+                                        .offlineGuarded(),
                                 )
                             }
                         },

@@ -567,7 +567,7 @@
     <string name="ahu_tech_network">Network</string>
     <string name="ahu_tech_download_rate">Download rate</string>
     <string name="ahu_offline_mode">Offline mode</string>
-    <string name="ahu_offline_mode_desc">Blocks all network access of the app. Only downloaded and cached songs play. Switch it off to browse again</string>
+    <string name="ahu_offline_mode_desc">Blocks all internet access of the app. Only downloaded and cached songs play. Local network features such as Device Connect and Cast are not affected. Switch it off to browse again</string>
     <string name="ahu_play_next_in_order">Play next in order of addition</string>
     <string name="ahu_play_next_in_order_desc">Songs added with Play next queue up behind the earlier ones instead of jumping in front</string>
     <string name="ahu_prefer_ipv4">Prefer IPv4</string>
