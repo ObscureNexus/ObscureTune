@@ -255,4 +255,4 @@ YouTube and YouTube Music are trademarks of Google LLC. This project is not affi
 
 ## Provider and contact
 
-To be added before the first release.
+ObscureNexus, [info@obscurenexus.com](mailto:info@obscurenexus.com). ObscureTune is developed with the help of AI assistants, Claude (Anthropic) and Codex (OpenAI).
