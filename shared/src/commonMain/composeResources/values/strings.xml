@@ -15,6 +15,7 @@
     <string name="home">Home</string>
     <!-- Translators: Label for offline mode in the app-wide dialogs. -->
     <string name="offline_mode">Offline mode</string>
+    <string name="login_offline_blocked">Offline mode is on, so signing in is not possible. Switch it off under Settings, Car, then try again.</string>
     <!-- Translators: Label for songs in the multiple app screens. -->
     <string name="songs">Songs</string>
     <!-- Translators: Bottom-navigation destination for the artist library. -->

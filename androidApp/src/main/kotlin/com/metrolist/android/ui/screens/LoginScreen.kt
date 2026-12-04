@@ -89,6 +89,7 @@ import com.metrolist.shared.generated.resources.sign_in_to_youtube_music
 import com.metrolist.shared.generated.resources.switch_youtube_channel
 import com.metrolist.shared.generated.resources.token_login
 import com.metrolist.shared.generated.resources.tv_sign_in_warning
+import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.state.SongLikeState
 import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
@@ -210,6 +211,10 @@ fun LoginScreen(
     onNavigateToTokenLogin: () -> Unit,
     isSwitchingChannel: Boolean = false,
 ) {
+    if (Settings.shared.offlineMode) {
+        OfflineLoginNotice(onNavigateBack)
+        return
+    }
     BlockScreenshots()
 
     val scope = rememberCoroutineScope()

@@ -48,6 +48,7 @@ import androidx.core.net.toUri
 import com.metrolist.android.playlistimport.ProviderLoginWindow
 import com.metrolist.android.ui.isTrustedLoginUrl
 import com.metrolist.android.ui.openExternalLoginUrl
+import com.metrolist.android.ui.screens.OfflineLoginNotice
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.back
 import com.metrolist.shared.generated.resources.retry
@@ -55,6 +56,7 @@ import com.metrolist.shared.generated.resources.spotify_login_page_failed
 import com.metrolist.shared.generated.resources.spotify_sign_in
 import com.metrolist.shared.generated.resources.spotify_sign_in_again
 import com.metrolist.shared.playlistimport.awaitProviderCredentials
+import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.spotifyimport.spotifySessionCookie
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
@@ -76,6 +78,10 @@ fun SpotifyLoginScreen(
     onSessionCookie: (String) -> Unit,
     onNavigateBack: () -> Unit,
 ) {
+    if (Settings.shared.offlineMode) {
+        OfflineLoginNotice(onNavigateBack)
+        return
+    }
     val scope = rememberCoroutineScope()
     BlockScreenshots()
     val currentOnSessionCookie by rememberUpdatedState(onSessionCookie)

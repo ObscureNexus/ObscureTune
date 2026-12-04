@@ -20,6 +20,7 @@ import com.metrolist.innertubex.extraction.potoken.requireTrustedAttestationInte
 import com.metrolist.innertubex.extraction.potoken.stringToU8
 import com.metrolist.innertubex.extraction.potoken.u8ToBase64
 import com.metrolist.shared.network.sharedOkHttpClient
+import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.youtube.logging.YtLogger
 import kotlinx.coroutines.CancellableContinuation
 import kotlinx.coroutines.CancellationException
@@ -425,6 +426,8 @@ internal class BotGuardPoTokenMinter private constructor(
             videoId: String,
             prewarmedWebView: WebView? = null,
         ): BotGuardPoTokenMinter {
+            // The minter runs a page in a WebView, outside the shared HTTP client.
+            if (Settings.shared.offlineMode) throw PoTokenException("Offline mode is on")
             var created: BotGuardPoTokenMinter? = null
             try {
                 return withTimeout(INITIALIZATION_TIMEOUT_MS.milliseconds) {
