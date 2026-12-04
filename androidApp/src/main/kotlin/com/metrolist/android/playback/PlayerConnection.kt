@@ -4,14 +4,10 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.ServiceConnection
-import android.media.AudioAttributes
-import android.media.AudioManager
-import android.media.AudioPlaybackConfiguration
 import android.os.Build
-import android.os.Handler
 import android.os.IBinder
-import android.os.Looper
 import android.widget.Toast
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.media3.common.Player
 import com.metrolist.android.R
@@ -51,9 +47,10 @@ import com.metrolist.shared.playback.shouldPlayAfterSongChange
 import com.metrolist.shared.settings.BlockedContent
 import com.metrolist.shared.settings.MusicVideoQuality
 import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.state.GlobalYouTube
 import com.metrolist.shared.state.GlobalYouTubeRepository
 import com.metrolist.shared.ui.ahu.AhuPlaylistSync
-import com.metrolist.shared.ui.ahu.PlaylistSyncState
+import com.metrolist.shared.ui.ahu.PlaylistSyncKey
 import com.metrolist.shared.utils.normalizePlaybackTempo
 import com.metrolist.shared.youtube.playback.PlaybackResource
 import kotlinx.coroutines.CancellationException
@@ -309,6 +306,8 @@ class PlayerConnection(
 
     private val _queueTitle = MutableStateFlow<String?>(null)
     override val queueTitle: StateFlow<String?> = _queueTitle.asStateFlow()
+    private val _queuePlaylistSource = MutableStateFlow<PlaylistSyncKey?>(null)
+    override val queuePlaylistSource = _queuePlaylistSource.asStateFlow()
 
     private val _queueChips = MutableStateFlow<List<RadioQueueChip>>(emptyList())
     override val queueChips: StateFlow<List<RadioQueueChip>> = _queueChips.asStateFlow()
@@ -438,6 +437,7 @@ class PlayerConnection(
         observationScope = null
         musicService?.player?.removePlayerListener(readinessListener)
         musicService = null
+        _queuePlaylistSource.value = null
         pendingCommands.disconnected()
         crossfadeStateValue.value = null
         updatePlaybackState(Player.STATE_IDLE)
@@ -483,38 +483,14 @@ class PlayerConnection(
             }
         }
 
-    private var pausedForPrompt = false
-
-    /** Pauses for spoken prompts (navigation, assistant) while "Pause for navigation prompts" is on, and resumes after. */
-    private val promptCallback =
-        object : AudioManager.AudioPlaybackCallback() {
-            override fun onPlaybackConfigChanged(configs: MutableList<AudioPlaybackConfiguration>?) {
-                if (!Settings.shared.pauseForPrompts) {
-                    pausedForPrompt = false
-                    return
-                }
-                val prompt =
-                    configs.orEmpty().any { config ->
-                        config.audioAttributes.usage == AudioAttributes.USAGE_ASSISTANCE_NAVIGATION_GUIDANCE ||
-                            config.audioAttributes.usage == AudioAttributes.USAGE_ASSISTANT
-                    }
-                val player = musicService?.player ?: return
-                if (prompt && !pausedForPrompt && player.wantsPlayback) {
-                    pausedForPrompt = true
-                    player.pause()
-                } else if (!prompt && pausedForPrompt) {
-                    pausedForPrompt = false
-                    scope.launch {
-                        delay(PROMPT_RESUME_DELAY_MS)
-                        player.resume()
-                    }
-                }
-            }
-        }
-
     init {
-        (context.getSystemService(Context.AUDIO_SERVICE) as AudioManager)
-            .registerAudioPlaybackCallback(promptCallback, Handler(Looper.getMainLooper()))
+        scope.launch {
+            combine(snapshotFlow { AhuPlaylistSync.session() }, GlobalYouTube.accountSessionGeneration) { _, _ -> Unit }
+                .collect { AhuPlaylistSync.invalidateSession() }
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            NavigationPromptPause(context, scope, { musicService }, playbackCommands).start()
+        }
         scope.launch {
             AndroidDeviceConnect.manager.state.collect { state ->
                 if (state.peers.any { it.state == DeviceConnectManager.PeerState.CONNECTED }) ensureConnected()
@@ -663,6 +639,9 @@ class PlayerConnection(
         }
         scope.launch {
             service.queueTitle.collect { _queueTitle.value = it }
+        }
+        scope.launch {
+            service.queuePlaylistSource.collect { _queuePlaylistSource.value = it }
         }
         scope.launch {
             service.queueChips.collect { _queueChips.value = it }
@@ -832,7 +811,7 @@ class PlayerConnection(
         title,
         shuffle,
         fromCopy = { storedPlaylistSongs(playlistId) },
-        onStarted = { fromCopy -> syncPlaylistInBackground(playlistId, title, fromCopy) },
+        onStarted = { fromCopy -> syncPlaylistInBackground(playlistId, fromCopy) },
     ) {
         GlobalYouTubeRepository.instance.run {
             val page = getPlaylistPlaybackPage(playlistId)
@@ -861,21 +840,22 @@ class PlayerConnection(
     /** Refreshes the local copy of a playlist after it started and reports the state for the queue's sync symbol. */
     private fun syncPlaylistInBackground(
         playlistId: String,
-        title: String,
         startedFromCopy: Boolean,
     ) {
-        AhuPlaylistSync.set(title, if (startedFromCopy) PlaylistSyncState.CACHED else PlaylistSyncState.SYNCING)
+        val source = musicService?.setQueuePlaylistSource(playlistId) ?: return
+        AhuPlaylistSync.set(source, syncing = !startedFromCopy)
         scope.launch {
-            if (startedFromCopy) AhuPlaylistSync.set(title, PlaylistSyncState.SYNCING)
+            if (source.session != AhuPlaylistSync.session()) return@launch
+            AhuPlaylistSync.set(source, syncing = true)
             try {
                 withContext(Dispatchers.IO) {
                     KoinPlatform.getKoin().get<MusicDatabase>().refreshStoredPlaylist(GlobalYouTubeRepository.instance, playlistId)
                 }
-                AhuPlaylistSync.set(title, PlaylistSyncState.SYNCED)
+                AhuPlaylistSync.set(source, synced = true)
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
-                AhuPlaylistSync.set(title, PlaylistSyncState.FAILED)
+                AhuPlaylistSync.set(source, failed = true)
             }
         }
     }
@@ -934,12 +914,15 @@ class PlayerConnection(
     ) {
         cancelPlaylistRequest()
         val generation = playlistRequestGeneration
+        val accountSession = AhuPlaylistSync.session()
         playlistRequestJob =
             scope.launch {
                 try {
+                    awaitConnected()
+                    if (accountSession != AhuPlaylistSync.session()) return@launch
                     val copy = fromCopy?.invoke()?.let(BlockedContent::filterPlayableSongs).orEmpty()
                     if (copy.isNotEmpty()) {
-                        if (generation != playlistRequestGeneration) return@launch
+                        if (generation != playlistRequestGeneration || accountSession != AhuPlaylistSync.session()) return@launch
                         playlistRequestJob = null
                         if (shuffle) {
                             shuffleQueue(
@@ -961,7 +944,7 @@ class PlayerConnection(
                             }
                             loaded
                         }
-                    if (generation != playlistRequestGeneration) return@launch
+                    if (generation != playlistRequestGeneration || accountSession != AhuPlaylistSync.session()) return@launch
                     playlistRequestJob = null
                     val songs = page?.songs?.let(BlockedContent::filterPlayableSongs).orEmpty()
                     if (songs.isEmpty()) {
@@ -971,7 +954,7 @@ class PlayerConnection(
                     } else {
                         playQueue(songs, queueTitle = title, finite = true, playlistPage = page, startVideo = false)
                     }
-                    if (songs.isNotEmpty()) onStarted?.invoke(false)
+                    if (songs.isNotEmpty() && accountSession == AhuPlaylistSync.session()) onStarted?.invoke(false)
                 } catch (e: CancellationException) {
                     throw e
                 } catch (_: Exception) {
@@ -1811,5 +1794,3 @@ class PlayerConnection(
         musicService?.player?.setVolume(volume)
     }
 }
-
-private const val PROMPT_RESUME_DELAY_MS = 600L

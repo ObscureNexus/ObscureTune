@@ -2931,6 +2931,10 @@ class MusicService :
         )
     }
 
+    internal val queuePlaylistSource get() = queueCoordinator.queuePlaylistSource
+
+    internal fun setQueuePlaylistSource(playlistId: String) = queueCoordinator.setQueuePlaylistSource(playlistId)
+
     fun playQueue(
         songs: List<SongItem>,
         startIndex: Int = 0,

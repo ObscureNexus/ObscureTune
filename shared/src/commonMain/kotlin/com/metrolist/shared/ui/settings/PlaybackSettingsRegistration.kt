@@ -352,12 +352,14 @@ internal fun SettingsUiRegistryBuilder.registerPlaybackSettings(host: SharedSett
                         },
                     selectedChoiceId = settings.startVolumePercent.toString(),
                 ) { settings.startVolumePercent = it.toInt() }
-                switch(
-                    id = "pauseForPrompts",
-                    title = stringResource(Res.string.ahu_pause_for_prompts),
-                    description = stringResource(Res.string.ahu_pause_for_prompts_desc),
-                    checked = settings.pauseForPrompts,
-                ) { settings.pauseForPrompts = it }
+                if (host.supportsNavigationPrompts) {
+                    switch(
+                        id = "pauseForPrompts",
+                        title = stringResource(Res.string.ahu_pause_for_prompts),
+                        description = stringResource(Res.string.ahu_pause_for_prompts_desc),
+                        checked = settings.pauseForPrompts,
+                    ) { settings.pauseForPrompts = it }
+                }
                 switch(
                     id = "prefetchPlaylists",
                     title = stringResource(Res.string.ahu_prefetch_playlists),

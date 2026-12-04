@@ -1,5 +1,6 @@
 package com.metrolist.android
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
@@ -380,6 +381,8 @@ class MainActivity : ComponentActivity() {
         return super.dispatchTouchEvent(ev)
     }
 
+    // Activity key dispatch is a framework entry point; the inherited AndroidX annotation is library-scoped.
+    @SuppressLint("RestrictedApi")
     override fun dispatchKeyEvent(event: android.view.KeyEvent): Boolean {
         com.metrolist.android.ui.ahu.AhuIdle
             .touched()

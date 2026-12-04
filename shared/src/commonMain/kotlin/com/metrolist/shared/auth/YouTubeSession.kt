@@ -7,6 +7,8 @@ import com.metrolist.innertubex.InnerTube
 import com.metrolist.shared.playback.PendingYouTubePlaybackReportStore
 import com.metrolist.shared.playlist.LibraryDeletionTracker
 import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.state.GlobalInnerTube
+import com.metrolist.shared.state.GlobalYouTube
 import com.metrolist.shared.state.SongLikeState
 import com.metrolist.shared.youtube.logging.YtLogger
 
@@ -42,13 +44,18 @@ internal fun invalidateYouTubeSession(innerTube: InnerTube) {
         authUser = "0",
         useLoginForBrowse = false,
     )
+    if (innerTube === GlobalInnerTube.instance) GlobalYouTube.recordAccountSession(null, null, "0")
     LibraryDeletionTracker.clear()
 }
 
 internal fun invalidateYouTubeSessionIfCurrent(
     innerTube: InnerTube,
     expectedSession: InnerTube.SessionSnapshot,
-): Boolean = innerTube.clearSessionIfMatches(expectedSession)
+): Boolean {
+    val cleared = innerTube.clearSessionIfMatches(expectedSession)
+    if (cleared && innerTube === GlobalInnerTube.instance) GlobalYouTube.recordAccountSession(null, null, "0")
+    return cleared
+}
 
 private fun clearStoredYouTubeSession() {
     YtLogger

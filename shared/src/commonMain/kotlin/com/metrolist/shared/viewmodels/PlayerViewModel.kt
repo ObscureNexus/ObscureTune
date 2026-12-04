@@ -70,6 +70,7 @@ import com.metrolist.shared.state.GlobalYouTubeRepository
 import com.metrolist.shared.state.SongLikeState
 import com.metrolist.shared.state.SongMetadataState
 import com.metrolist.shared.ui.ahu.Legacy
+import com.metrolist.shared.ui.ahu.PlaylistSyncKey
 import com.metrolist.shared.ui.theme.DefaultThemeColor
 import com.metrolist.shared.utils.Logger
 import com.metrolist.shared.utils.ShareUrls
@@ -543,6 +544,10 @@ class PlayerViewModel(
             .onEach { isLoading ->
                 _uiState.value = _uiState.value.copy(isQueueLoading = isLoading)
             }.launchIn(viewModelScope)
+
+        playerConnection.queuePlaylistSource
+            .onEach { source -> _uiState.value = _uiState.value.copy(queuePlaylistSource = source) }
+            .launchIn(viewModelScope)
 
         playerConnection.queueTitle
             .onEach { queueTitle ->
@@ -2112,6 +2117,7 @@ class PlayerViewModel(
         val currentQueueIndex: Int = -1,
         val isQueueLoading: Boolean = false,
         val queueTitle: String? = null,
+        val queuePlaylistSource: PlaylistSyncKey? = null,
         val queueChips: List<RadioQueueChip> = emptyList(),
         val isVideoModeActive: Boolean = false,
         val isVideoModeResolving: Boolean = false,

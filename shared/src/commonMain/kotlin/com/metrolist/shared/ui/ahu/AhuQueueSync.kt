@@ -22,6 +22,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -53,30 +54,33 @@ import org.jetbrains.compose.resources.stringResource
 import org.koin.mp.KoinPlatform
 
 /**
- * Sync button for the queue header. The queue only knows its source by title, so the playlist is the
- * single synced library playlist with that name; no match or several matches show nothing.
+ * Sync button for a queue with a stable playlist source in the current account session.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun AhuQueueSyncButton(
-    queueTitle: String?,
+    source: PlaylistSyncKey?,
     modifier: Modifier = Modifier,
 ) {
-    val title = queueTitle?.trim()?.takeIf { it.isNotEmpty() } ?: return
+    val session = AhuPlaylistSync.session()
+    LaunchedEffect(session) { AhuPlaylistSync.invalidateSession() }
+    val key = source?.takeIf { it.session == session } ?: return
     val database = remember { KoinPlatform.getKoin().get<MusicDatabase>() }
     val playlists by remember(database) { database.dao().allPlaylists() }.collectAsState(emptyList())
     val playlist =
-        remember(playlists, title) {
+        remember(playlists, key) {
             playlists
-                .filter { !it.isLocal && it.name.equals(title, ignoreCase = true) && it.browseId?.isSyncablePlaylistId() == true }
-                .singleOrNull()
+                .filter {
+                    !it.isLocal && it.browseId?.isSyncablePlaylistId() == true &&
+                        (it.id == key.playlistId || it.browseId.removePrefix("VL") == key.playlistId)
+                }.singleOrNull()
         }
     val scope = rememberCoroutineScope()
     val states by AhuPlaylistSync.states.collectAsState()
-    val state = states[AhuPlaylistSync.key(title)]
+    val state = states[key]
     if (playlist == null && state == null) return
-    var syncing by remember(playlist?.id) { mutableStateOf(false) }
-    var failed by remember(playlist?.id) { mutableStateOf(false) }
+    var syncing by remember(key) { mutableStateOf(false) }
+    var failed by remember(key) { mutableStateOf(false) }
     val label = stringResource(Res.string.sync_playlist)
     PopupVisibility(failed) {
         AlertDialog(
@@ -96,18 +100,20 @@ internal fun AhuQueueSyncButton(
     FilledTonalIconButton(
         onClick = {
             val target = playlist ?: return@FilledTonalIconButton
-            if (!busy && !fromCopy) {
+            if (!busy && !fromCopy && key.session == AhuPlaylistSync.session()) {
                 syncing = true
-                AhuPlaylistSync.set(title, PlaylistSyncState.SYNCING)
+                AhuPlaylistSync.set(key, syncing = true)
                 scope.launch {
+                    if (key.session != AhuPlaylistSync.session()) return@launch
                     try {
                         withContext(Dispatchers.Default) { database.refreshStoredPlaylist(GlobalYouTubeRepository.instance, target.id) }
-                        AhuPlaylistSync.set(title, PlaylistSyncState.SYNCED)
+                        AhuPlaylistSync.set(key, synced = true)
                     } catch (e: CancellationException) {
                         throw e
                     } catch (_: Exception) {
+                        if (key.session != AhuPlaylistSync.session()) return@launch
                         failed = true
-                        AhuPlaylistSync.set(title, PlaylistSyncState.FAILED)
+                        AhuPlaylistSync.set(key, failed = true)
                     } finally {
                         syncing = false
                     }

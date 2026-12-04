@@ -14,10 +14,14 @@ import com.metrolist.shared.utils.Logger
 import com.metrolist.shared.youtube.logging.MetrolistInnerTubeLogger
 import com.metrolist.shared.youtube.playback.StreamResolver
 import kotlinx.atomicfu.atomic
+import kotlinx.atomicfu.locks.SynchronizedObject
+import kotlinx.atomicfu.locks.synchronized
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.flow.asStateFlow
 import org.koin.dsl.module
 import org.koin.mp.KoinPlatform
 
@@ -67,6 +71,29 @@ object GlobalYouTube {
             databaseProvider = { KoinPlatform.getKoinOrNull()?.getOrNull<MusicDatabase>() },
             offlineSongAvailabilityProvider = { KoinPlatform.getKoinOrNull()?.getOrNull<OfflineSongAvailability>() },
         )
+    private val accountIdentityLock = SynchronizedObject()
+    private var accountIdentity = Triple<String?, String?, String>(null, null, "0")
+    private val accountSessionGenerationCounter = MutableStateFlow(0L)
+    val accountSessionGeneration = accountSessionGenerationCounter.asStateFlow()
+
+    // Called with accountIdentityLock held. Visitor/locale refreshes do not change account ownership.
+    private fun publishAccountIdentity(identity: Triple<String?, String?, String>) {
+        if (accountIdentity != identity) {
+            accountIdentity = identity
+            accountSessionGenerationCounter.value += 1
+        }
+    }
+
+    internal fun recordAccountSession(
+        cookie: String?,
+        dataSyncId: String?,
+        authUser: String,
+    ) {
+        synchronized(accountIdentityLock) {
+            publishAccountIdentity(Triple(cookie?.takeIf { it.isNotEmpty() }, dataSyncId?.takeIf { it.isNotEmpty() }, authUser))
+        }
+    }
+
     private val playbackSessionGenerationCounter = atomic(0L)
     val playbackSessionGeneration: Long get() = playbackSessionGenerationCounter.value
 
@@ -80,6 +107,9 @@ object GlobalYouTube {
 
     fun updateCookie(cookie: String?) {
         innerTube.cookie = cookie
+        synchronized(accountIdentityLock) {
+            publishAccountIdentity(Triple(cookie, accountIdentity.second, accountIdentity.third))
+        }
         playbackSessionGenerationCounter.incrementAndGet()
     }
 
@@ -91,6 +121,7 @@ object GlobalYouTube {
         useLoginForBrowse: Boolean,
     ) {
         innerTube.replaceSession(cookie, visitorData, dataSyncId, authUser, useLoginForBrowse)
+        recordAccountSession(cookie, dataSyncId, authUser)
         playbackSessionGenerationCounter.incrementAndGet()
     }
 

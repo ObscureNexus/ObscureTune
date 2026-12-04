@@ -136,6 +136,7 @@ data class SharedSettingsHost(
     val lyricsPreview: @Composable (Modifier) -> Unit = { LyricsSettingsPreview(it) },
     val playbackSpeedEnabled: Boolean = true,
     val isAudioProcessingAvailable: Boolean = true,
+    val supportsNavigationPrompts: Boolean = false,
     val playbackSpeedOverride: Float? = null,
     val playbackSpeedDescription: String? = null,
     val homeSections: List<SettingsHomeSection> = emptyList(),

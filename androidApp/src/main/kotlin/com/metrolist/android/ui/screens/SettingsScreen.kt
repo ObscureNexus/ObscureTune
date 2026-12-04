@@ -266,6 +266,7 @@ fun SettingsScreen(
             host =
                 SharedSettingsHost(
                     platform = SettingsPlatform.ANDROID,
+                    supportsNavigationPrompts = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O,
                     lyricsPreview = { modifier ->
                         val viewModel: PlayerViewModel = koinInject()
                         val castState = playerConnection?.castState?.collectAsState()?.value

@@ -13,12 +13,14 @@ import com.metrolist.shared.cast.CastState
 import com.metrolist.shared.cast.forQueueEntry
 import com.metrolist.shared.deviceconnect.DcPlaybackAction
 import com.metrolist.shared.deviceconnect.DcPlaybackCommand
+import com.metrolist.shared.model.PlaylistItem
 import com.metrolist.shared.model.RadioQueueChip
 import com.metrolist.shared.model.RadioQueuePage
 import com.metrolist.shared.model.RadioRecommendationHistory
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.buildRadioQueueRecommendations
 import com.metrolist.shared.model.isPodcast
+import com.metrolist.shared.model.isSyncablePlaylistId
 import com.metrolist.shared.model.isVideoSong
 import com.metrolist.shared.model.selectRadioQueueChip
 import com.metrolist.shared.playback.MusicQueue
@@ -33,6 +35,8 @@ import com.metrolist.shared.playback.isRecommendedQueueSource
 import com.metrolist.shared.settings.BlockedContent
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.state.GlobalYouTubeRepository
+import com.metrolist.shared.ui.ahu.AhuPlaylistSync
+import com.metrolist.shared.ui.ahu.PlaylistSyncKey
 import com.metrolist.shared.youtube.playback.PlaybackNetworkStateStore
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -103,6 +107,15 @@ internal class AndroidQueueCoordinator(
     var recommendationBootstrapJob: Job? = null
         private set
     private var autoLoadMoreJob: Job? = null
+    private val _queuePlaylistSource = MutableStateFlow<PlaylistSyncKey?>(null)
+    val queuePlaylistSource = _queuePlaylistSource.asStateFlow()
+
+    fun setQueuePlaylistSource(playlistId: String): PlaylistSyncKey? {
+        val source = playlistId.takeIf { it.isSyncablePlaylistId() }?.let(AhuPlaylistSync::key)
+        _queuePlaylistSource.value = source
+        return source
+    }
+
     private val _playlistPage = MutableStateFlow<PlaylistPage?>(null)
     val playlistPageState = _playlistPage.asStateFlow()
     var playlistPage: PlaylistPage?
@@ -248,6 +261,7 @@ internal class AndroidQueueCoordinator(
         playlistPageJob?.cancel()
         playlistPageJob = null
         playlistPage = null
+        _queuePlaylistSource.value = null
         autoLoadMoreJob?.cancel()
         autoLoadMoreJob = null
         lastAutoLoadedSongId = null
@@ -308,6 +322,9 @@ internal class AndroidQueueCoordinator(
             isRadioQueue = radioQueue
             isExplicitRadioQueue = radioQueue
             this.playlistPage = playlistPage
+            (playlistPage?.sections?.get("header")?.firstOrNull() as? PlaylistItem)?.let {
+                if (!it.isLocal) setQueuePlaylistSource(it.id)
+            }
             queuedSongIds.addAll(songs.map(SongItem::id))
             replacement()
         }

@@ -13,6 +13,7 @@ import com.metrolist.shared.playback.QUEUE_SOURCE_RECOMMENDED
 import com.metrolist.shared.playback.QueueRemoval
 import com.metrolist.shared.playback.SleepTimerState
 import com.metrolist.shared.settings.MusicVideoQuality
+import com.metrolist.shared.ui.ahu.PlaylistSyncKey
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -99,6 +100,9 @@ class PlaybackControllerPlayerSession(
     override val currentMediaItemIndex = derive { it.currentQueueIndex }
     override val isQueueLoading = derive { it.isQueueLoading }
     override val queueTitle = derive { it.queueTitle }
+
+    // This controller has no playlist provenance; a display title must not stand in for an ID.
+    override val queuePlaylistSource = MutableStateFlow<PlaylistSyncKey?>(null).asStateFlow()
     override val queueChips: StateFlow<List<RadioQueueChip>> = derive { it.queueChips }
     override val isVideoModeActive = derive { it.isVideoModeActive }
     override val retimeLyricsOnVideoMode: Boolean get() = controller.state.value.retimeLyricsOnVideoMode

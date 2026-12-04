@@ -141,7 +141,6 @@ import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.Legacy
-import com.metrolist.shared.ui.ahu.PlaylistSyncState
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.AlertDialog
@@ -498,13 +497,7 @@ fun LibraryScreen(
                 isLoading = uiState.isLoading,
                 error = uiState.error,
                 onRetry = { viewModel.refresh() },
-                syncState =
-                    when {
-                        uiState.isRefreshing || uiState.isLoading -> PlaylistSyncState.SYNCING
-                        uiState.error -> PlaylistSyncState.FAILED
-                        uiState.synced -> PlaylistSyncState.SYNCED
-                        else -> PlaylistSyncState.CACHED
-                    },
+                syncState = uiState.syncState,
                 onSync = { viewModel.refresh() },
                 onHistory = onNavigateToHistory,
                 isGridView = isGridView,

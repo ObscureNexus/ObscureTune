@@ -29,8 +29,13 @@ import com.metrolist.shared.playlist.LibraryBookmarkMutations
 import com.metrolist.shared.playlist.LibraryBookmarkSnapshot
 import com.metrolist.shared.playlist.LibraryDeletionTracker
 import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.state.GlobalYouTube
 import com.metrolist.shared.state.GlobalYouTubeRepository
 import com.metrolist.shared.state.PodcastLibrary
+import com.metrolist.shared.ui.ahu.AhuPlaylistSync
+import com.metrolist.shared.ui.ahu.PlaylistSyncSession
+import com.metrolist.shared.ui.ahu.PlaylistSyncState
+import com.metrolist.shared.ui.ahu.playlistSyncState
 import com.metrolist.shared.youtube.logging.YtLogger
 import com.metrolist.shared.youtube.playback.PlaybackNetworkStateStore
 import kotlinx.coroutines.CancellationException
@@ -199,6 +204,7 @@ class LibraryViewModel(
     private var cachedRemoteItems: List<YTItem> = emptyList()
     private var cachedRemoteAccountKey: String? = null
     private var observedAccountKey = currentLibraryAccountKey()
+    private var observedSyncSession = AhuPlaylistSync.session()
     private var cachedBookmarkSnapshot = LibraryBookmarkMutations.capture()
 
     fun setActive(active: Boolean) {
@@ -282,6 +288,9 @@ class LibraryViewModel(
     }
 
     init {
+        scope.launch {
+            GlobalYouTube.accountSessionGeneration.drop(1).collect { refresh(force = false) }
+        }
         scope.launch {
             localActive.collectLatest { active ->
                 if (active) observeLocal()
@@ -381,20 +390,26 @@ class LibraryViewModel(
         syncRetryJob?.cancel()
         syncRetryJob = null
         val accountKey = currentLibraryAccountKey()
+        val accountSession = AhuPlaylistSync.session()
         val accountChanged =
-            observedAccountKey != accountKey ||
+            observedAccountKey != accountKey || observedSyncSession != accountSession ||
                 Settings.shared.lastLibraryRefreshAccount.let { it.isNotBlank() && it != accountKey }
         if (accountChanged) {
             observedAccountKey = accountKey
+            observedSyncSession = accountSession
             cachedRemoteItems = emptyList()
             cachedRemoteAccountKey = null
             reconciliationFilter = null
             LibraryDeletionTracker.clear()
             Settings.shared.lastLibraryRefreshEpoch = 0L
-            _uiState.update { it.copy(items = emptyList(), isLoading = true) }
+            _uiState.update { it.copy(items = emptyList(), isLoading = true, synced = false, error = false, syncSession = accountSession) }
         }
         if (refreshInProgress) {
-            if (accountChanged) _uiState.update { it.copy(items = emptyList(), isLoading = true, isRefreshing = false) }
+            if (accountChanged) {
+                _uiState.update {
+                    it.copy(items = emptyList(), isLoading = true, isRefreshing = false, synced = false, syncSession = accountSession)
+                }
+            }
             if (force || accountChanged) pendingRefresh = true
             return
         }
@@ -410,7 +425,20 @@ class LibraryViewModel(
         val scanStartedAt = Clock.System.now().toEpochMilliseconds()
         val bookmarkSnapshot = LibraryBookmarkMutations.capture()
         scope.launch {
-            _uiState.update { it.copy(isLoading = it.items.isEmpty(), isRefreshing = it.items.isNotEmpty(), error = false) }
+            if (accountSession != AhuPlaylistSync.session()) {
+                refreshInProgress = false
+                refresh(force = true)
+                return@launch
+            }
+            _uiState.update {
+                it.copy(
+                    isLoading = it.items.isEmpty(),
+                    isRefreshing = it.items.isNotEmpty(),
+                    error = false,
+                    synced = false,
+                    syncSession = accountSession,
+                )
+            }
             try {
                 val canReconcile = repository.canManagePlaylists()
                 val musicResult = repository.getCompleteLibraryItemsResult(force = force)
@@ -428,7 +456,9 @@ class LibraryViewModel(
                 }
                 val podcasts = podcastsResult.getOrDefault(emptyList())
                 val episodes = episodesResult.getOrDefault(emptyList())
-                if (generation != refreshGeneration || currentLibraryAccountKey() != accountKey) {
+                if (generation != refreshGeneration ||
+                    (currentLibraryAccountKey() != accountKey || AhuPlaylistSync.session() != accountSession)
+                ) {
                     pendingRefresh = true
                     return@launch
                 }
@@ -441,7 +471,9 @@ class LibraryViewModel(
                     (musicItems + podcasts + episodes)
                         .let(LibraryDeletionTracker::filterDeleted)
                         .distinctBy(::libraryItemKey)
-                if (generation != refreshGeneration || currentLibraryAccountKey() != accountKey) {
+                if (generation != refreshGeneration ||
+                    (currentLibraryAccountKey() != accountKey || AhuPlaylistSync.session() != accountSession)
+                ) {
                     pendingRefresh = true
                     return@launch
                 }
@@ -461,13 +493,15 @@ class LibraryViewModel(
                         bookmarkSnapshot = bookmarkSnapshot,
                     )
                 }
-                if (generation != refreshGeneration || currentLibraryAccountKey() != accountKey) {
+                if (generation != refreshGeneration ||
+                    (currentLibraryAccountKey() != accountKey || AhuPlaylistSync.session() != accountSession)
+                ) {
                     pendingRefresh = true
                     return@launch
                 }
                 val hydratedRemote = database?.let { hydrateSongLibraryTimestamps(it, remote) } ?: remote
                 if (deletionVersion != playlistDeletionVersion || generation != refreshGeneration ||
-                    currentLibraryAccountKey() != accountKey
+                    (currentLibraryAccountKey() != accountKey || AhuPlaylistSync.session() != accountSession)
                 ) {
                     pendingRefresh = true
                     return@launch
@@ -500,7 +534,14 @@ class LibraryViewModel(
                             .joinToString("") { " error=${it::class.simpleName}: ${it.message}" },
                 )
                 if (completeRefresh) {
-                    _uiState.update { it.copy(isLoading = false, isRefreshing = false, error = false, synced = true) }
+                    _uiState.update {
+                        if (accountSession == AhuPlaylistSync.session()) {
+                            it.copy(isLoading = false, isRefreshing = false, error = false, synced = true, syncSession = accountSession)
+                        } else {
+                            it
+                        }
+                    }
+                    if (accountSession != AhuPlaylistSync.session()) return@launch
                     Settings.shared.lastLibraryRefreshEpoch = Clock.System.now().toEpochMilliseconds()
                     Settings.shared.lastLibraryRefreshAccount = accountKey
                     YouTubeSyncState.succeeded("library")
@@ -510,7 +551,7 @@ class LibraryViewModel(
                             podcastsResult.exceptionOrNull(),
                             episodesResult.exceptionOrNull(),
                         ).any { it.isHttpTransportException() }
-                    onRefreshFailed(accountKey, retryAttempt, networkFailure)
+                    onRefreshFailed(accountKey, retryAttempt, networkFailure, accountSession)
                 }
                 localReloads.trySend(Unit)
                 countResolutionJob =
@@ -518,7 +559,7 @@ class LibraryViewModel(
                         try {
                             repository.resolveMissingPlaylistCounts(musicItems) { resolved ->
                                 if (generation != refreshGeneration ||
-                                    currentLibraryAccountKey() != accountKey
+                                    (currentLibraryAccountKey() != accountKey || AhuPlaylistSync.session() != accountSession)
                                 ) {
                                     return@resolveMissingPlaylistCounts
                                 }
@@ -527,14 +568,17 @@ class LibraryViewModel(
                                     val count = parseDisplayCount(resolved.songCount) ?: return@let
                                     db.withDatabaseTransaction {
                                         val existing = db.dao().findPlaylistEntity(resolved.id) ?: return@withDatabaseTransaction
-                                        if (generation == refreshGeneration && currentLibraryAccountKey() == accountKey &&
+                                        if (generation == refreshGeneration &&
+                                            (currentLibraryAccountKey() == accountKey && AhuPlaylistSync.session() == accountSession) &&
                                             !LibraryDeletionTracker.isDeleted(resolved)
                                         ) {
                                             db.dao().update(existing.copy(remoteSongCount = count))
                                         }
                                     }
                                 }
-                                if (generation != refreshGeneration || currentLibraryAccountKey() != accountKey) {
+                                if (generation != refreshGeneration ||
+                                    (currentLibraryAccountKey() != accountKey || AhuPlaylistSync.session() != accountSession)
+                                ) {
                                     return@resolveMissingPlaylistCounts
                                 }
 
@@ -564,22 +608,29 @@ class LibraryViewModel(
                                         .isNotEmpty()
                             if (hasDownloads) {
                                 db.repairRemotePlaylistMembership(repository, musicItems.filterIsInstance<PlaylistItem>()) {
-                                    generation == refreshGeneration && currentLibraryAccountKey() == accountKey
+                                    generation == refreshGeneration &&
+                                        (currentLibraryAccountKey() == accountKey && AhuPlaylistSync.session() == accountSession)
                                 }
                             }
                         }
                     }
             } catch (e: CancellationException) {
-                if (generation == refreshGeneration) _uiState.update { it.copy(isLoading = false, isRefreshing = false) }
+                if (generation == refreshGeneration &&
+                    accountSession == AhuPlaylistSync.session()
+                ) {
+                    _uiState.update { it.copy(isLoading = false, isRefreshing = false) }
+                }
                 throw e
             } catch (e: Exception) {
-                if (generation == refreshGeneration && currentLibraryAccountKey() == accountKey) {
+                if (generation == refreshGeneration &&
+                    (currentLibraryAccountKey() == accountKey && AhuPlaylistSync.session() == accountSession)
+                ) {
                     YtLogger.e("LibrarySync", "Refresh failed type=${e::class.simpleName}")
-                    onRefreshFailed(accountKey, retryAttempt, e.isHttpTransportException())
+                    onRefreshFailed(accountKey, retryAttempt, e.isHttpTransportException(), accountSession)
                 }
             } finally {
                 refreshInProgress = false
-                if (pendingRefresh || currentLibraryAccountKey() != accountKey) {
+                if (pendingRefresh || (currentLibraryAccountKey() != accountKey || AhuPlaylistSync.session() != accountSession)) {
                     pendingRefresh = false
                     refresh(force = true)
                 }
@@ -591,17 +642,22 @@ class LibraryViewModel(
         accountKey: String,
         retryAttempt: Int,
         networkFailure: Boolean,
+        accountSession: PlaylistSyncSession,
     ) {
+        if (accountSession != AhuPlaylistSync.session()) return
         val retryDelay = syncRetryDelays.getOrNull(retryAttempt)
         // Without a connection the library is not out of sync, so wait for the network instead of reporting a failure.
         val offline = networkFailure || !PlaybackNetworkStateStore.current.connected
         _uiState.update {
+            if (accountSession != AhuPlaylistSync.session()) return@update it
             it.copy(
                 isLoading = retryDelay != null && it.items.isEmpty(),
                 isRefreshing = false,
+                synced = false,
                 error = retryDelay == null && (!offline || it.items.isEmpty()),
             )
         }
+        if (accountSession != AhuPlaylistSync.session()) return
         if (retryDelay == null && offline) {
             val failedNetwork = PlaybackNetworkStateStore.current
             syncRetryJob =
@@ -610,19 +666,33 @@ class LibraryViewModel(
                         PlaybackNetworkStateStore.state.first { it.connected && it != failedNetwork }
                     }
                     syncRetryJob = null
-                    if (currentLibraryAccountKey() == accountKey) refresh(force = true)
+                    if ((currentLibraryAccountKey() == accountKey && AhuPlaylistSync.session() == accountSession)) refresh(force = true)
                 }
             return
         }
         if (retryDelay == null) {
-            YouTubeSyncState.failed("library") { if (currentLibraryAccountKey() == accountKey) refresh(force = true) }
+            YouTubeSyncState.failed("library") {
+                if ((
+                        currentLibraryAccountKey() == accountKey &&
+                            AhuPlaylistSync.session() == accountSession
+                    )
+                ) {
+                    refresh(force = true)
+                }
+            }
             return
         }
         syncRetryJob =
             scope.launch {
                 delay(retryDelay)
                 syncRetryJob = null
-                if (currentLibraryAccountKey() == accountKey) refresh(force = true, retryAttempt = retryAttempt + 1)
+                if ((currentLibraryAccountKey() == accountKey && AhuPlaylistSync.session() == accountSession)) {
+                    refresh(
+                        force = true,
+                        retryAttempt =
+                            retryAttempt + 1,
+                    )
+                }
             }
     }
 
@@ -917,7 +987,16 @@ class LibraryViewModel(
         val error: Boolean = false,
         /** True once this session's refresh against the account completed; before that the list is the stored copy. */
         val synced: Boolean = false,
-    )
+        val syncSession: PlaylistSyncSession = AhuPlaylistSync.session(),
+    ) {
+        val syncState: PlaylistSyncState
+            get() =
+                if (syncSession != AhuPlaylistSync.session()) {
+                    PlaylistSyncState.CACHED
+                } else {
+                    playlistSyncState(isLoading || isRefreshing, error, synced)
+                }
+    }
 }
 
 internal suspend fun loadPodcastLibrary(

@@ -5,27 +5,72 @@
 
 package com.metrolist.shared.ui.ahu
 
+import com.metrolist.shared.state.GlobalYouTube
+import com.metrolist.shared.viewmodels.currentLibraryAccountKey
+import kotlinx.atomicfu.locks.SynchronizedObject
+import kotlinx.atomicfu.locks.synchronized
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-/** Where a playlist that is playing stands against the account: from the local copy, refreshing, or current. */
+/** Where a collection stands against the account in this session. */
 enum class PlaylistSyncState { CACHED, SYNCING, SYNCED, FAILED }
 
-/**
- * Sync state of the playlists started from the local copy, keyed by queue title (the queue only knows its
- * source by title). The queue header reads it to grey out, animate or colour its sync symbol.
- */
-object AhuPlaylistSync {
-    private val mutableStates = MutableStateFlow<Map<String, PlaylistSyncState>>(emptyMap())
-    val states: StateFlow<Map<String, PlaylistSyncState>> = mutableStates.asStateFlow()
+fun playlistSyncState(
+    syncing: Boolean,
+    failed: Boolean,
+    synced: Boolean,
+): PlaylistSyncState =
+    when {
+        syncing -> PlaylistSyncState.SYNCING
+        failed -> PlaylistSyncState.FAILED
+        synced -> PlaylistSyncState.SYNCED
+        else -> PlaylistSyncState.CACHED
+    }
 
-    fun key(title: String): String = title.trim().lowercase()
+data class PlaylistSyncSession(
+    val accountKey: String,
+    val generation: Long,
+)
+
+data class PlaylistSyncKey(
+    val playlistId: String,
+    val session: PlaylistSyncSession,
+)
+
+/** No display title or credentials are kept in the identity of a playlist refresh. */
+object AhuPlaylistSync {
+    private val lock = SynchronizedObject()
+    private var activeSession: PlaylistSyncSession? = null
+    private val mutableStates = MutableStateFlow<Map<PlaylistSyncKey, PlaylistSyncState>>(emptyMap())
+    val states: StateFlow<Map<PlaylistSyncKey, PlaylistSyncState>> = mutableStates.asStateFlow()
+
+    fun session(): PlaylistSyncSession = PlaylistSyncSession(currentLibraryAccountKey(), GlobalYouTube.accountSessionGeneration.value)
+
+    fun key(playlistId: String): PlaylistSyncKey = PlaylistSyncKey(playlistId.removePrefix("VL"), session())
+
+    fun invalidateSession() {
+        synchronized(lock) { invalidateSessionLocked() }
+    }
+
+    private fun invalidateSessionLocked(): PlaylistSyncSession {
+        val current = session()
+        if (activeSession != current) {
+            activeSession = current
+            mutableStates.value = emptyMap()
+        }
+        return current
+    }
 
     fun set(
-        title: String,
-        state: PlaylistSyncState,
+        key: PlaylistSyncKey,
+        syncing: Boolean = false,
+        failed: Boolean = false,
+        synced: Boolean = false,
     ) {
-        mutableStates.value = mutableStates.value + (key(title) to state)
+        synchronized(lock) {
+            if (key.session != invalidateSessionLocked()) return@synchronized
+            mutableStates.value = mutableStates.value + (key to playlistSyncState(syncing, failed, synced))
+        }
     }
 }

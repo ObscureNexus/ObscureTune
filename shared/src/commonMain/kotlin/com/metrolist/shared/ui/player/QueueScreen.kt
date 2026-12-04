@@ -165,6 +165,7 @@ import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.AhuQueueSearchBar
 import com.metrolist.shared.ui.ahu.AhuQueueSyncButton
 import com.metrolist.shared.ui.ahu.AhuSpacing
+import com.metrolist.shared.ui.ahu.PlaylistSyncKey
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.ahu.ahuRowDivider
@@ -373,6 +374,7 @@ data class PlaylistInfo(
     val name: String,
     val trackCount: Int,
     val totalDuration: String,
+    val syncSource: PlaylistSyncKey? = null,
 )
 
 data class QueueScreenState(
@@ -1293,7 +1295,7 @@ private fun PlaylistHeader(
                 } else {
                     actions()
                 }
-                if (selectedCount == 0 && Ahu.carbon) AhuQueueSyncButton(playlist?.name)
+                if (selectedCount == 0 && Ahu.carbon) AhuQueueSyncButton(playlist?.syncSource)
                 if (selectedCount == 0 && !LocalIsTv.current) {
                     FilledTonalIconToggleButton(
                         checked = isUnlocked,
@@ -1923,6 +1925,7 @@ fun QueueScreen(
             uiState.isPlaying,
             uiState.duration,
             uiState.queueTitle,
+            uiState.queuePlaylistSource,
             uiState.queueChips,
             uiState.queueItems.size,
             uiState.isShuffleOn,
@@ -1942,6 +1945,7 @@ fun QueueScreen(
                             uiState.queueTitle?.takeIf { it.isNotBlank() }
                                 ?: uiState.currentSong?.title?.takeIf { it.isNotBlank() }
                                 ?: queueTitleFallback,
+                        syncSource = uiState.queuePlaylistSource,
                         trackCount = uiState.queueEntryKeys.count { it >= 0 },
                         totalDuration = formatQueueDuration(totalDuration),
                     ),

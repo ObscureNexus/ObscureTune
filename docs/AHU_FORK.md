@@ -471,6 +471,13 @@ Im flachen Theme sind Zurück und Weiter schlichte Tasten ohne Füllung (vorher 
 - Das Kontosymbol (Profilbild) ist durch ein Einstellungs-Symbol ersetzt (`Screen.Settings` wie vorher; das Konto liegt in den Einstellungen). Im Standard-Layout bleibt das Profilbild.
 - Symbol-Tabs der linken Spalte (Drei-Spalten-Ansicht): Die Tabs teilen sich die Breite (`weight`), statt feste 56 dp zu verlangen. In einer schmalen Spalte (683-dp-Fenster, Spalte ca. 211 dp) wurde der Bibliotheks-Tab vorher auf einen Punkt zusammengedrückt, nachdem Konto- und Einklapp-Knopf ihren Platz genommen hatten. Der Einklapp-Knopf ist 44 dp breit.
 
+## Phase 2, Paket 1: Ansagen und Lint
+
+- Ansagen-Callback in einer getrennten API-26-Klasse; Erstellung und Registrierung erst ab Android 8. Unter API 24/25 wird der Einstellungseintrag nicht angeboten, minSdk bleibt 24.
+- Die Ansagen-Fortsetzung besitzt einen abbrechbaren Job und darf nur fortsetzen, solange dieselbe Serviceinstanz und dieselbe Wiedergabebefehl-Generation gelten. Neue Ansagen verschieben die Fortsetzung; Benutzerbefehle, Servicewechsel und Ausschalten der Einstellung verwerfen sie. Callback wird beim Ende des besitzenden Scopes abgemeldet.
+- `dispatchKeyEvent`: eng begrenztes `@SuppressLint("RestrictedApi")` nur am Framework-Override. Die Annotation stammt vom AndroidX-Vorfahren; die normale Activity-Weiterleitung über `super` muss erhalten bleiben. Kein Nachbau des Framework-Dispatch und keine globale Lint-Unterdrückung.
+- API 24/25 ist vor Ort nicht verfügbar; Start dort bleibt nicht verifiziert. Build-/Lint- und Emulatorergebnisse stehen im Phase-2-Bericht.
+
 ## Phase 2, Paket 2: Last.fm-Künstlerdaten
 
 - Netzwerkaktualisierungen in `LastFmArtistCache.refresh` sind ausschließlich durch `Legacy.scrobbling` freigegeben. Ein wartender oder laufender Refresh wird bei Entzug dieser Freigabe abgebrochen, einschließlich API-/Web-Fallback. `lastFmEnabled` und Kontodaten sind keine zusätzliche Sperre.
@@ -483,3 +490,16 @@ Im flachen Theme sind Zurück und Weiter schlichte Tasten ohne Füllung (vorher 
 - Für große und kleine Playerzellen gelten dieselben Regeln für Verfügbarkeit, Aktionsname, Togglezustand und Fokus. Im Mittelplatz wird bei Togglefunktionen die gefüllte Material-Togglevariante verwendet; Play behält die gefüllte große Taste. Keine Änderung an Paletten oder Anordnung.
 - Aktionsnamen bleiben auch bei Ladeindikator und Geschwindigkeitsanzeige zugänglich; Like und Download benennen die aktuelle Gegenaktion.
 
+## Phase 2, Paket 4: Syncstatus und Playlist-Identität
+
+- Library-Sync-Erfolg wird bei neuem Refresh, Kontositzungswechsel und Fehler zurückgenommen. Ergebnisse und Wiederholungen prüfen neben dem Konto die Sitzungsgeneration; späte Antworten dürfen keinen alten Erfolg veröffentlichen.
+- Eine gemeinsame Funktion bildet den Lade-/Fehler-/Erfolgszustand auf `PlaylistSyncState` ab. Die Library verwendet sie im ViewModel statt eigener Screenlogik; Playlist-Publikationen verwenden dieselbe Funktion.
+- Die laufende Queue führt eine optionale Quelle aus Playlist-ID und Kontositzung mit. Der Sync-Knopf sucht die gespeicherte Playlist ausschließlich anhand dieser ID. Der Statusspeicher verwirft alte Sitzungen und prüft beim Schreiben erneut die Sitzung. Keine Zuordnung über gleichlautende Titel mehr.
+- Beim Ersetzen der Queue wird ihre Herkunft zurückgesetzt. Alte oder wiederhergestellte Queues ohne eindeutige gespeicherte Herkunft zeigen keinen geratenen Playlist-Syncstatus; erneutes Öffnen der Playlist stellt die Herkunft her. Persistenzformat und alte gespeicherte Einträge bleiben unverändert.
+
+## Phase 2: Abschlussprüfung am 4. Dezember
+
+- Alle vier freigegebenen Pakete sind umgesetzt. Bei Widerruf der Last.fm-Freigabe beendet AboutArtist auch seine Ladeanzeige. Die Sitzungsprüfung der Library erfolgt zusätzlich unmittelbar beim Veröffentlichen von Erfolg und Fehler.
+- Endprüfung: ktlint, Debug, test-signiertes Release und `lintDebug`, zusammen Exit 0; Lint 0 Fehler, 44 Warnungen und 1 Hinweis (vorher 8 Fehler).
+- Am 3. Dezember wurden ausschließlich auf `emulator-5554` die vorgegebenen drei Größen verwendet. WASD/E/Q im Suchfeld und Download → Remove download → Download im offen gebliebenen Songaktionen-Menü wurden beobachtet; der neue Testdownload wurde entfernt. Größe und Dichte wurden danach zurückgesetzt. Am 4. Dezember war der Emulator nicht verbunden; der Endstand wurde nicht erneut am Gerät geprüft.
+- API 24/25, echte aufeinanderfolgende Navigationsansagen und Kontowechsel mit verspäteten Antworten bleiben nicht verifiziert. Details, Dateien und Prüfgrenzen pro Paket: [Phase-2-Bericht](PHASE2_REPORT.md). Keine Commits oder Pushes.
