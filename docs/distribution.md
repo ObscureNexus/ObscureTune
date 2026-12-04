@@ -1,5 +1,7 @@
 # Distribution packaging
 
+> **Note for this fork:** this page describes the release and CI pipeline inherited from Metrolist (desktop, iOS, nightly and package-manager workflows). ObscureTune uses no GitHub Actions; all workflows were removed, so builds and checks run locally (see the README). Read this page as background, not as instructions for this repository.
+
 ## Generate recipes
 
 `release.yml` generates recipes after stable publication. The asset names and checksums come from the published release, not a latest-version placeholder. Run locally with an authenticated GitHub CLI and an existing stable `tag`:

@@ -91,7 +91,7 @@ For example, Android's `ui/screens/HomeScreen.kt` uses the Android `HomeViewMode
 
 Every PR body must include a visible `AI usage:` line naming all AI models used to author or modify its code or documentation, including later agent edits. Include model versions when known. An editor or agent name alone, such as Cursor or Codex, does not identify the model. Do not guess an identity that the tool does not expose. If no AI authored any changes, write `AI usage: No AI was used.`
 
-The [PR disclosure workflow](../.github/workflows/pr-ai-disclosure.yml) comments when the declaration is missing or unfilled and updates its existing comment when a declaration is provided. Do not approve or merge until the required disclosure is present and complete. The automated check verifies the declaration's presence, not whether the author named the models truthfully.
+Maintainers check the declaration in the PR body by hand; this fork has no workflow that checks it.
 
 ## Icons
 

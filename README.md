@@ -33,7 +33,9 @@ ObscureTune is an independent fork of [Metrolist](https://github.com/MetrolistGr
 - [Optional features](#optional-features)
 - [Requirements and install](#requirements-and-install)
 - [Build from source](#build-from-source)
+- [Project layout](#project-layout)
 - [Known limitations](#known-limitations)
+- [Reporting problems](#reporting-problems)
 - [How it relates to other projects](#how-it-relates-to-other-projects)
 - [Licence and attribution](#licence-and-attribution)
 
@@ -198,6 +200,17 @@ Code style is checked with ktlint:
 
 The module layout, build notes and change log of this fork are in [docs/](docs/); start with [docs/AHU_FORK.md](docs/AHU_FORK.md) and [docs/development.md](docs/development.md).
 
+## Project layout
+
+| Path | Contents |
+| --- | --- |
+| `androidApp/` | The Android app: activities, playback service, widgets, platform integration and the host side of the flat interface (`ui/ahu/`). |
+| `shared/` | Logic and Compose UI shared by the app. `commonMain` is platform-free; `jvmSharedMain` (HTTP, SABR streaming) is compiled into the Android build; `androidMain` holds Android-only code. User-visible strings live in `shared/src/commonMain/composeResources/values/strings.xml`. |
+| `listenTogetherProto/` | Generation of the protobuf code for Listen Together. |
+| `opusDecoder/` | Vendored Media3 Opus decoder with JNI code. |
+| `metroproto/`, `opusDecoder/src/main/jni/libopus/` | Git submodules (protocol schema and libopus). |
+| `docs/` | Guides and the change log of this fork, [docs/AHU_FORK.md](docs/AHU_FORK.md). |
+
 ## Known limitations
 
 - Tested so far: the debug build on emulators at 1024×600 (240 dpi), 1280×720 (204 dpi), 720×1280 (320 dpi) and 2560×1600 (320 dpi, Android 16 tablet), and a release build on one Android 13 head unit. Other devices and Android versions, including API 24 and 25, are untested.
@@ -206,6 +219,10 @@ The module layout, build notes and change log of this fork are in [docs/](docs/)
 - Focus outlines for keyboard navigation are weak on some tabs.
 - New texts are English only for now.
 - Optional features inherited from Metrolist have not all been tested in this fork.
+
+## Reporting problems
+
+Report a problem as an issue in the repository where you got this code. Include the app version (Settings, About), the Android version and device, the screen size and density (or the window width in dp), the layout profile and theme set under Display, whether it is the debug or the release build, and the steps to reproduce it. Do not post tokens, cookies or private playlist contents.
 
 ## How it relates to other projects
 
