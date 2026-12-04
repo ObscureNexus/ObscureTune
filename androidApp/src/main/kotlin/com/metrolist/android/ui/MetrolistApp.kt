@@ -47,6 +47,7 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsBottomHeight
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.systemGestureExclusion
@@ -1919,6 +1920,18 @@ fun MetrolistApp(
                                     }
                                 }
                             }
+                        }
+
+                        // Flat themes: without the bottom bar the system gesture area is empty, and the list would scroll under it.
+                        if (Ahu.carbon && !ahuThreePane) {
+                            Box(
+                                Modifier
+                                    .align(Alignment.BottomCenter)
+                                    .fillMaxWidth()
+                                    .windowInsetsBottomHeight(WindowInsets.navigationBars)
+                                    .graphicsLayer { alpha = if (hasBottomNavigation) 1f - navigationVisibilityProgress.value else 1f }
+                                    .background(appBackground),
+                            )
                         }
 
                         if (ahuThreePane) {

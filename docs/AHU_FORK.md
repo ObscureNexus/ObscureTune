@@ -503,3 +503,7 @@ Im flachen Theme sind Zurück und Weiter schlichte Tasten ohne Füllung (vorher 
 - Endprüfung: ktlint, Debug, test-signiertes Release und `lintDebug`, zusammen Exit 0; Lint 0 Fehler, 44 Warnungen und 1 Hinweis (vorher 8 Fehler).
 - Am 3. Dezember wurden ausschließlich auf `emulator-5554` die vorgegebenen drei Größen verwendet. WASD/E/Q im Suchfeld und Download → Remove download → Download im offen gebliebenen Songaktionen-Menü wurden beobachtet; der neue Testdownload wurde entfernt. Größe und Dichte wurden danach zurückgesetzt. Am 4. Dezember war der Emulator nicht verbunden; der Endstand wurde nicht erneut am Gerät geprüft.
 - API 24/25, echte aufeinanderfolgende Navigationsansagen und Kontowechsel mit verspäteten Antworten bleiben nicht verifiziert. Details, Dateien und Prüfgrenzen pro Paket: [Phase-2-Bericht](PHASE2_REPORT.md). Keine Commits oder Pushes.
+
+## Fläche unter dem Mini-Player ohne untere Leiste
+
+Auf Unterseiten ist die untere Leiste ausgeblendet; der Streifen der Systemgestenleiste blieb leer, und die Liste schien darunter durch. In den flachen Themes füllt nun eine Fläche in der App-Hintergrundfarbe (Höhe der sichtbaren Navigationsleiste des Systems, `windowInsetsBottomHeight`) diesen Bereich; sie blendet mit der Leiste aus, sobald diese erscheint.
