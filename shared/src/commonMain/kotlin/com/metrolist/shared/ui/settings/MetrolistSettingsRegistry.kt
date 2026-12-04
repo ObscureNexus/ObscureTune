@@ -34,7 +34,7 @@ fun rememberMetrolistSettingsRegistry(
     builder.registerContentSettings(host)
     if (Legacy.lyrics) builder.registerLyricsSettings(host)
     builder.registerPrivacySettings(host)
-    if (Ahu.active) builder.registerLegacySettings()
+    if (Ahu.listLayout) builder.registerLegacySettings()
 
     @Composable
     fun customPage(
@@ -245,7 +245,7 @@ fun rememberMetrolistSettingsRegistry(
         *listOfNotNull(SettingsPageId.PLAYER, SettingsPageId.LYRICS.takeIf { Legacy.lyrics }).toTypedArray(),
     )
     builder.rootGroup(stringResource(Res.string.settings_privacy_security), SettingsPageId.PRIVACY)
-    if (Ahu.active) builder.rootGroup(stringResource(Res.string.legacy_features), SettingsPageId.LEGACY_FEATURES)
+    if (Ahu.listLayout) builder.rootGroup(stringResource(Res.string.legacy_features), SettingsPageId.LEGACY_FEATURES)
     builder.rootGroup(
         stringResource(Res.string.settings_storage_data),
         *listOf(SettingsPageId.STORAGE, SettingsPageId.BACKUP_RESTORE)
