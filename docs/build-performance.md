@@ -42,7 +42,7 @@ Android release packaging uses 8 vCPUs for compilation and R8; debug verificatio
 
 Native jobs run for nightlies, stable releases and manual dispatch. Linux x64 and Windows x64 use 8 vCPUs for the roughly 10 GiB builder peak, without increasing existing JVM runner sizes. Native compilation keeps two compiler threads and a 12 GiB heap. Linux holds the Gradle lock and uses a 16 GiB scope; all platforms finish Gradle before starting Native Image. Linux ARM64 and macOS ARM64 jobs are prepared but disabled by repository variables. Native jobs add no PR or scheduled matrix. Measure hosted time and cost before enabling more targets or scheduling them.
 
-Only checksum-verified GraalVM archives are cached by the native workflow. Its Gradle restore is read-only, with build/configuration caches disabled during input preparation. Native images, traces and profiles are not cached. See [Native Image](desktop-native-image.md) for the complete build and test path.
+Only checksum-verified GraalVM archives are cached by the native workflow. Its Gradle restore is read-only, with build/configuration caches disabled during input preparation. Native images, traces and profiles are not cached. See Native Image for the complete build and test path.
 
 ## macOS x64 packaging on Apple Silicon
 
@@ -56,7 +56,7 @@ CI mounts the final x64 DMG read-only and runs `file` and `lipo -archs` on its l
 
 `PatchDmgAppearanceTask` applies the background, Finder layout and volume icon in one mounted image. It keeps the UDRW and ULMO formats, detach retries and mount-retention behavior.
 
-Set the repository variable `MACOS_X64_USE_INTEL_RUNNER=true` to package x64 releases on `macos-15-intel`. The reusable workflow also accepts `x64-use-intel-runner`. [Manual desktop verification](desktop.md#macos-package-verification) offers the same fallback without publishing.
+Set the repository variable `MACOS_X64_USE_INTEL_RUNNER=true` to package x64 releases on `macos-15-intel`. The reusable workflow also accepts `x64-use-intel-runner`. Manual desktop verification offers the same fallback without publishing.
 
 ## Local edit regression in Kotlin 2.5
 

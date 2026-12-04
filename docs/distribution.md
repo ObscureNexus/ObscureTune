@@ -34,7 +34,7 @@ After each stable release, the `winget` job in `release.yml` runs [winget-releas
 
 Nothing polls for releases. After publication, the `homebrew` job in `release.yml` calls the tap's reusable `update.yml`, which points both at the new release using its `SHA256SUMS` and pushes with a write deploy key, passed in as the `HOMEBREW_TAP_DEPLOY_KEY` secret. The push starts the tap's `test.yml`, which runs `brew style`, `brew audit` and an install of each on macOS and Linux. The tap stores the same key as `DEPLOY_KEY`, so you can rerun `update.yml` there by hand.
 
-Run `brew style --cask PATH` and `brew audit --cask --online TOKEN` in the tap. Test both architectures and follow [unsigned-app installation](install/macos.md#install-and-verify).
+Run `brew style --cask PATH` and `brew audit --cask --online TOKEN` in the tap. Test both architectures and follow unsigned-app installation.
 
 ## Scoop
 
@@ -44,7 +44,7 @@ After publication, the `scoop` job in `release.yml` calls the bucket's reusable 
 
 ## Arch Linux
 
-The source recipe and verification live in `aur/`. The generator writes `aur/release.json` with binary asset URLs and hashes for a binary recipe. It does not update `pkgver()` or publish to AUR. See the [Arch package notes](../packaging/aur/README.md).
+The source recipe and verification live in `aur/`. The generator writes `aur/release.json` with binary asset URLs and hashes for a binary recipe. It does not update `pkgver()` or publish to AUR. See the Arch package notes.
 
 ## Nix
 
@@ -63,7 +63,7 @@ The root flake reads the committed `packaging/release.json`, so `nix run github:
 
 ## Flatpak
 
-Metrolist is distributed as a Flatpak only through [flatpark](https://github.com/flatpark/flatpark), which repackages the release AppImage as `com.metrolist.desktop` and diffs its permissions against [our source manifest](../flatpak/com.metrolist.desktop.yaml). Keep that manifest's path, app ID and permissions current. Metrolist is not submitted to Flathub.
+Metrolist is distributed as a Flatpak only through [flatpark](https://github.com/flatpark/flatpark), which repackages the release AppImage as `com.metrolist.desktop` and diffs its permissions against our source manifest. Keep that manifest's path, app ID and permissions current. Metrolist is not submitted to Flathub.
 
 The `flatpark` job in `release.yml` runs [flatpark/publish-action](https://github.com/flatpark/publish-action) after publication, so flatpark picks up the release within minutes instead of at its twice-daily sweep. It needs no secret.
 

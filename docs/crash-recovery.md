@@ -40,7 +40,7 @@ If preserving or reading an original fails, keep it and block replacement for th
 
 Settings writers publish complete snapshots through synced temporary files and atomic replacement where supported. Preserve pending writes on failure. `Properties.store(OutputStream)` and `load(InputStream)` handle Windows paths and Unicode; do not repair them with raw-text substitutions.
 
-Recovery logs file names and exception types, never keys, values, decrypted data or exception messages. Backups can contain credentials and must stay private. See [desktop credentials](desktop.md#credentials-and-settings-files).
+Recovery logs file names and exception types, never keys, values, decrypted data or exception messages. Backups can contain credentials and must stay private. See desktop credentials.
 
 ## iOS limits
 

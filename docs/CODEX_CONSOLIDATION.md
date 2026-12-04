@@ -1,5 +1,7 @@
 # Task for Codex: technical consolidation of Metrolist AHU
 
+> Historical work order from an earlier round (before the rename to ObscureTune). It is kept for the record and is not part of the normal onboarding. For current guidance read [AHU_FORK.md](AHU_FORK.md) and the README.
+
 ## Goal
 Make the existing fork cleaner, safer and verifiable. **No new features, no UI redesign.**
 Behaviour visible to the user must stay identical unless a bug is fixed (then note it).

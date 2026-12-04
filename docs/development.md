@@ -45,7 +45,7 @@ Debug APKs include unshrunk code and debugging dependencies, so compare release 
 ./gradlew :desktopApp:build
 ```
 
-The second command runs desktop checks but not shared tests. Linux login needs system WebKitGTK libraries. Audio decoding uses the bundled FFmpeg libraries. See [desktop.md](desktop.md) for platform prerequisites, packaging and troubleshooting.
+The second command runs desktop checks but not shared tests. Linux login needs system WebKitGTK libraries. Audio decoding uses the bundled FFmpeg libraries. See desktop.md for platform prerequisites, packaging and troubleshooting.
 
 ### iOS
 
@@ -127,7 +127,7 @@ The shared secondary-click detector reads unconsumed pointer-down events directl
 
 Android media menus follow the invoking input, not the navigation layout: mouse and trackpad presses open cursor-positioned menus, touch presses open sheets.
 
-Song and artwork carousels have no horizontal scrollbars. Only desktop Home rows show previous/next buttons. Desktop rows support Shift+wheel, horizontal touchpad scrolling, mouse dragging and keyboard navigation; unmodified vertical input scrolls the page. See [desktop scrolling](desktop.md#scrolling) for platform checks.
+Song and artwork carousels have no horizontal scrollbars. Only desktop Home rows show previous/next buttons. Desktop rows support Shift+wheel, horizontal touchpad scrolling, mouse dragging and keyboard navigation; unmodified vertical input scrolls the page. See desktop scrolling for platform checks.
 
 Android selects desktop mode for desk/DeX windows and for large windows with a mouse. Touchpad-only keyboard covers keep tablets on the mobile layout. Desktop mode uses the desktop player bar when the window's smallest width reaches Material's 600 dp medium-width breakpoint. Landscape phones keep the mobile mini-player even when Android reports a pointer device.
 
@@ -427,7 +427,7 @@ Legacy database conversion removes dangling children covered by cascading foreig
 
 ### Casting
 
-Android and desktop share the JVM cast sessions. Connecting and replacing media preserve receiver volume for Google Cast, DLNA/Sonos and FCast; only explicit adjustments send volume commands. On Android, each volume button press changes receiver volume by the Cast volume step setting, 5 of 100 by default. Receiver reports supply remote volume state. Song changes replace media in the existing session. The stream proxy keeps TCP port `57643` and changes its URL token for each song. It follows googlevideo redirects to other trusted `/videoplayback` endpoints, because uncached tracks are often served from another edge. See the [Linux firewall setup](install/linux.md#sonos-and-dlna-with-firewalld) for SSDP reply and stream rules. Discovery lists each Sonos group once, at its coordinator from `ZoneGroupTopology`, because grouped, bonded and satellite speakers reject transport commands. Unreadable DLNA device descriptions are logged once per location in the playback log.
+Android and desktop share the JVM cast sessions. Connecting and replacing media preserve receiver volume for Google Cast, DLNA/Sonos and FCast; only explicit adjustments send volume commands. On Android, each volume button press changes receiver volume by the Cast volume step setting, 5 of 100 by default. Receiver reports supply remote volume state. Song changes replace media in the existing session. The stream proxy keeps TCP port `57643` and changes its URL token for each song. It follows googlevideo redirects to other trusted `/videoplayback` endpoints, because uncached tracks are often served from another edge. See the Linux firewall setup for SSDP reply and stream rules. Discovery lists each Sonos group once, at its coordinator from `ZoneGroupTopology`, because grouped, bonded and satellite speakers reject transport commands. Unreadable DLNA device descriptions are logged once per location in the playback log.
 
 Desktop song selection, skips, receiver EOF and Radio use one transition owner. A new selection cancels the pending job, and EOF waits while a selection resolves. Media replacement keeps the receiver connected and publishes the loaded queue occurrence. Failed resolution stops the old receiver before selecting the failed song. Disconnect cancels cast resolution and continues the selected occurrence locally. Starting Radio from the current cast song keeps its receiver position and playback intent. DLNA/Sonos completion uses the last PLAYING position and the measured poll interval when STOPPED resets RelTime. When duration is unknown, completion requires observed PLAYING progress followed by STOPPED with an explicit OK transport status. Explicit Stop requests do not advance the queue.
 

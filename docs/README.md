@@ -1,6 +1,6 @@
-# Contributing to Metrolist
+# Contributing to ObscureTune
 
-To install the app, use the [installation guides](install/README.md): [Android](install/android.md), [iOS](install/ios.md), [Windows](install/windows.md), [macOS](install/macos.md) and [Linux](install/linux.md).
+To install the app, use the [installation guide](install/README.md) and the [Android notes](install/android.md). The change log of this fork is [AHU_FORK.md](AHU_FORK.md).
 
 Start with [development.md](development.md) to build the app and find the code for your change. Then run the relevant [checks](checks.md). Read [strings.md](strings.md) when adding UI text or changing translations.
 
@@ -12,8 +12,6 @@ Read these when working on the corresponding feature. They are not prerequisites
 
 | Area | Reference |
 | --- | --- |
-| Desktop packaging, login, logs and runtime | [Desktop](desktop.md) |
-| Desktop Native Image experiment and measurements | [Native Image experiment](desktop-native-image.md) |
 | Package-manager recipes and distribution automation | [Distribution](distribution.md) |
 | Artwork, animated covers and system colors | [Rendering](rendering.md) |
 | Media menus, action ownership and platform differences | [Media menus](media-menus.md) |
@@ -25,13 +23,11 @@ Read these when working on the corresponding feature. They are not prerequisites
 | Shared rooms, codecs and invitation links | [Listen Together](listen-together.md) |
 | Playback failures and automatic error skipping | [Playback errors](playback.md) |
 | Audio processing and equalizer profiles | [Audio processing](audio-processing.md) |
-| iOS Opus playback | [iOS Opus](ios-opus.md) |
 
 ## Release and CI
 
 - [Releasing](releasing.md) covers version changes, stable releases and [nightly prereleases](releasing.md#nightly-prereleases).
 - [Build performance](build-performance.md) covers release build bottlenecks, caching and compiler settings.
-- [Running without kotlin-reflect](kotlin-reflect.md) lists restrictions on the embedded server.
 - [Test fixtures](test-fixtures.md) records provenance and regeneration commands.
 - [Romanization and language detection](romanization.md) covers glyphmind, dictionary downloads and local translation decisions.
 - [Translation attribution](translation-attribution.md) records imported translation credits and revisions.

@@ -502,7 +502,7 @@ Im flachen Theme sind Zurück und Weiter schlichte Tasten ohne Füllung (vorher 
 - Alle vier freigegebenen Pakete sind umgesetzt. Bei Widerruf der Last.fm-Freigabe beendet AboutArtist auch seine Ladeanzeige. Die Sitzungsprüfung der Library erfolgt zusätzlich unmittelbar beim Veröffentlichen von Erfolg und Fehler.
 - Endprüfung: ktlint, Debug, test-signiertes Release und `lintDebug`, zusammen Exit 0; Lint 0 Fehler, 44 Warnungen und 1 Hinweis (vorher 8 Fehler).
 - Am 3. Dezember wurden ausschließlich auf `emulator-5554` die vorgegebenen drei Größen verwendet. WASD/E/Q im Suchfeld und Download → Remove download → Download im offen gebliebenen Songaktionen-Menü wurden beobachtet; der neue Testdownload wurde entfernt. Größe und Dichte wurden danach zurückgesetzt. Am 4. Dezember war der Emulator nicht verbunden; der Endstand wurde nicht erneut am Gerät geprüft.
-- API 24/25, echte aufeinanderfolgende Navigationsansagen und Kontowechsel mit verspäteten Antworten bleiben nicht verifiziert. Details, Dateien und Prüfgrenzen pro Paket: [Phase-2-Bericht](PHASE2_REPORT.md). Keine Commits oder Pushes.
+- API 24/25, echte aufeinanderfolgende Navigationsansagen und Kontowechsel mit verspäteten Antworten bleiben nicht verifiziert. Details, Dateien und Prüfgrenzen pro Paket: der Phase-2-Bericht (lokal, nicht im Repository). Keine Commits oder Pushes.
 
 ## Fläche unter dem Mini-Player ohne untere Leiste
 
@@ -519,3 +519,7 @@ Im Player-Bereich und im Vollbild-Player trennt eine 1-dp-Linie (`outline`, wie 
 ## Legacy-Seite auch auf dem Handy sichtbar
 
 `Legacy` sperrt Funktionen, sobald `Ahu.listLayout` gilt (Großbild-Profil **oder** ein flaches Theme, also immer, weil die Material-Themes entfallen sind). Die Einstellungsseite „Legacy features“ wurde dagegen nur bei `Ahu.active` (Großbild-Profil) registriert und gelistet. Auf einem Handy mit Automatik-Profil waren Listen Together, Discord, Scrobbling usw. damit ausgeschaltet und ausgeblendet, aber nicht einschaltbar. Registrierung und Listeneintrag in `MetrolistSettingsRegistry.kt` hängen jetzt ebenfalls an `Ahu.listLayout`.
+
+## Dokumentation für das Repository bereinigt
+
+README: 640 dp statt 800 dp, automatische Profilerkennung, AMOLED black, zehn Player-Tasten, tatsächlicher Prüfstand, JDK 25.0.5.1 und Submodule im Build-Abschnitt. `docs/install/` beschreibt nur noch Android (App-ID `com.obscure.tune`, parallele Installation, Updater aus); die Seiten für Linux, macOS und Windows sind entfernt. Verweise auf nicht mehr vorhandene Desktop-/iOS-Dokumente sind zu einfachem Text geworden (Prüfung: 0 defekte lokale Verweise außerhalb der lokalen Codex-Berichte). `AGENTS.md` nennt `desktopApp` und `iosApp` nicht mehr. `CODEX_CONSOLIDATION.md` ist als historischer Auftrag gekennzeichnet. Offen: CI-Workflows, `SECURITY.md`, `FUNDING.yml`.

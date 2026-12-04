@@ -26,8 +26,8 @@ Current reference code:
 
 - [History statistics](../shared/src/commonMain/kotlin/com/metrolist/shared/db/HistoryStats.kt)
 - [Stored event metadata](../shared/src/commonMain/kotlin/com/metrolist/shared/db/entities/Event.kt)
-- [Shared statistics screen](../shared/src/commonMain/kotlin/com/metrolist/shared/ui/screens/StatisticsScreen.kt)
-- [PNG rendering](../shared/src/commonMain/kotlin/com/metrolist/shared/ui/statistics/StatisticsImage.kt)
+- Shared statistics screen
+- PNG rendering
 - [Statistics behavior](development.md#statistics)
 
 ## Platform feasibility

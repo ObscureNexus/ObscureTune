@@ -41,7 +41,7 @@ ObscureTune is an independent fork of [Metrolist](https://github.com/MetrolistGr
 
 ObscureTune lets you search, play and queue music from YouTube Music, with or without signing in, and download it for offline listening. Playback, the YouTube Music connection and most of the library code come from Metrolist. What ObscureTune changes is the interface and the defaults:
 
-- it shows content, queue and player at the same time on windows at least 800 dp wide, and keeps lists dense and menus short on every screen;
+- it shows content, queue and player at the same time on windows at least 640 dp wide, and keeps lists dense and menus short on every screen;
 - it is designed to be operated with big touch targets, or a keyboard;
 - it ships with the extras switched off and sends nothing to anyone except YouTube Music unless you turn a service on.
 
@@ -70,7 +70,7 @@ On a phone you get the same flat, dense lists, the same themes and the same shor
 
 - Three panes on wide screens: content on the left, queue in the middle, player on the right. They stay in place, empty, when nothing is playing.
 - Context menus open as a side panel instead of a bottom sheet on wide screens.
-- A configurable bottom row in the player: choose which of radio, like, playlist, shuffle, repeat and volume sit on which button, with a preview in the settings.
+- Ten freely assignable player buttons, the play button included: choose which of previous, rewind, play/pause, next, forward, radio, like, song actions, shuffle, repeat, audio, share, sleep timer, video, download and speed sits on which button, with a preview in the settings.
 - Adjustable list density, touch target size and text size.
 - A split-screen player for narrow windows.
 
@@ -84,7 +84,7 @@ The look follows a flat, IBM-Carbon-like design language: square corners, ruled 
 
 | Window | Layout |
 | --- | --- |
-| 800 dp wide or more, a track loaded or not | Content, queue and player side by side |
+| 640 dp wide or more, a track loaded or not | Content, queue and player side by side |
 | Narrower windows (split screen, phone) | One column, bottom navigation, player as a sheet; the same flat design and themes |
 
 The large-screen layout is chosen from the physical display, not from the current window, so entering split screen does not rebuild the whole interface. You can force it on or off under Display → Layout profile.
@@ -103,6 +103,7 @@ Every theme is a fixed palette; there are no colours generated from the album ar
 | Gruvbox Material | yes |
 | Tokyo Night | yes |
 | Dracula | – |
+| AMOLED black | – |
 | MS-DOS Editor | – |
 | FakeDonald's | – |
 | GameBoy Classic Light | – |
@@ -166,17 +167,18 @@ With a feature off, its entry points disappear and its background service is sto
 ## Requirements and install
 
 - Android 7.0 (API 24) or newer.
-- Any phone or tablet. The three panes appear on windows at least 800 dp wide; a head unit with a short side below 600 dp is recognised by its landscape shape.
+- Any phone or tablet. The three panes appear on windows at least 640 dp wide. The large-screen profile is chosen automatically from the physical display: a smallest side of 540 dp or more, or a landscape-built display (such as a head unit panel) with a longest side of 640 dp or more.
 
 Release builds will be published as APK files. Until then, build from source.
 
 ## Build from source
 
-You need a JDK (the project builds with JDK 25) and the Android SDK.
+You need JDK 25.0.5.1 or a newer Java 25 update (the build refuses older ones), the Android SDK and the two Git submodules (`metroproto`, `libopus`).
 
 ```sh
-git clone <repository-url>
+git clone --recurse-submodules <repository-url>
 cd <repository-folder>
+# in an existing clone: git submodule update --init --recursive
 ./gradlew :androidApp:assembleDebug
 ```
 
@@ -198,8 +200,8 @@ The module layout, build notes and change log of this fork are in [docs/](docs/)
 
 ## Known limitations
 
-- Only the debug build has been tested on an emulator at 1280×720; real head units and phones are untested, including the single-column layout and the landscape switch described above.
-- The strip of buttons above the seek bar (previous, rewind, next, forward) cannot be rearranged; only the bottom row can.
+- Tested so far: the debug build on emulators at 1024×600 (240 dpi), 1280×720 (204 dpi), 720×1280 (320 dpi) and 2560×1600 (320 dpi, Android 16 tablet), and a release build on one Android 13 head unit. Other devices and Android versions, including API 24 and 25, are untested.
+- The Share and Download player buttons and the steering wheel keys have not been exercised on a device.
 - Apps that send Android intents (instead of key events) cannot control it yet.
 - Focus outlines for keyboard navigation are weak on some tabs.
 - New texts are English only for now.
