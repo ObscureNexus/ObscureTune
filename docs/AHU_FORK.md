@@ -507,3 +507,7 @@ Im flachen Theme sind Zurück und Weiter schlichte Tasten ohne Füllung (vorher 
 ## Fläche unter dem Mini-Player ohne untere Leiste
 
 Auf Unterseiten ist die untere Leiste ausgeblendet; der Streifen der Systemgestenleiste blieb leer, und die Liste schien darunter durch. In den flachen Themes füllt nun eine Fläche in der App-Hintergrundfarbe (Höhe der sichtbaren Navigationsleiste des Systems, `windowInsetsBottomHeight`) diesen Bereich; sie blendet mit der Leiste aus, sobald diese erscheint.
+## Thema AMOLED black
+
+Neues eigenes Thema (keine fremde Palette, kein Eintrag in `THIRD_PARTY_THEMES.md`): `ThemeMode.AMOLED_BLACK` am Ende des Enums (die gespeicherten Ordinale der übrigen Themes bleiben unverändert). Tokens `AmoledBlack` in `AhuTheme.kt`: Hintergrund `#000000`, Ebenen `#0B0B0B`/`#181818`/`#262626`, Akzent Carbon-Blau `#4589FF` mit schwarzer Schrift darauf, Schrift `#F4F4F4`, Sekundärschrift `#A8A8A8`. Schrift IBM Plex wie bei Carbon, kein Paar mit hellem Gegenstück. Eingetragen in Picker (`AhuThemes`), Vorschau, Namen (`theme_mode_amoled_black`, nur Basiskatalog), Dunkel-Zuordnung und Widget-Farben.
+

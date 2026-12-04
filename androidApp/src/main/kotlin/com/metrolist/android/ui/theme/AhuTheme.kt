@@ -389,6 +389,23 @@ internal val Dracula =
         error = Color(0xFFFF5555),
     )
 
+/** AMOLED black: true black canvas that switches the pixels off, near-black layers, Carbon blue accent. */
+internal val AmoledBlack =
+    AhuTokens(
+        dark = true,
+        background = Color(0xFF000000),
+        layer01 = Color(0xFF0B0B0B),
+        layer02 = Color(0xFF181818),
+        layer03 = Color(0xFF262626),
+        borderStrong = Color(0xFF525252),
+        text = Color(0xFFF4F4F4),
+        textSecondary = Color(0xFFA8A8A8),
+        accent = Color(0xFF4589FF),
+        onAccent = Color(0xFF000000),
+        accentAlt = Color(0xFF78A9FF),
+        error = Color(0xFFFF8389),
+    )
+
 /** Tokens of any flat theme; Carbon for modes that are not one. */
 internal fun flatTokens(mode: ThemeMode): AhuTokens =
     when (mode) {
@@ -406,6 +423,7 @@ internal fun flatTokens(mode: ThemeMode): AhuTokens =
         ThemeMode.TOKYO_NIGHT -> TokyoNight
         ThemeMode.TOKYO_NIGHT_LIGHT -> TokyoNightLight
         ThemeMode.DRACULA -> Dracula
+        ThemeMode.AMOLED_BLACK -> AmoledBlack
         else -> CarbonGray100
     }
 

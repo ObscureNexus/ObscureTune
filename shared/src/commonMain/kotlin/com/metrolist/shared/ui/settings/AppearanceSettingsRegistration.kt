@@ -66,6 +66,7 @@ private fun themeLabel(mode: ThemeMode) =
         ThemeMode.GRUVBOX_DARK, ThemeMode.GRUVBOX_LIGHT -> Res.string.theme_mode_gruvbox
         ThemeMode.TOKYO_NIGHT, ThemeMode.TOKYO_NIGHT_LIGHT -> Res.string.theme_mode_tokyo_night
         ThemeMode.DRACULA -> Res.string.theme_mode_dracula
+        ThemeMode.AMOLED_BLACK -> Res.string.theme_mode_amoled_black
         else -> Res.string.theme_mode_carbon
     }
 

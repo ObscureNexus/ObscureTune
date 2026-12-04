@@ -27,6 +27,7 @@ enum class ThemeMode {
     TOKYO_NIGHT,
     TOKYO_NIGHT_LIGHT,
     DRACULA,
+    AMOLED_BLACK,
 }
 
 /** How the app reacts to the system night mode: not at all, dimming the whole app, or switching to the night theme. */

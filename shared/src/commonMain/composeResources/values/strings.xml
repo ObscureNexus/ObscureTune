@@ -516,6 +516,7 @@
     <string name="theme_mode_gruvbox">Gruvbox Material</string>
     <string name="theme_mode_tokyo_night">Tokyo Night</string>
     <string name="theme_mode_dracula">Dracula</string>
+    <string name="theme_mode_amoled_black">AMOLED black</string>
     <string name="theme_light_variant">Light variant</string>
     <string name="theme_light_variant_desc">Use the light version of this theme</string>
     <string name="theme_mode_e_ink">E-Ink</string>

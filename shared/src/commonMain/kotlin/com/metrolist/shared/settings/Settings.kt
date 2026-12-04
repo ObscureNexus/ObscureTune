@@ -1432,7 +1432,7 @@ class Settings(
 
             ThemeMode.DARK, ThemeMode.PURE_BLACK, ThemeMode.MUTAGEN_OOZE, ThemeMode.CARBON, ThemeMode.MS_DOS,
             ThemeMode.FAKEDONALDS, ThemeMode.MATRIX, ThemeMode.GITHUB_DARK, ThemeMode.GRUVBOX_DARK, ThemeMode.TOKYO_NIGHT,
-            ThemeMode.DRACULA,
+            ThemeMode.DRACULA, ThemeMode.AMOLED_BLACK,
             -> true
 
             ThemeMode.AUTO -> systemInDarkTheme
