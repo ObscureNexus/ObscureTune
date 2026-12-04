@@ -178,8 +178,8 @@ Release builds will be published as APK files. Until then, build from source.
 You need JDK 25.0.5.1 or a newer Java 25 update (the build refuses older ones), the Android SDK and the two Git submodules (`metroproto`, `libopus`).
 
 ```sh
-git clone --recurse-submodules <repository-url>
-cd <repository-folder>
+git clone --recurse-submodules https://github.com/ObscureNexus/ObscureTune.git
+cd ObscureTune
 # in an existing clone: git submodule update --init --recursive
 ./gradlew :androidApp:assembleDebug
 ```
@@ -222,7 +222,7 @@ The module layout, build notes and change log of this fork are in [docs/](docs/)
 
 ## Reporting problems
 
-Report a problem as an issue in the repository where you got this code. Include the app version (Settings, About), the Android version and device, the screen size and density (or the window width in dp), the layout profile and theme set under Display, whether it is the debug or the release build, and the steps to reproduce it. Do not post tokens, cookies or private playlist contents.
+Report a problem as an issue at [github.com/ObscureNexus/ObscureTune](https://github.com/ObscureNexus/ObscureTune/issues). Include the app version (Settings, About), the Android version and device, the screen size and density (or the window width in dp), the layout profile and theme set under Display, whether it is the debug or the release build, and the steps to reproduce it. Do not post tokens, cookies or private playlist contents.
 
 ## How it relates to other projects
 
