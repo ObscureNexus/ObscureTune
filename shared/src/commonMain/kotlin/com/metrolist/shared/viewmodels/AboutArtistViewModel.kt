@@ -2,6 +2,7 @@ package com.metrolist.shared.viewmodels
 
 import com.metrolist.shared.api.lastfm.LASTFM_PLACEHOLDER_HASH
 import com.metrolist.shared.state.GlobalInnerTube
+import com.metrolist.shared.ui.ahu.Legacy
 import com.metrolist.shared.utils.Logger
 import io.ktor.client.HttpClient
 import kotlinx.coroutines.CancellationException
@@ -62,6 +63,11 @@ class AboutArtistViewModel(
     }
 
     fun load(catalogTitles: List<String>) {
+        if (!Legacy.scrobbling) {
+            loadJob?.cancel()
+            _uiState.value = AboutArtistUiState(lastFmData = cache.get(artistId), isLoading = false)
+            return
+        }
         val language = cache.currentLanguage()
         if (loadJob?.isActive == true && loadLanguage == language && loadCatalogTitles == catalogTitles) return
         loadJob?.cancel()
@@ -75,6 +81,7 @@ class AboutArtistViewModel(
                     cache.refresh(artistId, artistName, catalogTitles, client)
                     _uiState.update { it.copy(lastFmData = cache.get(artistId) ?: LastFmArtistData(), isLoading = false, hasError = false) }
                 } catch (e: CancellationException) {
+                    if (!Legacy.scrobbling) _uiState.update { it.copy(isLoading = false) }
                     throw e
                 } catch (e: Exception) {
                     _uiState.update { it.copy(isLoading = false, hasError = it.lastFmData == null) }

@@ -1,16 +1,23 @@
 package com.metrolist.shared.viewmodels
 
+import androidx.compose.runtime.snapshotFlow
 import com.metrolist.shared.api.lastfm.LastFM
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.state.GlobalInnerTube
+import com.metrolist.shared.ui.ahu.Legacy
 import io.ktor.client.HttpClient
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -58,37 +65,51 @@ class LastFmArtistCache internal constructor(
         catalogTitles: List<String>,
         client: HttpClient = GlobalInnerTube.client,
     ) = withContext(dispatcher) {
-        refreshLock.withLock {
-            val cached = entries.value[artistId]
-            val language = contentLanguage()
-            val isRecent =
-                cached != null && cached.data.photos.isNotEmpty() && cached.fetchedAtMillis > 0 &&
-                    now() - cached.fetchedAtMillis < REFRESH_INTERVAL.inWholeMilliseconds
-            if (isRecent && cached.language == language) return@withLock
-            val matched = LastFM.getMatchedArtist(client, artistName, catalogTitles, language) ?: return@withLock
-            val audience = LastFM.parseArtistAudience(matched.info, matched.page)
-            val fallbackPhotos = listOfNotNull(LastFM.parseArtistImage(matched.info), matched.page?.avatarUrl)
+        if (!Legacy.scrobbling) return@withContext
+        coroutineScope {
+            val refreshScope = this
+            val consent =
+                launch(start = CoroutineStart.UNDISPATCHED) {
+                    snapshotFlow { Legacy.scrobbling }.first { !it }
+                    refreshScope.cancel()
+                }
+            try {
+                refreshLock.withLock {
+                    if (!Legacy.scrobbling) return@withLock
+                    val cached = entries.value[artistId]
+                    val language = contentLanguage()
+                    val isRecent =
+                        cached != null && cached.data.photos.isNotEmpty() && cached.fetchedAtMillis > 0 &&
+                            now() - cached.fetchedAtMillis < REFRESH_INTERVAL.inWholeMilliseconds
+                    if (isRecent && cached.language == language) return@withLock
+                    val matched = LastFM.getMatchedArtist(client, artistName, catalogTitles, language) ?: return@withLock
+                    val audience = LastFM.parseArtistAudience(matched.info, matched.page)
+                    val fallbackPhotos = listOfNotNull(LastFM.parseArtistImage(matched.info), matched.page?.avatarUrl)
 
-            fun toPhotos(vararg sources: List<String>) =
-                mergeLastFmArtistPhotos(*sources).map { ArtistPhoto(it, LastFM.photoPageUrl(artistName, it)) }
-            val metadata =
-                LastFmArtistData(
-                    photos =
-                        cached
-                            ?.data
-                            ?.photos
-                            .orEmpty()
-                            .ifEmpty { toPhotos(fallbackPhotos) },
-                    tags = audience.genres,
-                    summary = LastFM.parseArtistBio(matched.info, matched.page, language),
-                    listeners = audience.listeners,
-                    scrobbles = audience.scrobbles,
-                    similarArtists = audience.similarArtists,
-                )
-            store(artistId, metadata, 0, language)
-            val photos = LastFM.getArtistPhotos(client, artistName, language)
-            if (photos.isNotEmpty()) {
-                store(artistId, metadata.copy(photos = toPhotos(photos, fallbackPhotos)), now(), language)
+                    fun toPhotos(vararg sources: List<String>) =
+                        mergeLastFmArtistPhotos(*sources).map { ArtistPhoto(it, LastFM.photoPageUrl(artistName, it)) }
+                    val metadata =
+                        LastFmArtistData(
+                            photos =
+                                cached
+                                    ?.data
+                                    ?.photos
+                                    .orEmpty()
+                                    .ifEmpty { toPhotos(fallbackPhotos) },
+                            tags = audience.genres,
+                            summary = LastFM.parseArtistBio(matched.info, matched.page, language),
+                            listeners = audience.listeners,
+                            scrobbles = audience.scrobbles,
+                            similarArtists = audience.similarArtists,
+                        )
+                    store(artistId, metadata, 0, language)
+                    val photos = LastFM.getArtistPhotos(client, artistName, language)
+                    if (photos.isNotEmpty()) {
+                        store(artistId, metadata.copy(photos = toPhotos(photos, fallbackPhotos)), now(), language)
+                    }
+                }
+            } finally {
+                consent.cancel()
             }
         }
     }

@@ -470,3 +470,10 @@ Im flachen Theme sind Zurück und Weiter schlichte Tasten ohne Füllung (vorher 
 - In den flachen Themes entfällt das Verlaufssymbol in der Kopfzeile der Startseite; der Verlauf liegt im Kopf der Bibliothek (links neben dem Sync-Symbol, `LibraryContent(onHistory=…)`). Grund: In der schmalen linken Spalte (rund 385 dp) verdrängten Verlauf, Konto und der Einklapp-Knopf den Bibliotheks-Tab.
 - Das Kontosymbol (Profilbild) ist durch ein Einstellungs-Symbol ersetzt (`Screen.Settings` wie vorher; das Konto liegt in den Einstellungen). Im Standard-Layout bleibt das Profilbild.
 - Symbol-Tabs der linken Spalte (Drei-Spalten-Ansicht): Die Tabs teilen sich die Breite (`weight`), statt feste 56 dp zu verlangen. In einer schmalen Spalte (683-dp-Fenster, Spalte ca. 211 dp) wurde der Bibliotheks-Tab vorher auf einen Punkt zusammengedrückt, nachdem Konto- und Einklapp-Knopf ihren Platz genommen hatten. Der Einklapp-Knopf ist 44 dp breit.
+
+## Phase 2, Paket 2: Last.fm-Künstlerdaten
+
+- Netzwerkaktualisierungen in `LastFmArtistCache.refresh` sind ausschließlich durch `Legacy.scrobbling` freigegeben. Ein wartender oder laufender Refresh wird bei Entzug dieser Freigabe abgebrochen, einschließlich API-/Web-Fallback. `lastFmEnabled` und Kontodaten sind keine zusätzliche Sperre.
+- Artist- und AboutArtist-ViewModel überspringen Netzwerkjobs ohne Freigabe, bereits gespeicherte Metadaten bleiben darstellbar. Suche nach weiteren Aufrufern der Künstler-Endpunkte ergab nur den gemeinsamen Cachepfad.
+- Onboarding und Datenschutzhinweis nennen die Last.fm-Künstlerabfragen und die Ausnahme des Standardlayouts ausdrücklich. Lyrics-Policy und alle nicht freigegebenen Befunde bleiben unverändert.
+

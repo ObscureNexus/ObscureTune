@@ -14,6 +14,7 @@ import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.state.GlobalYouTubeRepository
 import com.metrolist.shared.state.resolveArtistSubscribed
 import com.metrolist.shared.state.setArtistSubscribed
+import com.metrolist.shared.ui.ahu.Legacy
 import com.metrolist.shared.ui.localizedPageLoadError
 import com.metrolist.shared.utils.Logger
 import com.metrolist.shared.youtube.playback.PlaybackNetworkStateStore
@@ -246,6 +247,11 @@ class ArtistViewModel(
         val cache = LastFmArtistCache.shared
         lastFmLanguage = cache.currentLanguage()
         lastFmCacheJob?.cancel()
+        if (!Legacy.scrobbling) {
+            val cached = cache.get(cacheId)
+            _uiState.update { it.copy(lastFmPhotoUrl = cached?.photos?.firstOrNull()?.url, lastFmBio = cached?.summary) }
+            return
+        }
         lastFmCacheJob =
             scope.launch(Dispatchers.Default) {
                 cache.artist(cacheId).filterNotNull().collect { data ->
