@@ -25,6 +25,7 @@ import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.ui.ahu.AhuHostAudio
 import com.metrolist.shared.ui.ahu.AhuHostDownloads
 import com.metrolist.shared.ui.ahu.AhuSystemVolume
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.getString
 import org.koin.compose.koinInject
@@ -40,19 +41,17 @@ internal fun rememberAhuHostAudio(addToPlaylist: (List<SongItem>) -> Unit): AhuH
     val downloads =
         remember(context, scope, downloadManager, audioCache, requireNotifications) {
             object : AhuHostDownloads {
-                override suspend fun isDownloaded(songId: String): Boolean = audioCache.isDownloaded(songId)
+                override fun observeDownloaded(songId: String): Flow<Boolean> = audioCache.observeDownloaded(songId)
 
                 override fun toggle(
                     song: SongItem,
                     downloaded: Boolean,
-                    onDone: () -> Unit,
                 ) {
                     fun toast(text: String) = Toast.makeText(context, text, Toast.LENGTH_SHORT).show()
                     if (downloaded) {
                         scope.launch {
                             val removed = downloadManager.removeDownload(song)
                             toast(getString(if (removed) Res.string.removed_download else Res.string.download_not_found))
-                            onDone()
                         }
                     } else {
                         requireNotifications {
@@ -68,7 +67,6 @@ internal fun rememberAhuHostAudio(addToPlaylist: (List<SongItem>) -> Unit): AhuH
                                         getString(Res.string.could_not_queue_download)
                                     },
                                 )
-                                onDone()
                             }
                         }
                     }

@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.FilledIconButton
+import androidx.compose.material3.FilledIconToggleButton
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.FilledTonalIconToggleButton
 import androidx.compose.material3.Icon
@@ -37,7 +38,6 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -48,12 +48,15 @@ import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
+import com.metrolist.shared.generated.resources.action_download
 import com.metrolist.shared.generated.resources.action_like
 import com.metrolist.shared.generated.resources.add_to_playlist
 import com.metrolist.shared.generated.resources.ahu_audio
@@ -66,10 +69,12 @@ import com.metrolist.shared.generated.resources.next
 import com.metrolist.shared.generated.resources.pause
 import com.metrolist.shared.generated.resources.play
 import com.metrolist.shared.generated.resources.previous
+import com.metrolist.shared.generated.resources.remove_download
 import com.metrolist.shared.generated.resources.repeat
 import com.metrolist.shared.generated.resources.shuffle
 import com.metrolist.shared.generated.resources.sleep_timer
 import com.metrolist.shared.generated.resources.start_radio
+import com.metrolist.shared.generated.resources.unlike
 import com.metrolist.shared.generated.resources.volume_boost
 import com.metrolist.shared.playback.LocalPlayerSession
 import com.metrolist.shared.playback.SleepTimerState
@@ -88,6 +93,7 @@ import com.metrolist.shared.ui.player.PlayerProgressSlider
 import com.metrolist.shared.ui.player.QueueScreen
 import com.metrolist.shared.viewmodels.PlayerViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.flowOf
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.abs
 
@@ -366,11 +372,9 @@ private fun PlayerCellView(
     val uiState = context.uiState
     val session = LocalPlayerSession.current
     val downloads = LocalAhuHostAudio.current?.downloads
-    var downloaded by remember(context.song.id) { mutableStateOf(false) }
-    var downloadRefresh by remember { mutableIntStateOf(0) }
-    if (kind == AhuCell.DOWNLOAD) {
-        LaunchedEffect(context.song.id, downloadRefresh) { downloaded = downloads?.isDownloaded(context.song.id) ?: false }
-    }
+    val downloaded by remember(downloads, context.song.id, kind) {
+        if (kind == AhuCell.DOWNLOAD) downloads?.observeDownloaded(context.song.id) ?: flowOf(false) else flowOf(false)
+    }.collectAsState(false)
     val speed by (session?.playbackSpeedFlow ?: remember { MutableStateFlow(1f) }).collectAsState()
     val sleepState by (session?.sleepTimerState ?: remember { MutableStateFlow(SleepTimerState()) }).collectAsState()
     val shape = if (Ahu.carbon) RectangleShape else IconButtonDefaults.filledShape
@@ -383,13 +387,13 @@ private fun PlayerCellView(
             AhuCell.REPEAT -> if (uiState.repeatMode == REPEAT_ONE) MetrolistIcons.Rounded.RepeatOne else kind.icon
             else -> kind.icon
         }
+    val enabled = kind != AhuCell.VIDEO || uiState.isVideoAvailable
     val description =
-        if (kind ==
-            AhuCell.PLAY_PAUSE
-        ) {
-            stringResource(if (uiState.isPlaying) Res.string.pause else Res.string.play)
-        } else {
-            kind.title()
+        when (kind) {
+            AhuCell.PLAY_PAUSE -> stringResource(if (uiState.isPlaying) Res.string.pause else Res.string.play)
+            AhuCell.LIKE -> stringResource(if (uiState.isLiked) Res.string.unlike else Res.string.action_like)
+            AhuCell.DOWNLOAD -> stringResource(if (downloaded) Res.string.remove_download else Res.string.action_download)
+            else -> kind.title()
         }
     val onClick: () -> Unit =
         when (kind) {
@@ -407,7 +411,7 @@ private fun PlayerCellView(
             AhuCell.SHARE -> viewModel::shareSong
             AhuCell.SLEEP_TIMER -> context.onSleepTimer
             AhuCell.VIDEO -> viewModel::toggleVideoMode
-            AhuCell.DOWNLOAD -> ({ downloads?.toggle(context.song.toSongItem(), downloaded) { downloadRefresh++ } })
+            AhuCell.DOWNLOAD -> ({ downloads?.toggle(context.song.toSongItem(), downloaded) })
             AhuCell.SPEED -> ({ session?.setPlaybackSpeed(nextSpeed(speed)) })
         }
     val checked =
@@ -437,7 +441,7 @@ private fun PlayerCellView(
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Icon(
                         icon,
-                        contentDescription = description,
+                        contentDescription = null,
                         modifier = Modifier.size(24.dp).graphicsLayer { scaleX = if (kind == AhuCell.FORWARD) 1f else -1f },
                     )
                     Text(text = seekLabel.toString(), style = MaterialTheme.typography.labelSmall)
@@ -445,23 +449,36 @@ private fun PlayerCellView(
             }
 
             else -> {
-                Icon(icon, contentDescription = description, modifier = Modifier.size(if (center) 48.dp else 28.dp))
+                Icon(icon, contentDescription = null, modifier = Modifier.size(if (center) 48.dp else 28.dp))
             }
         }
     }
-    if (center) {
-        FilledIconButton(onClick = onClick, shape = shape, modifier = modifier.ahuCellBorder(), content = content)
+    val buttonModifier =
+        modifier.ahuCellBorder().focusOutline(shape).semantics {
+            contentDescription = description
+        }
+    if (center && kind.isToggle) {
+        FilledIconToggleButton(
+            checked = checked,
+            onCheckedChange = { onClick() },
+            enabled = enabled,
+            shape = shape,
+            modifier = buttonModifier,
+            content = content,
+        )
+    } else if (center) {
+        FilledIconButton(onClick = onClick, enabled = enabled, shape = shape, modifier = buttonModifier, content = content)
     } else if (kind.isToggle) {
         FilledTonalIconToggleButton(
             checked = checked,
             onCheckedChange = { onClick() },
-            enabled = kind != AhuCell.VIDEO || uiState.isVideoAvailable,
+            enabled = enabled,
             shape = shape,
-            modifier = modifier.ahuCellBorder().focusOutline(shape),
+            modifier = buttonModifier,
             content = content,
         )
     } else {
-        FilledTonalIconButton(onClick = onClick, shape = shape, modifier = modifier.ahuCellBorder().focusOutline(shape), content = content)
+        FilledTonalIconButton(onClick = onClick, enabled = enabled, shape = shape, modifier = buttonModifier, content = content)
     }
 }
 

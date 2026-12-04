@@ -8,6 +8,7 @@ package com.metrolist.shared.ui.ahu
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.staticCompositionLocalOf
 import com.metrolist.shared.model.SongItem
+import kotlinx.coroutines.flow.Flow
 
 /** The device's media volume (the system volume of the music stream), which only the host platform can read and set. */
 interface AhuSystemVolume {
@@ -28,13 +29,12 @@ class AhuHostAudio(
 
 /** Download state and toggle of a single song, provided by the host platform. */
 interface AhuHostDownloads {
-    suspend fun isDownloaded(songId: String): Boolean
+    fun observeDownloaded(songId: String): Flow<Boolean>
 
-    /** Downloads the song, or removes the download when it already exists; [onDone] runs afterwards. */
+    /** Queues the song, or removes its completed download. Completion is observed through [observeDownloaded]. */
     fun toggle(
         song: SongItem,
         downloaded: Boolean,
-        onDone: () -> Unit,
     )
 }
 

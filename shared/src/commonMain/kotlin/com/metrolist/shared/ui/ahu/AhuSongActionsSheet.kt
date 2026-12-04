@@ -14,13 +14,9 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
@@ -37,6 +33,7 @@ import com.metrolist.shared.ui.components.PlayerMenuAction
 import com.metrolist.shared.ui.components.PlayerMenuActionGroup
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.viewmodels.PlayerViewModel
+import kotlinx.coroutines.flow.flowOf
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -54,9 +51,9 @@ fun AhuSongActionsSheet(
     val songItem = song.toSongItem()
     val addToPlaylist = LocalAhuHostAudio.current?.addToPlaylist
     val downloads = LocalAhuHostAudio.current?.downloads
-    var downloaded by remember(song.id) { mutableStateOf(false) }
-    var refresh by remember { mutableIntStateOf(0) }
-    LaunchedEffect(song.id, refresh) { downloaded = downloads?.isDownloaded(song.id) ?: false }
+    val downloaded by remember(downloads, song.id) {
+        downloads?.observeDownloaded(song.id) ?: flowOf(false)
+    }.collectAsState(false)
     val entryKey = ui.queueEntryKeys.getOrNull(ui.currentQueueIndex)
     val actions =
         listOfNotNull(
@@ -76,7 +73,7 @@ fun AhuSongActionsSheet(
                     icon = if (downloaded) MetrolistIcons.Outlined.OfflinePin else MetrolistIcons.Outlined.Download,
                     title = stringResource(if (downloaded) Res.string.remove_download else Res.string.action_download),
                     selected = downloaded,
-                ) { it.toggle(songItem, downloaded) { refresh++ } }
+                ) { it.toggle(songItem, downloaded) }
             },
             PlayerMenuAction(MetrolistIcons.AutoMirrored.Filled.PlaylistPlay, stringResource(Res.string.play_next)) {
                 viewModel.addToQueue(songItem, playNext = true)

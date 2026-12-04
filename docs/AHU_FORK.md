@@ -477,3 +477,9 @@ Im flachen Theme sind Zurück und Weiter schlichte Tasten ohne Füllung (vorher 
 - Artist- und AboutArtist-ViewModel überspringen Netzwerkjobs ohne Freigabe, bereits gespeicherte Metadaten bleiben darstellbar. Suche nach weiteren Aufrufern der Künstler-Endpunkte ergab nur den gemeinsamen Cachepfad.
 - Onboarding und Datenschutzhinweis nennen die Last.fm-Künstlerabfragen und die Ausnahme des Standardlayouts ausdrücklich. Lyrics-Policy und alle nicht freigegebenen Befunde bleiben unverändert.
 
+## Phase 2, Paket 3: Playerzellen und Downloadstatus
+
+- Player und Songaktionen beobachten den vorhandenen Room-Downloadstatus als Flow; Datei-Verfügbarkeit wird bei Statusänderung ebenfalls geprüft. Abschluss, Entfernen und Änderungen aus anderen Menüs werden ohne erneutes Öffnen sichtbar. Der Host meldet Einreihen nicht mehr als abgeschlossenen Download zurück.
+- Für große und kleine Playerzellen gelten dieselben Regeln für Verfügbarkeit, Aktionsname, Togglezustand und Fokus. Im Mittelplatz wird bei Togglefunktionen die gefüllte Material-Togglevariante verwendet; Play behält die gefüllte große Taste. Keine Änderung an Paletten oder Anordnung.
+- Aktionsnamen bleiben auch bei Ladeindikator und Geschwindigkeitsanzeige zugänglich; Like und Download benennen die aktuelle Gegenaktion.
+

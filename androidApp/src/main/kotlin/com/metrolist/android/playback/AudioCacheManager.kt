@@ -54,8 +54,12 @@ import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.datetime.TimeZone
@@ -268,6 +272,14 @@ class AudioCacheManager(
     private val storageLock = AudioStorageLock()
     private val cacheGeneration = AtomicLong()
     internal val sabrPlaybackCache = SabrPlaybackCache()
+
+    fun observeDownloaded(songId: String): Flow<Boolean> =
+        database
+            .dao()
+            .isSongDownloaded(songId)
+            .map { recorded -> recorded && isDownloaded(songId) }
+            .distinctUntilChanged()
+            .flowOn(Dispatchers.IO)
 
     suspend fun isDownloaded(songId: String): Boolean =
         withContext(Dispatchers.IO) {
