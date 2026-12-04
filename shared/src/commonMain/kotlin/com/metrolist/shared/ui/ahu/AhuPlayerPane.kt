@@ -257,10 +257,20 @@ fun AhuPlayerPane(
                         color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.padding(horizontal = AhuSpacing.M, vertical = AhuSpacing.S),
+                        modifier =
+                            Modifier
+                                .fillMaxWidth()
+                                .ahuEdges(MaterialTheme.colorScheme.outline, top = true)
+                                .padding(horizontal = AhuSpacing.M, vertical = AhuSpacing.S),
                     )
                 } else if (!(compact && tab == PlayerPaneTab.QUEUE)) {
-                    Column(Modifier.padding(horizontal = AhuSpacing.M)) {
+                    // A line above the title frame separates it from the cover, like the lines around the seek bar.
+                    Column(
+                        Modifier
+                            .fillMaxWidth()
+                            .ahuEdges(MaterialTheme.colorScheme.outline, top = true)
+                            .padding(horizontal = AhuSpacing.M, vertical = AhuSpacing.S),
+                    ) {
                         Text(
                             text = song.title,
                             style = MaterialTheme.typography.headlineSmall,

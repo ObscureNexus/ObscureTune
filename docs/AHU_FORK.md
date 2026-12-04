@@ -511,3 +511,7 @@ Auf Unterseiten ist die untere Leiste ausgeblendet; der Streifen der Systemgeste
 
 Neues eigenes Thema (keine fremde Palette, kein Eintrag in `THIRD_PARTY_THEMES.md`): `ThemeMode.AMOLED_BLACK` am Ende des Enums (die gespeicherten Ordinale der übrigen Themes bleiben unverändert). Tokens `AmoledBlack` in `AhuTheme.kt`: Hintergrund `#000000`, Ebenen `#0B0B0B`/`#181818`/`#262626`, Akzent Carbon-Blau `#4589FF` mit schwarzer Schrift darauf, Schrift `#F4F4F4`, Sekundärschrift `#A8A8A8`. Schrift IBM Plex wie bei Carbon, kein Paar mit hellem Gegenstück. Eingetragen in Picker (`AhuThemes`), Vorschau, Namen (`theme_mode_amoled_black`, nur Basiskatalog), Dunkel-Zuordnung und Widget-Farben.
 
+## Trennlinie über dem Titelblock im Player
+
+Im Player-Bereich und im Vollbild-Player trennt eine 1-dp-Linie (`outline`, wie die Linien um die Fortschrittsleiste) das Cover vom Block mit Titel und Künstler (`ahuEdges(top = true)`), in beiden Varianten (einzeilig bei geringer Höhe und zweizeilig). Gilt für alle flachen Themes.
+
