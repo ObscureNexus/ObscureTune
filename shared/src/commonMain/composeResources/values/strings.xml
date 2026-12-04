@@ -3402,7 +3402,7 @@
     <!-- Translators: Label for privacy policy in the onboarding. -->
     <!-- Translators: Imperative action label for notification downloads in the onboarding. -->
     <string name="onboarding_welcome_title" translatable="false">Welcome to ObscureTune</string>
-    <string name="onboarding_privacy_local">This app sends no analytics or crash reports. Your data stays on this device; the app talks to YouTube Music and to services you switch on yourself. Artist pages also contact Last.fm in the standard layout, or when you enable Scrobbling under Legacy features.</string>
+    <string name="onboarding_privacy_local">This app sends no analytics or crash reports. Your data stays on this device; the app talks to YouTube Music and to services you switch on yourself. Artist pages contact Last.fm only when you enable Scrobbling under Legacy features.</string>
     <string name="onboarding_notification_downloads">Download progress</string>
     <!-- Translators: Label for notification playback in the onboarding. -->
     <string name="onboarding_notification_playback">Reliable background playback</string>
@@ -4801,9 +4801,9 @@
     <string name="privacy_statement_lyrics_title">Lyrics</string>
     <string name="privacy_statement_lyrics">Lyrics are off until you enable them under Legacy features. Once enabled, the title, artist, album and duration of the playing track are sent to the lyrics services in the lyrics settings, all of which are enabled by default. Disable them there to stop these requests.</string>
     <string name="privacy_statement_optional_title">Optional services</string>
-    <string name="privacy_statement_optional">These stay off until you switch them on: Discord status, ListenBrainz scrobbling, Listen Together, SponsorBlock, lyrics translation and the artist blocklist download. Each one sends only the data it needs to its own server. Artist pages use Last.fm for artist names, photos and biographies in the standard layout, or when Scrobbling is enabled under Legacy features.</string>
+    <string name="privacy_statement_optional">These stay off until you switch them on: Discord status, ListenBrainz scrobbling, Listen Together, SponsorBlock, lyrics translation and the artist blocklist download. Each one sends only the data it needs to its own server. Artist pages use Last.fm for artist names, photos and biographies only when Scrobbling is enabled under Legacy features.</string>
     <string name="privacy_statement_local_title">Stored on this device</string>
-    <string name="privacy_statement_local">Library, listening history, downloads, cache, settings and key bindings live in the private storage of the app. Uninstalling the app removes them. A backup file exists only if you export one.</string>
+    <string name="privacy_statement_local">Library, listening history, cache, settings and key bindings live in the private storage of the app, and so do downloads unless you choose the shared music folder or another folder in the download settings. Uninstalling the app removes the private data; files in a shared or chosen folder stay. Backup files exist only if you export one or switch on automatic backups, and Android's cloud backup does not include the library database.</string>
     <string name="ahu_keys_title">Keys and steering wheel buttons</string>
     <string name="ahu_keys_desc">Tap an action, then press the key or steering wheel button to assign. The navigation keys work wherever no text is being typed. W, A, S and D move, E selects and Q goes back by default.</string>
     <string name="ahu_keys_press">Press a key now</string>
