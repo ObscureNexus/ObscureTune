@@ -83,9 +83,14 @@ internal fun MobilePlaylistActions(
     val userPlaylists by database.dao().editablePlaylistsByCreateDateAsc().collectAsState(initial = null)
     val signedIn = AuthManager().isLoggedIn
     val hiddenVersion by HiddenLibraryItems.version.collectAsState()
+    val lastAddedId = Settings.shared.lastAddedPlaylistId
+    // The playlist a song was added to last comes first, so adding several songs to one playlist takes a single tap each.
     val editablePlaylists =
-        remember(userPlaylists, signedIn, hiddenVersion, Settings.shared.hiddenLibraryPlaylistsJson) {
-            userPlaylists.orEmpty().selectablePlaylistDetails(signedIn, HiddenLibraryItems.keys())
+        remember(userPlaylists, signedIn, hiddenVersion, Settings.shared.hiddenLibraryPlaylistsJson, lastAddedId) {
+            userPlaylists
+                .orEmpty()
+                .selectablePlaylistDetails(signedIn, HiddenLibraryItems.keys())
+                .sortedByDescending { it.id == lastAddedId }
         }
     val songIds = workflow.songs.mapTo(mutableSetOf()) { it.id }
     var playtimes by remember(editablePlaylists) { mutableStateOf(emptyMap<String, Long?>()) }
@@ -120,6 +125,15 @@ internal fun MobilePlaylistActions(
             readOnlyPlaylists.map { it.playlist },
             songIds,
         ).collect { readOnlyMembership = it }
+    }
+    // The last used playlist starts selected, unless the song is in it already.
+    LaunchedEffect(workflow.song?.id, editablePlaylists, membership) {
+        val first = editablePlaylists.firstOrNull()
+        if (workflow.song != null && first != null && first.id == lastAddedId && first.id !in membership &&
+            workflow.selectedPlaylists.isEmpty() && workflow.completedIds.isEmpty()
+        ) {
+            workflow.togglePlaylist(first.playlist)
+        }
     }
     LaunchedEffect(workflow.song != null, signedIn) {
         if (workflow.song != null && signedIn && GlobalYouTubeRepository.instance.canManagePlaylists()) {

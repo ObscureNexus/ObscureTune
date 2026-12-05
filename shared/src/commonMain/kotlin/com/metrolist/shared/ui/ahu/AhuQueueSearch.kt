@@ -7,6 +7,7 @@ package com.metrolist.shared.ui.ahu
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -20,8 +21,12 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.input.ImeAction
@@ -109,13 +114,19 @@ internal fun fuzzyRankTracks(
         .map { it.first }
 }
 
-/** Search line at the bottom of the queue: flat field with a clear button. */
+/**
+ * Search line at the bottom of the queue: flat field with a clear button. With [onClose] the button always closes the
+ * line (and clears the query), and the field takes the focus when the line appears.
+ */
 @Composable
 fun AhuQueueSearchBar(
     query: String,
     onQueryChange: (String) -> Unit,
     modifier: Modifier = Modifier,
+    onClose: (() -> Unit)? = null,
 ) {
+    val focusRequester = remember { FocusRequester() }
+    LaunchedEffect(onClose != null) { if (onClose != null) focusRequester.requestFocus() }
     Row(
         modifier =
             modifier
@@ -146,13 +157,41 @@ fun AhuQueueSearchBar(
                 textStyle = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSurface),
                 cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().focusRequester(focusRequester),
             )
         }
-        if (query.isNotEmpty()) {
-            IconButton(onClick = { onQueryChange("") }, modifier = Modifier.size(Ahu.MIN_TOUCH_DP.dp)) {
-                Icon(MetrolistIcons.Default.Clear, contentDescription = stringResource(Res.string.clear_search))
+        if (onClose != null || query.isNotEmpty()) {
+            IconButton(onClick = { if (onClose != null) onClose() else onQueryChange("") }, modifier = Modifier.size(Ahu.MIN_TOUCH_DP.dp)) {
+                Icon(
+                    MetrolistIcons.Default.Clear,
+                    contentDescription = stringResource(Res.string.clear_search),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
         }
+    }
+}
+
+/** A search symbol that floats over the queue; a tap opens the search line. */
+@Composable
+fun AhuFloatingSearchButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val outline = MaterialTheme.colorScheme.outline
+    Box(
+        modifier =
+            modifier
+                .size(Ahu.MIN_TOUCH_DP.dp)
+                .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                .border(1.dp, outline)
+                .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            MetrolistIcons.Outlined.Search,
+            contentDescription = stringResource(Res.string.ahu_queue_search_hint),
+            tint = MaterialTheme.colorScheme.onSurface,
+        )
     }
 }

@@ -333,6 +333,7 @@ class Settings(
     var themeMode by preference(ThemeMode.MUTAGEN_OOZE)
     var useThemeFont by preference(true)
     var carbonIcons by preference(true)
+    var lastAddedPlaylistId by preference("")
     var autoResumeOnStart by preference(false)
     var startVolumePercent by preference(0)
     var pauseForPrompts by preference(false)

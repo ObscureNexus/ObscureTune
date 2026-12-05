@@ -595,6 +595,8 @@ class ScrobbleManager internal constructor(
 
     private fun currentAccounts(nowPlaying: Boolean = false): List<ScrobbleAccount> =
         accountsOverride?.invoke(nowPlaying) ?: buildList {
+            // A private session sends nothing, like the paused listen history.
+            if (Settings.shared.pauseListenHistory) return@buildList
             if (Settings.shared.lastFmEnabled &&
                 Settings.shared.lastFmActivityEnabled &&
                 (!nowPlaying || (Settings.shared.lastFmUseNowPlaying && !Settings.shared.lastFmSessionExpired))

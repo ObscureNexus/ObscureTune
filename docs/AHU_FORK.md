@@ -545,3 +545,9 @@ Die Bibliothek liest ihren gespeicherten Stand erst, wenn der Tab geöffnet wird
 
 Alle Symbole laufen über `materialSymbol(name, …)`. Ist der Schalter *Carbon icons* (Display, Standard an, Neustart nötig) gesetzt und gibt es für den Namen einen Eintrag in `CarbonIconData.kt`, wird stattdessen die Carbon-Form (32-px-Raster) gezeichnet; 188 Symbole sind zugeordnet, der Rest (Marken, Status-Badges) bleibt Material. Quelle und Lizenz (Apache-2.0): `docs/THIRD_PARTY_ICONS.md`; erzeugt mit `scripts/generate_carbon_icons.py`.
 
+## Ideenliste (Dezember): neue Funktionen
+
+- **Private Sitzung:** Player-Taste `PRIVATE` (frei belegbar) und Eintrag in den Songaktionen schalten `pauseListenHistory`; im privaten Zustand senden auch Last.fm und ListenBrainz nichts (`ScrobbleManager.currentAccounts`).
+- **Playlist-Schnellzugriff:** Die zuletzt benutzte Playlist (`lastAddedPlaylistId`) steht im Auswahlfenster oben und ist vorgewählt, wenn der Titel dort noch nicht liegt.
+- **Tab-Leiste im Vollbild-Player** blendet beim Scrollen von Listen aus und beim Hochscrollen wieder ein.
+- **Suche in der Warteschlange (Vollbild-Player):** Statt der festen Suchzeile unten schwebt ein Suchsymbol über der Liste (`AhuFloatingSearchButton`); ein Tipp blendet die Suchzeile ein (mit Fokus im Feld), der Schließen-Knopf leert die Suche und blendet sie wieder aus. Im Drei-Spalten-Layout bleibt die feste Zeile.

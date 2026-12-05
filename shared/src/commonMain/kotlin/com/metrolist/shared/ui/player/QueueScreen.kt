@@ -162,6 +162,7 @@ import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.AhuCircle
+import com.metrolist.shared.ui.ahu.AhuFloatingSearchButton
 import com.metrolist.shared.ui.ahu.AhuQueueSearchBar
 import com.metrolist.shared.ui.ahu.AhuQueueSyncButton
 import com.metrolist.shared.ui.ahu.AhuSpacing
@@ -418,6 +419,8 @@ fun QueueScreen(
     val hasSelection = state.selectedEntryKeys.isNotEmpty()
     var draggingEntryKey by remember { mutableStateOf<Long?>(null) }
     var searchQuery by remember { mutableStateOf("") }
+    // In the full-screen player the search line stays hidden behind a floating symbol until it is tapped.
+    var searchOpen by remember { mutableStateOf(false) }
     val isUnlocked = !Settings.shared.isQueueLocked
     val isTv = LocalIsTv.current
     val swipeToRemoveWhenLocked = !isDesktopPanel && !isTv && Settings.shared.swipeToRemoveFromQueue
@@ -922,6 +925,12 @@ fun QueueScreen(
                             }
                         }
                     }
+                    if (searchBarEnabled && headerScrolls && !searchOpen) {
+                        AhuFloatingSearchButton(
+                            onClick = { searchOpen = true },
+                            modifier = Modifier.align(Alignment.BottomEnd).padding(AhuSpacing.M),
+                        )
+                    }
                     if (searchQuery.isNotBlank()) {
                         // Search results replace the list while a query is typed; reordering is off then.
                         val results = remember(searchQuery, allTracks) { fuzzyRankTracks(searchQuery, allTracks) }
@@ -952,8 +961,20 @@ fun QueueScreen(
                         }
                     }
                 }
-                if (searchBarEnabled) {
-                    AhuQueueSearchBar(query = searchQuery, onQueryChange = { searchQuery = it })
+                if (searchBarEnabled && (!headerScrolls || searchOpen)) {
+                    AhuQueueSearchBar(
+                        query = searchQuery,
+                        onQueryChange = { searchQuery = it },
+                        onClose =
+                            if (headerScrolls) {
+                                {
+                                    searchQuery = ""
+                                    searchOpen = false
+                                }
+                            } else {
+                                null
+                            },
+                    )
                 }
             }
         }

@@ -25,6 +25,7 @@ import com.metrolist.shared.generated.resources.next
 import com.metrolist.shared.generated.resources.play
 import com.metrolist.shared.generated.resources.playback_speed
 import com.metrolist.shared.generated.resources.previous
+import com.metrolist.shared.generated.resources.private_session
 import com.metrolist.shared.generated.resources.repeat
 import com.metrolist.shared.generated.resources.share
 import com.metrolist.shared.generated.resources.shuffle
@@ -60,11 +61,12 @@ enum class AhuCell(
     VIDEO(Res.string.video),
     DOWNLOAD(Res.string.action_download),
     SPEED(Res.string.playback_speed),
+    PRIVATE(Res.string.private_session),
     ;
 
     /** Whether the button shows an on/off state, drawn as a toggle. */
     val isToggle: Boolean
-        get() = this in setOf(LIKE, SHUFFLE, REPEAT, AUDIO, SLEEP_TIMER, VIDEO, DOWNLOAD, SPEED)
+        get() = this in setOf(LIKE, SHUFFLE, REPEAT, AUDIO, SLEEP_TIMER, VIDEO, DOWNLOAD, SPEED, PRIVATE)
 
     val icon: ImageVector
         get() =
@@ -84,6 +86,7 @@ enum class AhuCell(
                 VIDEO -> MetrolistIcons.Filled.Movie
                 DOWNLOAD -> MetrolistIcons.Outlined.Download
                 SPEED -> MetrolistIcons.Filled.Speed
+                PRIVATE -> MetrolistIcons.Filled.VisibilityOff
             }
 }
 

@@ -5,6 +5,9 @@
 
 package com.metrolist.shared.ui.ahu
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
@@ -44,10 +47,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
@@ -100,6 +108,9 @@ import kotlin.math.abs
 private const val REPEAT_OFF = 0
 private const val REPEAT_ONE = 1
 private const val MILLIS_PER_SECOND = 1000L
+
+/** How far a list has to be scrolled before the tab header hides or returns. */
+private val HEADER_SCROLL_DISTANCE = 24.dp
 
 /**
  * Right pane of the AHU three-pane layout: the current track with large transport controls.
@@ -154,35 +165,67 @@ fun AhuPlayerPane(
         // On a low display the controls shrink and the title shares one line, so the tab content keeps some room.
         val tight = maxHeight < TIGHT_HEIGHT
         val cellHeight = if (tight) TIGHT_CELL_HEIGHT else Ahu.MIN_TOUCH_DP.dp
+        // The stand-alone pane hides its tab header while a list is scrolled down and shows it again on the way up.
+        var headerVisible by remember { mutableStateOf(true) }
+        LaunchedEffect(tab) { headerVisible = true }
+        val scrollThreshold = with(LocalDensity.current) { HEADER_SCROLL_DISTANCE.toPx() }
+        val hideHeaderOnScroll =
+            remember(compact, scrollThreshold) {
+                object : NestedScrollConnection {
+                    private var travelled = 0f
+
+                    override fun onPreScroll(
+                        available: Offset,
+                        source: NestedScrollSource,
+                    ): Offset {
+                        if (!compact) return Offset.Zero
+                        if (available.y * travelled < 0f) travelled = 0f
+                        travelled += available.y
+                        if (travelled < -scrollThreshold) {
+                            headerVisible = false
+                        } else if (travelled > scrollThreshold) {
+                            headerVisible = true
+                        }
+                        return Offset.Zero
+                    }
+                }
+            }
         // No bottom padding: like the queue, the pane runs down to the system bar.
         Column(Modifier.fillMaxSize()) {
-            AhuPaneTabs(
-                selected = tab,
-                onSelect = selectTab,
-                tabs = tabs,
-                leading =
-                    if (compact &&
-                        onCollapse != null
-                    ) {
-                        { PaneEdgeButton(MetrolistIcons.Rounded.KeyboardArrowDown, stringResource(Res.string.collapse), onCollapse) }
-                    } else {
-                        null
-                    },
-                trailing =
-                    if (compact &&
-                        onMenu != null
-                    ) {
-                        { PaneEdgeButton(MetrolistIcons.Rounded.MoreVert, stringResource(Res.string.more_options), onMenu) }
-                    } else {
-                        null
-                    },
-            )
+            AnimatedVisibility(
+                visible = headerVisible || !compact,
+                enter = expandVertically(),
+                exit = shrinkVertically(),
+            ) {
+                AhuPaneTabs(
+                    selected = tab,
+                    onSelect = selectTab,
+                    tabs = tabs,
+                    leading =
+                        if (compact &&
+                            onCollapse != null
+                        ) {
+                            { PaneEdgeButton(MetrolistIcons.Rounded.KeyboardArrowDown, stringResource(Res.string.collapse), onCollapse) }
+                        } else {
+                            null
+                        },
+                    trailing =
+                        if (compact &&
+                            onMenu != null
+                        ) {
+                            { PaneEdgeButton(MetrolistIcons.Rounded.MoreVert, stringResource(Res.string.more_options), onMenu) }
+                        } else {
+                            null
+                        },
+                )
+            }
             // Like the full-screen player, the pane runs edge to edge, with no margins or gaps between the blocks.
             Column(Modifier.fillMaxWidth().weight(1f)) {
                 Box(
                     Modifier
                         .fillMaxWidth()
                         .weight(1f)
+                        .nestedScroll(hideHeaderOnScroll)
                         .pointerInput(tabs, tab) {
                             // Swiping sideways moves to the neighbouring tab.
                             var travelled = 0f
@@ -423,6 +466,7 @@ private fun PlayerCellView(
             AhuCell.VIDEO -> viewModel::toggleVideoMode
             AhuCell.DOWNLOAD -> ({ downloads?.toggle(context.song.toSongItem(), downloaded) })
             AhuCell.SPEED -> ({ session?.setPlaybackSpeed(nextSpeed(speed)) })
+            AhuCell.PRIVATE -> ({ Settings.shared.pauseListenHistory = !Settings.shared.pauseListenHistory })
         }
     val checked =
         when (kind) {
@@ -434,6 +478,7 @@ private fun PlayerCellView(
             AhuCell.VIDEO -> uiState.isVideoModeActive
             AhuCell.DOWNLOAD -> downloaded
             AhuCell.SPEED -> speed != 1f
+            AhuCell.PRIVATE -> Settings.shared.pauseListenHistory
             else -> false
         }
     val seekLabel = if (kind == AhuCell.REWIND || kind == AhuCell.FORWARD) context.seekSeconds else null

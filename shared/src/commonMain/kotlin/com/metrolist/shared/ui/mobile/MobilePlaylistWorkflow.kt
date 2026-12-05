@@ -18,6 +18,7 @@ import com.metrolist.shared.playlist.addSongToStoredPlaylist
 import com.metrolist.shared.playlist.addSongsToLocalPlaylist
 import com.metrolist.shared.playlist.createStoredLocalPlaylist
 import com.metrolist.shared.playlist.createStoredPlaylist
+import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.state.GlobalYouTubeRepository
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -229,6 +230,7 @@ internal class MobilePlaylistWorkflow(
         }
         completedIds = completedIds + playlist.id
         val added = addedCounts[playlist.id] ?: 0
+        if (added > 0) Settings.shared.lastAddedPlaylistId = playlist.id
         if (added > 0) completions = completions + PlaylistAddCompletion(playlist.name, added)
     }
 }

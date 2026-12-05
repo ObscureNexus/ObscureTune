@@ -25,9 +25,11 @@ import com.metrolist.shared.generated.resources.action_like
 import com.metrolist.shared.generated.resources.add_to_playlist
 import com.metrolist.shared.generated.resources.add_to_queue
 import com.metrolist.shared.generated.resources.play_next
+import com.metrolist.shared.generated.resources.private_session
 import com.metrolist.shared.generated.resources.remove_download
 import com.metrolist.shared.generated.resources.remove_from_queue
 import com.metrolist.shared.generated.resources.unlike
+import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.components.ModalBottomSheet
 import com.metrolist.shared.ui.components.PlayerMenuAction
 import com.metrolist.shared.ui.components.PlayerMenuActionGroup
@@ -75,6 +77,12 @@ fun AhuSongActionsSheet(
                     selected = downloaded,
                 ) { it.toggle(songItem, downloaded) }
             },
+            PlayerMenuAction(
+                // The eye is crossed out while the session is private.
+                icon = if (Settings.shared.pauseListenHistory) MetrolistIcons.Filled.VisibilityOff else MetrolistIcons.Filled.Visibility,
+                title = stringResource(Res.string.private_session),
+                selected = Settings.shared.pauseListenHistory,
+            ) { Settings.shared.pauseListenHistory = !Settings.shared.pauseListenHistory },
             PlayerMenuAction(MetrolistIcons.AutoMirrored.Filled.PlaylistPlay, stringResource(Res.string.play_next)) {
                 viewModel.addToQueue(songItem, playNext = true)
                 onDismiss()
