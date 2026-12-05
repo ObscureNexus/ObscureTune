@@ -332,6 +332,7 @@ class Settings(
     var dynamicTheme by preference(true)
     var themeMode by preference(ThemeMode.MUTAGEN_OOZE)
     var useThemeFont by preference(true)
+    var carbonIcons by preference(true)
     var autoResumeOnStart by preference(false)
     var startVolumePercent by preference(0)
     var pauseForPrompts by preference(false)

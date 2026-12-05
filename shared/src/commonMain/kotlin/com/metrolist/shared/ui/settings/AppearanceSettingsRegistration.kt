@@ -18,6 +18,8 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.metrolist.shared.generated.resources.*
+import com.metrolist.shared.generated.resources.carbon_icons
+import com.metrolist.shared.generated.resources.carbon_icons_desc
 import com.metrolist.shared.settings.AnimatedCoverResolution
 import com.metrolist.shared.settings.AppLayout
 import com.metrolist.shared.settings.DensityScale
@@ -136,6 +138,12 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     checked = settings.useThemeFont,
                 ) { settings.useThemeFont = it }
             }
+            switch(
+                id = "carbonIcons",
+                title = stringResource(Res.string.carbon_icons),
+                description = stringResource(Res.string.carbon_icons_desc),
+                checked = settings.carbonIcons,
+            ) { settings.carbonIcons = it }
             if (host.platform == SettingsPlatform.DESKTOP) {
                 switch(
                     id = "matugen",

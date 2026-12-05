@@ -540,3 +540,8 @@ Der Offline-Schalter hing nur am gemeinsamen OkHttp-Client; Media3 und der Liste
 ## Bibliothek: Namen zuerst und Vorladen
 
 Die Bibliothek liest ihren gespeicherten Stand erst, wenn der Tab geöffnet wird; davor zeigt sie einen Ladekreis. Zwei Änderungen in `LibraryViewModel`: (1) 1,5 s nach dem Start wird die gespeicherte Bibliothek einmal im Hintergrund geladen (`WARM_UP_DELAY`), solange noch nichts da ist und der Tab nicht aktiv ist; beim Öffnen steht die Liste dann schon (die Beobachtung der Datenbank startet wie bisher beim Öffnen). (2) Beim Laden werden zuerst die Playlist-Namen in einer günstigen Abfrage veröffentlicht (`publishPlaylistNamesFirst`), danach folgen Verlaufs-Playlists, Statistik, Songs, Alben und Künstler. Die Auswahl der Playlists (`libraryPlaylistEntities`) ist für beide Wege dieselbe.
+
+## Symbolsatz im Carbon-Stil
+
+Alle Symbole laufen über `materialSymbol(name, …)`. Ist der Schalter *Carbon icons* (Display, Standard an, Neustart nötig) gesetzt und gibt es für den Namen einen Eintrag in `CarbonIconData.kt`, wird stattdessen die Carbon-Form (32-px-Raster) gezeichnet; 188 Symbole sind zugeordnet, der Rest (Marken, Status-Badges) bleibt Material. Quelle und Lizenz (Apache-2.0): `docs/THIRD_PARTY_ICONS.md`; erzeugt mit `scripts/generate_carbon_icons.py`.
+

@@ -249,6 +249,7 @@ Included components:
 
 - IBM Plex Sans, SIL Open Font License 1.1 ([docs/THIRD_PARTY_FONTS.md](docs/THIRD_PARTY_FONTS.md))
 - Colour palettes of the GitHub, Gruvbox Material, Tokyo Night and Dracula themes, MIT ([docs/THIRD_PARTY_THEMES.md](docs/THIRD_PARTY_THEMES.md))
+- Icon outlines from IBM Carbon (Apache-2.0, [docs/THIRD_PARTY_ICONS.md](docs/THIRD_PARTY_ICONS.md)) and Google Material Symbols (Apache-2.0)
 - Open source libraries under their own licences
 
 YouTube and YouTube Music are trademarks of Google LLC. This project is not affiliated with Google or YouTube.
