@@ -333,7 +333,11 @@ class Settings(
     var themeMode by preference(ThemeMode.MUTAGEN_OOZE)
     var useThemeFont by preference(true)
     var carbonIcons by preference(true)
+
+    /** Switches off animated covers, screen transitions and the loading shimmer for weak devices. */
+    var liteMode by preference(false)
     var lastAddedPlaylistId by preference("")
+    var libraryDownloadedOnly by preference(false)
     var autoResumeOnStart by preference(false)
     var startVolumePercent by preference(0)
     var pauseForPrompts by preference(false)
@@ -465,12 +469,15 @@ class Settings(
     var hasCanvasToggle = false
 
     val isCanvasEnabled: Boolean
-        get() = if (hasCanvasToggle) playerCanvasEnabled else enableAnimatedCovers
+        get() = !liteMode && (if (hasCanvasToggle) playerCanvasEnabled else enableAnimatedCovers)
 
     val isAnimatedArtworkOrCanvasEnabled: Boolean
-        get() = isCanvasEnabled || enableAnimatedCovers
+        get() = !liteMode && (isCanvasEnabled || enableAnimatedCovers)
 
     var audioQuality by preference("AUTO")
+
+    /** Quality while the device uses mobile data: "SAME" keeps [audioQuality], otherwise one of its values. */
+    var audioQualityMobile by preference("SAME")
     var audioNormalization by preference(false)
     var loudnessLevel by preference(LoudnessLevelKey, LoudnessLevel.BALANCED)
     var volume by preference(0.7f)

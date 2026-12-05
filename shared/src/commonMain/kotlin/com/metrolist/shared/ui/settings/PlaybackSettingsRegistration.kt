@@ -96,6 +96,18 @@ internal fun SettingsUiRegistryBuilder.registerPlaybackSettings(host: SharedSett
                 settings.audioQuality = it
                 host.onSettingChanged(SettingsChangeEffect.AUDIO, null)
             }
+            val mobileChoices = listOf(SettingsChoice("SAME", stringResource(Res.string.audio_quality_same))) + audioQualityChoices
+            choice(
+                id = "audioQualityMobile",
+                title = stringResource(Res.string.audio_quality_mobile),
+                valueLabel = mobileChoices.firstOrNull { it.id == settings.audioQualityMobile }?.label,
+                choices = mobileChoices,
+                selectedChoiceId = settings.audioQualityMobile,
+                description = stringResource(Res.string.audio_quality_mobile_desc),
+            ) {
+                settings.audioQualityMobile = it
+                host.onSettingChanged(SettingsChangeEffect.AUDIO, null)
+            }
             if (host.platform != SettingsPlatform.IOS && Legacy.sponsorBlock) {
                 switch(
                     id = "sponsorBlockEnabled",

@@ -17,6 +17,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
+import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.navigation.LocalContentObscured
 import com.metrolist.shared.ui.navigation.LocalRootContentActive
 import com.valentinilk.shimmer.shimmer
@@ -28,7 +29,9 @@ private const val ENTRANCE_STAGGER_MS = 70L
 @Composable
 fun Modifier.loadingShimmer(): Modifier {
     val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
-    val animate = lifecycleState == Lifecycle.State.RESUMED && LocalRootContentActive.current && !LocalContentObscured.current
+    val animate =
+        lifecycleState == Lifecycle.State.RESUMED && LocalRootContentActive.current && !LocalContentObscured.current &&
+            !Settings.shared.liteMode
     return if (animate) shimmer() else this
 }
 

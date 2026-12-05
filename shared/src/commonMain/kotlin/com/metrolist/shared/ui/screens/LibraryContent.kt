@@ -103,6 +103,7 @@ import com.metrolist.shared.constants.gridTileColumns
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.add_to_favorites
 import com.metrolist.shared.generated.resources.display_density
+import com.metrolist.shared.generated.resources.downloaded_only
 import com.metrolist.shared.generated.resources.filter_downloaded
 import com.metrolist.shared.generated.resources.library_load_failed
 import com.metrolist.shared.generated.resources.menu_history
@@ -811,6 +812,23 @@ private fun LibraryHeader(
                             )
                         }
                     }
+                    Box(
+                        Modifier.width(AhuSpacing.Header - 16.dp).fillMaxHeight().clickable {
+                            Settings.shared.libraryDownloadedOnly = !Settings.shared.libraryDownloadedOnly
+                        },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            MetrolistIcons.Outlined.OfflinePin,
+                            contentDescription = stringResource(Res.string.downloaded_only),
+                            tint =
+                                if (Settings.shared.libraryDownloadedOnly) {
+                                    MaterialTheme.colorScheme.primary
+                                } else {
+                                    MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+                                },
+                        )
+                    }
                     if (onHistory != null) {
                         Box(
                             Modifier.width(AhuSpacing.Header - 16.dp).fillMaxHeight().clickable(onClick = onHistory),
@@ -1300,6 +1318,15 @@ private data class LibraryLayout(
 
 private val YTItem.libraryReorderKey: String
     get() = "${this::class.simpleName}_$id"
+
+/** True for items kept on the device: downloaded songs, playlists and albums. */
+fun YTItem.isKeptOffline(): Boolean =
+    when (this) {
+        is SongItem -> downloadedAt != null
+        is PlaylistItem -> isDownloaded
+        is AlbumItem -> isDownloaded
+        else -> false
+    }
 
 internal fun List<YTItem>.filterForLibrary(
     filter: LibraryFilter?,

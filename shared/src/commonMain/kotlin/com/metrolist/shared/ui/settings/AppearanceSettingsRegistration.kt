@@ -20,6 +20,8 @@ import androidx.compose.ui.Modifier
 import com.metrolist.shared.generated.resources.*
 import com.metrolist.shared.generated.resources.carbon_icons
 import com.metrolist.shared.generated.resources.carbon_icons_desc
+import com.metrolist.shared.generated.resources.lite_mode
+import com.metrolist.shared.generated.resources.lite_mode_desc
 import com.metrolist.shared.settings.AnimatedCoverResolution
 import com.metrolist.shared.settings.AppLayout
 import com.metrolist.shared.settings.DensityScale
@@ -138,6 +140,12 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     checked = settings.useThemeFont,
                 ) { settings.useThemeFont = it }
             }
+            switch(
+                id = "liteMode",
+                title = stringResource(Res.string.lite_mode),
+                description = stringResource(Res.string.lite_mode_desc),
+                checked = settings.liteMode,
+            ) { settings.liteMode = it }
             switch(
                 id = "carbonIcons",
                 title = stringResource(Res.string.carbon_icons),

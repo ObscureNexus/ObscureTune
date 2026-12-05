@@ -578,6 +578,12 @@
     <string name="ahu_mirror_panes">Player on the left</string>
     <string name="ahu_mirror_panes_desc">Swap the sides: the player pane on the left, the start page and library on the right</string>
     <string name="use_theme_font">Use the theme's own font</string>
+    <string name="audio_quality_mobile">Quality on mobile data</string>
+    <string name="audio_quality_mobile_desc">Uses this quality while the device is on mobile data and the setting above on Wi-Fi</string>
+    <string name="audio_quality_same">Same as above</string>
+    <string name="downloaded_only">Downloaded only</string>
+    <string name="lite_mode">Lite mode</string>
+    <string name="lite_mode_desc">Switches off animated covers, screen transitions and the loading shimmer. Easier on weak head units and older phones</string>
     <string name="private_session">Private session</string>
     <string name="carbon_icons">Carbon icons</string>
     <string name="carbon_icons_desc">Use the IBM Carbon symbol set instead of Material Symbols. Takes effect after the app is restarted</string>

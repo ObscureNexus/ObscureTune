@@ -160,6 +160,7 @@ import com.metrolist.shared.ui.navigation.navigationPopupSource
 import com.metrolist.shared.ui.screens.LibraryAutoPlaylist
 import com.metrolist.shared.ui.screens.LibraryContent
 import com.metrolist.shared.ui.screens.LibraryFilter
+import com.metrolist.shared.ui.screens.isKeptOffline
 import com.metrolist.shared.ui.screens.libraryAutoPlaylists
 import com.metrolist.shared.ui.screens.libraryContentText
 import com.metrolist.shared.ui.screens.rememberLibrarySearchScrollState
@@ -491,7 +492,7 @@ fun LibraryScreen(
             LibraryContent(
                 presentation = viewModel.presentation,
                 text = libraryContentText(),
-                items = uiState.items,
+                items = uiState.items.let { all -> if (Settings.shared.libraryDownloadedOnly) all.filter { it.isKeptOffline() } else all },
                 autoPlaylists = autoPlaylists,
                 hiddenItemKeys = hiddenItemKeys,
                 isLoading = uiState.isLoading,
