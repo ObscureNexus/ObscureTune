@@ -4,6 +4,7 @@ import androidx.compose.runtime.snapshotFlow
 import com.metrolist.shared.api.YouTubeRepository
 import com.metrolist.shared.auth.YouTubeSyncState
 import com.metrolist.shared.db.MusicDatabase
+import com.metrolist.shared.db.daos.DatabaseDao
 import com.metrolist.shared.db.entities.PlaylistEntity
 import com.metrolist.shared.db.entities.toSongItem
 import com.metrolist.shared.db.preserveKnownPlaylistEditability
@@ -81,6 +82,9 @@ internal const val LIBRARY_SEARCH_PAGE_SIZE = 200
 
 // A refresh makes ~100 requests; retry the whole sync quietly before reporting a blip as a failure.
 private val LIBRARY_SYNC_RETRY_DELAYS = listOf(5.seconds, 15.seconds, 45.seconds)
+
+/** Pause before the stored library is read in the background, so the first frames of the app are not slowed down. */
+private val WARM_UP_DELAY = 1500.milliseconds
 private val OFFLINE_SYNC_RETRY_INTERVAL = 5.minutes
 
 fun shouldRefreshLibrary(
@@ -295,6 +299,11 @@ class LibraryViewModel(
             localActive.collectLatest { active ->
                 if (active) observeLocal()
             }
+        }
+        scope.launch {
+            // Load the stored library once shortly after start, so the Library tab already has its list when it opens.
+            delay(WARM_UP_DELAY)
+            if (!localActive.value && _uiState.value.items.isEmpty()) loadLocal()
         }
         scope.launch {
             val accountKey = currentLibraryAccountKey()
@@ -716,6 +725,7 @@ class LibraryViewModel(
         val deletionVersion = playlistDeletionVersion
         val accountKey = currentLibraryAccountKey()
         val localReadSnapshot = LibraryBookmarkMutations.capture()
+        database?.let { publishPlaylistNamesFirst(it, deletionVersion) }
         val loadedLocal = database?.let { loadLocalItemsWithHistory(it) }.orEmpty().let(LibraryDeletionTracker::filterDeleted)
         if (deletionVersion != playlistDeletionVersion || currentLibraryAccountKey() != accountKey) return
         val accountRemoteItems =
@@ -741,14 +751,31 @@ class LibraryViewModel(
         publishRefreshedItems(items, deletionVersion)
     }
 
-    private suspend fun loadLocalItemsWithHistory(database: MusicDatabase): List<YTItem> =
-        withContext(Dispatchers.Default) {
-            database.refreshHistoryPlaylists()
-            loadLocalItems(database)
-        }
+    /** One cheap query shows the playlist names while statistics, songs, albums and artists are still being read. */
+    private suspend fun publishPlaylistNamesFirst(
+        database: MusicDatabase,
+        deletionVersion: Long,
+    ) {
+        if (_uiState.value.items.isNotEmpty()) return
+        val names =
+            libraryPlaylistEntities(database.dao()).map { entity ->
+                PlaylistItem(
+                    id = entity.browseId ?: entity.id,
+                    title = entity.name,
+                    thumbnail = entity.customThumbnailUrl ?: entity.thumbnailUrl,
+                    author = if (entity.isLocal || entity.browseId == null) "You" else null,
+                    songCount = entity.remoteSongCount?.takeIf { it > 0 }?.toString(),
+                    libraryAddedAt = (entity.bookmarkedAt ?: entity.createdAt).toEpochMilliseconds(),
+                    libraryUpdatedAt = entity.lastUpdateTime.toEpochMilliseconds(),
+                    isLocal = entity.isLocal || entity.browseId == null,
+                    customThumbnail = entity.customThumbnailUrl,
+                )
+            }
+        if (names.isEmpty() || _uiState.value.items.isNotEmpty()) return
+        publishRefreshedItems(names, deletionVersion)
+    }
 
-    internal suspend fun loadLocalItems(database: MusicDatabase): List<YTItem> {
-        val dao = database.dao()
+    private suspend fun libraryPlaylistEntities(dao: DatabaseDao): List<PlaylistEntity> {
         val autoPlaylistIds =
             buildSet {
                 add(PlaylistEntity.LIKED_PLAYLIST_ID)
@@ -758,13 +785,20 @@ class LibraryViewModel(
                     add(PlaylistEntity.MONTHLY_MOST_PLAYLIST_ID)
                 }
             }
-        val playlistEntities =
-            dao
-                .allPlaylists()
-                .first()
-                .filter { entity ->
-                    entity.id !in autoPlaylistIds && (entity.bookmarkedAt != null || entity.isLocal)
-                }
+        return dao.allPlaylists().first().filter { entity ->
+            entity.id !in autoPlaylistIds && (entity.bookmarkedAt != null || entity.isLocal)
+        }
+    }
+
+    private suspend fun loadLocalItemsWithHistory(database: MusicDatabase): List<YTItem> =
+        withContext(Dispatchers.Default) {
+            database.refreshHistoryPlaylists()
+            loadLocalItems(database)
+        }
+
+    internal suspend fun loadLocalItems(database: MusicDatabase): List<YTItem> {
+        val dao = database.dao()
+        val playlistEntities = libraryPlaylistEntities(dao)
         downloadedKeys =
             (
                 downloadedSongIds?.first()?.let { dao.downloadedCollectionKeys(it.toList()) }
