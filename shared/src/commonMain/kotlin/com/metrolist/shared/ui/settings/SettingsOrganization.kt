@@ -43,6 +43,7 @@ private val ROOT_ORDER =
 private val DRIVING_ITEM_IDS =
     setOf(
         "offlineMode",
+        "ahuGestureMode",
         "autoResumeOnStart",
         "startVolumePercent",
         "pauseForPrompts",

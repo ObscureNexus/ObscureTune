@@ -275,15 +275,25 @@ fun AhuPlayerPane(
                         }
 
                         PlayerPaneTab.COVER -> {
-                            AsyncImage(
-                                url = song.displayThumbnail,
-                                contentDescription = null,
-                                modifier =
+                            val coverGestures =
+                                if (Settings.shared.ahuGestureMode) {
+                                    Modifier.fillMaxSize().ahuCoverGestures(
+                                        viewModel,
+                                    )
+                                } else {
                                     Modifier
-                                        .fillMaxHeight()
-                                        .aspectRatio(1f, matchHeightConstraintsFirst = true)
-                                        .clip(ahuRounded(if (Ahu.carbon) 0.dp else 8.dp)),
-                            )
+                                }
+                            Box(coverGestures, contentAlignment = Alignment.Center) {
+                                AsyncImage(
+                                    url = song.displayThumbnail,
+                                    contentDescription = null,
+                                    modifier =
+                                        Modifier
+                                            .fillMaxHeight()
+                                            .aspectRatio(1f, matchHeightConstraintsFirst = true)
+                                            .clip(ahuRounded(if (Ahu.carbon) 0.dp else 8.dp)),
+                                )
+                            }
                         }
                     }
                 }

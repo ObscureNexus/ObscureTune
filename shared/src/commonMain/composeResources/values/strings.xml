@@ -584,6 +584,8 @@
     <string name="downloaded_only">Downloaded only</string>
     <string name="lite_mode">Lite mode</string>
     <string name="lite_mode_desc">Switches off animated covers, screen transitions and the loading shimmer. Easier on weak head units and older phones</string>
+    <string name="ahu_gesture_mode">Gesture mode</string>
+    <string name="ahu_gesture_mode_desc">The cover in the player becomes a large touch surface: tap to play or pause, swipe sideways for the next or previous song, swipe up or down for the volume</string>
     <string name="private_session">Private session</string>
     <string name="carbon_icons">Carbon icons</string>
     <string name="carbon_icons_desc">Use the IBM Carbon symbol set instead of Material Symbols. Takes effect after the app is restarted</string>

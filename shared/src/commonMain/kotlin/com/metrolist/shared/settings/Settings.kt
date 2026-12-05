@@ -356,6 +356,9 @@ class Settings(
     var showStatusIcons by preference(true)
     var queueSearchBar by preference(true)
     var ahuVideoTab by preference(true)
+
+    /** The cover of the player turns into a gesture surface: tap plays or pauses, swipes skip and change the volume. */
+    var ahuGestureMode by preference(false)
     var showListArtwork by preference(true)
     var playerPaneTab by preference("COVER")
     var playerPaneTabCompact by preference("QUEUE")

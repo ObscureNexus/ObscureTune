@@ -328,6 +328,12 @@ internal fun SettingsUiRegistryBuilder.registerPlaybackSettings(host: SharedSett
                     checked = settings.offlineMode,
                 ) { settings.offlineMode = it }
                 switch(
+                    id = "ahuGestureMode",
+                    title = stringResource(Res.string.ahu_gesture_mode),
+                    description = stringResource(Res.string.ahu_gesture_mode_desc),
+                    checked = settings.ahuGestureMode,
+                ) { settings.ahuGestureMode = it }
+                switch(
                     id = "preferIpv4",
                     title = stringResource(Res.string.ahu_prefer_ipv4),
                     description = stringResource(Res.string.ahu_prefer_ipv4_desc),
