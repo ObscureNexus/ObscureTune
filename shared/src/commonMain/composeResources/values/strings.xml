@@ -503,7 +503,7 @@
     <string name="buffer_ahead_large">Large</string>
     <string name="ui_profile_group">Large screens and cars</string>
     <string name="ui_profile">Layout profile</string>
-    <string name="ui_profile_description">Lists, header tabs, larger touch targets and a three-pane view while playing</string>
+    <string name="ui_profile_description">Lists, header tabs, larger touch targets and a two- or three-pane view while playing</string>
     <string name="ui_profile_auto">Automatic (by screen size)</string>
     <string name="ui_profile_standard">Standard</string>
     <string name="ui_profile_drive">Large screen / car</string>

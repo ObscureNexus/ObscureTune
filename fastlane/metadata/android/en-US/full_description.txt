@@ -3,7 +3,7 @@ ObscureTune is an independent, unofficial YouTube Music player for Android, base
 Features:
 
 - Flat, ruled lists in an IBM Carbon style, with fixed colour themes (several with a light variant)
-- Three panes on wide screens: content, queue and player side by side
+- Two or three panes on wide screens: content, queue and player side by side, or queue and player alone with the library folded away
 - Ten freely assignable player buttons, a gesture mode for the cover and bindable keyboard keys
 - YouTube Music playback without ads, with or without signing in
 - Offline mode, downloads (private storage, shared music folder or a folder you choose) and a downloaded-only filter

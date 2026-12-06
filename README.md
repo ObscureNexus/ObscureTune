@@ -6,7 +6,7 @@
 
 - **Information density first:** flat, ruled lists with title, artist and duration, and technical details one tab away.
 - **Debloated:** fewer menus and fewer levels, with extras switched off until you want them.
-- **Everything essential at a glance:** content, queue and player side by side on wide screens, not behind taps.
+- **Everything essential at a glance:** content, queue and player side by side on wide screens, or queue and player alone with the library folded away, not behind taps.
 - **IBM Carbon inspired:** square, calm, one accent colour for the main action.
 - **For every screen:** built for tablets and car head units, with keyboard control, and just as at home on a phone, where the dense lists and short menus show more at once.
 
@@ -41,7 +41,7 @@ ObscureTune lets you search, play and queue music from YouTube Music, with or wi
 - it is designed to be operated with big touch targets, or a keyboard;
 - it ships with the extras switched off and sends nothing to anyone except YouTube Music unless you turn a service on.
 
-On a phone you get the same flat, dense lists, the same themes and the same short settings in a single column with a bottom bar and a player sheet. The three panes need a wide window; a phone in landscape can use them by switching *Layout profile* under Display to the large-screen option.
+On a phone you get the same flat, dense lists, the same themes and the same short settings in a single column with a bottom bar and a player sheet. The multi-pane layout (three panes, or two) needs a wide window; a phone in landscape can use them by switching *Layout profile* under Display to the large-screen option.
 
 ## Features
 
@@ -67,7 +67,7 @@ On a phone you get the same flat, dense lists, the same themes and the same shor
 
 ### Interface
 
-- Three panes on wide screens: content on the left, queue in the middle, player on the right. They stay in place, empty, when nothing is playing.
+- Three panes on wide screens: content on the left, queue in the middle, player on the right. A button next to the home tab folds the left column away; queue and player then share the whole window as two panes, and the choice is remembered. The panes stay in place, empty, when nothing is playing.
 - Context menus open as a side panel instead of a bottom sheet on wide screens.
 - Ten freely assignable player buttons, the play button included: choose which of previous, rewind, play/pause, next, forward, radio, like, song actions, shuffle, repeat, audio, share, sleep timer, video, download, speed and private session sits on which button, with a preview in the settings.
 - Adjustable list density, touch target size and text size.
@@ -90,7 +90,7 @@ The look follows a flat, IBM-Carbon-like design language: square corners, ruled 
 
 | Window | Layout |
 | --- | --- |
-| 640 dp wide or more, a track loaded or not | Content, queue and player side by side |
+| 640 dp wide or more, a track loaded or not | Content, queue and player side by side (three panes), or queue and player alone (two panes) when the library column is folded away |
 | Narrower windows (split screen, phone) | One column, bottom navigation, player as a sheet; the same flat design and themes |
 
 With the library column folded away, the queue and the player share the window; the player's Codecs tab shows the live technical details of the stream:
@@ -183,7 +183,7 @@ With a feature off, its entry points disappear and its background service is sto
 ## Requirements and install
 
 - Android 7.0 (API 24) or newer.
-- Any phone or tablet. The three panes appear on windows at least 640 dp wide. The large-screen profile is chosen automatically from the physical display: a smallest side of 540 dp or more, or a landscape-built display (such as a head unit panel) with a longest side of 640 dp or more.
+- Any phone or tablet. The panes (three, or two with the library column folded away) appear on windows at least 640 dp wide. The large-screen profile is chosen automatically from the physical display: a smallest side of 540 dp or more, or a landscape-built display (such as a head unit panel) with a longest side of 640 dp or more.
 
 Release builds will be published as APK files. Until then, build from source. Release builds use the application ID `com.obscure.tune`, debug builds `com.obscure.tune.debug`; both install next to Metrolist, which they neither replace nor read. An update must have the same application ID and be signed with the same key. See [docs/install](docs/install/README.md) before updating or uninstalling.
 
@@ -239,7 +239,7 @@ What changed against the original, in short. The detailed log of every decision 
 | Look | Material 3 Expressive, tiles, dynamic colours | Flat, ruled lists in an IBM Carbon style, 56 dp touch rows, fixed palettes (no colours from the cover) |
 | Themes | Material themes, generated palettes | Fixed palettes, with a selectable light variant for several of them, own typefaces for the retro ones |
 | Icons and fonts | Material Symbols, a font page, alternative app icons | Carbon icons, IBM Plex Sans; the font page and the alternative app icons are removed |
-| Wide screens | One column with a player sheet | Three panes (content, queue, player) from 640 dp window width with the large-screen profile |
+| Wide screens | One column with a player sheet | Three panes (content, queue, player), or two (queue, player) with the library column folded away, from 640 dp window width with the large-screen profile |
 | Online extras | Lyrics, Listen Together, Device Connect, Discord, scrobbling, import, recognition and SponsorBlock are on | All of them are off until you enable them under *Legacy features* |
 | Statistics and updates | Wrapped and statistics screens, in-app updater | Wrapped and the statistics screens are removed, the updater is switched off |
 
@@ -257,7 +257,7 @@ ObscureTune is part of a family of free YouTube Music clients for Android. This 
 | Project | Base | Focus |
 | --- | --- | --- |
 | [Metrolist](https://github.com/MetrolistGroup/Metrolist) | – | YouTube Music client for Android, iOS and desktop; Material 3 Expressive; lyrics, casting, Listen Together, scrobbling |
-| **ObscureTune** | Metrolist | Information-dense interface for tablets, head units and phones, three panes on wide screens, keyboard control, no tracking |
+| **ObscureTune** | Metrolist | Information-dense interface for tablets, head units and phones, two or three panes on wide screens, keyboard control, no tracking |
 | [OuterTune](https://github.com/OuterTune/OuterTune) | InnerTune | Local files and YouTube Music; its maintainers have stopped development |
 | [AsterTune](https://github.com/yuuichi-s/AsterTune) | OuterTune | Local files and YouTube Music; tablet and small landscape screen support |
 | [InterTune](https://github.com/ItzSkyeYT/InterTune) | OuterTune | YouTube Music and your own music in one app |
