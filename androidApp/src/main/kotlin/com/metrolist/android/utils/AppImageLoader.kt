@@ -14,6 +14,7 @@ import coil3.memory.MemoryCache
 import coil3.network.DeDupeConcurrentRequestStrategy
 import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import coil3.request.CachePolicy
+import coil3.request.allowRgb565
 import com.metrolist.shared.network.PublicArtworkDns
 import com.metrolist.shared.network.sharedOkHttpClient
 import com.metrolist.shared.settings.Settings
@@ -33,7 +34,9 @@ private const val MAX_REMOTE_ARTWORK_BYTES = 12L * 1024 * 1024
 fun createAppImageLoader(context: Context): ImageLoader {
     val appContext = context.applicationContext
     val maxImageCacheSize = Settings.shared.maxImageCacheSize
-    val memoryCacheRatio = 0.25
+    // Lite mode keeps fewer decoded covers in memory and decodes opaque ones in 16 bit; a change applies after a restart.
+    val lite = Settings.shared.liteMode
+    val memoryCacheRatio = if (lite) 0.10 else 0.25
     val okHttpClient =
         sharedOkHttpClient
             .newBuilder()
@@ -71,6 +74,7 @@ fun createAppImageLoader(context: Context): ImageLoader {
                 )
             }.diskCachePolicy(CachePolicy.ENABLED)
             .memoryCachePolicy(CachePolicy.ENABLED)
+            .allowRgb565(lite)
             .build()
     return imageLoader
 }
