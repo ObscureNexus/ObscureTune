@@ -36,6 +36,7 @@ ObscureTune is an independent fork of [Metrolist](https://github.com/MetrolistGr
 - [Project layout](#project-layout)
 - [Known limitations](#known-limitations)
 - [Reporting problems](#reporting-problems)
+- [Differences from Metrolist](#differences-from-metrolist)
 - [How it relates to other projects](#how-it-relates-to-other-projects)
 - [Licence and attribution](#licence-and-attribution)
 
@@ -168,7 +169,6 @@ These come from Metrolist and are switched off by default. Enable them under Set
 - Discord Rich Presence
 - Scrobbling to Last.fm and ListenBrainz
 - Playlist import
-- Statistics
 - Music recognition
 - SponsorBlock
 
@@ -232,6 +232,27 @@ The module layout, build notes and change log of this fork are in [docs/](docs/)
 ## Reporting problems
 
 Report a problem as an issue at [github.com/ObscureNexus/ObscureTune](https://github.com/ObscureNexus/ObscureTune/issues). Include the app version (Settings, About), the Android version and device, the screen size and density (or the window width in dp), the layout profile and theme set under Display, whether it is the debug or the release build, and the steps to reproduce it. Do not post tokens, cookies or private playlist contents.
+
+## Differences from Metrolist
+
+What changed against the original, in short. The detailed log of every decision is [docs/AHU_FORK.md](docs/AHU_FORK.md) (in German).
+
+| Area | Metrolist | ObscureTune |
+| --- | --- | --- |
+| Platforms | Android, iOS, desktop | Android only; the iOS and desktop targets and their packaging are removed |
+| Look | Material 3 Expressive, tiles, dynamic colours | Flat, ruled lists in an IBM Carbon style, 56 dp touch rows, fixed palettes (no colours from the cover) |
+| Themes | Material themes, generated palettes | Twelve fixed themes, four with a light variant, own typefaces for the retro ones |
+| Icons and fonts | Material Symbols, a font page, alternative app icons | Carbon icons (switch), IBM Plex Sans; the font page and the alternative app icons are removed |
+| Wide screens | One column with a player sheet | Three panes (content, queue, player) from 640 dp window width |
+| Online extras | Lyrics, Listen Together, Device Connect, Discord, scrobbling, import, recognition and SponsorBlock are on | All of them are off until you enable them under *Legacy features* |
+| Removed | Wrapped and statistics screens, in-app updater | Wrapped and the statistics screens are removed, the updater is switched off |
+
+Added in this fork:
+
+- **Interface:** a collapsible left column, an automatic profile for head units, ten freely assignable player buttons with seventeen functions, a gesture mode for the cover, bindable keys with focus outlines, a floating queue search, a lite mode.
+- **Car:** offline mode, resume on start, start volume, pause for navigation prompts, night dimming, screen saver, a large buffer by default, a separate audio quality on mobile data.
+- **Library:** stored copy first with a sync symbol, playlist names before the rest, a downloaded-only filter, the last used playlist first when adding.
+- **Privacy:** no analytics, no crash reports, no update check; offline mode blocks the whole internet access; a privacy statement in the app; the library database stays out of Android's cloud backup; a private session.
 
 ## How it relates to other projects
 
