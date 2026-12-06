@@ -1,5 +1,7 @@
 # Development
 
+> **ObscureTune builds Android only.** The desktop and iOS sections, the CI descriptions and the release workflows in these guides are inherited from Metrolist and do not apply to this fork. For Android use `./gradlew :androidApp:assembleDebug`, `:shared:ktlintCheck :androidApp:ktlintCheck` and `:androidApp:lintDebug`; the change log of this fork is [AHU_FORK.md](AHU_FORK.md).
+
 ## Set up a checkout
 
 Use Eclipse Temurin 25.0.5.1+2 or a newer Java 25 update, including for the IDE's Gradle JVM. The build requires the `ADOPTIUM` vendor. Java and Kotlin bytecode target 21; the desktop runtime is Java 25. For a custom JDK location, set Gradle's `org.gradle.java.installations.paths`.

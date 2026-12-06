@@ -12,6 +12,8 @@
 
 ![Three panes: browse the library, play tracks, switch player tabs, star a playlist](docs/media/three-panes-tour.webp)
 
+*This animation shows an earlier development version; icons and navigation have changed since.*
+
 > **Status: pre-release.** The first release is being prepared. Everything below describes the current source tree. Release downloads will be listed in this README once the first release is published.
 
 > [!WARNING]
@@ -19,7 +21,7 @@
 >
 > YouTube Music is region-restricted. Where it is not available you need a VPN or proxy in a supported region.
 
-ObscureTune is an independent fork of [Metrolist](https://github.com/MetrolistGroup/Metrolist). It is **not affiliated with, endorsed by or sponsored by** YouTube, Google or the Metrolist project.
+ObscureTune is an independent fork of [Metrolist](https://github.com/MetrolistGroup/Metrolist). It is **not affiliated with, endorsed by or sponsored by** YouTube, Google, IBM or the Metrolist project. YouTube and YouTube Music are trademarks of Google LLC; IBM and Carbon are trademarks of International Business Machines Corporation.
 
 ## Contents
 
@@ -44,7 +46,7 @@ ObscureTune is an independent fork of [Metrolist](https://github.com/MetrolistGr
 
 ObscureTune lets you search, play and queue music from YouTube Music, with or without signing in, and download it for offline listening. Playback, the YouTube Music connection and most of the library code come from Metrolist. What ObscureTune changes is the interface and the defaults:
 
-- it shows content, queue and player at the same time on windows at least 640 dp wide, and keeps lists dense and menus short on every screen;
+- it shows content, queue and player at the same time when the large-screen profile is active and the window is at least 640 dp wide, and keeps lists dense and menus short on every screen;
 - it is designed to be operated with big touch targets, or a keyboard;
 - it ships with the extras switched off and sends nothing to anyone except YouTube Music unless you turn a service on.
 
@@ -58,16 +60,16 @@ On a phone you get the same flat, dense lists, the same themes and the same shor
 - Sign in to see your library, playlists, liked songs and history; or use the app without an account.
 - Queue with drag handles, swipe-to-remove with undo, and a search field for the queue.
 - Equalizer (MetroEQ, with presets and AutoEQ), volume boost of up to +12 dB, loudness normalisation and crossfade.
-- Large buffer option for dropouts such as tunnels. The song cache is on by default so tracks you have played stay available when the signal is lost.
+- Large buffer option for dropouts such as tunnels. The song cache is on by default, so fully cached tracks keep playing when the signal is lost; the cache has a size limit, so download the tracks you want to keep.
 - Music video tab in the player for tracks that have a video.
 - A separate audio quality for mobile data (Settings → Playback), so the car can use less data than Wi-Fi.
-- A private session: one button or menu entry pauses the listen history and stops scrobbling until you switch it off.
+- A private session: one button or menu entry pauses the local listening history, the YouTube history sync and scrobbling until you switch it off. Playback still contacts YouTube Music, and it does not undo anything that was sent earlier.
 
 ### Library and offline use
 
 - The library is kept on the device and shown immediately; a sync symbol shows whether the copy is stored, refreshing, current or failed.
 - Playlists open from the stored copy first. When the network is slow the stored copy is shown after a short wait instead of an empty screen.
-- Offline mode, downloads from the song actions and a "download only on Wi-Fi" switch. Offline mode blocks all internet access of the app (streams, covers, sign-in pages, Listen Together); only downloaded and cached songs play. Device Connect and Cast use the local network and stay available.
+- Offline mode, downloads from the song actions and a "download only on Wi-Fi" switch. Offline mode blocks new online requests from the app's guarded network clients (streams, covers, sign-in pages, Listen Together); only downloaded and cached songs play. Device Connect and Cast use the local network and stay available. Transfers that are already running and local-network playback have not been verified.
 - A switch in the library header shows only downloaded items.
 - Downloads can go to the app's private storage, the shared music folder or a folder you choose.
 - Library sorting includes the listening time of each track.
@@ -76,7 +78,7 @@ On a phone you get the same flat, dense lists, the same themes and the same shor
 
 - Three panes on wide screens: content on the left, queue in the middle, player on the right. They stay in place, empty, when nothing is playing.
 - Context menus open as a side panel instead of a bottom sheet on wide screens.
-- Ten freely assignable player buttons, the play button included: choose which of previous, rewind, play/pause, next, forward, radio, like, song actions, shuffle, repeat, audio, share, sleep timer, video, download and speed sits on which button, with a preview in the settings.
+- Ten freely assignable player buttons, the play button included: choose which of previous, rewind, play/pause, next, forward, radio, like, song actions, shuffle, repeat, audio, share, sleep timer, video, download, speed and private session sits on which button, with a preview in the settings.
 - Adjustable list density, touch target size and text size.
 - A gesture mode for the player cover (Settings → Car): tap to play or pause, swipe sideways for the next or previous song, swipe up or down for the volume.
 - In the full-screen player the tab header hides while a list scrolls down and returns when you scroll up; the queue search sits behind a floating search symbol.
@@ -105,6 +107,8 @@ The large-screen layout is chosen from the physical display, not from the curren
 Every theme is a fixed palette; there are no colours generated from the album art.
 
 ![Switching themes and the light variant under Display](docs/media/themes.webp)
+
+*Earlier development version; there are more themes now.*
 
 | Theme | Light variant |
 | --- | --- |
@@ -154,7 +158,7 @@ Technical measures for steady playback on a moving, unreliable connection. Items
 - **Next track is loaded ahead** (Metrolist): shortly after a track starts, the following track is resolved and buffered, so the change does not wait for the network.
 - **Gapless and crossfade** (Metrolist): consecutive tracks of one album can be joined without a gap, otherwise a second player crossfades. A prepared next track is discarded if the audio mode changed in the meantime.
 - **Large buffer by default** (*fork*): the player reloads below 60 s and buffers up to 240 s ahead, with a 6 MB allocator cap. A "Normal" setting restores the upstream values (20 s, 90 s, 2 MB). The change applies live, and the prepared next track uses the same limits.
-- **Song cache on by default** (*fork*): tracks you have played remain available when the signal drops.
+- **Song cache on by default** (*fork*): fully cached tracks stay playable when the signal drops, within the cache size limit; explicit downloads are kept.
 - **Playlist refresh on Wi-Fi** (*fork*): every 30 minutes, up to ten library playlists older than six hours are refreshed on an unmetered connection.
 - **Stored copy first** (*fork*): library and playlists open from the device copy; if the network is slow, a playlist falls back to the stored copy after 8 seconds.
 - **Offline mode and "download only on Wi-Fi"** (*fork* settings).
@@ -182,7 +186,7 @@ With a feature off, its entry points disappear and its background service is sto
 - Android 7.0 (API 24) or newer.
 - Any phone or tablet. The three panes appear on windows at least 640 dp wide. The large-screen profile is chosen automatically from the physical display: a smallest side of 540 dp or more, or a landscape-built display (such as a head unit panel) with a longest side of 640 dp or more.
 
-Release builds will be published as APK files. Until then, build from source.
+Release builds will be published as APK files. Until then, build from source. Release builds use the application ID `com.obscure.tune`, debug builds `com.obscure.tune.debug`; both install next to Metrolist, which they neither replace nor read. An update must have the same application ID and be signed with the same key. See [docs/install](docs/install/README.md) before updating or uninstalling.
 
 ## Build from source
 
@@ -224,11 +228,11 @@ The module layout, build notes and change log of this fork are in [docs/](docs/)
 
 ## Known limitations
 
-- The audio quality on mobile data, the gesture mode and the playlist shortcut have been exercised on an emulator only, not on a real device. The larger layouts and the lite mode have not been measured on weak hardware; on an emulator the baseline profile inherited from Metrolist shortens a cold start from about 630 to 440 ms (fully compiled: 410 ms).
+- The audio quality on mobile data, the gesture mode and the playlist shortcut have been exercised on an emulator only, not on a real device. The larger layouts and the lite mode have not been measured on weak hardware; on one emulator the baseline profile inherited from Metrolist shortened a cold start from about 630 to 440 ms (fully compiled: 410 ms); this is a single measurement, see [docs/AHU_FORK.md](docs/AHU_FORK.md).
 - Tested so far: the debug build on emulators at 1024×600 (240 dpi), 1280×720 (204 dpi), 720×1280 (320 dpi) and 2560×1600 (320 dpi, Android 16 tablet), and a release build on one Android 13 head unit. Other devices and Android versions, including API 24 and 25, are untested.
 - The Share and Download player buttons and the steering wheel keys have not been exercised on a device.
 - Apps that send Android intents (instead of key events) cannot control it yet.
-- Focus outlines for keyboard navigation are weak on some tabs.
+- Focus rings for keyboard and D-pad navigation are drawn on all flat themes, but they have not been checked on a real head unit or rotary knob.
 - New texts are English only for now.
 - Optional features inherited from Metrolist have not all been tested in this fork.
 
@@ -244,18 +248,18 @@ What changed against the original, in short. The detailed log of every decision 
 | --- | --- | --- |
 | Platforms | Android, iOS, desktop | Android only; the iOS and desktop targets and their packaging are removed |
 | Look | Material 3 Expressive, tiles, dynamic colours | Flat, ruled lists in an IBM Carbon style, 56 dp touch rows, fixed palettes (no colours from the cover) |
-| Themes | Material themes, generated palettes | Twelve fixed themes, four with a light variant, own typefaces for the retro ones |
+| Themes | Material themes, generated palettes | Fixed palettes, with a selectable light variant for several of them, own typefaces for the retro ones |
 | Icons and fonts | Material Symbols, a font page, alternative app icons | Carbon icons, IBM Plex Sans; the font page and the alternative app icons are removed |
-| Wide screens | One column with a player sheet | Three panes (content, queue, player) from 640 dp window width |
+| Wide screens | One column with a player sheet | Three panes (content, queue, player) from 640 dp window width with the large-screen profile |
 | Online extras | Lyrics, Listen Together, Device Connect, Discord, scrobbling, import, recognition and SponsorBlock are on | All of them are off until you enable them under *Legacy features* |
-| Removed | Wrapped and statistics screens, in-app updater | Wrapped and the statistics screens are removed, the updater is switched off |
+| Statistics and updates | Wrapped and statistics screens, in-app updater | Wrapped and the statistics screens are removed, the updater is switched off |
 
 Added in this fork:
 
-- **Interface:** a collapsible left column, an automatic profile for head units, ten freely assignable player buttons with seventeen functions, a gesture mode for the cover, bindable keys with focus outlines, a floating queue search, a lite mode.
-- **Car:** offline mode, resume on start, start volume, pause for navigation prompts, night dimming, screen saver, a large buffer by default, a separate audio quality on mobile data.
+- **Interface:** a collapsible left column, an automatic profile for head units, ten freely assignable player buttons with seventeen functions, a gesture mode for the cover, bindable keys with focus rings, a floating queue search, a lite mode, a lyrics tab in the player pane.
+- **Car:** offline mode, resume on start, start volume, pause for navigation prompts (Android 8.0 or newer), night dimming, screen saver, a large buffer by default, a separate audio quality on mobile data.
 - **Library:** stored copy first with a sync symbol, playlist names before the rest, a downloaded-only filter, the last used playlist first when adding.
-- **Privacy:** no analytics, no crash reports, no update check; offline mode blocks the whole internet access; a privacy statement in the app; the library database stays out of Android's cloud backup; a private session.
+- **Privacy:** no analytics, no crash reports, no update check; offline mode blocks new online requests of the app's network clients; a privacy statement in the app; the library database stays out of Android's cloud backup; a private session.
 
 ## How it relates to other projects
 

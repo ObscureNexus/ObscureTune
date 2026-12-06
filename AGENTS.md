@@ -1,6 +1,6 @@
 # Agent guide
 
-Metrolist is a YouTube Music client for Android, desktop and iOS.
+ObscureTune is an Android-only fork of Metrolist, a YouTube Music client. Guides below that mention desktop or iOS come from the original project and do not apply to this fork.
 
 ## One task per PR
 

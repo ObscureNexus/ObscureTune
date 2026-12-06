@@ -1,1 +1,1 @@
-Material 3 YouTube Music client for Android
+A flat Android player for YouTube Music, with offline downloads.

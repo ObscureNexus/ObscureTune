@@ -1,21 +1,16 @@
-Material 3 YouTube Music client for Android
+ObscureTune is an independent, unofficial YouTube Music player for Android, based on Metrolist. It puts content, queue and player in view at once and keeps lists dense and menus short, for tablets, car head units and phones.
 
 Features:
 
-- Blazingly fast interruption-free YouTube Music playback
-- YouTube Music login support, logged-out users can also fully enjoy the app
-- **Material 3 Expressive** design
-- **Discord Rich Presence**, Scrobbling thru **Last.fm and Listenbrainz**
-- **No ads**, ever
-- Listen Together with other people online in real-time
-- Casting to **Google Cast**, F-Cast, SONOS devices, and over DLNA
-- Importing backups/playlists from 29+ other clients and 6 different services
-- Music recognition thru **Shazam**
-- Fast custom lyrics provider, lyrics translations and romanization support
-- Translations in over 15 languages
-- **Video playback** support
-- Extensive content filtering
-- **Canvas from Apple Music**, Spotify, and YouTube Music
-- Multiple player, thumbnail, miniplayer, and background types to choose from
-- Custom font and app icon support
-- ... and much more!
+- Flat, ruled lists in an IBM Carbon style, with fixed colour themes (several with a light variant)
+- Three panes on wide screens: content, queue and player side by side
+- Ten freely assignable player buttons, a gesture mode for the cover and bindable keyboard keys
+- YouTube Music playback without ads, with or without signing in
+- Offline mode, downloads (private storage, shared music folder or a folder you choose) and a downloaded-only filter
+- Stored library copy first, with a sync symbol
+- Equalizer, loudness normalisation, crossfade, large buffer and a separate audio quality on mobile data
+- A private session that pauses the listening history and scrobbling
+- Optional extras, off until you enable them: lyrics, Listen Together, Device Connect, Discord, scrobbling, playlist import, music recognition, SponsorBlock
+- No analytics, no crash reports
+
+ObscureTune is not affiliated with YouTube, Google or the Metrolist project. YouTube and YouTube Music are trademarks of Google LLC.
