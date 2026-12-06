@@ -82,7 +82,7 @@ On a phone you get the same flat, dense lists, the same themes and the same shor
 - In the full-screen player the tab header hides while a list scrolls down and returns when you scroll up; the queue search sits behind a floating search symbol.
 - The playlist you added to last comes first in the playlist picker and is already ticked.
 - IBM Carbon icons instead of Material Symbols (switch under Display, applies after a restart).
-- A lite mode (Display) for weak head units and older phones: no animated covers, no screen transitions, no loading shimmer and a smaller image cache.
+- A lite mode (Display) for weak head units and older phones: no animated covers, no screen transitions, no loading shimmer, and fewer covers kept in memory, decoded in 16 bit (the image part applies after a restart). Other animations, such as sheets and the seek bar, stay.
 - A split-screen player for narrow windows.
 
 ### Settings

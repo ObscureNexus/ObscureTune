@@ -549,7 +549,7 @@ Alle Symbole laufen über `materialSymbol(name, …)`. Ist der Schalter *Carbon 
 
 - **Private Sitzung:** Player-Taste `PRIVATE` (frei belegbar) und Eintrag in den Songaktionen schalten `pauseListenHistory`; im privaten Zustand senden auch Last.fm und ListenBrainz nichts (`ScrobbleManager.currentAccounts`).
 - **Playlist-Schnellzugriff:** Die zuletzt benutzte Playlist (`lastAddedPlaylistId`) steht im Auswahlfenster oben und ist vorgewählt, wenn der Titel dort noch nicht liegt.
-- **Lite-Modus** (`liteMode`, Display): keine animierten Cover, keine Bildschirmübergänge, kein Ladeschimmer.
+- **Lite-Modus** (`liteMode`, Display): keine animierten Cover, keine Bildschirmübergänge, kein Ladeschimmer; dazu der kleinere Bildspeicher (siehe unten, wirkt nach einem Neustart). Andere Animationen (Fenster, Fortschrittsbalken) bleiben.
 - **Audioqualität im Mobilnetz** (`audioQualityMobile`, Playback): „Same as above“ oder eine eigene Stufe, solange `PlaybackNetworkState.isCellular` gilt.
 - **Bibliothek: Nur Heruntergeladenes** (`libraryDownloadedOnly`): Schalter im Kopf der Bibliothek, filtert Titel, Playlists und Alben.
 - **Tab-Leiste im Vollbild-Player** blendet beim Scrollen von Listen aus und beim Hochscrollen wieder ein.
