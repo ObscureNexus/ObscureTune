@@ -14,6 +14,14 @@ Once APKs are published, compare their SHA-256 digest with the value published n
 sha256sum ObscureTune.apk
 ```
 
+Release APKs are signed with one certificate. Its SHA-256 fingerprint is
+
+```
+7C:3E:28:C2:A6:64:D6:05:78:B8:C1:4D:8F:73:CE:66:FF:87:66:66:E0:5D:27:5A:8F:72:AD:16:ED:ED:7A:48
+```
+
+Check it with `apksigner verify --print-certs ObscureTune.apk` (Android SDK build tools). An update only installs over an existing copy if the certificate is the same.
+
 ## Before updating or uninstalling
 
 Export a backup first (Settings, Data). Install a new APK with the same app ID and signing key over the old one; a debug and a release build do not update each other. Uninstalling removes the private settings, library and downloads. Files exported to the shared music folder or a folder you chose can remain.
