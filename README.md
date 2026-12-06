@@ -14,7 +14,7 @@
 
 ![A short tour: the player tabs Related and Codecs, then the library column folded away and back](docs/media/three-panes-tour.webp)
 
-ObscureTune is an independent fork of [Metrolist](https://github.com/MetrolistGroup/Metrolist). It is **not affiliated with, endorsed by or sponsored by** YouTube, Google, IBM or the Metrolist project. YouTube and YouTube Music are trademarks of Google LLC; IBM and Carbon are trademarks of International Business Machines Corporation.
+ObscureTune is an independent fork of [Metrolist](https://github.com/MetrolistGroup/Metrolist). It is **not affiliated with, endorsed by or sponsored by** YouTube, Google, IBM or the Metrolist project. YouTube and YouTube Music are trademarks of Google LLC; IBM and Carbon are trademarks of International Business Machines Corporation. The code of Metrolist is the base of this fork and keeps its GPL-3.0 licence; its authors are listed in [AUTHORS.md](AUTHORS.md), and the full upstream history is at [github.com/MetrolistGroup/Metrolist](https://github.com/MetrolistGroup/Metrolist).
 
 ## Contents
 

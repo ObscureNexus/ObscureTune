@@ -655,3 +655,7 @@ Source: the review in `docs/REPO_VALIDATION.md` (local, untracked). Applied:
 ## Search: header tabs stay visible
 
 - On wide windows the header tabs (home, search, library, settings) disappeared as soon as search results appeared, because the upstream layout hides its bottom navigation there. They now stay. Checked on the tablet emulator with a search that shows results. Not checked: the phone layout (unchanged code path, the tabs are only used in the wide header), and head-unit/TV navigation.
+
+## History: upstream imported as one commit
+
+- The published history starts with one commit that holds the Metrolist source at upstream commit `fc27b782c` (Nov 2026), followed by the commits of this fork. The upstream authors are listed in `AUTHORS.md` (names and commit counts from the original history); the code stays under GPL-3.0. GitHub therefore counts only this repository's own commits as contributors. Commit hashes named in older entries of this file refer to the history before this change and no longer exist; the tags `v1.0.0` and `v1.0.1` were moved to the matching new commits. A backup of the old history is kept outside the repository.
