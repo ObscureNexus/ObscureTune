@@ -647,3 +647,7 @@ Source: the review in `docs/REPO_VALIDATION.md` (local, untracked). Applied:
 ## Artist page: square header buttons
 
 - The radio/shuffle/play buttons and the round back/menu buttons over the artist photo are square in the flat design (they were round). Checked on the emulator (tablet, artist page). Not checked: the recognition screen (optional feature), which still uses connected round button shapes.
+
+## Recognition screen: square result buttons
+
+- The connected result buttons of the music recognition screen (Legacy feature) use square shapes in the flat design. Built (ktlint, assembleDebug exit 0) but not looked at: it needs microphone input and a recognition result. Also checked now: tapping each of two artists of one song (Rihanna, Calvin Harris) opens the matching artist page. This change is not part of the 1.0.1 release.
