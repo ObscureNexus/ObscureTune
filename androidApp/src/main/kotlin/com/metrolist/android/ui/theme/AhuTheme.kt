@@ -423,38 +423,38 @@ internal val Fairyfloss =
         error = Color(0xFFFF857F),
     )
 
-/** Kawaii, dark half (Dark Pink Kawaii by EmmiiChan, AGPL-3.0; colour values only): plum canvas, hot pink accent. */
+/** Kawaii, dark half (own palette): plum canvas, candy pink accent, lavender as the second colour. */
 internal val KawaiiDark =
     AhuTokens(
         dark = true,
-        background = Color(0xFF1E131A),
-        layer01 = Color(0xFF2C1925),
-        layer02 = Color(0xFF46253A),
-        layer03 = Color(0xFF5A2F4A),
-        borderStrong = Color(0xFF85416C),
-        text = Color(0xFFFFFAFD),
-        textSecondary = Color(0xFFB8B0B4),
-        accent = Color(0xFFFF7EDB),
-        onAccent = Color(0xFF1E131A),
-        accentAlt = Color(0xFFB893CE),
-        error = Color(0xFFFE4450),
+        background = Color(0xFF1C1118),
+        layer01 = Color(0xFF2A1A26),
+        layer02 = Color(0xFF402638),
+        layer03 = Color(0xFF5A3350),
+        borderStrong = Color(0xFFA0608A),
+        text = Color(0xFFFFF4FA),
+        textSecondary = Color(0xFFCDBBC6),
+        accent = Color(0xFFFF6FC8),
+        onAccent = Color(0xFF1C1118),
+        accentAlt = Color(0xFFB69BE0),
+        error = Color(0xFFFF5C6C),
     )
 
-/** Kawaii, light half (Light Pink-Pastel Kawaii by EmmiiChan, AGPL-3.0; colour values only): blush paper, raspberry accent. */
+/** Kawaii, light half (own palette): blush paper, raspberry accent. */
 internal val KawaiiLight =
     AhuTokens(
         dark = false,
-        background = Color(0xFFFFF6FB),
-        layer01 = Color(0xFFFFF0FA),
-        layer02 = Color(0xFFFFE0EB),
-        layer03 = Color(0xFFFFC8D0),
-        borderStrong = Color(0xFFC98072),
-        text = Color(0xFF2B1D29),
-        textSecondary = Color(0xFF7C6170),
-        accent = Color(0xFFA9235D),
-        onAccent = Color(0xFFFFFAFD),
-        accentAlt = Color(0xFFF98A93),
-        error = Color(0xFFCD3131),
+        background = Color(0xFFFFF7FB),
+        layer01 = Color(0xFFFDEBF4),
+        layer02 = Color(0xFFFAD9E8),
+        layer03 = Color(0xFFF5C2D8),
+        borderStrong = Color(0xFFB5527F),
+        text = Color(0xFF2A1826),
+        textSecondary = Color(0xFF6E4D62),
+        accent = Color(0xFFB02A6B),
+        onAccent = Color(0xFFFFF7FB),
+        accentAlt = Color(0xFFE87AA6),
+        error = Color(0xFFC62840),
     )
 
 /** Pink Bow: pastel pink paper with a candy pink accent, in the spirit of the Hello Kitty VS Code theme (generic pink palette, no licence given). */

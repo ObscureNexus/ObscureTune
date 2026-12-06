@@ -130,7 +130,7 @@ Every theme is a fixed palette; there are no colours generated from the album ar
 
 Themes that have a light and a dark half appear once in the list. A **Light variant** switch under Display → Theme changes between the two. The retro themes bring a monospace or serif typeface; a switch lets you keep IBM Plex Sans instead.
 
-Colour values of the GitHub, Gruvbox Material, Tokyo Night, Dracula and fairyfloss themes follow the VS Code themes of the same name (MIT licensed); the Kawaii colours follow the Kawaii VS Code theme (AGPL-3.0, colour values only). Pink Bow is a generic pink palette in the spirit of a Hello Kitty VS Code theme. See [docs/THIRD_PARTY_THEMES.md](docs/THIRD_PARTY_THEMES.md).
+Colour values of the GitHub, Gruvbox Material, Tokyo Night, Dracula and fairyfloss themes follow the VS Code themes of the same name (MIT licensed). Kawaii and Pink Bow are own pink palettes. See [docs/THIRD_PARTY_THEMES.md](docs/THIRD_PARTY_THEMES.md).
 
 ## Keyboard control
 
@@ -285,7 +285,7 @@ It is based on Metrolist by the Metrolist contributors, whose copyright notices 
 Included components:
 
 - IBM Plex Sans, SIL Open Font License 1.1 ([docs/THIRD_PARTY_FONTS.md](docs/THIRD_PARTY_FONTS.md))
-- Colour palettes of the GitHub, Gruvbox Material, Tokyo Night, Dracula and fairyfloss themes, MIT, and of the Kawaii theme, AGPL-3.0 ([docs/THIRD_PARTY_THEMES.md](docs/THIRD_PARTY_THEMES.md))
+- Colour palettes of the GitHub, Gruvbox Material, Tokyo Night, Dracula and fairyfloss themes, MIT ([docs/THIRD_PARTY_THEMES.md](docs/THIRD_PARTY_THEMES.md))
 - Icon outlines from IBM Carbon (Apache-2.0, [docs/THIRD_PARTY_ICONS.md](docs/THIRD_PARTY_ICONS.md)) and Google Material Symbols (Apache-2.0)
 - Open source libraries under their own licences
 
