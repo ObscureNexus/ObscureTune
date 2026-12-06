@@ -643,3 +643,7 @@ Source: the review in `docs/REPO_VALIDATION.md` (local, untracked). Applied:
 ## Artist in the player links to its page
 
 - The artist name in the player (three-pane/two-pane player pane and the full-screen player on phones) opens the artist page; each artist of a song is its own link. In the phone player the sheet collapses first. Checked on the emulator (tight and normal title line); not checked with several artists in one song.
+
+## Artist page: square header buttons
+
+- The radio/shuffle/play buttons and the round back/menu buttons over the artist photo are square in the flat design (they were round). Checked on the emulator (tablet, artist page). Not checked: the recognition screen (optional feature), which still uses connected round button shapes.

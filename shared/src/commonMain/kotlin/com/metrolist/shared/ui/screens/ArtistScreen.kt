@@ -601,7 +601,12 @@ private fun ArtistScreenContent(
             val progress by animateFloatAsState(if (showAppBar) 1f else 0f, MaterialTheme.motionScheme.fastEffectsSpec())
             val surface = MaterialTheme.colorScheme.surface
             val iconColor = lerp(Color.White, MaterialTheme.colorScheme.onSurface, progress)
-            val buttonModifier = Modifier.drawBehind { drawCircle(Color.Black, alpha = 0.4f * (1f - progress)) }
+            val flat = Ahu.carbon
+            val buttonModifier =
+                Modifier.drawBehind {
+                    val alpha = 0.4f * (1f - progress)
+                    if (flat) drawRect(Color.Black, alpha = alpha) else drawCircle(Color.Black, alpha = alpha)
+                }
             TopAppBar(
                 title = {
                     Text(
@@ -1213,7 +1218,15 @@ private fun ArtistActionRow(
                                                 .animateWidth(interactionSource, 12.dp)
                                                 .width(if (index == 0) widths.radioWidth else widths.shuffleWidth)
                                                 .height(rowHeight),
-                                        shapes = ButtonDefaults.shapes(shape = shapes.shape, pressedShape = shapes.pressedShape),
+                                        shapes =
+                                            if (Ahu.carbon) {
+                                                ahuButtonShapes()
+                                            } else {
+                                                ButtonDefaults.shapes(
+                                                    shape = shapes.shape,
+                                                    pressedShape = shapes.pressedShape,
+                                                )
+                                            },
                                         contentPadding = PaddingValues(horizontal = if (showLabel) 12.dp else 0.dp),
                                     ) {
                                         Icon(
@@ -1238,7 +1251,15 @@ private fun ArtistActionRow(
                                     onClick = onPlayAllClick,
                                     interactionSource = interactionSource,
                                     modifier = Modifier.animateWidth(interactionSource, 12.dp).width(widths.playWidth).height(rowHeight),
-                                    shapes = ButtonDefaults.shapes(shape = shapes.shape, pressedShape = shapes.pressedShape),
+                                    shapes =
+                                        if (Ahu.carbon) {
+                                            ahuButtonShapes()
+                                        } else {
+                                            ButtonDefaults.shapes(
+                                                shape = shapes.shape,
+                                                pressedShape = shapes.pressedShape,
+                                            )
+                                        },
                                     contentPadding = PaddingValues(0.dp),
                                 ) {
                                     Icon(MetrolistIcons.Default.PlayArrow, stringResource(Res.string.artist_play_all), Modifier.size(32.dp))

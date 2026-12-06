@@ -1,0 +1,1 @@
+Tapping the artist name in the player opens the artist page.
