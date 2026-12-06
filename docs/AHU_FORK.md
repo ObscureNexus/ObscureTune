@@ -651,3 +651,7 @@ Source: the review in `docs/REPO_VALIDATION.md` (local, untracked). Applied:
 ## Recognition screen: square result buttons
 
 - The connected result buttons of the music recognition screen (Legacy feature) use square shapes in the flat design. Built (ktlint, assembleDebug exit 0) but not looked at: it needs microphone input and a recognition result. Also checked now: tapping each of two artists of one song (Rihanna, Calvin Harris) opens the matching artist page. This change is not part of the 1.0.1 release.
+
+## Search: header tabs stay visible
+
+- On wide windows the header tabs (home, search, library, settings) disappeared as soon as search results appeared, because the upstream layout hides its bottom navigation there. They now stay. Checked on the tablet emulator with a search that shows results. Not checked: the phone layout (unchanged code path, the tabs are only used in the wide header), and head-unit/TV navigation.

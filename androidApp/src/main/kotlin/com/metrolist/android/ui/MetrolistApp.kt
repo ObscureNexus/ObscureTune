@@ -866,7 +866,8 @@ fun MetrolistApp(
         val useNavigationRail = !navigationSuiteType.isNavigationBar
         // AHU: wide windows put the destinations in the header instead of a side rail.
         val ahuHeaderNav = Ahu.active && useNavigationRail && !useDesktopUi && !usesDirectionalNavigation
-        val showAhuTabs = ahuHeaderNav && shouldShowNavigationBar
+        // The header tabs stay while search results are shown; only the bottom bar of the upstream layout makes room there.
+        val showAhuTabs = ahuHeaderNav && (useDesktopUi || currentRoute in topLevelRoutes)
         // Hiding navigation must not move the retained lookahead tree between scaffolds.
         val useFloatingNavBar =
             Settings.shared.floatingNavBar && !useDesktopUi && !usesDirectionalNavigation &&
