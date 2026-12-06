@@ -12,13 +12,6 @@
 
 ![Three panes on a tablet in the Carbon theme: settings on the left, the queue in the middle, the player on the right](docs/media/tablet-carbon.webp)
 
-> **Status: pre-release.** The first release is being prepared. Everything below describes the current source tree. Release downloads will be listed in this README once the first release is published.
-
-> [!WARNING]
-> Using a third-party client to access YouTube Music may violate YouTube's Terms of Service. You use ObscureTune at your own risk and are solely responsible for any consequences. The contributors are not liable for damages, claims or actions against your account.
->
-> YouTube Music is region-restricted. Where it is not available you need a VPN or proxy in a supported region.
-
 ObscureTune is an independent fork of [Metrolist](https://github.com/MetrolistGroup/Metrolist). It is **not affiliated with, endorsed by or sponsored by** YouTube, Google, IBM or the Metrolist project. YouTube and YouTube Music are trademarks of Google LLC; IBM and Carbon are trademarks of International Business Machines Corporation.
 
 ## Contents
@@ -34,11 +27,11 @@ ObscureTune is an independent fork of [Metrolist](https://github.com/MetrolistGr
 - [Requirements and install](#requirements-and-install)
 - [Build from source](#build-from-source)
 - [Project layout](#project-layout)
-- [Known limitations](#known-limitations)
 - [Reporting problems](#reporting-problems)
 - [Differences from Metrolist](#differences-from-metrolist)
 - [How it relates to other projects](#how-it-relates-to-other-projects)
 - [Licence and attribution](#licence-and-attribution)
+- [Terms of use](#terms-of-use)
 
 ## What it is
 
@@ -226,16 +219,6 @@ The module layout, build notes and change log of this fork are in [docs/](docs/)
 | `metroproto/`, `opusDecoder/src/main/jni/libopus/` | Git submodules (protocol schema and libopus). |
 | `docs/` | Guides and the change log of this fork, [docs/AHU_FORK.md](docs/AHU_FORK.md). |
 
-## Known limitations
-
-- The audio quality on mobile data, the gesture mode and the playlist shortcut have been exercised on an emulator only, not on a real device. The larger layouts and the lite mode have not been measured on weak hardware; on one emulator the baseline profile inherited from Metrolist shortened a cold start from about 630 to 440 ms (fully compiled: 410 ms); this is a single measurement, see [docs/AHU_FORK.md](docs/AHU_FORK.md).
-- Tested so far: the debug build on emulators at 1024×600 (240 dpi), 1280×720 (204 dpi), 720×1280 (320 dpi) and 2560×1600 (320 dpi, Android 16 tablet), and a release build on one Android 13 head unit. Other devices and Android versions, including API 24 and 25, are untested.
-- The Share and Download player buttons and the steering wheel keys have not been exercised on a device.
-- Apps that send Android intents (instead of key events) cannot control it yet.
-- Focus rings for keyboard and D-pad navigation are drawn on all flat themes, but they have not been checked on a real head unit or rotary knob.
-- New texts are English only for now.
-- Optional features inherited from Metrolist have not all been tested in this fork.
-
 ## Reporting problems
 
 Report a problem as an issue at [github.com/ObscureNexus/ObscureTune](https://github.com/ObscureNexus/ObscureTune/issues). Include the app version (Settings, About), the Android version and device, the screen size and density (or the window width in dp), the layout profile and theme set under Display, whether it is the debug or the release build, and the steps to reproduce it. Do not post tokens, cookies or private playlist contents.
@@ -290,6 +273,10 @@ Included components:
 - Open source libraries under their own licences
 
 YouTube and YouTube Music are trademarks of Google LLC. This project is not affiliated with Google or YouTube.
+
+## Terms of use
+
+Using a third-party client to access YouTube Music may violate YouTube's Terms of Service. You use ObscureTune at your own risk and are responsible for the consequences; the contributors are not liable for damages, claims or actions against your account. YouTube Music is region-restricted: where it is not available you need a VPN or proxy in a supported region.
 
 ## Provider and contact
 
