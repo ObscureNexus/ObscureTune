@@ -734,10 +734,12 @@ fun QueueScreen(
                             val isActive = track.entryKey == state.currentEntryKey
                             val rowFocusRequester = remember(track.entryKey) { FocusRequester() }
                             val grabbed = isTv && tvMovement.grabbedEntryKey == track.entryKey
-                            LaunchedEffect(grabbed, index, restoreFocusKey, tvMenuOpen) {
-                                if (isTv && !tvMenuOpen && (grabbed || restoreFocusKey == track.entryKey)) {
-                                    rowFocusRequester.requestFocus()
-                                    restoreFocusKey = null
+                            if (isTv) {
+                                LaunchedEffect(grabbed, index, restoreFocusKey, tvMenuOpen) {
+                                    if (!tvMenuOpen && (grabbed || restoreFocusKey == track.entryKey)) {
+                                        rowFocusRequester.requestFocus()
+                                        restoreFocusKey = null
+                                    }
                                 }
                             }
 
@@ -1380,6 +1382,31 @@ private fun QueueTrackSwipeToDismissBox(
         }
     }
 
+    SwipeToDismissBox(
+        state = dismissState,
+        modifier = modifier.clip(queueItemShape),
+        backgroundContent = {
+            // The colours and the icon animate only while a row is swiped; at rest every row skips these animations.
+            val direction = dismissState.dismissDirection
+            if (direction != SwipeToDismissBoxValue.Settled) {
+                SwipeDeleteBackground(direction, isThresholdReached)
+            }
+        },
+        enableDismissFromStartToEnd = enableStartToEnd,
+        enableDismissFromEndToStart = enableEndToStart,
+        gesturesEnabled = enableStartToEnd || enableEndToStart,
+        onDismiss = { _ ->
+            onDismiss()
+        },
+        content = content,
+    )
+}
+
+@Composable
+private fun SwipeDeleteBackground(
+    direction: SwipeToDismissBoxValue,
+    isThresholdReached: Boolean,
+) {
     val backgroundColor by animateColorAsState(
         targetValue =
             if (isThresholdReached) {
@@ -1405,48 +1432,27 @@ private fun QueueTrackSwipeToDismissBox(
         animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec(),
         label = "swipeIconScale",
     )
-
-    SwipeToDismissBox(
-        state = dismissState,
-        modifier = modifier.clip(queueItemShape),
-        backgroundContent = {
-            val direction = dismissState.dismissDirection
-            val alignment =
-                when (direction) {
-                    SwipeToDismissBoxValue.StartToEnd -> Alignment.CenterStart
-                    SwipeToDismissBoxValue.EndToStart -> Alignment.CenterEnd
-                    SwipeToDismissBoxValue.Settled -> Alignment.Center
-                }
-            Box(
-                modifier =
-                    Modifier
-                        .fillMaxSize()
-                        .background(if (direction == SwipeToDismissBoxValue.Settled) Color.Transparent else backgroundColor)
-                        .padding(horizontal = 20.dp),
-                contentAlignment = alignment,
-            ) {
-                if (direction != SwipeToDismissBoxValue.Settled) {
-                    Icon(
-                        imageVector = MetrolistIcons.Outlined.Delete,
-                        contentDescription = stringResource(Res.string.delete),
-                        tint = iconColor,
-                        modifier =
-                            Modifier.graphicsLayer {
-                                scaleX = iconScale
-                                scaleY = iconScale
-                            },
-                    )
-                }
-            }
-        },
-        enableDismissFromStartToEnd = enableStartToEnd,
-        enableDismissFromEndToStart = enableEndToStart,
-        gesturesEnabled = enableStartToEnd || enableEndToStart,
-        onDismiss = { _ ->
-            onDismiss()
-        },
-        content = content,
-    )
+    val alignment =
+        when (direction) {
+            SwipeToDismissBoxValue.StartToEnd -> Alignment.CenterStart
+            SwipeToDismissBoxValue.EndToStart -> Alignment.CenterEnd
+            SwipeToDismissBoxValue.Settled -> Alignment.Center
+        }
+    Box(
+        modifier = Modifier.fillMaxSize().background(backgroundColor).padding(horizontal = 20.dp),
+        contentAlignment = alignment,
+    ) {
+        Icon(
+            imageVector = MetrolistIcons.Outlined.Delete,
+            contentDescription = stringResource(Res.string.delete),
+            tint = iconColor,
+            modifier =
+                Modifier.graphicsLayer {
+                    scaleX = iconScale
+                    scaleY = iconScale
+                },
+        )
+    }
 }
 
 @OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3ExpressiveApi::class)
