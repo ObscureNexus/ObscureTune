@@ -602,3 +602,7 @@ Source: the Carbon guide from a side project (focus, motion). Only parts that fi
 - `ic_notification` (status bar symbol of the playback and download notifications) is the silhouette of the app icon: three columns with the play triangle cut out.
 - Android Auto draws its own colours and layout; the app cannot theme them. Only the symbols, the launcher icon, texts and artwork come from the app.
 - Not checked: the Android Auto display itself (no head unit or desktop head unit emulator here), light or dark status bar rendering on other Android versions.
+
+## Own "add to queue" symbol
+- Carbon has no "add to queue" icon, and the list icon that stood in for it also stands for the queue itself. New symbol `MetrolistIcons.AddToQueue`: three list rows and a plus on the 32 px grid, flat, square corners (`Outlined.AddToQueue` in `scripts/generate_carbon_icons.py` under `CUSTOM` and in `CarbonIconData.kt`; the Material fallback is the same shape on the 960 grid).
+- Used by the song menus (`MediaMenuModel`, `AhuSongActionsSheet`), the swipe action to add to the queue and the Android Auto / notification button (`ic_notification_queue_add`). The queue buttons keep the list icon.

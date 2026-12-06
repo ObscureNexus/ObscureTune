@@ -1273,5 +1273,13 @@ internal val carbonIconShapes: Map<String, List<CarbonShape>> =
                 CarbonShape("M27,28a.9975.9975,0,0,1-.501-.1348l-19-11a1,1,0,0,1,0-1.73l19-11A1,1,0,0,1,28,5V27a1,1,0,0,1-1,1Z", false),
                 CarbonShape("M2 4H4V28H2z", false),
             ),
+        "Outlined.AddToQueue" to
+            listOf(
+                CarbonShape("M4 7H28V9H4z", false),
+                CarbonShape("M4 15H28V17H4z", false),
+                CarbonShape("M4 23H16V25H4z", false),
+                CarbonShape("M21 23H29V25H21z", false),
+                CarbonShape("M24 20H26V28H24z", false),
+            ),
         "Outlined.FastForward" to listOf(CarbonShape("M4 7l12 9-12 9zM16 7l12 9-12 9z", false)),
     )

@@ -11,6 +11,14 @@ object MetrolistIcons {
     val Outlined: MetrolistIconsOutlined = MetrolistIconsOutlined
     val Rounded: MetrolistIconsRounded = MetrolistIconsRounded
 
+    /** Three list rows with a plus: add a song to the queue. Drawn for the Carbon set; the Material shape is the same on the 960 grid. */
+    val AddToQueue: ImageVector by lazy {
+        materialSymbol(
+            name = "Outlined.AddToQueue",
+            pathData = "M120,210H840V270H120ZM120,450H840V510H120ZM120,690H480V750H120ZM630,690H870V750H630ZM720,600H780V840H720Z",
+        )
+    }
+
     object AutoMirrored {
         object Filled {
             val ArrowBack: ImageVector by lazy {

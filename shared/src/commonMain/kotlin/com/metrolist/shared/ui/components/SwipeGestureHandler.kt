@@ -97,7 +97,7 @@ fun SwipeGestureHandler(
                 onSwipe = { commit(currentOnSwipeLeft, leftAction) },
                 icon = {
                     Icon(
-                        if (removeOnSwipeLeft) MetrolistIcons.Outlined.Delete else MetrolistIcons.AutoMirrored.Filled.QueueMusic,
+                        if (removeOnSwipeLeft) MetrolistIcons.Outlined.Delete else MetrolistIcons.AddToQueue,
                         contentDescription = leftAction,
                         modifier = Modifier.padding(16.dp),
                         tint = MaterialTheme.colorScheme.onSecondaryContainer,

@@ -213,6 +213,14 @@ MAPPING = {
 # Symbols without a Carbon counterpart that are drawn here in the same 32 px style (filled, no rounded corners).
 CUSTOM = {
     "Outlined.FastForward": [("M4 7l12 9-12 9zM16 7l12 9-12 9z", False)],
+    # Three list rows with a plus, for "add to queue" (the plain list icon stands for the queue itself).
+    "Outlined.AddToQueue": [
+        ("M4 7H28V9H4z", False),
+        ("M4 15H28V17H4z", False),
+        ("M4 23H16V25H4z", False),
+        ("M21 23H29V25H21z", False),
+        ("M24 20H26V28H24z", False),
+    ],
 }
 
 

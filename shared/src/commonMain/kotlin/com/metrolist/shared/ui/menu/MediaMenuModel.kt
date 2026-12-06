@@ -839,7 +839,7 @@ internal fun queueActions(
         },
         onAddToQueue?.let {
             action(
-                MetrolistIcons.AutoMirrored.Outlined.QueueMusic,
+                MetrolistIcons.AddToQueue,
                 addToQueueLabel,
                 onDismiss,
                 it,

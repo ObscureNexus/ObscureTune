@@ -87,7 +87,7 @@ fun AhuSongActionsSheet(
                 viewModel.addToQueue(songItem, playNext = true)
                 onDismiss()
             },
-            PlayerMenuAction(MetrolistIcons.AutoMirrored.Outlined.QueueMusic, stringResource(Res.string.add_to_queue)) {
+            PlayerMenuAction(MetrolistIcons.AddToQueue, stringResource(Res.string.add_to_queue)) {
                 viewModel.addToQueue(songItem)
                 onDismiss()
             },
