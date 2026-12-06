@@ -596,3 +596,9 @@ Source: the Carbon guide from a side project (focus, motion). Only parts that fi
 ## Lyrics tab extras, no switch back to Material icons
 - The lyrics tab has a slim bar with two buttons: the timing offset (the same editor as in the upstream player, stored per song) and the full lyrics menu of the player platform (AI translation, romanization, edit, other provider, search, share). The menu opens the offset editor through its own entry.
 - The setting *Carbon icons* (Display) is removed together with its two base strings: the app always draws Carbon icons. `materialSymbol` still falls back to the Material shape for names Carbon has no match for (brand logos, song status badges); an old stored value of the removed preference is simply ignored. The `values-*` catalogs are untouched (Weblate).
+
+## Carbon symbols for notifications and Android Auto
+- The playback actions that Android Auto and the media notification draw (heart, shuffle, repeat, radio, add to playlist, add to queue, previous, play, pause, next, close) and the Android Auto shuffle entry are now vector drawables made from the Carbon outlines of `CarbonIconData` (24 dp on the 32 px grid, white; "off" states of shuffle and repeat at half opacity, as the repeat icon was before). The new `ic_notification_shuffle_off` replaces `shuffle` as the off state in `MusicService`; `shuffle` stays full opacity as the artwork of the Android Auto shuffle entry.
+- `ic_notification` (status bar symbol of the playback and download notifications) is the silhouette of the app icon: three columns with the play triangle cut out.
+- Android Auto draws its own colours and layout; the app cannot theme them. Only the symbols, the launcher icon, texts and artwork come from the app.
+- Not checked: the Android Auto display itself (no head unit or desktop head unit emulator here), light or dark status bar rendering on other Android versions.

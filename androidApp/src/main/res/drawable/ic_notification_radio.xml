@@ -1,11 +1,25 @@
+<!-- IBM Carbon icon (Apache-2.0), see docs/THIRD_PARTY_ICONS.md. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
-    android:viewportWidth="960"
-    android:viewportHeight="960">
-    <group android:translateY="960">
-        <path
-            android:fillColor="#FFFFFFFF"
-            android:pathData="M160-80q-33 0-56.5-23.5T80-160v-534l523-213q14-5 27.5.5T649-887q5 14-.5 27.5T629-841L332-720h468q33 0 56.5 23.5T880-640v480q0 33-23.5 56.5T800-80H160Zm160-120q42 0 71-29t29-71q0-42-29-71t-71-29q-42 0-71 29t-29 71q0 42 29 71t71 29ZM160-520h480v-40q0-17 11.5-28.5T680-600q17 0 28.5 11.5T720-560v40h80v-120H160v120Z" />
-    </group>
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M28,10H24V2H22v8H13V8H11v2H8V8H6v2H4a2,2,0,0,0-2,2V28a2,2,0,0,0,2,2H28a2,2,0,0,0,2-2V12A2,2,0,0,0,28,10ZM4,28V12H28V28Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M10,26a4,4,0,1,1,4-4A4,4,0,0,1,10,26Zm0-6a2,2,0,1,0,2,2A2,2,0,0,0,10,20Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M7 14H13V16H7z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M17 16H26V18H17z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M17 20H26V22H17z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M17 24H26V26H17z" />
 </vector>
