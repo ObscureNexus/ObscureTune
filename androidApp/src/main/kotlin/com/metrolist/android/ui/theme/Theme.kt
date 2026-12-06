@@ -158,7 +158,7 @@ fun MetrolistTheme(
     ) {
         CompositionLocalProvider(LocalIsTv provides isTv) {
             MetrolistHapticsProvider {
-                FocusOutlineProvider(enabled = isTv, content = content)
+                FocusOutlineProvider(enabled = isTv, ringOnly = carbon, content = content)
             }
         }
     }

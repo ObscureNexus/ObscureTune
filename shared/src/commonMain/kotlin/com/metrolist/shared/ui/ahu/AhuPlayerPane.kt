@@ -6,6 +6,9 @@
 package com.metrolist.shared.ui.ahu
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
@@ -99,6 +102,7 @@ import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.player.LocalPlayerPlatform
 import com.metrolist.shared.ui.player.PlayerProgressSlider
 import com.metrolist.shared.ui.player.QueueScreen
+import com.metrolist.shared.ui.theme.rememberReducedMotion
 import com.metrolist.shared.viewmodels.PlayerViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
@@ -191,11 +195,26 @@ fun AhuPlayerPane(
                 }
             }
         // No bottom padding: like the queue, the pane runs down to the system bar.
+        val reducedMotion = rememberReducedMotion()
         Column(Modifier.fillMaxSize()) {
             AnimatedVisibility(
                 visible = headerVisible || !compact,
-                enter = expandVertically(),
-                exit = shrinkVertically(),
+                enter =
+                    if (reducedMotion) {
+                        EnterTransition.None
+                    } else {
+                        expandVertically(
+                            tween(AhuMotion.MODERATE_01, easing = AhuMotion.Entrance),
+                        )
+                    },
+                exit =
+                    if (reducedMotion) {
+                        ExitTransition.None
+                    } else {
+                        shrinkVertically(
+                            tween(AhuMotion.MODERATE_01, easing = AhuMotion.Exit),
+                        )
+                    },
             ) {
                 AhuPaneTabs(
                     selected = tab,

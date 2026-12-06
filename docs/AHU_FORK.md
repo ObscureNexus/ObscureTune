@@ -563,3 +563,11 @@ Alle Symbole laufen über `materialSymbol(name, …)`. Ist der Schalter *Carbon 
 - Cause: `windowSplashScreenAnimatedIcon` was `@null` on API 31+, which makes Android fall back to the launcher icon (drawn large, cropped to a circle). Below API 31 the foreground icon was drawn on a purple tile.
 - Fix: both theme variants use the transparent `drawable/splash_empty.xml`, so the splash screen is only the start background (light or dark by system mode). Parent changed from `Theme.SplashScreen.IconBackground` to `Theme.SplashScreen`.
 - Checked: debug build on the API 36 emulator at 2560x1600, cold start shows a plain light surface without an icon. Not checked: API 24 to 30, dark mode, release APK on a device.
+
+## Carbon guidelines: focus ring, tooltips, motion
+Source: the Carbon guide from a side project (focus, motion). Only parts that fit a touch music app were taken.
+- **Focus ring** (`FocusOutline.kt`): in the flat themes the ring is 2 dp on the edge plus a 1 dp line of the opposite tone inside, and it is shown for keyboard and D-pad focus on every device, not only on TV (`FocusOutlineProvider(ringOnly = carbon)`). The ripple stays; touch input never shows the ring. Colour: accent, or the text colour when the accent has less than 3:1 against the surface.
+- **Tooltips**: the icon-only tabs of the left column show their name on long press, mouse hover and keyboard focus (`AhuNavTabs`).
+- **Motion**: `AhuMotion` (150 ms, entrance and exit curves) for the header of the full-screen player. Lite mode now counts as reduced motion (`rememberReducedMotion` on Android), which switches off the colour-scheme fade, the artwork motion and the queue motion that already honour it.
+- Checked: Debug and Release build, ktlint, lint (0 errors); on the API 36 emulator at 2560x1600 Tab moves a visible ring over the tabs (Carbon and Mutagen) and the tooltip appears. Not checked: ring on other controls, Light theme, a real head unit or rotary knob, lite mode on weak hardware.
+- Not taken: extra colour tokens (no user yet), Carbon buttons, toggles, text fields and dialogs, toast and skeleton (later packages).

@@ -10,6 +10,7 @@ import android.os.Build
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontFamily
+import com.metrolist.shared.settings.Settings
 
 @Composable
 actual fun localeAwareSystemFontFamily(languageTag: String): FontFamily = FontFamily.Default
@@ -42,4 +43,6 @@ actual class ThemeColorExtractor {
 }
 
 @Composable
-internal actual fun rememberReducedMotion(): Boolean = false
+/** Lite mode switches the decorative animations off; the system animation scale is read where the motion is driven. */
+internal actual fun rememberReducedMotion(): Boolean =
+    Settings.shared.liteMode
