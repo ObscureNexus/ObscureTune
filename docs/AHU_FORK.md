@@ -637,3 +637,4 @@ Source: the review in `docs/REPO_VALIDATION.md` (local, untracked). Applied:
 - The release APK was rebuilt for this change (same key, version 1.0.0); its SHA-256 differs from the one of the first build.
 - **Screenshots (maintainer's own):** the README now uses the maintainer's screenshots from the device: the library with three panes (the first image), the Codecs tab with the library column folded away, the player-button editor, two phone views and, together with six emulator shots, a nine-theme overview. The hero image shows the maintainer's own playlist names and channel name. `docs/media/tablet-carbon.webp` is removed.
 - **Two or three panes:** the README, the English store text and the layout profile description now say that the wide layout has three panes, or two (queue and player) when the library column is folded away.
+- **First release:** `v1.0.0` on GitHub with the signed APK and its SHA-256 file; the install pages point to the Releases page.

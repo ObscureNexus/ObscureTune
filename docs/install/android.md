@@ -4,7 +4,7 @@
 
 Use Android 7.0 (API 24) or later. The release app ID is `com.obscure.tune`, the debug build uses `com.obscure.tune.debug`. Both install next to Metrolist, which uses `com.metrolist.music`; nothing is migrated automatically.
 
-There is no download channel yet; build from source (see the [README](../../README.md#build-from-source)). To install an APK:
+Get the APK from the [Releases page](https://github.com/ObscureNexus/ObscureTune/releases), or build from source (see the [README](../../README.md#build-from-source)). To install an APK:
 
 1. Open the APK and allow installation from that browser or file manager when Android prompts.
 2. Install, then remove that installation permission if no longer needed.

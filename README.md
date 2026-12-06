@@ -185,7 +185,7 @@ With a feature off, its entry points disappear and its background service is sto
 - Android 7.0 (API 24) or newer.
 - Any phone or tablet. The panes (three, or two with the library column folded away) appear on windows at least 640 dp wide. The large-screen profile is chosen automatically from the physical display: a smallest side of 540 dp or more, or a landscape-built display (such as a head unit panel) with a longest side of 640 dp or more.
 
-Release builds will be published as APK files. Until then, build from source. Release builds use the application ID `com.obscure.tune`, debug builds `com.obscure.tune.debug`; both install next to Metrolist, which they neither replace nor read. An update must have the same application ID and be signed with the same key. See [docs/install](docs/install/README.md) before updating or uninstalling.
+Download the APK from the [Releases page](https://github.com/ObscureNexus/ObscureTune/releases) and check its SHA-256 sum (see [docs/install](docs/install/README.md)), or build from source. Release builds use the application ID `com.obscure.tune`, debug builds `com.obscure.tune.debug`; both install next to Metrolist, which they neither replace nor read. An update must have the same application ID and be signed with the same key. See [docs/install](docs/install/README.md) before updating or uninstalling.
 
 ## Build from source
 

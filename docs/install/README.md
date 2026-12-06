@@ -4,7 +4,7 @@ ObscureTune is an Android app (Android 7.0, API 24, or newer). The release app I
 
 ## Get the package
 
-There is no download channel yet. Build the APK from source as described in the [README](../../README.md#build-from-source); the debug APK is written to `androidApp/build/outputs/apk/debug/`, the release APK to `androidApp/build/outputs/apk/release/`.
+Download `ObscureTune-<version>.apk` and its `.sha256` file from the [Releases page](https://github.com/ObscureNexus/ObscureTune/releases). Or build the APK from source as described in the [README](../../README.md#build-from-source); the debug APK is written to `androidApp/build/outputs/apk/debug/`, the release APK to `androidApp/build/outputs/apk/release/`.
 
 ## Verify a download
 
