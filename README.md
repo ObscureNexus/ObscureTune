@@ -59,12 +59,15 @@ On a phone you get the same flat, dense lists, the same themes and the same shor
 - Equalizer (MetroEQ, with presets and AutoEQ), volume boost of up to +12 dB, loudness normalisation and crossfade.
 - Large buffer option for dropouts such as tunnels. The song cache is on by default so tracks you have played stay available when the signal is lost.
 - Music video tab in the player for tracks that have a video.
+- A separate audio quality for mobile data (Settings → Playback), so the car can use less data than Wi-Fi.
+- A private session: one button or menu entry pauses the listen history and stops scrobbling until you switch it off.
 
 ### Library and offline use
 
 - The library is kept on the device and shown immediately; a sync symbol shows whether the copy is stored, refreshing, current or failed.
 - Playlists open from the stored copy first. When the network is slow the stored copy is shown after a short wait instead of an empty screen.
-- Offline mode, downloads from the song actions and a "download only on Wi-Fi" switch.
+- Offline mode, downloads from the song actions and a "download only on Wi-Fi" switch. Offline mode blocks all internet access of the app (streams, covers, sign-in pages, Listen Together); only downloaded and cached songs play. Device Connect and Cast use the local network and stay available.
+- A switch in the library header shows only downloaded items.
 - Downloads can go to the app's private storage, the shared music folder or a folder you choose.
 - Library sorting includes the listening time of each track.
 
@@ -74,6 +77,11 @@ On a phone you get the same flat, dense lists, the same themes and the same shor
 - Context menus open as a side panel instead of a bottom sheet on wide screens.
 - Ten freely assignable player buttons, the play button included: choose which of previous, rewind, play/pause, next, forward, radio, like, song actions, shuffle, repeat, audio, share, sleep timer, video, download and speed sits on which button, with a preview in the settings.
 - Adjustable list density, touch target size and text size.
+- A gesture mode for the player cover (Settings → Car): tap to play or pause, swipe sideways for the next or previous song, swipe up or down for the volume.
+- In the full-screen player the tab header hides while a list scrolls down and returns when you scroll up; the queue search sits behind a floating search symbol.
+- The playlist you added to last comes first in the playlist picker and is already ticked.
+- IBM Carbon icons instead of Material Symbols (switch under Display, applies after a restart).
+- A lite mode (Display) for weak head units and older phones: no animated covers, no screen transitions, no loading shimmer and a smaller image cache.
 - A split-screen player for narrow windows.
 
 ### Settings
@@ -130,8 +138,8 @@ Settings → Car → *Keys* lets you bind keyboard keys to actions. Tap an actio
 
 - No analytics and no crash reports. The app does not check for updates.
 - The app talks to YouTube Music for search, playback and downloads. If you sign in, the account cookies stay on the device.
-- Library, history, downloads, cache and settings are stored in the app's private storage.
-- Lyrics, scrobbling, Discord status and the other online extras are off until you switch them on under *Legacy features*. When lyrics are enabled, the title, artist, album and duration of the playing track are sent to the lyrics services you have enabled.
+- Library, history, cache and settings are stored in the app's private storage, and so are downloads unless you choose the shared music folder or another folder; files there stay when you uninstall. Android's cloud backup does not include the library database.
+- Lyrics, scrobbling, Discord status and the other online extras are off until you switch them on under *Legacy features*. Artist pages ask Last.fm for names, photos and biographies only when you enable Scrobbling. When lyrics are enabled, the title, artist, album and duration of the playing track are sent to the lyrics services you have enabled.
 
 The full statement is in the app under Settings → Data → *Privacy statement*.
 
@@ -213,6 +221,7 @@ The module layout, build notes and change log of this fork are in [docs/](docs/)
 
 ## Known limitations
 
+- The audio quality on mobile data, the gesture mode and the playlist shortcut have been exercised on an emulator only, not on a real device. The larger layouts and the lite mode have not been measured on weak hardware; on an emulator the baseline profile inherited from Metrolist shortens a cold start from about 630 to 440 ms (fully compiled: 410 ms).
 - Tested so far: the debug build on emulators at 1024×600 (240 dpi), 1280×720 (204 dpi), 720×1280 (320 dpi) and 2560×1600 (320 dpi, Android 16 tablet), and a release build on one Android 13 head unit. Other devices and Android versions, including API 24 and 25, are untested.
 - The Share and Download player buttons and the steering wheel keys have not been exercised on a device.
 - Apps that send Android intents (instead of key events) cannot control it yet.
