@@ -247,12 +247,43 @@ What changed against the original, in short. The detailed log of every decision 
 | Online extras | Lyrics, Listen Together, Device Connect, Discord, scrobbling, import, recognition and SponsorBlock are on | All of them are off until you enable them under *Legacy features* |
 | Statistics and updates | Wrapped and statistics screens, in-app updater | Wrapped and the statistics screens are removed, the updater is switched off |
 
-Added in this fork:
+### Added in this fork
 
-- **Interface:** a collapsible left column, an automatic profile for head units, ten freely assignable player buttons with seventeen functions, a gesture mode for the cover, bindable keys with focus rings, a floating queue search, a lite mode, a lyrics tab in the player pane.
-- **Car:** offline mode, resume on start, start volume, pause for navigation prompts (Android 8.0 or newer), night dimming, screen saver, a large buffer by default, a separate audio quality on mobile data.
-- **Library:** stored copy first with a sync symbol, playlist names before the rest, a downloaded-only filter, the last used playlist first when adding.
-- **Privacy:** no analytics, no crash reports, no update check; offline mode blocks new online requests of the app's network clients; a privacy statement in the app; the library database stays out of Android's cloud backup; a private session.
+**Layout and navigation**
+- An automatic large-screen profile for tablets and head units, chosen from the physical display (smallest side 540 dp, or a landscape-built display with a longest side of 640 dp), with a manual override under Display.
+- Three panes on wide windows; a button folds the library column away and leaves two (queue and player). Optional mirrored panes (player on the left). Context menus open as a side panel instead of a bottom sheet.
+- Icon-only navigation tabs that name themselves on long press, hover or focus; a settings button in the header; the history symbol moved into the library header.
+- Lists instead of tiles on every screen, with three list densities, three touch target sizes (56, 64, 72 dp) and three text sizes.
+- One mini player (previous, play/pause, next, a playlist button), swipe to dismiss. A split-screen player for narrow windows.
+- The full-screen player opens on its Queue tab, swipes between tabs, hides its tab header while a list scrolls down and puts the queue search behind a floating symbol.
+
+**Player**
+- Player tabs: Cover, Queue (full screen), Lyrics (with offset and the full lyrics menu), Codecs (codec, bitrate, sample rate, buffer ahead, live download rate, boost, network), Related and, for tracks that have one, Video.
+- Ten freely assignable buttons, the large centre button included, with seventeen functions: previous, rewind, play/pause, next, forward, radio, like, song actions, shuffle, repeat, audio, share, sleep timer, video, download, speed and private session. The Download button shows the live download state.
+- A gesture mode for the cover (tap, swipe sideways, swipe up and down for the volume).
+- Bindable keyboard and steering wheel keys (W, A, S, D, E, Q by default) that never swallow text input; visible focus rings for keyboard and D-pad.
+- Volume boost that really switches the equalizer chain on, and a lower audio quality for mobile data.
+
+**Library and lists**
+- The library is kept on the device and shown first; playlist names appear before the rest, and the library is preloaded shortly after start. A sync symbol shows whether the copy is stored, refreshing, current or failed.
+- Playlist pages show the stored copy after eight seconds when the network is slow; playlists refresh on Wi-Fi every 30 minutes.
+- A downloaded-only filter, sorting by listening time, the last used playlist first when adding a song, "Play next" in the order you added tracks.
+
+**Car and head unit**
+- Offline mode, "download only on Wi-Fi", resume on start with a start volume, pause for navigation prompts (Android 8.0 or newer), night dimming or a day and night theme, a screen saver with cover, title and clock, a large buffer by default, an optional preference for IPv4.
+- Notification and Android Auto symbols in the same Carbon style, and the new launcher icon, TV banner and start screen with a loading bar.
+
+**Design**
+- Fifteen fixed colour themes (Carbon, Mutagen Ooze, GitHub, Gruvbox Material, Tokyo Night, Dracula, fairyfloss, Kawaii, Pink Bow, AMOLED black, MS-DOS Editor, FakeDonald's, GameBoy Classic Light, Hacker Green, E-Ink), several with a light variant; IBM Carbon icons and IBM Plex Sans; a lite mode for weak hardware.
+
+**Privacy**
+- No analytics, no crash reports, no update check, no support prompt. A privacy statement in the app; the library database stays out of Android's cloud backup; Last.fm is asked for artist data only when scrobbling is on; offline mode also locks the web-view login pages; a private session that pauses listening history, history sync and scrobbling.
+
+### Removed in this fork
+
+- The iOS and desktop targets with their packaging and CI, Wrapped and the statistics screens, the in-app updater, crash reporting and the "Enjoying the app?" prompt.
+- Material themes and generated colour palettes, the font page, the alternative app icons, the mini player styles and most player style options, unused strings and unused code.
+- The online extras are not removed but off by default: lyrics, Listen Together, Device Connect, Discord, scrobbling, playlist import, music recognition and SponsorBlock (Settings, Legacy features).
 
 ## How it relates to other projects
 
