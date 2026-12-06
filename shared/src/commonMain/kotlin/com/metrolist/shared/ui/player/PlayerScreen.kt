@@ -1251,6 +1251,10 @@ fun PlayerScreen(
                                 compact = true,
                                 onCollapse = { bottomSheetState.collapseSoft() },
                                 onMenu = { showPlayerMenu = true },
+                                onNavigateToArtist = { artistId ->
+                                    bottomSheetState.collapseSoft()
+                                    onNavigateToArtist(artistId)
+                                },
                                 modifier = Modifier.windowInsetsPadding(WindowInsets.safeDrawing),
                             )
                         }

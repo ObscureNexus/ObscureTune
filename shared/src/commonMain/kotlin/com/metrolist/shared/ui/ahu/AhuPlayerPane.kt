@@ -61,9 +61,12 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
@@ -100,6 +103,7 @@ import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.equalizer.MetroEqSheet
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.player.LocalPlayerPlatform
+import com.metrolist.shared.ui.player.PlayerArtistLine
 import com.metrolist.shared.ui.player.PlayerProgressSlider
 import com.metrolist.shared.ui.player.QueueScreen
 import com.metrolist.shared.ui.theme.rememberReducedMotion
@@ -127,6 +131,7 @@ fun AhuPlayerPane(
     compact: Boolean = false,
     onCollapse: (() -> Unit)? = null,
     onMenu: (() -> Unit)? = null,
+    onNavigateToArtist: ((String) -> Unit)? = null,
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val isLoading by viewModel.isPlaybackLoading.collectAsState()
@@ -327,12 +332,23 @@ fun AhuPlayerPane(
                 }
                 // On a small display the queue tab needs the room; the running song is highlighted in the list anyway.
                 if (!(compact && tab == PlayerPaneTab.QUEUE) && tight) {
-                    val artists = song.artists.joinToString(", ") { it.name }
+                    val muted = SpanStyle(color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(
                         text =
                             buildAnnotatedString {
                                 append(song.title)
-                                withStyle(SpanStyle(color = MaterialTheme.colorScheme.onSurfaceVariant)) { append("  ·  $artists") }
+                                withStyle(muted) { append("  ·  ") }
+                                song.artists.forEachIndexed { index, artist ->
+                                    if (index > 0) withStyle(muted) { append(", ") }
+                                    val id = artist.id
+                                    if (id != null && onNavigateToArtist != null) {
+                                        withLink(LinkAnnotation.Clickable("artist", TextLinkStyles(muted)) { onNavigateToArtist(id) }) {
+                                            append(artist.name)
+                                        }
+                                    } else {
+                                        withStyle(muted) { append(artist.name) }
+                                    }
+                                }
                             },
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -359,13 +375,23 @@ fun AhuPlayerPane(
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
-                        Text(
-                            text = song.artists.joinToString(", ") { it.name },
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
+                        if (onNavigateToArtist != null) {
+                            // Each artist is a link to its page; a long list scrolls like the artist line of the upstream player.
+                            PlayerArtistLine(
+                                artists = song.artists,
+                                onNavigateToArtist = onNavigateToArtist,
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        } else {
+                            Text(
+                                text = song.artists.joinToString(", ") { it.name },
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
                     }
                 }
                 AhuStatusBanners(viewModel)

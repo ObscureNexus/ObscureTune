@@ -72,6 +72,7 @@ internal fun AhuPanes(
     mirrored: Boolean = false,
     leftCollapsed: Boolean = false,
     onShowLeft: () -> Unit = {},
+    onNavigateToArtist: ((String) -> Unit)? = null,
 ) {
     val edge = if (mirrored) WindowInsetsSides.Start else WindowInsetsSides.End
     val queuePane: @Composable RowScope.() -> Unit = {
@@ -106,7 +107,7 @@ internal fun AhuPanes(
     }
     val playerPane: @Composable RowScope.() -> Unit = {
         Box(Modifier.weight(PLAYER_PANE_WEIGHT).fillMaxHeight()) {
-            AhuPlayerPane(viewModel = viewModel)
+            AhuPlayerPane(viewModel = viewModel, onNavigateToArtist = onNavigateToArtist)
         }
     }
     // The keyboard is left out on purpose: it covers the lower part of these panes instead of squeezing them.

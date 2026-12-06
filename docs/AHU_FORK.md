@@ -639,3 +639,7 @@ Source: the review in `docs/REPO_VALIDATION.md` (local, untracked). Applied:
 - **Two or three panes:** the README, the English store text and the layout profile description now say that the wide layout has three panes, or two (queue and player) when the library column is folded away.
 - **First release:** `v1.0.0` on GitHub with the signed APK and its SHA-256 file; the install pages point to the Releases page.
 - **Demo clips:** two screen recordings of the emulator (1920x1080 at 240 dpi, no sound) as animated WebP in `docs/media` (`three-panes-tour.webp`, 17 s; `themes.webp`, 26 s) and as one MP4 (`ObscureTune-demo.mp4`, 43 s) attached to the release `v1.0.0`. They show the maintainer's library, as the other screenshots do.
+
+## Artist in the player links to its page
+
+- The artist name in the player (three-pane/two-pane player pane and the full-screen player on phones) opens the artist page; each artist of a song is its own link. In the phone player the sheet collapses first. Checked on the emulator (tight and normal title line); not checked with several artists in one song.
