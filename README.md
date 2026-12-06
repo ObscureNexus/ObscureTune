@@ -10,7 +10,7 @@
 - **IBM Carbon inspired:** square, calm, one accent colour for the main action.
 - **For every screen:** built for tablets and car head units, with keyboard control, and just as at home on a phone, where the dense lists and short menus show more at once.
 
-![Three panes on a tablet in the Carbon theme: settings on the left, the queue in the middle, the player on the right](docs/media/tablet-carbon.webp)
+![Three panes on a tablet: the library on the left, the queue in the middle, the player on the right](docs/media/library-three-panes.webp)
 
 ObscureTune is an independent fork of [Metrolist](https://github.com/MetrolistGroup/Metrolist). It is **not affiliated with, endorsed by or sponsored by** YouTube, Google, IBM or the Metrolist project. YouTube and YouTube Music are trademarks of Google LLC; IBM and Carbon are trademarks of International Business Machines Corporation.
 
@@ -78,6 +78,8 @@ On a phone you get the same flat, dense lists, the same themes and the same shor
 - A lite mode (Display) for weak head units and older phones: no animated covers, no screen transitions, no loading shimmer, and fewer covers kept in memory, decoded in 16 bit (the image part applies after a restart). Other animations, such as sheets and the seek bar, stay.
 - A split-screen player for narrow windows.
 
+![Choosing the function of every player button under Display](docs/media/player-buttons.webp)
+
 ### Settings
 
 Settings are grouped into Display, Car, Playback, YouTube Music, Data and Legacy features. The Car page collects the options for driving: night dimming, screen saver, resume on start, buffer and key bindings.
@@ -91,9 +93,13 @@ The look follows a flat, IBM-Carbon-like design language: square corners, ruled 
 | 640 dp wide or more, a track loaded or not | Content, queue and player side by side |
 | Narrower windows (split screen, phone) | One column, bottom navigation, player as a sheet; the same flat design and themes |
 
+With the library column folded away, the queue and the player share the window; the player's Codecs tab shows the live technical details of the stream:
+
+![Queue and the Codecs tab: codec, bitrate, buffer, download rate and network](docs/media/codecs-tab.webp)
+
 On a phone the player takes the whole screen and the same settings sit in one column:
 
-![The player and the display settings on a phone](docs/media/phone.webp)
+![The queue and its search field in the phone layout](docs/media/phone.webp)
 
 The large-screen layout is chosen from the physical display, not from the current window, so entering split screen does not rebuild the whole interface. You can force it on or off under Display → Layout profile.
 
@@ -101,7 +107,7 @@ The large-screen layout is chosen from the physical display, not from the curren
 
 Every theme is a fixed palette; there are no colours generated from the album art.
 
-![Carbon dark and light, fairyfloss, Kawaii dark and light, Pink Bow](docs/media/themes-overview.webp)
+![Carbon dark and light, Mutagen Ooze, fairyfloss, Kawaii dark and light, Dracula, AMOLED black, Pink Bow](docs/media/themes-overview.webp)
 
 | Theme | Light variant |
 | --- | --- |
