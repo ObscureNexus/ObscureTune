@@ -619,7 +619,7 @@ Source: the review in `docs/REPO_VALIDATION.md` (local, untracked). Applied:
 - Strings: the Discord default button reads "Visit ObscureTune" and links to this repository (`DiscordDefaults`), the equalizer warning names the ObscureTune developers. `onboarding_crash_reports_title` still names Metrolist but is unreachable (`isCrashReportingAvailable()` is false).
 - Docs: four links to removed workflows are plain text now; `docs/development.md` and `AGENTS.md` say the fork is Android-only.
 - Third-party themes: source revisions, retrieval date and copies of the five MIT licences (`docs/licenses/`); the Kawaii (AGPL-3.0) decision and the missing licence of the original fairyfloss palette are stated openly.
-- The publication clone `/home/anib/Projekt/repos/git/ObscureTune` had its checked-out branch named `ahu/main`; it is now `publish` (same commit, no remote).
+- The local publication clone had its checked-out branch named `ahu/main`; it is now a fresh single-branch clone of `publish` (no remote, no other branches).
 - Open: replace the two animations in `docs/media`, decide on the Kawaii palette, do not publish the inherited upstream tags (`nightly`, `v14.0.1`) or the branch `ahu/main` of the source repository, a historic test-signing example stays in the history of `docs/CODEX_CONSOLIDATION.md` (commit `7ff321a8da`).
 
 ## Before the first push
