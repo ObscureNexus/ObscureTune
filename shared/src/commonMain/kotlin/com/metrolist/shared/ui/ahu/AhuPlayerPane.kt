@@ -400,8 +400,8 @@ fun AhuPlayerPane(
                         }
                         PlayerCellView(cells[AhuPlayerCells.CENTER_SLOT], cellContext, Modifier.weight(1.6f).fillMaxHeight(), center = true)
                         Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(AHU_GAP)) {
-                            PlayerCellView(cells[3], cellContext, Modifier.weight(1f).fillMaxWidth())
-                            PlayerCellView(cells[4], cellContext, Modifier.weight(1f).fillMaxWidth())
+                            PlayerCellView(cells[3], cellContext, Modifier.weight(1f).fillMaxWidth(), endEdge = false)
+                            PlayerCellView(cells[4], cellContext, Modifier.weight(1f).fillMaxWidth(), endEdge = false)
                         }
                     }
                     // The buttons keep equal widths even on a narrow pane instead of growing to their minimum size.
@@ -412,7 +412,13 @@ fun AhuPlayerPane(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             for (slot in AhuPlayerCells.TRANSPORT_SLOTS until AhuPlayerCells.SLOTS) {
-                                PlayerCellView(cells[slot], cellContext, Modifier.weight(1f).height(cellHeight))
+                                PlayerCellView(
+                                    cells[slot],
+                                    cellContext,
+                                    Modifier.weight(1f).height(cellHeight),
+                                    endEdge =
+                                        slot != AhuPlayerCells.SLOTS - 1,
+                                )
                             }
                         }
                     }
@@ -458,6 +464,7 @@ private fun PlayerCellView(
     context: PlayerCellContext,
     modifier: Modifier,
     center: Boolean = false,
+    endEdge: Boolean = true,
 ) {
     val viewModel = context.viewModel
     val uiState = context.uiState
@@ -547,7 +554,7 @@ private fun PlayerCellView(
         }
     }
     val buttonModifier =
-        modifier.ahuCellBorder().focusOutline(shape).semantics {
+        modifier.ahuCellBorder(endEdge).focusOutline(shape).semantics {
             contentDescription = description
         }
     if (center && kind.isToggle) {
@@ -594,9 +601,9 @@ private val TIGHT_HEIGHT = 480.dp
 private val TIGHT_CELL_HEIGHT = 48.dp
 private const val VIDEO_ASPECT = 16f / 9f
 
-/** With no gap between the buttons, one thin line on the end and bottom edge of each keeps them apart. */
+/** With no gap between the buttons, one thin line on the end and bottom edge of each keeps them apart; the last column has none on the outer edge. */
 @Composable
-private fun Modifier.ahuCellBorder(): Modifier = ahuEdges(MaterialTheme.colorScheme.outline, bottom = true, end = true)
+private fun Modifier.ahuCellBorder(endEdge: Boolean): Modifier = ahuEdges(MaterialTheme.colorScheme.outline, bottom = true, end = endEdge)
 
 /** The player pane while nothing is loaded: the tab headers stay, their content is a greyed note. */
 @Composable
