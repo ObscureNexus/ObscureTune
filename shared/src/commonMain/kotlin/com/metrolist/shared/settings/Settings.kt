@@ -332,7 +332,6 @@ class Settings(
     var dynamicTheme by preference(true)
     var themeMode by preference(ThemeMode.MUTAGEN_OOZE)
     var useThemeFont by preference(true)
-    var carbonIcons by preference(true)
 
     /** Switches off animated covers, screen transitions and the loading shimmer for weak devices. */
     var liteMode by preference(false)

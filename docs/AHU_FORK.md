@@ -592,3 +592,7 @@ Source: the Carbon guide from a side project (focus, motion). Only parts that fi
 
 ## Player buttons: no line on the outer right edge
 - The buttons of the last column (right grid of the transport block and the last button of the bottom row) no longer draw their end line, so the right edge matches the left edge, which never had one. Checked on the API 36 emulator at 2560x1600 with Debug and Release builds, ktlint and lint (0 errors).
+
+## Lyrics tab extras, no switch back to Material icons
+- The lyrics tab has a slim bar with two buttons: the timing offset (the same editor as in the upstream player, stored per song) and the full lyrics menu of the player platform (AI translation, romanization, edit, other provider, search, share). The menu opens the offset editor through its own entry.
+- The setting *Carbon icons* (Display) is removed together with its two base strings: the app always draws Carbon icons. `materialSymbol` still falls back to the Material shape for names Carbon has no match for (brand logos, song status badges); an old stored value of the removed preference is simply ignored. The `values-*` catalogs are untouched (Weblate).

@@ -587,8 +587,6 @@
     <string name="ahu_gesture_mode">Gesture mode</string>
     <string name="ahu_gesture_mode_desc">The cover in the player becomes a large touch surface: tap to play or pause, swipe sideways for the next or previous song, swipe up or down for the volume</string>
     <string name="private_session">Private session</string>
-    <string name="carbon_icons">Carbon icons</string>
-    <string name="carbon_icons_desc">Use the IBM Carbon symbol set instead of Material Symbols. Takes effect after the app is restarted</string>
     <string name="use_theme_font_desc">Retro themes bring a monospace or serif typeface; switch off to keep IBM Plex Sans</string>
     <string name="show_advanced_features">Android Auto and AI translation</string>
     <string name="show_advanced_features_description">Hidden by default in the large-screen layout</string>

@@ -81,7 +81,7 @@ On a phone you get the same flat, dense lists, the same themes and the same shor
 - A gesture mode for the player cover (Settings → Car): tap to play or pause, swipe sideways for the next or previous song, swipe up or down for the volume.
 - In the full-screen player the tab header hides while a list scrolls down and returns when you scroll up; the queue search sits behind a floating search symbol.
 - The playlist you added to last comes first in the playlist picker and is already ticked.
-- IBM Carbon icons instead of Material Symbols (switch under Display, applies after a restart).
+- IBM Carbon icons instead of Material Symbols (brand logos and song status badges keep their own shape).
 - A lite mode (Display) for weak head units and older phones: no animated covers, no screen transitions, no loading shimmer, and fewer covers kept in memory, decoded in 16 bit (the image part applies after a restart). Other animations, such as sheets and the seek bar, stay.
 - A split-screen player for narrow windows.
 
@@ -242,7 +242,7 @@ What changed against the original, in short. The detailed log of every decision 
 | Platforms | Android, iOS, desktop | Android only; the iOS and desktop targets and their packaging are removed |
 | Look | Material 3 Expressive, tiles, dynamic colours | Flat, ruled lists in an IBM Carbon style, 56 dp touch rows, fixed palettes (no colours from the cover) |
 | Themes | Material themes, generated palettes | Twelve fixed themes, four with a light variant, own typefaces for the retro ones |
-| Icons and fonts | Material Symbols, a font page, alternative app icons | Carbon icons (switch), IBM Plex Sans; the font page and the alternative app icons are removed |
+| Icons and fonts | Material Symbols, a font page, alternative app icons | Carbon icons, IBM Plex Sans; the font page and the alternative app icons are removed |
 | Wide screens | One column with a player sheet | Three panes (content, queue, player) from 640 dp window width |
 | Online extras | Lyrics, Listen Together, Device Connect, Discord, scrobbling, import, recognition and SponsorBlock are on | All of them are off until you enable them under *Legacy features* |
 | Removed | Wrapped and statistics screens, in-app updater | Wrapped and the statistics screens are removed, the updater is switched off |

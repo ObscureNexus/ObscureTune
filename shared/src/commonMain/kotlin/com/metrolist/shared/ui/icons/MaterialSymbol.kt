@@ -7,7 +7,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.metrolist.shared.settings.Settings
 
 /** One filled outline of an IBM Carbon icon on its 32 by 32 grid. */
 internal data class CarbonShape(
@@ -15,14 +14,13 @@ internal data class CarbonShape(
     val evenOdd: Boolean,
 )
 
-/** The Carbon replacement for a Material symbol, or null when the switch is off or Carbon has no matching icon. */
+/** The Carbon replacement for a Material symbol, or null when Carbon has no matching icon (brand logos, status badges). */
 private fun carbonSymbol(
     name: String,
     autoMirror: Boolean,
     fill: Color,
     defaultSize: Dp,
 ): ImageVector? {
-    if (!Settings.shared.carbonIcons) return null
     val shapes = carbonIconShapes[name] ?: return null
     return ImageVector
         .Builder(
