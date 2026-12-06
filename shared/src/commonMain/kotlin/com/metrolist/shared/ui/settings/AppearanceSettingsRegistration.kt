@@ -69,6 +69,9 @@ private fun themeLabel(mode: ThemeMode) =
         ThemeMode.TOKYO_NIGHT, ThemeMode.TOKYO_NIGHT_LIGHT -> Res.string.theme_mode_tokyo_night
         ThemeMode.DRACULA -> Res.string.theme_mode_dracula
         ThemeMode.AMOLED_BLACK -> Res.string.theme_mode_amoled_black
+        ThemeMode.FAIRYFLOSS -> Res.string.theme_mode_fairyfloss
+        ThemeMode.KAWAII_DARK, ThemeMode.KAWAII_LIGHT -> Res.string.theme_mode_kawaii
+        ThemeMode.PINK_BOW -> Res.string.theme_mode_pink_bow
         else -> Res.string.theme_mode_carbon
     }
 

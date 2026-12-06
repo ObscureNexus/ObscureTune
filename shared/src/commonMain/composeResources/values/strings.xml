@@ -518,6 +518,9 @@
     <string name="theme_mode_tokyo_night">Tokyo Night</string>
     <string name="theme_mode_dracula">Dracula</string>
     <string name="theme_mode_amoled_black">AMOLED black</string>
+    <string name="theme_mode_fairyfloss">fairyfloss</string>
+    <string name="theme_mode_kawaii">Kawaii</string>
+    <string name="theme_mode_pink_bow">Pink Bow</string>
     <string name="theme_light_variant">Light variant</string>
     <string name="theme_light_variant_desc">Use the light version of this theme</string>
     <string name="theme_mode_e_ink">E-Ink</string>
@@ -869,7 +872,7 @@
     <string name="about_license_title">Licence</string>
     <string name="about_license">Free software under the GNU General Public License, version 3. It comes with no warranty, to the extent permitted by law. Tap to read the licence.</string>
     <string name="about_components_title">Included components</string>
-    <string name="about_components">IBM Plex Sans (SIL Open Font License 1.1), the colour palettes of the GitHub, Gruvbox Material, Tokyo Night and Dracula themes (MIT licence) and open source libraries under their own licences.</string>
+    <string name="about_components">IBM Plex Sans (SIL Open Font License 1.1), the colour palettes of the GitHub, Gruvbox Material, Tokyo Night, Dracula and fairyfloss themes (MIT licence) and of the Kawaii theme (AGPL-3.0) and open source libraries under their own licences.</string>
     <string name="about_privacy_title">Privacy</string>
     <string name="about_privacy">The privacy statement is under Settings, Data.</string>
     <!-- Translators: Label for sponsor android development; retained for translation compatibility but not currently referenced by app code. -->

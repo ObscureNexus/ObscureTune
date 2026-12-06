@@ -406,6 +406,74 @@ internal val AmoledBlack =
         error = Color(0xFFFF8389),
     )
 
+/** fairyfloss (sailorhg, ported by nopjmp, MIT): cotton-candy purple with a pink accent. Layers run from the activity bar to the selection colour. */
+internal val Fairyfloss =
+    AhuTokens(
+        dark = true,
+        background = Color(0xFF464258),
+        layer01 = Color(0xFF514C66),
+        layer02 = Color(0xFF5A5475),
+        layer03 = Color(0xFF716799),
+        borderStrong = Color(0xFF8077A8),
+        text = Color(0xFFF8F8F2),
+        textSecondary = Color(0xFFD5C6F0),
+        accent = Color(0xFFFFB8D1),
+        onAccent = Color(0xFF464258),
+        accentAlt = Color(0xFFC2FFDF),
+        error = Color(0xFFFF857F),
+    )
+
+/** Kawaii, dark half (Dark Pink Kawaii by EmmiiChan, AGPL-3.0; colour values only): plum canvas, hot pink accent. */
+internal val KawaiiDark =
+    AhuTokens(
+        dark = true,
+        background = Color(0xFF1E131A),
+        layer01 = Color(0xFF2C1925),
+        layer02 = Color(0xFF46253A),
+        layer03 = Color(0xFF5A2F4A),
+        borderStrong = Color(0xFF85416C),
+        text = Color(0xFFFFFAFD),
+        textSecondary = Color(0xFFB8B0B4),
+        accent = Color(0xFFFF7EDB),
+        onAccent = Color(0xFF1E131A),
+        accentAlt = Color(0xFFB893CE),
+        error = Color(0xFFFE4450),
+    )
+
+/** Kawaii, light half (Light Pink-Pastel Kawaii by EmmiiChan, AGPL-3.0; colour values only): blush paper, raspberry accent. */
+internal val KawaiiLight =
+    AhuTokens(
+        dark = false,
+        background = Color(0xFFFFF6FB),
+        layer01 = Color(0xFFFFF0FA),
+        layer02 = Color(0xFFFFE0EB),
+        layer03 = Color(0xFFFFC8D0),
+        borderStrong = Color(0xFFC98072),
+        text = Color(0xFF2B1D29),
+        textSecondary = Color(0xFF7C6170),
+        accent = Color(0xFFA9235D),
+        onAccent = Color(0xFFFFFAFD),
+        accentAlt = Color(0xFFF98A93),
+        error = Color(0xFFCD3131),
+    )
+
+/** Pink Bow: pastel pink paper with a candy pink accent, in the spirit of the Hello Kitty VS Code theme (generic pink palette, no licence given). */
+internal val PinkBow =
+    AhuTokens(
+        dark = false,
+        background = Color(0xFFFFF3F7),
+        layer01 = Color(0xFFFCE4EC),
+        layer02 = Color(0xFFF8BBD9),
+        layer03 = Color(0xFFF48FB1),
+        borderStrong = Color(0xFFF48FB1),
+        text = Color(0xFF2D2D2D),
+        textSecondary = Color(0xFFAD1457),
+        accent = Color(0xFFE91E63),
+        onAccent = Color(0xFFFFFFFF),
+        accentAlt = Color(0xFFC2185B),
+        error = Color(0xFFD32F2F),
+    )
+
 /** Tokens of any flat theme; Carbon for modes that are not one. */
 internal fun flatTokens(mode: ThemeMode): AhuTokens =
     when (mode) {
@@ -424,6 +492,10 @@ internal fun flatTokens(mode: ThemeMode): AhuTokens =
         ThemeMode.TOKYO_NIGHT_LIGHT -> TokyoNightLight
         ThemeMode.DRACULA -> Dracula
         ThemeMode.AMOLED_BLACK -> AmoledBlack
+        ThemeMode.FAIRYFLOSS -> Fairyfloss
+        ThemeMode.KAWAII_DARK -> KawaiiDark
+        ThemeMode.KAWAII_LIGHT -> KawaiiLight
+        ThemeMode.PINK_BOW -> PinkBow
         else -> CarbonGray100
     }
 

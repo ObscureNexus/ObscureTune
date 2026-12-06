@@ -120,7 +120,7 @@ internal fun resolveWidgetColorSchemes(
         ThemeMode.CARBON, ThemeMode.CARBON_LIGHT, ThemeMode.MS_DOS, ThemeMode.FAKEDONALDS, ThemeMode.GAMEBOY_LIGHT,
         ThemeMode.MATRIX, ThemeMode.E_INK, ThemeMode.GITHUB_DARK, ThemeMode.GITHUB_LIGHT,
         ThemeMode.GRUVBOX_DARK, ThemeMode.GRUVBOX_LIGHT, ThemeMode.TOKYO_NIGHT, ThemeMode.TOKYO_NIGHT_LIGHT, ThemeMode.DRACULA,
-        ThemeMode.AMOLED_BLACK,
+        ThemeMode.AMOLED_BLACK, ThemeMode.FAIRYFLOSS, ThemeMode.KAWAII_DARK, ThemeMode.KAWAII_LIGHT, ThemeMode.PINK_BOW,
         -> {
             val carbon = flatColorScheme(config.themeMode)
             WidgetColorSchemes(light = carbon, dark = carbon)

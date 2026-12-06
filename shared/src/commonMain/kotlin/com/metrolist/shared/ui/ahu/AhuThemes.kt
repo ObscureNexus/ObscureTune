@@ -57,6 +57,10 @@ object AhuThemes {
             pairedSpec(ThemeMode.TOKYO_NIGHT_LIGHT, true, 0xFFE6E7ED, 0xFF2959AA, ThemeMode.TOKYO_NIGHT, listed = false),
             pairedSpec(ThemeMode.DRACULA, false, 0xFF282A36, 0xFFBD93F9, null),
             pairedSpec(ThemeMode.AMOLED_BLACK, false, 0xFF000000, 0xFF4589FF, null),
+            pairedSpec(ThemeMode.FAIRYFLOSS, false, 0xFF464258, 0xFFFFB8D1, null),
+            pairedSpec(ThemeMode.KAWAII_DARK, false, 0xFF1E131A, 0xFFFF7EDB, ThemeMode.KAWAII_LIGHT),
+            pairedSpec(ThemeMode.KAWAII_LIGHT, true, 0xFFFFF6FB, 0xFFA9235D, ThemeMode.KAWAII_DARK, listed = false),
+            pairedSpec(ThemeMode.PINK_BOW, true, 0xFFFFF3F7, 0xFFE91E63, null),
         )
 
     fun of(mode: ThemeMode): AhuThemeSpec? = all.firstOrNull { it.mode == mode }
