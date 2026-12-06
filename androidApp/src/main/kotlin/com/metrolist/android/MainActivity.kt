@@ -9,6 +9,8 @@ import android.os.Bundle
 import android.os.SystemClock
 import android.os.Trace
 import android.util.Log
+import android.view.ViewGroup
+import android.view.ViewTreeObserver
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
@@ -84,6 +86,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.get
 import java.util.UUID
@@ -102,6 +105,9 @@ internal class NavigationRestorationViewModel(
         return freshStart && defaultOpenTabRoot(defaultOpenTab) == "LIBRARY"
     }
 }
+
+private const val OVERLAY_POLL_MS = 16L
+private const val OVERLAY_FADE_MS = 150L
 
 class MainActivity : ComponentActivity() {
     companion object {
@@ -165,27 +171,53 @@ class MainActivity : ComponentActivity() {
             Trace.beginAsyncSection("Metrolist.startup.firstFrame", hashCode())
             startupTraceOpen = true
         }
-        var splashReleased = false
+        // The system splash only bridges to the start overlay below, which shows the loading bar until the first screen is ready.
+        var overlayDrawn = false
         try {
-            installSplashScreen().setKeepOnScreenCondition {
-                val now = SystemClock.elapsedRealtime()
-                val keep = startupPresentation.keepSplash(now, app.startup.isReady, recovery.isRecovering, app.restoringBackup)
-                if (!keep && !splashReleased) {
-                    splashReleased = true
-                    endStartupTrace()
-                    Log.i(
-                        "MetrolistStartup",
-                        "splash released elapsedMs=${now - startedAt} home=${startupPresentation.homeRequired} " +
-                            "cacheReady=${startupPresentation.homeCacheReady} avatarReady=${startupPresentation.avatarReady} " +
-                            "recovery=${recovery.isRecovering} restore=${app.restoringBackup}",
-                    )
-                }
-                keep
-            }
+            installSplashScreen().setKeepOnScreenCondition { !overlayDrawn && !recovery.isRecovering && !app.restoringBackup }
         } catch (error: Throwable) {
             recovery.capture(error)
         }
         super.onCreate(savedInstanceState)
+        val decor = window.decorView as ViewGroup
+        val overlay = createStartupOverlay(this)
+        decor.addView(overlay)
+        overlay.viewTreeObserver.addOnPreDrawListener(
+            object : ViewTreeObserver.OnPreDrawListener {
+                override fun onPreDraw(): Boolean {
+                    overlayDrawn = true
+                    overlay.viewTreeObserver.removeOnPreDrawListener(this)
+                    return true
+                }
+            },
+        )
+        lifecycleScope.launch {
+            while (startupPresentation.keepSplash(
+                    SystemClock.elapsedRealtime(),
+                    app.startup.isReady,
+                    recovery.isRecovering,
+                    app.restoringBackup,
+                )
+            ) {
+                delay(OVERLAY_POLL_MS)
+            }
+            endStartupTrace()
+            Log.i(
+                "MetrolistStartup",
+                "overlay released elapsedMs=${SystemClock.elapsedRealtime() - startedAt} home=${startupPresentation.homeRequired} " +
+                    "cacheReady=${startupPresentation.homeCacheReady} avatarReady=${startupPresentation.avatarReady} " +
+                    "recovery=${recovery.isRecovering} restore=${app.restoringBackup}",
+            )
+            if (Settings.shared.liteMode) {
+                decor.removeView(overlay)
+            } else {
+                overlay
+                    .animate()
+                    .alpha(0f)
+                    .setDuration(OVERLAY_FADE_MS)
+                    .withEndAction { decor.removeView(overlay) }
+            }
+        }
         Ahu.deviceSmallestWidthDp = resources.configuration.smallestScreenWidthDp
         updateAhuDisplay()
         lifecycleScope.launch {
