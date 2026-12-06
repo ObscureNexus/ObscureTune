@@ -33,12 +33,13 @@ import com.metrolist.shared.generated.resources.ahu_tab_cover
 import com.metrolist.shared.generated.resources.ahu_tab_queue
 import com.metrolist.shared.generated.resources.ahu_tab_related
 import com.metrolist.shared.generated.resources.ahu_tab_video
+import com.metrolist.shared.generated.resources.lyrics
 import org.jetbrains.compose.resources.stringResource
 
 /** What the cover area of the player pane shows. */
-enum class PlayerPaneTab { COVER, QUEUE, CODECS, RELATED, VIDEO }
+enum class PlayerPaneTab { COVER, QUEUE, LYRICS, CODECS, RELATED, VIDEO }
 
-/** Cover, codecs, related songs and (when the song has one) the music video as flat tabs above the cover area; the active tab carries a line in the accent colour. */
+/** Cover, queue, lyrics (when switched on), codecs, related songs and (when the song has one) the music video as flat tabs above the cover area; the active tab carries a line in the accent colour. */
 @Composable
 fun AhuPaneTabs(
     selected: PlayerPaneTab,
@@ -52,6 +53,7 @@ fun AhuPaneTabs(
         mapOf(
             PlayerPaneTab.COVER to stringResource(Res.string.ahu_tab_cover),
             PlayerPaneTab.QUEUE to stringResource(Res.string.ahu_tab_queue),
+            PlayerPaneTab.LYRICS to stringResource(Res.string.lyrics),
             PlayerPaneTab.CODECS to stringResource(Res.string.ahu_tab_codecs),
             PlayerPaneTab.RELATED to stringResource(Res.string.ahu_tab_related),
             PlayerPaneTab.VIDEO to stringResource(Res.string.ahu_tab_video),

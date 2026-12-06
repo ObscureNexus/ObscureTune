@@ -143,7 +143,12 @@ fun AhuPlayerPane(
     val savedName = if (compact) Settings.shared.playerPaneTabCompact else Settings.shared.playerPaneTab
     val savedTab = runCatching { PlayerPaneTab.valueOf(savedName) }.getOrDefault(if (compact) PlayerPaneTab.QUEUE else PlayerPaneTab.COVER)
     // The queue tab exists only when the pane stands alone (small displays); next to the queue pane it would repeat it.
-    val tabs = PlayerPaneTab.entries.filter { (it != PlayerPaneTab.VIDEO || videoTabAvailable) && (it != PlayerPaneTab.QUEUE || compact) }
+    val tabs =
+        PlayerPaneTab.entries.filter {
+            (it != PlayerPaneTab.VIDEO || videoTabAvailable) &&
+                (it != PlayerPaneTab.QUEUE || compact) &&
+                (it != PlayerPaneTab.LYRICS || Legacy.lyrics)
+        }
     val tab =
         if (videoSelected && videoTabAvailable) {
             PlayerPaneTab.VIDEO
@@ -263,6 +268,10 @@ fun AhuPlayerPane(
                     when (tab) {
                         PlayerPaneTab.CODECS -> {
                             AhuTechPanel(viewModel, song.id, framed = false)
+                        }
+
+                        PlayerPaneTab.LYRICS -> {
+                            AhuLyricsPane(viewModel)
                         }
 
                         PlayerPaneTab.RELATED -> {
