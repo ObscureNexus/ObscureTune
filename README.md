@@ -10,9 +10,7 @@
 - **IBM Carbon inspired:** square, calm, one accent colour for the main action.
 - **For every screen:** built for tablets and car head units, with keyboard control, and just as at home on a phone, where the dense lists and short menus show more at once.
 
-![Three panes: browse the library, play tracks, switch player tabs, star a playlist](docs/media/three-panes-tour.webp)
-
-*This animation shows an earlier development version; icons and navigation have changed since.*
+![Three panes on a tablet in the Carbon theme: settings on the left, the queue in the middle, the player on the right](docs/media/tablet-carbon.webp)
 
 > **Status: pre-release.** The first release is being prepared. Everything below describes the current source tree. Release downloads will be listed in this README once the first release is published.
 
@@ -100,15 +98,17 @@ The look follows a flat, IBM-Carbon-like design language: square corners, ruled 
 | 640 dp wide or more, a track loaded or not | Content, queue and player side by side |
 | Narrower windows (split screen, phone) | One column, bottom navigation, player as a sheet; the same flat design and themes |
 
+On a phone the player takes the whole screen and the same settings sit in one column:
+
+![The player and the display settings on a phone](docs/media/phone.webp)
+
 The large-screen layout is chosen from the physical display, not from the current window, so entering split screen does not rebuild the whole interface. You can force it on or off under Display → Layout profile.
 
 ## Themes
 
 Every theme is a fixed palette; there are no colours generated from the album art.
 
-![Switching themes and the light variant under Display](docs/media/themes.webp)
-
-*Earlier development version; there are more themes now.*
+![Carbon dark and light, fairyfloss, Kawaii dark and light, Pink Bow](docs/media/themes-overview.webp)
 
 | Theme | Light variant |
 | --- | --- |
