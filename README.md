@@ -18,7 +18,7 @@ ObscureTune is a YouTube Music player for Android, built for tablets, car head u
 
 ![Three panes on a tablet: the library on the left, the queue in the middle, the player on the right](docs/media/library-three-panes.webp)
 
-![The queue and its search field in the phone layout](docs/media/phone.webp)
+![Queue and the Codecs tab: codec, bitrate, buffer, download rate and network](docs/media/codecs-tab.webp)
 
 ## Highlights
 
