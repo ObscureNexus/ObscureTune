@@ -20,6 +20,8 @@ ObscureTune is a YouTube Music player for Android, built for tablets, car head u
 
 ![Queue and the Codecs tab: codec, bitrate, buffer, download rate and network](docs/media/codecs-tab.webp)
 
+![The queue in the phone layout](docs/media/phone-queue.webp)
+
 ## Highlights
 
 - **Dense and flat:** ruled lists with title, artist and duration, in an IBM Carbon style. Technical details such as codec, bitrate, buffer and download rate are one tab away.
