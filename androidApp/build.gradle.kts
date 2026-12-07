@@ -246,8 +246,8 @@ android {
         vectorDrawables.useSupportLibrary = true
 
         buildConfigField("Long", "DISCORD_APP_ID", "1447278780795064401L")
-        // The fork ships its own builds; the upstream updater would offer a different app.
-        buildConfigField("Boolean", "UPDATER_ENABLED", "false")
+        // The updater looks at the releases of this fork on GitHub; it only runs when the user switches the check on.
+        buildConfigField("Boolean", "UPDATER_ENABLED", "true")
         buildConfigField("String", "BUNDLED_LANGUAGE_TAGS", "\"${bundledLanguageTags.joinToString(",")}\"")
     }
 

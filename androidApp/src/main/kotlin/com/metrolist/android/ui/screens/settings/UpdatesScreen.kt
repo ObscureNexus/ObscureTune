@@ -67,6 +67,7 @@ import com.metrolist.android.update.UpdateInstallMethod
 import com.metrolist.android.update.formatReleaseAge
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.action_download
+import com.metrolist.shared.generated.resources.ahu_updates_auto_check_desc
 import com.metrolist.shared.generated.resources.back
 import com.metrolist.shared.generated.resources.cancel
 import com.metrolist.shared.generated.resources.crash_action_download
@@ -123,8 +124,6 @@ import com.metrolist.shared.generated.resources.updates_installer_failed
 import com.metrolist.shared.generated.resources.updates_installing_description
 import com.metrolist.shared.generated.resources.updates_installing_title
 import com.metrolist.shared.generated.resources.updates_last_check
-import com.metrolist.shared.generated.resources.updates_nightly_builds
-import com.metrolist.shared.generated.resources.updates_nightly_builds_desc
 import com.metrolist.shared.generated.resources.updates_no_updates
 import com.metrolist.shared.generated.resources.updates_notification_settings
 import com.metrolist.shared.generated.resources.updates_notifications
@@ -150,9 +149,6 @@ import com.metrolist.shared.ui.settings.settingsPageSubtitle
 import com.metrolist.shared.ui.update.GitHubMarkdown
 import com.metrolist.shared.ui.update.UpdateInfo
 import com.metrolist.shared.ui.utils.rememberFileSizeFormatter
-import com.metrolist.shared.update.UPDATE_CHANNEL_NIGHTLY
-import com.metrolist.shared.update.UPDATE_CHANNEL_STABLE
-import com.metrolist.shared.update.followsNightlyUpdates
 import com.metrolist.shared.utils.FileSizeUnits
 import com.metrolist.shared.utils.formatFileSize
 import kotlinx.coroutines.CancellationException
@@ -199,10 +195,6 @@ fun UpdatesScreen(
             notificationsAllowed = NotificationManagerCompat.from(context).areNotificationsEnabled()
         }
 
-    var nightlyBuilds by remember {
-        mutableStateOf(followsNightlyUpdates(AppSettings.shared.updateChannel, AppUpdateManager.currentVersion))
-    }
-
     LaunchedEffect(Unit) {
         AppUpdateManager.loadReleaseHistory()
         if (state is AppUpdateState.Idle) AppUpdateManager.check(context)
@@ -220,20 +212,10 @@ fun UpdatesScreen(
                 listOf(
                     switchSettingsItem(
                         title = stringResource(Res.string.updates_auto_check),
+                        description = stringResource(Res.string.ahu_updates_auto_check_desc),
                         wrapTitle = true,
                         checked = AppSettings.shared.checkForUpdates,
                         onCheckedChange = { AppSettings.shared.checkForUpdates = it },
-                    ),
-                    switchSettingsItem(
-                        title = stringResource(Res.string.updates_nightly_builds),
-                        description = stringResource(Res.string.updates_nightly_builds_desc),
-                        wrapTitle = true,
-                        checked = nightlyBuilds,
-                        onCheckedChange = { enabled ->
-                            AppSettings.shared.updateChannel = if (enabled) UPDATE_CHANNEL_NIGHTLY else UPDATE_CHANNEL_STABLE
-                            nightlyBuilds = enabled
-                            scope.launch { AppUpdateManager.check(context) }
-                        },
                     ),
                     listChooserSettingsItem(
                         title = stringResource(Res.string.updates_install_method),

@@ -148,7 +148,7 @@ Settings → Car → *Keys* lets you bind keyboard keys to actions. Tap an actio
 
 ## Privacy
 
-- No analytics and no crash reports. The app does not check for updates.
+- No analytics and no crash reports. The app checks for updates only when you switch that on under Settings → Updates; it then asks the GitHub release list of this project once an hour and nothing else.
 - The app talks to YouTube Music for search, playback and downloads. If you sign in, the account cookies stay on the device.
 - Library, history, cache and settings are stored in the app's private storage, and so are downloads unless you choose the shared music folder or another folder; files there stay when you uninstall. Android's cloud backup does not include the library database.
 - Lyrics, scrobbling, Discord status and the other online extras are off until you switch them on under *Legacy features*. Artist pages ask Last.fm for names, photos and biographies only when you enable Scrobbling. When lyrics are enabled, the title, artist, album and duration of the playing track are sent to the lyrics services you have enabled.
@@ -279,7 +279,7 @@ What changed against the original, in short. The detailed log of every decision 
 - Fifteen fixed colour themes (Carbon, Mutagen Ooze, GitHub, Gruvbox Material, Tokyo Night, Dracula, fairyfloss, Kawaii, Pink Bow, AMOLED black, MS-DOS Editor, FakeDonald's, GameBoy Classic Light, Hacker Green, E-Ink), several with a light variant; IBM Carbon icons and IBM Plex Sans; a lite mode for weak hardware.
 
 **Privacy**
-- No analytics, no crash reports, no update check, no support prompt. A privacy statement in the app; the library database stays out of Android's cloud backup; Last.fm is asked for artist data only when scrobbling is on; offline mode also locks the web-view login pages; a private session that pauses listening history, history sync and scrobbling.
+- No analytics, no crash reports, no support prompt; an update check against the GitHub releases of this project that is off until you switch it on, with download, SHA-256 check and installation of the signed release APK. A privacy statement in the app; the library database stays out of Android's cloud backup; Last.fm is asked for artist data only when scrobbling is on; offline mode also locks the web-view login pages; a private session that pauses listening history, history sync and scrobbling.
 
 ### Removed in this fork
 

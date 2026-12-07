@@ -24,7 +24,6 @@ import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.update.NIGHTLY_TAG
 import com.metrolist.shared.update.ReleaseVersion
 import com.metrolist.shared.update.checkNightly
-import com.metrolist.shared.update.followsNightlyUpdates
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -72,7 +71,7 @@ data class GitHubRelease(
                         BLOCKED_APK_MARKERS.none { marker -> asset.name.contains(marker, ignoreCase = true) }
                 }
             val preferredNames =
-                PREFERRED_APK_NAMES + listOf("metrolist-android-$version.apk", "metrolist-android-$version-universal.apk")
+                PREFERRED_APK_NAMES + listOf("ObscureTune-$version.apk")
             return preferredNames.firstNotNullOfOrNull { preferred ->
                 candidates.singleOrNull { it.name.equals(preferred, ignoreCase = true) }
             }
@@ -123,13 +122,16 @@ enum class UpdateFailure { CHECK, NO_APK, DOWNLOAD, DIGEST, INSTALL }
 
 object AppUpdateManager {
     const val CHANNEL_ID = "updates"
-    private const val RELEASES_URL = "https://api.github.com/repos/MetrolistGroup/Metrolist/releases?per_page=50"
-    private const val NIGHTLY_RELEASE_URL = "https://api.github.com/repos/MetrolistGroup/Metrolist/releases/tags/$NIGHTLY_TAG"
+    private const val RELEASES_URL = "https://api.github.com/repos/ObscureNexus/ObscureTune/releases?per_page=50"
+    private const val NIGHTLY_RELEASE_URL = "https://api.github.com/repos/ObscureNexus/ObscureTune/releases/tags/$NIGHTLY_TAG"
     private const val NOTIFICATION_ID = 1400
     private const val MAX_APK_BYTES = 512L * 1024 * 1024
     private const val MIN_FREE_SPACE_BYTES = 16L * 1024 * 1024
 
     val currentVersion: String = BuildConfig.VERSION_NAME
+
+    /** ObscureTune publishes no nightly builds, so only stable releases are offered. */
+    private fun followsNightly() = false
 
     private val client =
         sharedOkHttpClient
@@ -247,7 +249,7 @@ object AppUpdateManager {
                                 compareVersions(release.version, currentVersion) > 0
                         } ?: allReleases.firstOrNull(GitHubRelease::isNightly)?.takeIf { nightly ->
                             // A crash offers the nightly even on the stable channel, since it may already carry the fix.
-                            (crashRecovery || followsNightlyUpdates(Settings.shared.updateChannel, currentVersion)) &&
+                            (crashRecovery || followsNightly()) &&
                                 isNewNightly(nightly, confirm = !crashRecovery)
                         }
                     if (!crashRecovery) Settings.shared.cachedAvailableUpdateJson = update?.let { json.encodeToString(it) }.orEmpty()
@@ -568,7 +570,7 @@ object AppUpdateManager {
             .getOrNull()
             ?.takeIf {
                 if (it.isNightly) {
-                    followsNightlyUpdates(Settings.shared.updateChannel, currentVersion) && isNewNightly(it, confirm = true)
+                    followsNightly() && isNewNightly(it, confirm = true)
                 } else {
                     it.isPublishedStable && compareVersions(it.version, currentVersion) > 0
                 }
@@ -710,12 +712,10 @@ object AppUpdateManager {
 }
 
 private const val CHECK_INTERVAL_MILLIS = 60 * 60 * 1_000L
-private const val CACHE_SOURCE = "github-releases-metrolist-v1"
+private const val CACHE_SOURCE = "github-releases-obscuretune-v1"
 private val PREFERRED_APK_NAMES =
     listOf(
-        "Metrolist.apk",
-        "Metrolist-Android-release.apk",
+        "ObscureTune.apk",
         "androidApp-release.apk",
-        "nightly-Metrolist-Android-release.apk",
     )
 private val BLOCKED_APK_MARKERS = listOf("debug", "unsigned", "unaligned", "test", "benchmark")

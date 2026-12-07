@@ -623,6 +623,7 @@
     <string name="legacy_comments">Comments</string>
     <string name="legacy_comments_desc">Comments tab in the player; loads the YouTube comments of the playing video</string>
     <string name="ahu_comments">Comments</string>
+    <string name="ahu_updates_auto_check_desc">Off by default. When on, the app asks GitHub once an hour whether a newer ObscureTune release exists; nothing else is sent.</string>
     <string name="ahu_comments_empty">No comments for this track</string>
     <string name="ahu_comments_load_more">Load more</string>
     <plurals name="ahu_comments_replies">
@@ -4831,7 +4832,7 @@
     <string name="privacy_statement_lyrics_title">Lyrics</string>
     <string name="privacy_statement_lyrics">Lyrics are off until you enable them under Legacy features. Once enabled, the title, artist, album and duration of the playing track are sent to the lyrics services in the lyrics settings, all of which are enabled by default. Disable them there to stop these requests.</string>
     <string name="privacy_statement_optional_title">Optional services</string>
-    <string name="privacy_statement_optional">These stay off until you switch them on: Discord status, ListenBrainz scrobbling, Listen Together, SponsorBlock, lyrics translation and the artist blocklist download. Each one sends only the data it needs to its own server. Artist pages use Last.fm for artist names, photos and biographies only when Scrobbling is enabled under Legacy features.</string>
+    <string name="privacy_statement_optional">These stay off until you switch them on: Discord status, ListenBrainz scrobbling, Listen Together, SponsorBlock, lyrics translation, the artist blocklist download, the comments tab (asks YouTube for the comments of the playing video) and the automatic update check (asks GitHub for the newest ObscureTune release once an hour). Each one sends only the data it needs to its own server. Artist pages use Last.fm for artist names, photos and biographies only when Scrobbling is enabled under Legacy features.</string>
     <string name="privacy_statement_local_title">Stored on this device</string>
     <string name="privacy_statement_local">Library, listening history, cache, settings and key bindings live in the private storage of the app, and so do downloads unless you choose the shared music folder or another folder in the download settings. Uninstalling the app removes the private data; files in a shared or chosen folder stay. Backup files exist only if you export one or switch on automatic backups, and Android's cloud backup does not include the library database.</string>
     <string name="ahu_keys_title">Keys and steering wheel buttons</string>

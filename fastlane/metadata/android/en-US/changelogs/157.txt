@@ -1,3 +1,4 @@
 Saved queues: keep queues under a name and load them later.
 New optional Comments tab in the player (Settings, Legacy features).
 The header tabs stay visible while search results are shown.
+Update check and installer for new ObscureTune releases (Settings, Updates; off until you switch it on).

@@ -658,7 +658,7 @@ class Settings(
     var androidStorageAuditLocation by preference(AndroidStorageAuditLocationKey, "")
     var androidLastTrackedPlaylistSync by preference(AndroidLastTrackedPlaylistSyncKey, 0L)
 
-    var checkForUpdates by preference(true)
+    var checkForUpdates by preference(false)
     var updateNotifications by preference(true)
     var updateChannel by preference("")
 

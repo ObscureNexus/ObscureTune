@@ -15,7 +15,9 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -75,7 +77,7 @@ fun AhuPaneTabs(
             EdgeDivider()
         }
         BoxWithConstraints(Modifier.weight(1f).fillMaxHeight()) {
-            // Five tabs do not fit next to the edge buttons on a phone; then the tabs scroll sideways.
+            // When the tabs do not fit next to the edge buttons (seven with comments on a phone), they scroll sideways at the width of their label.
             val scrolls = maxWidth < MIN_TAB_WIDTH * tabs.size
             Row(Modifier.fillMaxSize().then(if (scrolls) Modifier.horizontalScroll(rememberScrollState()) else Modifier)) {
                 tabs.forEach { tab ->
@@ -83,7 +85,7 @@ fun AhuPaneTabs(
                     Box(
                         modifier =
                             Modifier
-                                .then(if (scrolls) Modifier.width(MIN_TAB_WIDTH) else Modifier.weight(1f))
+                                .then(if (scrolls) Modifier.widthIn(min = MIN_TAB_WIDTH) else Modifier.weight(1f))
                                 .fillMaxHeight()
                                 .clickable { onSelect(tab) }
                                 .semantics {
@@ -97,6 +99,7 @@ fun AhuPaneTabs(
                             style = MaterialTheme.typography.labelLarge,
                             maxLines = 1,
                             softWrap = false,
+                            modifier = Modifier.padding(horizontal = if (scrolls) 12.dp else 0.dp),
                             color = if (active) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                         if (active) {
@@ -119,7 +122,7 @@ fun AhuPaneTabs(
     }
 }
 
-private val MIN_TAB_WIDTH = 64.dp
+private val MIN_TAB_WIDTH = 84.dp
 
 @Composable
 private fun EdgeDivider() {

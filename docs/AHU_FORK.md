@@ -25,7 +25,7 @@ Drei Schalter, nach Zweck getrennt:
 - `Ahu.mutagenTheme`: wahr, wenn „Theme mode“ auf **Mutagen Ooze** steht (eigener Eintrag neben Auto, Light, Dark, Pure black, unabhängig vom Layout-Profil). Feste dunkle Palette statt Upstream-Farben. Standard für neue Installationen.
 - `Ahu.hideExtras` (`active` und nicht `showAdvancedFeatures`): blendet Statistiken, Integrationen, Listen Together, Android Auto, AI-Übersetzung aus.
 
-Updater: `UPDATER_ENABLED=false` (Build-Konstante). Ein eigener Update-Kanal braucht eigene Infrastruktur und ist noch nicht vorhanden.
+Updater: seit 1.0.3 aktiv und auf die GitHub-Releases dieses Projekts gerichtet (siehe Eintrag „Updater“ am Ende); die Prüfung ist aus, bis der Nutzer sie einschaltet.
 
 ## Fahr-Optionen (Einstellungen → „Fahren“)
 
@@ -665,3 +665,10 @@ Source: the review in `docs/REPO_VALIDATION.md` (local, untracked). Applied:
 - **Saved queues:** a button in the queue header opens a list; the running queue can be saved under a name (at most 20 queues, 500 tracks each) and a saved queue replaces the running one when tapped, starting at the saved position. Stored as one JSON text in the settings (`savedQueuesJson`), only id, title, artists, thumbnail, duration and flags per track. The suggestions that follow the queue are not saved. Checked on the tablet emulator (save, list, load, delete not tried). Not checked: the phone layout, a shuffled queue, the position inside the track (not saved).
 - **Comments tab:** new Legacy feature `Comments` (off by default); a tab in the player pane reads the top comments of the playing video, 20 per page, with "Load more". Two requests to YouTube per video (watch page with the web client for the comments token, then the comments page); none while the switch is off. Read only; replies are only counted. Checked on the tablet emulator with an audio track that has comments (first page, load more). Not checked: tracks without comments (empty text), an account session, the phone layout.
 - The queue header now shows the saved-queue button in every layout.
+
+## Updater (1.0.3)
+
+- The existing updater of Metrolist (`AppUpdateManager`, Settings → Updates) is switched on (`UPDATER_ENABLED=true`) and points at `github.com/ObscureNexus/ObscureTune/releases`; it offers the newest stable release with the changelog from the release text, downloads the APK named `ObscureTune-<version>.apk`, checks it against the SHA-256 digest GitHub lists for the asset and installs it through the system installer. Nightly builds are removed (there are none); the update cache source was renamed so old upstream data is dropped.
+- **Off by default:** `checkForUpdates` now starts as false (it was true), so a fresh install contacts GitHub only after the user switches the check on or presses "Check for updates". The switch carries a description saying what is sent. The in-app privacy statement and the README name the check.
+- Checked end to end on the API 36 emulator: a release build 1.0.0 (versionCode 150, own key) found 1.0.1 (13.6 MB, changelog from the release), downloaded it, verified the digest, asked for the permission to install apps and updated itself to 1.0.1. Not checked: root/Shizuku install methods, the automatic install, a real device, a release with a wrong digest (the failure text exists upstream, not triggered here).
+- The tab bar of the player pane keeps scrolling sideways when its tabs do not fit; the tabs now take the width of their label (84 dp at least), so the last tab (Comments) is fully visible at the end of the scroll on a phone. Before, the label was cut at the right edge.
