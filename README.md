@@ -1,8 +1,16 @@
-<img src="fastlane/metadata/android/en-US/images/icon.png" alt="ObscureTune app icon" width="128" height="128" align="right" />
+<p align="center">
+  <img src="fastlane/metadata/android/en-US/images/icon.png" alt="ObscureTune app icon" width="160" height="160" />
+</p>
 
-# ObscureTune
+<h3 align="center"><a href="https://github.com/ObscureNexus/ObscureTune">ObscureTune</a></h3>
 
-**A YouTube Music player for Android that puts everything essential in view at once.**
+<p align="center">A YouTube Music player for Android that puts everything essential in view at once.</p>
+
+<p align="center">
+  <a href="https://github.com/ObscureNexus/ObscureTune/releases/latest"><img src="https://img.shields.io/github/v/release/ObscureNexus/ObscureTune?label=release&color=0f62fe" alt="Latest release" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-GPL--3.0-0f62fe" alt="Licence: GPL-3.0" /></a>
+  <img src="https://img.shields.io/badge/Android-7.0%2B-24a148" alt="Android 7.0 and newer" />
+</p>
 
 - **Information density first:** flat, ruled lists with title, artist and duration, and technical details one tab away.
 - **Debloated:** fewer menus and fewer levels, with extras switched off until you want them.
