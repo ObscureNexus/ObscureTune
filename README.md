@@ -12,7 +12,7 @@
   <img src="https://img.shields.io/badge/Android-7.0%2B-24a148" alt="Android 7.0 and newer" />
 </p>
 
-ObscureTune is a YouTube Music player for Android, built for tablets, car head units and phones. It shows the queue, the player and your library side by side instead of behind taps, keeps lists flat and dense, and ships with the extras switched off. It is an independent fork of [Metrolist](https://github.com/MetrolistGroup/Metrolist) and **not affiliated with, endorsed by or sponsored by** YouTube, Google, IBM or the Metrolist project.
+ObscureTune is a YouTube Music player for Android, built for tablets, car head units and phones. On wide screens it shows your library, queue and player side by side; on phones the same flat design adapts to one column. Lists are dense, and the extras are switched off until you want them. It is an independent fork of [Metrolist](https://github.com/MetrolistGroup/Metrolist) and **not affiliated with, endorsed by or sponsored by** YouTube, Google, IBM or the Metrolist project.
 
 **[Download the latest APK](https://github.com/ObscureNexus/ObscureTune/releases/latest)** · Android 7.0 or newer · GPL-3.0
 
@@ -25,10 +25,11 @@ ObscureTune is a YouTube Music player for Android, built for tablets, car head u
 - **Dense and flat:** ruled lists with title, artist and duration, in an IBM Carbon style. Technical details such as codec, bitrate, buffer and download rate are one tab away.
 - **Everything at a glance:** on wide screens the library, the queue and the player sit side by side; fold the library away and the queue and player share the window. On a phone the same design runs in one column with a player sheet.
 - **Yours to arrange:** ten freely assignable player buttons, a gesture mode for the cover, bindable keyboard and steering wheel keys, three list densities and text sizes.
-- **Fifteen fixed themes**, five with a light variant, and the single colours of each flat theme can be edited. No colours are generated from the cover.
-- **Queues and sync:** saved queues you can load later, a read-only comments tab, and a sync folder that keeps a backup file shared between your devices.
+- **Fifteen preset themes**, five with light variants, with individually editable colours for the flat themes. No colours are generated from the cover.
+- **Queues and backups:** saved queues you can load later, and a shared backup folder: the app keeps one backup file in it and asks before restoring a newer one from another device.
+- **Comments:** an optional, read-only tab with the top YouTube comments of the playing video, on by default.
 - **Made for the car:** offline mode, a large buffer and song cache for dropouts, separate qualities for mobile data and downloads, night dimming, resume on start.
-- **Quiet by default:** lyrics, Listen Together, Device Connect, Discord, scrobbling, playlist import, music recognition and SponsorBlock are off until you enable them under *Legacy features*.
+- **Quiet by default:** apart from the comments tab, the optional services are off: lyrics, Listen Together, Device Connect, Discord, scrobbling, playlist import, music recognition and SponsorBlock are off until you enable them under *Legacy features*.
 - **No tracking:** no analytics, no crash reports. An optional update check asks the release list of this project, nothing else.
 
 The complete list is in [docs/FEATURES.md](docs/FEATURES.md); more pictures are in the [gallery](docs/GALLERY.md).
@@ -37,7 +38,7 @@ The complete list is in [docs/FEATURES.md](docs/FEATURES.md); more pictures are 
 
 Download the APK from the [Releases page](https://github.com/ObscureNexus/ObscureTune/releases) and check its SHA-256 sum (see [docs/install](docs/install/README.md)), or [build it from source](docs/BUILD.md). Release builds use the application ID `com.obscure.tune`, debug builds `com.obscure.tune.debug`; both install next to Metrolist, which they neither replace nor read.
 
-Updates: switch on *Settings → Updates* and the app checks the GitHub releases of this project once an hour, downloads the signed APK and verifies its SHA-256 sum before installing. An update must have the same application ID and be signed with the same key. Read [docs/install](docs/install/README.md) before updating or uninstalling.
+Updates: the update check is off until you switch it on under *Settings → Updates*. It then looks at the GitHub releases of this project once an hour and nothing else. The download is checked against its SHA-256 sum before it is installed. Automatic installation is a separate option, also off by default. An update must have the same application ID and be signed with the same key. Read [docs/install](docs/install/README.md) before updating or uninstalling.
 
 ## Documentation
 
@@ -53,7 +54,7 @@ Updates: switch on *Settings → Updates* and the app checks the GitHub releases
 
 - No analytics and no crash reports. The app talks to YouTube Music for search, playback and downloads; if you sign in, the account cookies stay on the device.
 - Library, history, cache and settings are stored in the app's private storage, and so are downloads unless you choose the shared music folder or another folder; files there stay when you uninstall. Android's cloud backup does not include the library database.
-- Online extras are off until you switch them on. Artist pages ask Last.fm for names, photos and biographies only when you enable Scrobbling. With lyrics on, the title, artist, album and duration of the playing track go to the lyrics services you enabled. The comments tab reads public comments from YouTube.
+- Lyrics, Listen Together, Discord, scrobbling and the other online extras are off until you switch them on; only the comments tab, which reads public YouTube comments, is on by default. Artist pages ask Last.fm for names, photos and biographies only when you enable Scrobbling. With lyrics on, the title, artist, album and duration of the playing track go to the lyrics services you enabled. The comments tab reads public comments from YouTube.
 - The update check is off until you switch it on.
 
 The full statement is in the app under Settings → Data → *Privacy statement*.
