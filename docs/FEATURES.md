@@ -1,0 +1,127 @@
+# Features
+
+Everything ObscureTune does, in one place. The [README](../README.md) names the highlights; the change log of this fork is [AHU_FORK.md](AHU_FORK.md) (in German).
+
+## Playback
+
+- Search YouTube Music and play songs, albums, playlists and artists, with background playback and no ads.
+- Sign in to see your library, playlists, liked songs and history; or use the app without an account.
+- Queue with drag handles, swipe-to-remove with undo, and a search field for the queue.
+- Saved queues: keep up to 20 queues under a name and load one later, for example to continue a shuffled playlist without adding the tracks you already heard again. A queue is saved with the tracks in the order shown (suggestions that follow the queue are left out) and starts at the track that was playing.
+- Equalizer (MetroEQ, with presets and AutoEQ), volume boost of up to +12 dB, loudness normalisation and crossfade.
+- Large buffer option for dropouts such as tunnels. The song cache is on by default, so fully cached tracks keep playing when the signal is lost; the cache has a size limit, so download the tracks you want to keep.
+- Music video tab in the player for tracks that have a video.
+- A separate audio quality for mobile data (Settings → Playback), so the car can use less data than Wi-Fi.
+- A separate quality for downloads (Settings → Playback → Download quality); "Same as above" follows the playback quality.
+- A sync folder (Settings → Data → Backup & import): pick a folder that your devices share, for example a cloud or Syncthing folder. The app keeps one backup file in it and asks at start whether to restore a newer one from another device. Nothing is restored without asking; the file contains your library and settings, so keep the folder private.
+- A private session: one button or menu entry pauses the local listening history, the YouTube history sync and scrobbling until you switch it off. Playback still contacts YouTube Music, and it does not undo anything that was sent earlier.
+
+## Library and offline use
+
+- The library is kept on the device and shown immediately; a sync symbol shows whether the copy is stored, refreshing, current or failed.
+- Playlists open from the stored copy first. When the network is slow the stored copy is shown after a short wait instead of an empty screen.
+- Offline mode, downloads from the song actions and a "download only on Wi-Fi" switch. Offline mode blocks new online requests from the app's guarded network clients (streams, covers, sign-in pages, Listen Together); only downloaded and cached songs play. Device Connect and Cast use the local network and stay available. Transfers that are already running and local-network playback have not been verified.
+- A switch in the library header shows only downloaded items.
+- Downloads can go to the app's private storage, the shared music folder or a folder you choose. The folder can be on an SD card, as long as the system file picker offers it.
+- Library sorting includes the listening time of each track.
+
+## Interface
+
+- Three panes on wide screens: content on the left, queue in the middle, player on the right. A button next to the home tab folds the left column away; queue and player then share the whole window as two panes, and the choice is remembered. The panes stay in place, empty, when nothing is playing.
+- Context menus open as a side panel instead of a bottom sheet on wide screens.
+- Ten freely assignable player buttons, the play button included: choose which of previous, rewind, play/pause, next, forward, radio, like, song actions, shuffle, repeat, audio, share, sleep timer, video, download, speed and private session sits on which button, with a preview in the settings.
+- Adjustable list density, touch target size and text size.
+- Editable theme colours (Settings → Display → *Edit theme colours*): a row of swatches shows the colours of the chosen flat theme; open it to change background, the three layers, lines, text, secondary text, accent, second accent and error by their hex value, with a live preview. The changes belong to that theme only and can be reset.
+- Animated switching between the player tabs (cover, lyrics, codecs and so on): a short slide, off in lite mode and with reduced motion. The cover opens the album when you tap it (not in the cover gesture mode).
+- A gesture mode for the player cover (Settings → Car): tap to play or pause, swipe sideways for the next or previous song, swipe up or down for the volume.
+- In the full-screen player the tab header hides while a list scrolls down and returns when you scroll up; the queue search sits behind a floating search symbol.
+- The playlist you added to last comes first in the playlist picker and is already ticked.
+- IBM Carbon icons instead of Material Symbols (brand logos and song status badges keep their own shape).
+- A lite mode (Display) for weak head units and older phones: no animated covers, no screen transitions, no loading shimmer, and fewer covers kept in memory, decoded in 16 bit (the image part applies after a restart). Other animations, such as sheets and the seek bar, stay.
+- A split-screen player for narrow windows.
+
+![Choosing the function of every player button under Display](media/player-buttons.webp)
+
+## Settings
+
+Settings are grouped into Display, Car, Playback, YouTube Music, Data and Legacy features. The Car page collects the options for driving: night dimming, screen saver, resume on start, buffer and key bindings.
+
+## Layout and design
+
+The look follows a flat, IBM-Carbon-like design language: square corners, ruled lists, 56 dp rows, one accent colour used for the main action only, and IBM Plex Sans as the default typeface. Rows show title, artist and duration and nothing decorative; technical details such as codecs are one tab away in the player pane.
+
+| Window | Layout |
+| --- | --- |
+| 640 dp wide or more, a track loaded or not | Content, queue and player side by side (three panes), or queue and player alone (two panes) when the library column is folded away |
+| Narrower windows (split screen, phone) | One column, bottom navigation, player as a sheet; the same flat design and themes |
+
+With the library column folded away, the queue and the player share the window; the player's Codecs tab shows the live technical details of the stream:
+
+![Queue and the Codecs tab: codec, bitrate, buffer, download rate and network](media/codecs-tab.webp)
+
+On a phone the player takes the whole screen and the same settings sit in one column:
+
+![The queue and its search field in the phone layout](media/phone.webp)
+
+The large-screen layout is chosen from the physical display, not from the current window, so entering split screen does not rebuild the whole interface. You can force it on or off under Display → Layout profile.
+
+## Themes
+
+Every theme is a fixed palette; there are no colours generated from the album art.
+
+![Switching themes under Display: Carbon with its light variant, MS-DOS Editor, GameBoy Classic Light, Hacker Green, E-Ink, Mutagen Ooze](media/themes.webp)
+
+![Carbon dark and light, Mutagen Ooze, fairyfloss, Kawaii dark and light, Dracula, AMOLED black, Pink Bow](media/themes-overview.webp)
+
+| Theme | Light variant |
+| --- | --- |
+| Mutagen Ooze (default) | – |
+| Carbon | yes |
+| GitHub | yes |
+| Gruvbox Material | yes |
+| Tokyo Night | yes |
+| Dracula | – |
+| fairyfloss | – |
+| Kawaii | yes |
+| Pink Bow | – |
+| AMOLED black | – |
+| MS-DOS Editor | – |
+| FakeDonald's | – |
+| GameBoy Classic Light | – |
+| Hacker Green (Matrix) | – |
+| E-Ink | – |
+
+Themes that have a light and a dark half appear once in the list. A **Light variant** switch under Display → Theme changes between the two. The retro themes bring a monospace or serif typeface; a switch lets you keep IBM Plex Sans instead.
+
+Colour values of the GitHub, Gruvbox Material, Tokyo Night, Dracula and fairyfloss themes follow the VS Code themes of the same name (MIT licensed). Kawaii and Pink Bow are own pink palettes. See [THIRD_PARTY_THEMES.md](THIRD_PARTY_THEMES.md).
+
+## Keyboard control
+
+Settings → Car → *Keys* lets you bind keyboard keys to actions. Tap an action, press the key.
+
+- Default navigation: **W A S D** move the focus, **E** selects, **Q** goes back.
+- Actions you can bind: play/pause, next, previous, seek, like, radio, shuffle and repeat.
+- Letters, digits and the space bar go to a focused text field first, so typing is never swallowed.
+- Keys that are not bound pass through unchanged.
+
+## Car and head unit
+
+- Offline mode, "download only on Wi-Fi", resume on start with a start volume, pause for navigation prompts (Android 8.0 or newer), night dimming or a day and night theme, a screen saver with cover, title and clock, a large buffer by default and an optional preference for IPv4.
+- Notification and Android Auto symbols in the same Carbon style, and the launcher icon, TV banner and start screen with a loading bar.
+- Bindable keyboard and steering wheel keys with visible focus rings for keyboard and D-pad.
+
+## Optional features
+
+These come from Metrolist, except Comments, which this fork added. All are switched off by default apart from Comments. Enable or disable them under Settings → *Legacy features*:
+
+- Lyrics (synced lyrics from several providers, translation)
+- Comments (a tab in the player that reads the top YouTube comments of the playing video, read only; not every track has comments).
+- Listen Together
+- Device Connect
+- Discord Rich Presence
+- Scrobbling to Last.fm and ListenBrainz
+- Playlist import
+- Music recognition
+- SponsorBlock
+
+With a feature off, its entry points disappear and its background service is stopped. The code is still part of the app.

@@ -696,3 +696,5 @@ Source: the review in `docs/REPO_VALIDATION.md` (local, untracked). Applied:
 - Slim bottom navigation now also applies to the flat (Carbon) bar: no labels, 44 dp.
 - Settings: "Player buttons" group moved above "Navigation tabs".
 - First start: the empty "Playback" page is gone; new pages "Start page" (automatic playlists and the fixed start page sections) and "List look" (row density with example rows, cover images on or off). Comments tab is on by default.
+
+- README shortened to the highlights; features, layout, themes, keys and optional features moved to docs/FEATURES.md, playback measures to docs/PLAYBACK.md, build and project layout to docs/BUILD.md, pictures to docs/GALLERY.md. The "other projects" table was dropped. Contradictions about the updater and the default of the comments tab were removed.
