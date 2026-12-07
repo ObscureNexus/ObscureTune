@@ -62,6 +62,7 @@ import androidx.sqlite.driver.AndroidSQLiteDriver
 import com.metrolist.android.R
 import com.metrolist.android.backup.AutomaticBackupWorker
 import com.metrolist.android.backup.BackupRestoreManager
+import com.metrolist.android.backup.SyncFolder
 import com.metrolist.android.onboarding.LegacyInstallMigration
 import com.metrolist.android.playlistimport.AmazonMusicLoginScreen
 import com.metrolist.android.playlistimport.AndroidPlaylistImportTransfer
@@ -89,6 +90,17 @@ import com.metrolist.shared.deezerimport.DeezerImportManager
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.action_backup
 import com.metrolist.shared.generated.resources.action_restore
+import com.metrolist.shared.generated.resources.ahu_sync_folder_check_now
+import com.metrolist.shared.generated.resources.ahu_sync_folder_choose
+import com.metrolist.shared.generated.resources.ahu_sync_folder_choose_desc
+import com.metrolist.shared.generated.resources.ahu_sync_folder_description
+import com.metrolist.shared.generated.resources.ahu_sync_folder_failed
+import com.metrolist.shared.generated.resources.ahu_sync_folder_none
+import com.metrolist.shared.generated.resources.ahu_sync_folder_off
+import com.metrolist.shared.generated.resources.ahu_sync_folder_save_now
+import com.metrolist.shared.generated.resources.ahu_sync_folder_saved
+import com.metrolist.shared.generated.resources.ahu_sync_folder_title
+import com.metrolist.shared.generated.resources.ahu_sync_folder_uptodate
 import com.metrolist.shared.generated.resources.automatic_backup
 import com.metrolist.shared.generated.resources.automatic_backup_daily
 import com.metrolist.shared.generated.resources.automatic_backup_description
@@ -517,6 +529,27 @@ fun BackupRestoreScreen(onNavigateBack: () -> Unit) {
             },
         )
     }
+
+    val syncFolderLauncher =
+        rememberLauncherForActivityResult(
+            contract = ActivityResultContracts.OpenDocumentTree(),
+        ) { uri ->
+            if (uri != null) {
+                runCatching {
+                    context.contentResolver.takePersistableUriPermission(
+                        uri,
+                        android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION or android.content.Intent.FLAG_GRANT_WRITE_URI_PERMISSION,
+                    )
+                }
+                appSettings.syncFolderUri = uri.toString()
+                appSettings.syncStamp = 0L
+                appSettings.syncDeclinedStamp = 0L
+                appSettings.syncLastExport = 0L
+            }
+        }
+    val syncSavedText = stringResource(Res.string.ahu_sync_folder_saved)
+    val syncFailedText = stringResource(Res.string.ahu_sync_folder_failed)
+    val syncUpToDateText = stringResource(Res.string.ahu_sync_folder_uptodate)
 
     val restoreLauncher =
         rememberLauncherForActivityResult(
@@ -1942,6 +1975,61 @@ fun BackupRestoreScreen(onNavigateBack: () -> Unit) {
                         },
                         enabled = appSettings.autoBackupEnabled,
                     ) { selectedFrequency -> appSettings.autoBackupFrequency = selectedFrequency.name },
+                ),
+        )
+        SettingsSubScreenGroup(
+            title = stringResource(Res.string.ahu_sync_folder_title),
+            description = stringResource(Res.string.ahu_sync_folder_description),
+            items =
+                listOfNotNull(
+                    SettingsSubScreenItem(
+                        title = stringResource(Res.string.ahu_sync_folder_choose),
+                        description =
+                            stringResource(
+                                Res.string.ahu_sync_folder_choose_desc,
+                                appSettings.syncFolderUri
+                                    .takeIf { it.isNotBlank() }
+                                    ?.let { Uri.decode(it).substringAfterLast(':').ifBlank { it } }
+                                    ?: stringResource(Res.string.ahu_sync_folder_none),
+                            ),
+                        enabled = !isBusy,
+                        onClick = { runCatching { syncFolderLauncher.launch(null) } },
+                    ),
+                    SettingsSubScreenItem(
+                        title = stringResource(Res.string.ahu_sync_folder_save_now),
+                        enabled = !isBusy && appSettings.syncFolderUri.isNotBlank(),
+                        onClick = {
+                            scope.launch {
+                                isBusy = true
+                                val result = SyncFolder.export(context.applicationContext, manager)
+                                isBusy = false
+                                Toast.makeText(context, if (result.isSuccess) syncSavedText else syncFailedText, Toast.LENGTH_SHORT).show()
+                            }
+                        },
+                    ),
+                    SettingsSubScreenItem(
+                        title = stringResource(Res.string.ahu_sync_folder_check_now),
+                        enabled = !isBusy && appSettings.syncFolderUri.isNotBlank(),
+                        onClick = {
+                            scope.launch {
+                                val entry = withContext(Dispatchers.IO) { SyncFolder.newer(context) }
+                                if (entry == null) {
+                                    Toast.makeText(context, syncUpToDateText, Toast.LENGTH_SHORT).show()
+                                } else {
+                                    appSettings.syncStamp = entry.modified
+                                    restoreUri = entry.uri
+                                }
+                            }
+                        },
+                    ),
+                    SettingsSubScreenItem(
+                        title = stringResource(Res.string.ahu_sync_folder_off),
+                        enabled = appSettings.syncFolderUri.isNotBlank(),
+                        onClick = {
+                            appSettings.syncFolderUri = ""
+                            appSettings.syncStamp = 0L
+                        },
+                    ),
                 ),
         )
         if (isBusy) LinearWavyProgressIndicator(Modifier.fillMaxWidth())

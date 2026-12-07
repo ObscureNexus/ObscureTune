@@ -269,7 +269,11 @@ import com.metrolist.shared.deviceconnect.DeviceConnectPairingHost
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.action_login
 import com.metrolist.shared.generated.resources.action_not_now
+import com.metrolist.shared.generated.resources.action_restore
 import com.metrolist.shared.generated.resources.added_songs_to_playlist
+import com.metrolist.shared.generated.resources.ahu_sync_prompt_later
+import com.metrolist.shared.generated.resources.ahu_sync_prompt_message
+import com.metrolist.shared.generated.resources.ahu_sync_prompt_title
 import com.metrolist.shared.generated.resources.back
 import com.metrolist.shared.generated.resources.cancel
 import com.metrolist.shared.generated.resources.continue_playback_message
@@ -689,6 +693,64 @@ fun MetrolistApp(
                     }
                 }
             }
+        }
+
+        // A backup that another device left in the sync folder: ask before it replaces anything.
+        var syncPrompt by remember { mutableStateOf<com.metrolist.android.backup.SyncFolder.Entry?>(null) }
+        LaunchedEffect(Unit) {
+            val entry =
+                withContext(Dispatchers.IO) {
+                    com.metrolist.android.backup.SyncFolder
+                        .newer(context)
+                }
+            if (entry != null && entry.modified != Settings.shared.syncDeclinedStamp) syncPrompt = entry
+        }
+        PopupContent(syncPrompt) { entry ->
+            AlertDialog(
+                onDismissRequest = {
+                    Settings.shared.syncDeclinedStamp = entry.modified
+                    syncPrompt = null
+                },
+                title = { Text(stringResource(Res.string.ahu_sync_prompt_title)) },
+                text = {
+                    Text(
+                        stringResource(
+                            Res.string.ahu_sync_prompt_message,
+                            java.text.DateFormat
+                                .getDateTimeInstance()
+                                .format(java.util.Date(entry.modified)),
+                        ),
+                    )
+                },
+                confirmButton = {
+                    TextButton(
+                        onClick = {
+                            syncPrompt = null
+                            Settings.shared.syncStamp = entry.modified
+                            updateScope.launch {
+                                val manager =
+                                    com.metrolist.android.backup.BackupRestoreManager(
+                                        context.applicationContext,
+                                        org.koin.core.context.GlobalContext
+                                            .get()
+                                            .get<com.metrolist.shared.db.MusicDatabase>(),
+                                    )
+                                manager.restore(entry.uri)
+                            }
+                        },
+                        shapes = ahuButtonShapes(),
+                    ) { Text(stringResource(Res.string.action_restore)) }
+                },
+                dismissButton = {
+                    TextButton(
+                        onClick = {
+                            Settings.shared.syncDeclinedStamp = entry.modified
+                            syncPrompt = null
+                        },
+                        shapes = ahuButtonShapes(),
+                    ) { Text(stringResource(Res.string.ahu_sync_prompt_later)) }
+                },
+            )
         }
 
         PopupContent(updatePrompt) { release ->

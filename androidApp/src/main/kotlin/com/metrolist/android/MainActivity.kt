@@ -162,6 +162,13 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    override fun onStop() {
+        super.onStop()
+        // Keeps the sync folder current when the app goes to the background (at most every half hour).
+        com.metrolist.android.backup.SyncFolder
+            .requestExport(applicationContext)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         val app = application as App
         val recovery = app.recovery

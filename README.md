@@ -57,6 +57,7 @@ On a phone you get the same flat, dense lists, the same themes and the same shor
 - Large buffer option for dropouts such as tunnels. The song cache is on by default, so fully cached tracks keep playing when the signal is lost; the cache has a size limit, so download the tracks you want to keep.
 - Music video tab in the player for tracks that have a video.
 - A separate audio quality for mobile data (Settings → Playback), so the car can use less data than Wi-Fi.
+- A sync folder (Settings → Data → Backup & import): pick a folder that your devices share, for example a cloud or Syncthing folder. The app keeps one backup file in it and asks at start whether to restore a newer one from another device. Nothing is restored without asking; the file contains your library and settings, so keep the folder private.
 - A private session: one button or menu entry pauses the local listening history, the YouTube history sync and scrobbling until you switch it off. Playback still contacts YouTube Music, and it does not undo anything that was sent earlier.
 
 ### Library and offline use

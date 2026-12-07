@@ -386,6 +386,14 @@ class Settings(
     var legacyLyrics by preference(false)
     var legacyComments by preference(false)
     var savedQueuesJson by preference("")
+
+    /** Folder (tree URI) that holds the backup file shared between devices; empty when sync is off. */
+    var syncFolderUri by preference("")
+
+    /** Time of the sync file as this device last wrote or restored it. */
+    var syncStamp by preference(0L)
+    var syncDeclinedStamp by preference(0L)
+    var syncLastExport by preference(0L)
     var autoPureBlack by preference(AutoPureBlackKey, false)
     var selectedThemeColor by preference(0L)
     var themePaletteStyle by preference(ThemePaletteStyle.TONAL_SPOT)
@@ -1489,6 +1497,10 @@ class Settings(
                     "cachedUpdateReleasesJson",
                     "pendingUpdateReleaseJson",
                     "installedNightlyDigest",
+                    "syncFolderUri",
+                    "syncStamp",
+                    "syncDeclinedStamp",
+                    "syncLastExport",
                     "lastUpdateCheckTime",
                     DevtoolsUnlockedKey,
                     DevtoolsPlaybackClientKey,

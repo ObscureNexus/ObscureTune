@@ -25,7 +25,7 @@ Drei Schalter, nach Zweck getrennt:
 - `Ahu.mutagenTheme`: wahr, wenn „Theme mode“ auf **Mutagen Ooze** steht (eigener Eintrag neben Auto, Light, Dark, Pure black, unabhängig vom Layout-Profil). Feste dunkle Palette statt Upstream-Farben. Standard für neue Installationen.
 - `Ahu.hideExtras` (`active` und nicht `showAdvancedFeatures`): blendet Statistiken, Integrationen, Listen Together, Android Auto, AI-Übersetzung aus.
 
-Updater: seit 1.0.3 aktiv und auf die GitHub-Releases dieses Projekts gerichtet (siehe Eintrag „Updater“ am Ende); die Prüfung ist aus, bis der Nutzer sie einschaltet.
+Updater: seit 1.0.2 aktiv und auf die GitHub-Releases dieses Projekts gerichtet (siehe Eintrag „Updater“ am Ende); die Prüfung ist aus, bis der Nutzer sie einschaltet.
 
 ## Fahr-Optionen (Einstellungen → „Fahren“)
 
@@ -660,15 +660,23 @@ Source: the review in `docs/REPO_VALIDATION.md` (local, untracked). Applied:
 
 - The published history starts with one commit that holds the Metrolist source at upstream commit `fc27b782c` (Nov 2026), followed by the commits of this fork. The upstream authors are listed in `AUTHORS.md` (names and commit counts from the original history); the code stays under GPL-3.0. GitHub therefore counts only this repository's own commits as contributors. Commit hashes named in older entries of this file refer to the history before this change and no longer exist; the tags `v1.0.0` and `v1.0.1` were moved to the matching new commits. A backup of the old history is kept outside the repository.
 
-## Saved queues and comments tab (1.0.3 in preparation)
+## Saved queues and comments tab (1.0.2)
 
 - **Saved queues:** a button in the queue header opens a list; the running queue can be saved under a name (at most 20 queues, 500 tracks each) and a saved queue replaces the running one when tapped, starting at the saved position. Stored as one JSON text in the settings (`savedQueuesJson`), only id, title, artists, thumbnail, duration and flags per track. The suggestions that follow the queue are not saved. Checked on the tablet emulator (save, list, load, delete not tried). Not checked: the phone layout, a shuffled queue, the position inside the track (not saved).
 - **Comments tab:** new Legacy feature `Comments` (off by default); a tab in the player pane reads the top comments of the playing video, 20 per page, with "Load more". Two requests to YouTube per video (watch page with the web client for the comments token, then the comments page); none while the switch is off. Read only; replies are only counted. Checked on the tablet emulator with an audio track that has comments (first page, load more). Not checked: tracks without comments (empty text), an account session, the phone layout.
 - The queue header now shows the saved-queue button in every layout.
 
-## Updater (1.0.3)
+## Updater (1.0.2)
 
 - The existing updater of Metrolist (`AppUpdateManager`, Settings → Updates) is switched on (`UPDATER_ENABLED=true`) and points at `github.com/ObscureNexus/ObscureTune/releases`; it offers the newest stable release with the changelog from the release text, downloads the APK named `ObscureTune-<version>.apk`, checks it against the SHA-256 digest GitHub lists for the asset and installs it through the system installer. Nightly builds are removed (there are none); the update cache source was renamed so old upstream data is dropped.
 - **Off by default:** `checkForUpdates` now starts as false (it was true), so a fresh install contacts GitHub only after the user switches the check on or presses "Check for updates". The switch carries a description saying what is sent. The in-app privacy statement and the README name the check.
 - Checked end to end on the API 36 emulator: a release build 1.0.0 (versionCode 150, own key) found 1.0.1 (13.6 MB, changelog from the release), downloaded it, verified the digest, asked for the permission to install apps and updated itself to 1.0.1. Not checked: root/Shizuku install methods, the automatic install, a real device, a release with a wrong digest (the failure text exists upstream, not triggered here).
 - The tab bar of the player pane keeps scrolling sideways when its tabs do not fit; the tabs now take the width of their label (84 dp at least), so the last tab (Comments) is fully visible at the end of the scroll on a phone. Before, the label was cut at the right edge.
+
+## Sync folder and song menu order (1.0.2)
+
+- **Sync folder** (Settings → Data → Backup & import): the user picks a folder with the system file picker (any provider, so a cloud or Syncthing folder works). The app keeps one backup file `obscuretune-sync.zip` in it (the normal backup archive: library, settings, saved queues). Every time the app goes to the background it writes the file, at most every 30 minutes, in the background and only when no newer file of another device is waiting. At start it asks, with the date, whether to restore a file that is newer than what this device wrote or restored last; "Not now" is remembered per file date, "Restore" uses the normal restore with its rollback. Buttons: save now, look for a newer backup, stop syncing. The sync settings themselves are not part of a backup, so a restore does not point this device at another device's folder.
+- Checked on the tablet emulator: choose folder, the file appears (0.8 MB), a newer file triggers the prompt at start, Restore brings the queue back after the restart and keeps the folder setting. Not checked: a real cloud or Syncthing folder, two real devices, a folder that disappears, conflicts when both devices changed (the newer file wins after a question, nothing is merged).
+- The earlier note that automatic backups go to a chosen folder was wrong: they stay in the private storage of the app; the sync folder is new.
+- **Song menu:** artist and album entries now sit right after the queue actions in every song menu (before they were at the bottom of the list outside the player menu).
+- Version number is 1.0.2 (an earlier entry said 1.0.3 by mistake).

@@ -1,4 +1,6 @@
 Saved queues: keep queues under a name and load them later.
 New optional Comments tab in the player (Settings, Legacy features).
-The header tabs stay visible while search results are shown.
+Sync folder: share a backup file between devices and restore a newer one at start.
+Song menu: artist and album now come right after the queue actions.
 Update check and installer for new ObscureTune releases (Settings, Updates; off until you switch it on).
+The header tabs stay visible while search results are shown.

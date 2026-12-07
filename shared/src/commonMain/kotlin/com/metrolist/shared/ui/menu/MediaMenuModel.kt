@@ -293,7 +293,6 @@ fun songMediaMenuModel(
         }
     val actionGroups =
         songMenuActionGroups(
-            isPlayerMenu = isPlayerMenu,
             queue =
                 if (isGuest) {
                     listOfNotNull(
@@ -386,15 +385,14 @@ internal fun songMenuNavigation(song: SongItem): SongMenuNavigation =
         albumId = song.album?.id?.takeIf(String::isNotBlank),
     )
 
+/** Artist and album come right after the queue actions, so they are reachable without scrolling a long menu. */
 internal fun <T> songMenuActionGroups(
     queue: List<T>,
     removal: List<T>,
     library: List<T>,
     navigation: List<T>,
     additional: List<T>,
-    isPlayerMenu: Boolean,
-): List<List<T>> =
-    if (isPlayerMenu) listOf(queue, removal, navigation, library, additional) else listOf(queue, removal, library, navigation, additional)
+): List<List<T>> = listOf(queue, removal, navigation, library, additional)
 
 @Composable
 fun albumMediaMenuModel(
