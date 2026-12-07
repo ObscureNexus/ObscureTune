@@ -620,6 +620,23 @@
     <string name="legacy_recognition_desc">Identify songs with the microphone</string>
     <string name="legacy_lyrics">Lyrics</string>
     <string name="legacy_lyrics_desc">Lyrics view, button, settings and loading of lyrics</string>
+    <string name="legacy_comments">Comments</string>
+    <string name="legacy_comments_desc">Comments tab in the player; loads the YouTube comments of the playing video</string>
+    <string name="ahu_comments">Comments</string>
+    <string name="ahu_comments_empty">No comments for this track</string>
+    <string name="ahu_comments_load_more">Load more</string>
+    <plurals name="ahu_comments_replies">
+        <item quantity="one">%1$d reply</item>
+        <item quantity="other">%1$d replies</item>
+    </plurals>
+    <string name="ahu_saved_queues">Saved queues</string>
+    <string name="ahu_saved_queues_save">Save the current queue</string>
+    <string name="ahu_saved_queues_name">Name</string>
+    <string name="ahu_saved_queues_empty">No saved queues yet</string>
+    <string name="ahu_saved_queues_tracks">%1$d tracks</string>
+    <string name="ahu_saved_queues_delete">Delete</string>
+    <string name="ahu_saved_queues_full">At most 20 queues can be saved; delete one first.</string>
+    <string name="ahu_saved_queues_save_confirm">Save</string>
     <string name="legacy_sponsorblock">SponsorBlock</string>
     <string name="legacy_sponsorblock_desc">Skip sponsor segments in podcasts</string>
     <string name="ahu_seek_bar">Playback position</string>

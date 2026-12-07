@@ -28,6 +28,7 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
+import com.metrolist.shared.generated.resources.ahu_comments
 import com.metrolist.shared.generated.resources.ahu_tab_codecs
 import com.metrolist.shared.generated.resources.ahu_tab_cover
 import com.metrolist.shared.generated.resources.ahu_tab_queue
@@ -37,7 +38,7 @@ import com.metrolist.shared.generated.resources.lyrics
 import org.jetbrains.compose.resources.stringResource
 
 /** What the cover area of the player pane shows. */
-enum class PlayerPaneTab { COVER, QUEUE, LYRICS, CODECS, RELATED, VIDEO }
+enum class PlayerPaneTab { COVER, QUEUE, LYRICS, CODECS, RELATED, VIDEO, COMMENTS }
 
 /** Cover, queue, lyrics (when switched on), codecs, related songs and (when the song has one) the music video as flat tabs above the cover area; the active tab carries a line in the accent colour. */
 @Composable
@@ -57,6 +58,7 @@ fun AhuPaneTabs(
             PlayerPaneTab.CODECS to stringResource(Res.string.ahu_tab_codecs),
             PlayerPaneTab.RELATED to stringResource(Res.string.ahu_tab_related),
             PlayerPaneTab.VIDEO to stringResource(Res.string.ahu_tab_video),
+            PlayerPaneTab.COMMENTS to stringResource(Res.string.ahu_comments),
         )
     // The bar has the colour of the headers of the start page, library and search, full screen and next to the queue.
     val ground = Modifier.background(MaterialTheme.colorScheme.surfaceContainer)

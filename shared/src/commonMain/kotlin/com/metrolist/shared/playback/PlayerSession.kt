@@ -76,6 +76,13 @@ interface PlayerSession {
 
     fun startRadio(song: SongItem)
 
+    /** Replaces the queue by [songs] and starts at [startIndex]; the queue ends with the last song. */
+    fun playSavedQueue(
+        songs: List<SongItem>,
+        startIndex: Int,
+        title: String?,
+    ) {}
+
     fun selectQueueChip(chipId: String)
 
     fun addQueueEntry(entryKey: Long)

@@ -152,7 +152,8 @@ fun AhuPlayerPane(
         PlayerPaneTab.entries.filter {
             (it != PlayerPaneTab.VIDEO || videoTabAvailable) &&
                 (it != PlayerPaneTab.QUEUE || compact) &&
-                (it != PlayerPaneTab.LYRICS || Legacy.lyrics)
+                (it != PlayerPaneTab.LYRICS || Legacy.lyrics) &&
+                (it != PlayerPaneTab.COMMENTS || Legacy.comments)
         }
     val tab =
         if (videoSelected && videoTabAvailable) {
@@ -281,6 +282,10 @@ fun AhuPlayerPane(
 
                         PlayerPaneTab.RELATED -> {
                             AhuRelatedList(viewModel, song.id, framed = false)
+                        }
+
+                        PlayerPaneTab.COMMENTS -> {
+                            AhuCommentsPane(song.id)
                         }
 
                         PlayerPaneTab.QUEUE -> {

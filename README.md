@@ -52,6 +52,7 @@ On a phone you get the same flat, dense lists, the same themes and the same shor
 - Search YouTube Music and play songs, albums, playlists and artists, with background playback and no ads.
 - Sign in to see your library, playlists, liked songs and history; or use the app without an account.
 - Queue with drag handles, swipe-to-remove with undo, and a search field for the queue.
+- Saved queues: keep up to 20 queues under a name and load one later, for example to continue a shuffled playlist without adding the tracks you already heard again. A queue is saved with the tracks in the order shown (suggestions that follow the queue are left out) and starts at the track that was playing.
 - Equalizer (MetroEQ, with presets and AutoEQ), volume boost of up to +12 dB, loudness normalisation and crossfade.
 - Large buffer option for dropouts such as tunnels. The song cache is on by default, so fully cached tracks keep playing when the signal is lost; the cache has a size limit, so download the tracks you want to keep.
 - Music video tab in the player for tracks that have a video.
@@ -174,6 +175,7 @@ Technical measures for steady playback on a moving, unreliable connection. Items
 These come from Metrolist and are switched off by default. Enable them under Settings → *Legacy features*:
 
 - Lyrics (synced lyrics from several providers, translation)
+- Comments (a tab in the player that reads the top YouTube comments of the playing video, read only; not every track has comments)
 - Listen Together
 - Device Connect
 - Discord Rich Presence

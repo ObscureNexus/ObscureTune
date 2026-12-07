@@ -7,6 +7,8 @@ package com.metrolist.shared.ui.settings
 
 import androidx.compose.runtime.Composable
 import com.metrolist.shared.generated.resources.Res
+import com.metrolist.shared.generated.resources.legacy_comments
+import com.metrolist.shared.generated.resources.legacy_comments_desc
 import com.metrolist.shared.generated.resources.legacy_deviceconnect
 import com.metrolist.shared.generated.resources.legacy_deviceconnect_desc
 import com.metrolist.shared.generated.resources.legacy_discord
@@ -104,6 +106,12 @@ internal fun SettingsUiRegistryBuilder.registerLegacySettings() {
                 description = stringResource(Res.string.legacy_lyrics_desc),
                 checked = settings.legacyLyrics,
             ) { settings.legacyLyrics = it }
+            switch(
+                id = "legacyComments",
+                title = stringResource(Res.string.legacy_comments),
+                description = stringResource(Res.string.legacy_comments_desc),
+                checked = settings.legacyComments,
+            ) { settings.legacyComments = it }
             switch(
                 id = "showAdvancedFeatures",
                 title = stringResource(Res.string.show_advanced_features),

@@ -659,3 +659,9 @@ Source: the review in `docs/REPO_VALIDATION.md` (local, untracked). Applied:
 ## History: upstream imported as one commit
 
 - The published history starts with one commit that holds the Metrolist source at upstream commit `fc27b782c` (Nov 2026), followed by the commits of this fork. The upstream authors are listed in `AUTHORS.md` (names and commit counts from the original history); the code stays under GPL-3.0. GitHub therefore counts only this repository's own commits as contributors. Commit hashes named in older entries of this file refer to the history before this change and no longer exist; the tags `v1.0.0` and `v1.0.1` were moved to the matching new commits. A backup of the old history is kept outside the repository.
+
+## Saved queues and comments tab (1.0.3 in preparation)
+
+- **Saved queues:** a button in the queue header opens a list; the running queue can be saved under a name (at most 20 queues, 500 tracks each) and a saved queue replaces the running one when tapped, starting at the saved position. Stored as one JSON text in the settings (`savedQueuesJson`), only id, title, artists, thumbnail, duration and flags per track. The suggestions that follow the queue are not saved. Checked on the tablet emulator (save, list, load, delete not tried). Not checked: the phone layout, a shuffled queue, the position inside the track (not saved).
+- **Comments tab:** new Legacy feature `Comments` (off by default); a tab in the player pane reads the top comments of the playing video, 20 per page, with "Load more". Two requests to YouTube per video (watch page with the web client for the comments token, then the comments page); none while the switch is off. Read only; replies are only counted. Checked on the tablet emulator with an audio track that has comments (first page, load more). Not checked: tracks without comments (empty text), an account session, the phone layout.
+- The queue header now shows the saved-queue button in every layout.

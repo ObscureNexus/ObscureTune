@@ -53,6 +53,7 @@ import com.metrolist.shared.playback.PlaybackSeekSource
 import com.metrolist.shared.playback.PlayerSession
 import com.metrolist.shared.playback.QueueRemoval
 import com.metrolist.shared.playback.isRecommendedQueueSource
+import com.metrolist.shared.playback.toSongItem
 import com.metrolist.shared.repository.LyricsProviderSearch
 import com.metrolist.shared.repository.LyricsRepository
 import com.metrolist.shared.repository.USER_LYRICS_PROVIDER
@@ -1231,6 +1232,25 @@ class PlayerViewModel(
 
     fun selectQueueChip(chipId: String) {
         playerConnection.selectQueueChip(chipId)
+    }
+
+    /**
+     * The queue the user sees, in the order shown, and the position of the playing track in it. The suggestions that
+     * follow the queue are left out: they are added again by the radio when the queue runs low.
+     */
+    fun runningQueue(): Pair<List<SongItem>, Int> {
+        val songs = playerConnection.queueSongs.value
+        val suggested = _uiState.value.queueItems.map { it.isSuggested }
+        val kept = songs.indices.filter { suggested.getOrNull(it) != true }
+        return kept.map { songs[it] } to kept.indexOf(playerConnection.currentMediaItemIndex.value).coerceAtLeast(0)
+    }
+
+    fun playSavedQueue(queue: com.metrolist.shared.playback.SavedQueue) {
+        playerConnection.playSavedQueue(
+            queue.songs.map { it.toSongItem() },
+            queue.index,
+            queue.name,
+        )
     }
 
     fun addToQueue(

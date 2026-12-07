@@ -25,6 +25,7 @@ object Legacy {
     val recognition get() = on(Settings.shared.legacyRecognition)
     val sponsorBlock get() = on(Settings.shared.legacySponsorBlock)
     val lyrics get() = on(Settings.shared.legacyLyrics)
+    val comments get() = on(Settings.shared.legacyComments)
 
     /** True when at least one integration page is worth showing. */
     val anyIntegration get() = listenTogether || deviceConnect || discord || scrobbling

@@ -1429,6 +1429,12 @@ class PlayerConnection(
         playNext: Boolean,
     ) = addToQueue(listOf(song), playNext)
 
+    override fun playSavedQueue(
+        songs: List<SongItem>,
+        startIndex: Int,
+        title: String?,
+    ) = playQueue(songs, startIndex, queueTitle = title, finite = true)
+
     fun addDownloadedAlbumToQueue(
         songs: List<SongItem>,
         downloadedSongIds: Set<String>,

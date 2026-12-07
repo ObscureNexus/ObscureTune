@@ -2566,6 +2566,29 @@ class YouTubeRepository(
         }
     }
 
+    /**
+     * Comments of a video as YouTube's web page shows them: the first call finds the comments panel of the watch page,
+     * a call with the returned [CommentsPage.continuation] loads the next page. Empty when the video has no comments.
+     */
+    suspend fun loadComments(
+        videoId: String,
+        continuation: String? = null,
+    ): CommentsPage {
+        val token = continuation ?: findCommentsToken(commentsResponse(videoId = videoId)) ?: return CommentsPage(emptyList(), null)
+        return parseCommentsPage(commentsResponse(continuation = token))
+    }
+
+    private suspend fun commentsResponse(
+        videoId: String? = null,
+        continuation: String? = null,
+    ): JsonObject {
+        val session = innerTube.sessionSnapshot()
+        requireCurrentSession(session)
+        val response = innerTube.next(YouTubeClient.WEB, videoId, null, continuation = continuation)
+        check(response.status.isSuccess()) { "Comments request failed with HTTP ${response.status.value}" }
+        return response.bodyLimited<JsonObject>(PLAYER_NEXT_RESPONSE_LIMIT).also { requireCurrentSession(session) }
+    }
+
     suspend fun startRadio(videoId: String): List<SongItem> =
         startRadioQueue(videoId, playlistId = if (Settings.shared.classicRecommendations) null else "RDAMVM$videoId").songs
 

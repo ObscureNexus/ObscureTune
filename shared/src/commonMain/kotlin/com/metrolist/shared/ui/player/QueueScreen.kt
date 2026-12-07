@@ -165,6 +165,7 @@ import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.AhuFloatingSearchButton
 import com.metrolist.shared.ui.ahu.AhuQueueSearchBar
 import com.metrolist.shared.ui.ahu.AhuQueueSyncButton
+import com.metrolist.shared.ui.ahu.AhuSavedQueuesButton
 import com.metrolist.shared.ui.ahu.AhuSpacing
 import com.metrolist.shared.ui.ahu.PlaylistSyncKey
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
@@ -1997,6 +1998,7 @@ fun QueueScreen(
         showCollapse = showCollapse,
         headerScrolls = headerScrolls,
         headerLeading = headerLeading,
+        headerActions = { AhuSavedQueuesButton(viewModel) },
         isListenTogetherGuest = isListenTogetherGuest,
         onEvent = { event ->
             if (!canControlPlayback &&
