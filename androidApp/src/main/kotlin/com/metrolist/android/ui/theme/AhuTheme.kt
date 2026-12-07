@@ -11,6 +11,7 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -18,6 +19,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.metrolist.android.R
 import com.metrolist.shared.settings.ThemeMode
+import com.metrolist.shared.ui.ahu.AhuThemeColors
+import com.metrolist.shared.ui.ahu.AhuThemes
 import com.metrolist.shared.ui.ahu.ThemeFont
 
 /** Mutagen Ooze palette tokens (see docs/TUI_HANDBUCH_MUTAGEN_OOZE.md). */
@@ -500,14 +503,50 @@ internal fun flatTokens(mode: ThemeMode): AhuTokens =
         else -> CarbonGray100
     }
 
-internal fun flatColorScheme(
-    mode: ThemeMode,
-    accentOverride: Long = 0L,
-): ColorScheme {
-    val tokens = flatTokens(mode)
-    if (accentOverride == 0L) return tokens.toColorScheme()
-    val accent = Color(accentOverride.toInt())
-    return tokens.copy(accent = accent, onAccent = onAccentFor(accent)).toColorScheme()
+internal fun flatColorScheme(mode: ThemeMode): ColorScheme = flatTokens(mode).withUserColors(AhuThemeColors.overrides(mode)).toColorScheme()
+
+/** The colours of a flat theme as the editor lists them (ARGB), or none for a mode that is not a flat theme. */
+internal fun flatThemeColors(mode: ThemeMode): Map<String, Long> =
+    if (mode == ThemeMode.MUTAGEN_OOZE || AhuThemes.of(mode) != null) {
+        with(flatTokens(mode)) {
+            mapOf(
+                "background" to background.toLong(),
+                "layer01" to layer01.toLong(),
+                "layer02" to layer02.toLong(),
+                "layer03" to layer03.toLong(),
+                "border" to borderStrong.toLong(),
+                "text" to text.toLong(),
+                "textSecondary" to textSecondary.toLong(),
+                "accent" to accent.toLong(),
+                "accentAlt" to accentAlt.toLong(),
+                "error" to error.toLong(),
+            )
+        }
+    } else {
+        emptyMap()
+    }
+
+private fun Color.toLong(): Long = toArgb().toLong() and 0xFFFFFFFFL
+
+private fun Color.fromUser(argb: Long): Color = Color(argb.toInt())
+
+/** Replaces the colours the user changed; the text on the accent follows the accent by luminance. */
+internal fun AhuTokens.withUserColors(changed: Map<String, Long>): AhuTokens {
+    if (changed.isEmpty()) return this
+    val newAccent = changed["accent"]?.let { accent.fromUser(it) } ?: accent
+    return copy(
+        background = changed["background"]?.let { background.fromUser(it) } ?: background,
+        layer01 = changed["layer01"]?.let { layer01.fromUser(it) } ?: layer01,
+        layer02 = changed["layer02"]?.let { layer02.fromUser(it) } ?: layer02,
+        layer03 = changed["layer03"]?.let { layer03.fromUser(it) } ?: layer03,
+        borderStrong = changed["border"]?.let { borderStrong.fromUser(it) } ?: borderStrong,
+        text = changed["text"]?.let { text.fromUser(it) } ?: text,
+        textSecondary = changed["textSecondary"]?.let { textSecondary.fromUser(it) } ?: textSecondary,
+        accent = newAccent,
+        onAccent = if ("accent" in changed) onAccentFor(newAccent) else onAccent,
+        accentAlt = changed["accentAlt"]?.let { accentAlt.fromUser(it) } ?: accentAlt,
+        error = changed["error"]?.let { error.fromUser(it) } ?: error,
+    )
 }
 
 /** The text on an accent colour is black or white, whichever reads better. */
@@ -515,14 +554,6 @@ internal fun onAccentFor(accent: Color): Color = if (accent.luminance() > ACCENT
 
 /** Above this luminance black text on the accent has the better contrast (the point where black and white are equally readable). */
 private const val ACCENT_DARK_TEXT_LUMINANCE = 0.179f
-
-/** The Mutagen Ooze scheme with a chosen accent in place of its green. */
-internal fun ahuColorScheme(accentOverride: Long): ColorScheme {
-    val base = ahuColorScheme()
-    if (accentOverride == 0L) return base
-    val accent = Color(accentOverride.toInt())
-    return base.copy(primary = accent, onPrimary = onAccentFor(accent), inversePrimary = accent)
-}
 
 internal fun AhuTokens.toColorScheme(): ColorScheme {
     val base = if (dark) darkColorScheme() else lightColorScheme()

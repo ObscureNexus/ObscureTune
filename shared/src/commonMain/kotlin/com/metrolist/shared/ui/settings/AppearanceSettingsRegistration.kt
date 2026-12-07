@@ -43,6 +43,8 @@ import com.metrolist.shared.settings.isDesktopMac
 import com.metrolist.shared.settings.normalizeDefaultOpenTab
 import com.metrolist.shared.settings.updateDefaultOpenTab
 import com.metrolist.shared.ui.ahu.Ahu
+import com.metrolist.shared.ui.ahu.AhuThemeColors
+import com.metrolist.shared.ui.ahu.AhuThemeColorsEditor
 import com.metrolist.shared.ui.ahu.AhuThemes
 import com.metrolist.shared.ui.ahu.ThemeFont
 import com.metrolist.shared.ui.icons.MetrolistIcons
@@ -122,27 +124,15 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                 val wantsLight = AhuThemes.of(selectedThemeMode)?.light == true && AhuThemes.of(selectedThemeMode)?.counterpart != null
                 settings.themeMode = if (wantsLight) AhuThemes.of(picked)?.counterpart ?: picked else picked
             }
-            val accentChoices =
-                listOf(
-                    SettingsChoice("0", stringResource(Res.string.accent_theme)),
-                    SettingsChoice("${0xFF4589FF}", stringResource(Res.string.accent_blue)),
-                    SettingsChoice("${0xFF42BE65}", stringResource(Res.string.accent_green)),
-                    SettingsChoice("${0xFF2DD4BF}", stringResource(Res.string.accent_teal)),
-                    SettingsChoice("${0xFFF1C21B}", stringResource(Res.string.accent_yellow)),
-                    SettingsChoice("${0xFFFF832B}", stringResource(Res.string.accent_orange)),
-                    SettingsChoice("${0xFFFA4D56}", stringResource(Res.string.accent_red)),
-                    SettingsChoice("${0xFFFF7EB6}", stringResource(Res.string.accent_pink)),
-                    SettingsChoice("${0xFFA56EFF}", stringResource(Res.string.accent_purple)),
-                    SettingsChoice("${0xFFF4F4F4}", stringResource(Res.string.accent_white)),
-                )
-            choice(
-                id = "ahuAccentColor",
-                title = stringResource(Res.string.accent_color),
-                description = stringResource(Res.string.accent_color_desc),
-                valueLabel = (accentChoices.firstOrNull { it.id == settings.ahuAccentColor.toString() } ?: accentChoices.first()).label,
-                choices = accentChoices,
-                selectedChoiceId = settings.ahuAccentColor.toString(),
-            ) { settings.ahuAccentColor = it.toLongOrNull() ?: 0L }
+            if (AhuThemeColors.editable(selectedThemeMode)) {
+                custom(
+                    id = "themeColors",
+                    title = stringResource(Res.string.theme_colors),
+                    description = stringResource(Res.string.theme_colors_desc),
+                ) {
+                    AhuThemeColorsEditor(selectedThemeMode)
+                }
+            }
             val themeSpec = AhuThemes.of(selectedThemeMode)
             val counterpart = themeSpec?.counterpart
             if (themeSpec != null && counterpart != null) {

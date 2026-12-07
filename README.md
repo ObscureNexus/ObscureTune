@@ -76,7 +76,7 @@ On a phone you get the same flat, dense lists, the same themes and the same shor
 - Context menus open as a side panel instead of a bottom sheet on wide screens.
 - Ten freely assignable player buttons, the play button included: choose which of previous, rewind, play/pause, next, forward, radio, like, song actions, shuffle, repeat, audio, share, sleep timer, video, download, speed and private session sits on which button, with a preview in the settings.
 - Adjustable list density, touch target size and text size.
-- A free accent colour (Settings → Display): the colour of the main action, the progress and the focus ring can be set to blue, green, teal, yellow, orange, red, pink, purple or white on top of any flat theme.
+- Editable theme colours (Settings → Display → *Edit theme colours*): a row of swatches shows the colours of the chosen flat theme; open it to change background, the three layers, lines, text, secondary text, accent, second accent and error by their hex value, with a live preview. The changes belong to that theme only and can be reset.
 - Animated switching between the player tabs (cover, lyrics, codecs and so on): a short slide, off in lite mode and with reduced motion. The cover opens the album when you tap it (not in the cover gesture mode).
 - A gesture mode for the player cover (Settings → Car): tap to play or pause, swipe sideways for the next or previous song, swipe up or down for the volume.
 - In the full-screen player the tab header hides while a list scrolls down and returns when you scroll up; the queue search sits behind a floating search symbol.

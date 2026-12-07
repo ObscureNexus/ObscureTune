@@ -387,8 +387,8 @@ class Settings(
     var legacyComments by preference(false)
     var savedQueuesJson by preference("")
 
-    /** Accent colour (ARGB) that replaces the accent of a flat theme; 0 keeps the accent of the theme. */
-    var ahuAccentColor by preference(0L)
+    /** Colours the user changed in a flat theme, as JSON: theme name to (colour name to ARGB). Empty keeps the themes as they are. */
+    var themeColorOverrides by preference("")
 
     /** Folder (tree URI) that holds the backup file shared between devices; empty when sync is off. */
     var syncFolderUri by preference("")

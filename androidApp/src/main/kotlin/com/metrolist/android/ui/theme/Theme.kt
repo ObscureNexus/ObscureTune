@@ -40,6 +40,7 @@ import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.ThemePaletteStyle
 import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.ahu.Ahu
+import com.metrolist.shared.ui.ahu.AhuThemeColors
 import com.metrolist.shared.ui.ahu.AhuThemes
 import com.metrolist.shared.ui.components.FocusOutlineProvider
 import com.metrolist.shared.ui.haptics.MetrolistHapticsProvider
@@ -122,11 +123,12 @@ fun MetrolistTheme(
     val mutagen = Ahu.mutagenTheme
     val carbon = Ahu.carbon
     val colorScheme =
-        remember(baseColorScheme, pureBlack, darkTheme, mutagen, carbon, Settings.shared.themeMode, Settings.shared.ahuAccentColor) {
-            if (carbon) {
-                flatColorScheme(Settings.shared.themeMode, Settings.shared.ahuAccentColor)
+        remember(baseColorScheme, pureBlack, darkTheme, mutagen, carbon, Settings.shared.themeMode, Settings.shared.themeColorOverrides) {
+            AhuThemeColors.defaults = ::flatThemeColors
+            if (carbon || (mutagen && AhuThemeColors.overrides(Settings.shared.themeMode).isNotEmpty())) {
+                flatColorScheme(Settings.shared.themeMode)
             } else if (mutagen) {
-                ahuColorScheme(Settings.shared.ahuAccentColor)
+                ahuColorScheme()
             } else if (darkTheme && pureBlack) {
                 baseColorScheme.pureBlack()
             } else {
