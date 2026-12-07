@@ -12,82 +12,90 @@
   <img src="https://img.shields.io/badge/Android-7.0%2B-24a148" alt="Android 7.0 and newer" />
 </p>
 
-ObscureTune is a YouTube Music player for Android, built for tablets, car head units and phones. On wide screens it shows your library, queue and player side by side; on phones the same flat design adapts to one column. Lists are dense, and the extras are switched off until you want them. It is an independent fork of [Metrolist](https://github.com/MetrolistGroup/Metrolist) and **not affiliated with, endorsed by or sponsored by** YouTube, Google, IBM or the Metrolist project.
 
-**[Download the latest APK](https://github.com/ObscureNexus/ObscureTune/releases/latest)** · Android 7.0 or newer · GPL-3.0
+ObscureTune is an Android player for YouTube Music, built for tablets, car head units and phones. It is an independent fork of [Metrolist](https://github.com/MetrolistGroup/Metrolist), with a flat Carbon-inspired interface, configurable controls and two or three panes on wide screens.
 
-![Three panes on a tablet: the library on the left, the queue in the middle, the player on the right](docs/media/library-three-panes.webp)
+**[Download the latest APK](https://github.com/ObscureNexus/ObscureTune/releases/latest)** · Android 7.0 or newer · [Screenshots and demo](docs/GALLERY.md)
+
+![Library, queue and player side by side on a tablet](docs/media/library-three-panes.webp)
 
 ![Queue and the Codecs tab: codec, bitrate, buffer, download rate and network](docs/media/codecs-tab.webp)
 
 ![The queue in the phone layout](docs/media/phone-queue.webp)
 
-## Highlights
+<details>
+<summary><b>Screenshot gallery</b></summary>
 
-- **Dense and flat:** ruled lists with title, artist and duration, in an IBM Carbon style. Technical details such as codec, bitrate, buffer and download rate are one tab away.
-- **Everything at a glance:** on wide screens the library, the queue and the player sit side by side; fold the library away and the queue and player share the window. On a phone the same design runs in one column with a player sheet.
-- **Yours to arrange:** ten freely assignable player buttons, a gesture mode for the cover, bindable keyboard and steering wheel keys, three list densities and text sizes.
-- **Fifteen preset themes**, five with light variants, with individually editable colours for the flat themes. No colours are generated from the cover.
-- **Queues and backups:** saved queues you can load later, and a shared backup folder: the app keeps one backup file in it and asks before restoring a newer one from another device.
-- **Comments:** an optional, read-only tab with the top YouTube comments of the playing video, on by default.
-- **Made for the car:** offline mode, a large buffer and song cache for dropouts, separate qualities for mobile data and downloads, night dimming, resume on start.
-- **Quiet by default:** apart from the comments tab, the optional services are off: lyrics, Listen Together, Device Connect, Discord, scrobbling, playlist import, music recognition and SponsorBlock are off until you enable them under *Legacy features*.
-- **No tracking:** no analytics, no crash reports. An optional update check asks the release list of this project, nothing else.
+<br />
 
-The complete list is in [docs/FEATURES.md](docs/FEATURES.md); more pictures are in the [gallery](docs/GALLERY.md).
+![A short tour: the player tabs Related and Codecs, then the library column folded away and back](docs/media/three-panes-tour.webp)
+
+![Choose the function of each player button](docs/media/player-buttons.webp)
+
+![Switching themes under Display: Carbon with its light variant, MS-DOS Editor, GameBoy Classic Light, Hacker Green, E-Ink, Mutagen Ooze](docs/media/themes.webp)
+
+![Carbon dark and light, Mutagen Ooze, fairyfloss, Kawaii dark and light, Dracula, AMOLED black, Pink Bow](docs/media/themes-overview.webp)
+
+![The queue and its search field on a phone](docs/media/phone.webp)
+
+</details>
+
+## Layout and controls
+
+- **Two or three panes:** keep the library, queue and player visible together, or fold the library away so the queue and player share the window. Mirror the panes to put the player on the left. The large-screen profile supports this from 640 dp of window width, with automatic detection and a manual override.
+- **A phone layout too:** the same flat lists and themes in one column, with a mini player and a full-screen player. A split-screen player is available for narrow windows.
+- **Ten configurable player buttons:** assign seventeen actions, including playback, shuffle, repeat, radio, like, song actions, download, share, sleep timer, speed and private session. The Download button reflects the current download state.
+- **Touch or keys:** tap and swipe the cover to control playback, tracks and volume; bind keyboard or steering-wheel key events to actions. Keyboard and D-pad navigation have visible focus rings, and focused text fields receive typing first.
+- **A queue you can work with:** drag to reorder, swipe to remove with undo, search within the queue and jump to the playing song. The full-screen player opens on Queue and supports swiping between tabs.
+- **Player tabs:** Cover, Lyrics with timing offset and the lyrics menu, Codecs with live stream details, Related, Comments and Video where available. Comments are read-only and can be switched off.
+
+## Playback, library and downloads
+
+- **Listen with or without an account:** search and play songs, albums, playlists and artists with background playback and no ads; sign in for your YouTube Music library, liked songs and history.
+- **Audio controls:** MetroEQ presets and AutoEQ, volume boost up to +12 dB, loudness normalisation, gapless album playback and crossfade. Choose separate quality levels for mobile data and downloads.
+- **Save a queue for later:** keep up to twenty named queues, preserving their displayed track order and the track that was playing, so you can return to a shuffled playlist.
+- **Local library first:** stored library data appears immediately, with sync indicators. A slow playlist refresh falls back to the stored copy after eight seconds; eligible playlists refresh on an unmetered connection.
+- **Offline listening:** a downloaded-only library filter, Wi-Fi-only downloads and an offline mode. Save downloads in private storage, the shared music folder or a chosen folder, including an SD card offered by the system picker.
+- **Useful playlist shortcuts:** sort by listening time, keep Play next tracks in insertion order, and find the last playlist used first and already selected when adding another song.
+- **Shared backup folder:** choose a folder shared through a service such as Syncthing. The app keeps one backup file there and asks before restoring a newer backup from another device.
+- **Private session:** pause local listening history, YouTube history sync and scrobbling while it is active.
+
+## Head units and customisation
+
+- **Car settings in one place:** resume on start, start volume, night dimming, day/night themes and a screen saver with cover, title and clock. Pause for navigation prompts is available on Android 8.0 or newer.
+- **Playback through signal drops:** a large buffer and song cache are enabled by default. Fully cached tracks remain playable within the cache limit; explicit downloads keep the tracks you choose. An IPv4 preference is available for networks with unreliable IPv6.
+- **Fifteen preset themes:** Carbon, Mutagen Ooze, GitHub, Gruvbox Material, Tokyo Night, Dracula, fairyfloss, Kawaii, Pink Bow, AMOLED black, MS-DOS Editor, FakeDonald's, GameBoy Classic Light, Hacker Green and E-Ink. Five have light variants.
+- **Edit the palette:** change individual theme colours by hex value with a live preview and a reset option. Each theme keeps its own changes; colours are not generated from the cover.
+- **Adjust the density:** three list densities, three text sizes and touch targets of 56, 64 or 72 dp. Retro typefaces are optional if you prefer IBM Plex Sans.
+- **Lite mode:** disables animated covers, screen transitions and loading shimmer, and reduces cover-image memory use. Image-cache changes apply after restarting.
+- **Optional services:** enable lyrics, Listen Together, Device Connect, Discord status, Last.fm or ListenBrainz scrobbling, playlist import, music recognition and SponsorBlock under *Legacy features*. These are off by default; the separate comments tab is on by default.
+
+## What changes from Metrolist?
+
+Metrolist supplies most of the playback, library and YouTube Music connection. This fork changes how those capabilities are presented and adds controls for wide screens and head units.
+
+| Area | Changes in ObscureTune |
+| --- | --- |
+| Interface | Flat ruled lists, Carbon icons and IBM Plex Sans; collapsible and mirrored panes, side-panel menus on wide screens. |
+| Player | Configurable button positions, cover gestures, stream diagnostics, saved queues and keyboard bindings. |
+| Appearance | Preset and editable palettes replace Material themes and cover-generated colours; density and touch targets are adjustable. |
+| Head units | Large buffer and cache by default, mobile-data quality, resume/start-volume controls and night settings. |
+| Defaults | Optional integrations start off; comments have their own switch and start on. No analytics or crash reports. |
+| Backups and updates | A shared backup folder with confirmed restore; optional checks and installation for this project's releases. |
+| Scope | Android only. Desktop/iOS targets, Wrapped, statistics screens, alternative app icons and the font-selection page are removed. |
+
+See the [full feature guide](docs/FEATURES.md), [playback notes](docs/PLAYBACK.md) and [fork change log](docs/AHU_FORK.md) for details.
 
 ## Install and update
 
-Download the APK from the [Releases page](https://github.com/ObscureNexus/ObscureTune/releases) and check its SHA-256 sum (see [docs/install](docs/install/README.md)), or [build it from source](docs/BUILD.md). Release builds use the application ID `com.obscure.tune`, debug builds `com.obscure.tune.debug`; both install next to Metrolist, which they neither replace nor read.
+Download an APK from [Releases](https://github.com/ObscureNexus/ObscureTune/releases), check its SHA-256 sum and install on Android 7.0 or newer. The release package `com.obscure.tune` installs alongside Metrolist; debug builds use `com.obscure.tune.debug`.
 
-Updates: the update check is off until you switch it on under *Settings → Updates*. It then looks at the GitHub releases of this project once an hour and nothing else. The download is checked against its SHA-256 sum before it is installed. Automatic installation is a separate option, also off by default. An update must have the same application ID and be signed with the same key. Read [docs/install](docs/install/README.md) before updating or uninstalling.
+Optional update checks and automatic installation are separate settings under *Settings → Updates*, both off by default. Updates require the same application ID and signing key. See the [installation guide](docs/install/README.md) or [build from source](docs/BUILD.md).
 
-## Documentation
+## Links and credits
 
-| Document | Contents |
-| --- | --- |
-| [docs/FEATURES.md](docs/FEATURES.md) | All features, layout rules, themes, keyboard control, optional features |
-| [docs/PLAYBACK.md](docs/PLAYBACK.md) | Buffering, cache and offline measures for steady playback |
-| [docs/BUILD.md](docs/BUILD.md) | Build, signing, code style and project layout |
-| [docs/development.md](docs/development.md) | Code map and guides inherited from Metrolist (Android parts apply) |
-| [docs/AHU_FORK.md](docs/AHU_FORK.md) | Change log of this fork, in German |
+[Feature guide](docs/FEATURES.md) · [Gallery](docs/GALLERY.md) · [Build guide](docs/BUILD.md) · [Developer documentation](docs/README.md) · [Report a problem](https://github.com/ObscureNexus/ObscureTune/issues)
 
-## Privacy
+No analytics and no crash reports. ObscureTune is not affiliated with YouTube, Google, IBM or the Metrolist project. Contact: [info@obscurenexus.com](mailto:info@obscurenexus.com).
 
-- No analytics and no crash reports. The app talks to YouTube Music for search, playback and downloads; if you sign in, the account cookies stay on the device.
-- Library, history, cache and settings are stored in the app's private storage, and so are downloads unless you choose the shared music folder or another folder; files there stay when you uninstall. Android's cloud backup does not include the library database.
-- Lyrics, Listen Together, Discord, scrobbling and the other online extras are off until you switch them on; only the comments tab, which reads public YouTube comments, is on by default. Artist pages ask Last.fm for names, photos and biographies only when you enable Scrobbling. With lyrics on, the title, artist, album and duration of the playing track go to the lyrics services you enabled. The comments tab reads public comments from YouTube.
-- The update check is off until you switch it on.
-
-The full statement is in the app under Settings → Data → *Privacy statement*.
-
-## Differences from Metrolist
-
-ObscureTune keeps Metrolist's playback, YouTube Music connection and most of its library code. It changes the interface (flat lists, multi-pane layout, fixed themes, Carbon icons and IBM Plex Sans) and the defaults (extras off, large buffer, song cache on). It is Android only: the iOS and desktop targets, Wrapped and the statistics screens, crash reporting, the font page, the alternative app icons and the Material themes with generated palettes are removed. The in-app updater was rebuilt to follow this project's releases and is off until you enable it. The detailed log of every decision is [docs/AHU_FORK.md](docs/AHU_FORK.md) (in German).
-
-## Reporting problems
-
-Report a problem as an issue at [github.com/ObscureNexus/ObscureTune](https://github.com/ObscureNexus/ObscureTune/issues). Include the app version (Settings, About), the Android version and device, the screen size and density (or the window width in dp), the layout profile and theme set under Display, whether it is the debug or the release build, and the steps to reproduce it. Do not post tokens, cookies or private playlist contents.
-
-## Licence and attribution
-
-ObscureTune is free software under the [GNU General Public License, version 3](LICENSE). It comes with no warranty, to the extent permitted by law.
-
-It is based on Metrolist by the Metrolist contributors, whose copyright notices stay in the source files; their names are in [AUTHORS.md](AUTHORS.md) and the full history is at [github.com/MetrolistGroup/Metrolist](https://github.com/MetrolistGroup/Metrolist). It uses InnerTubeX for the YouTube connection. Thanks to everyone who contributed to these projects.
-
-Included components:
-
-- IBM Plex Sans, SIL Open Font License 1.1 ([docs/THIRD_PARTY_FONTS.md](docs/THIRD_PARTY_FONTS.md))
-- Colour palettes of the GitHub, Gruvbox Material, Tokyo Night, Dracula and fairyfloss themes, MIT ([docs/THIRD_PARTY_THEMES.md](docs/THIRD_PARTY_THEMES.md))
-- Icon outlines from IBM Carbon (Apache-2.0, [docs/THIRD_PARTY_ICONS.md](docs/THIRD_PARTY_ICONS.md)) and Google Material Symbols (Apache-2.0)
-- Open source libraries under their own licences
-
-YouTube and YouTube Music are trademarks of Google LLC; IBM and Carbon are trademarks of International Business Machines Corporation. This project is not affiliated with them.
-
-## Terms of use
-
-Using a third-party client to access YouTube Music may violate YouTube's Terms of Service. You use ObscureTune at your own risk and are responsible for the consequences; the contributors are not liable for damages, claims or actions against your account. YouTube Music is region-restricted: where it is not available you need a VPN or proxy in a supported region.
-
-## Provider and contact
-
-ObscureNexus, [info@obscurenexus.com](mailto:info@obscurenexus.com). ObscureTune is developed with the help of AI assistants, Claude (Anthropic) and Codex (OpenAI).
+[GPL-3.0](LICENSE). Based on Metrolist and its [contributors' work](AUTHORS.md), with InnerTubeX for the YouTube connection. [Privacy, third-party credits, terms and contact](docs/PROJECT_INFO.md).

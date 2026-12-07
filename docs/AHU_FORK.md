@@ -698,3 +698,5 @@ Source: the review in `docs/REPO_VALIDATION.md` (local, untracked). Applied:
 - First start: the empty "Playback" page is gone; new pages "Start page" (automatic playlists and the fixed start page sections) and "List look" (row density with example rows, cover images on or off). Comments tab is on by default.
 
 - README shortened to the highlights; features, layout, themes, keys and optional features moved to docs/FEATURES.md, playback measures to docs/PLAYBACK.md, build and project layout to docs/BUILD.md, pictures to docs/GALLERY.md. The "other projects" table was dropped. Contradictions about the updater and the default of the comments tab were removed.
+
+- README restructured around features and differences; privacy, credits, terms and contact moved to docs/PROJECT_INFO.md, with the non-affiliation line and the contact kept in the README. A collapsible screenshot gallery was added.
