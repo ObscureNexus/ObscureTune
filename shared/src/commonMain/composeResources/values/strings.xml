@@ -525,6 +525,7 @@
     <string name="theme_light_variant_desc">Use the light version of this theme</string>
     <string name="theme_mode_e_ink">E-Ink</string>
     <string name="ahu_queue_search_hint">Search the queue</string>
+    <string name="ahu_queue_jump_to_current">Back to the playing song</string>
     <string name="queue_search_bar">Search bar in the queue</string>
     <string name="queue_search_bar_desc">A fuzzy search for the queue: typing letters in order finds titles and artists. In the full-screen player it hides behind a search symbol</string>
     <string name="ahu_audio_player_volume">Player volume</string>

@@ -44,6 +44,7 @@ import com.metrolist.shared.playback.SleepTimerState
 import com.metrolist.shared.playback.isRecommendationGeneratedQueueSource
 import com.metrolist.shared.playback.isRecommendedQueueSource
 import com.metrolist.shared.playback.shouldPlayAfterSongChange
+import com.metrolist.shared.playlist.QueuePlaylistSourceState
 import com.metrolist.shared.settings.BlockedContent
 import com.metrolist.shared.settings.MusicVideoQuality
 import com.metrolist.shared.settings.Settings
@@ -438,6 +439,7 @@ class PlayerConnection(
         musicService?.player?.removePlayerListener(readinessListener)
         musicService = null
         _queuePlaylistSource.value = null
+        QueuePlaylistSourceState.set(null)
         pendingCommands.disconnected()
         crossfadeStateValue.value = null
         updatePlaybackState(Player.STATE_IDLE)
@@ -641,7 +643,10 @@ class PlayerConnection(
             service.queueTitle.collect { _queueTitle.value = it }
         }
         scope.launch {
-            service.queuePlaylistSource.collect { _queuePlaylistSource.value = it }
+            service.queuePlaylistSource.collect {
+                _queuePlaylistSource.value = it
+                QueuePlaylistSourceState.set(it?.playlistId)
+            }
         }
         scope.launch {
             service.queueChips.collect { _queueChips.value = it }

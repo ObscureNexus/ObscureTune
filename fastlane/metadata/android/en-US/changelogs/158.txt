@@ -1,0 +1,6 @@
+Theme colours: tap the colour strip under Theme mode to change the single colours of a flat theme.
+Download quality can differ from the playback quality.
+Tapping the cover opens the album; the player tabs slide.
+First start: new pages for the start page sections and for list density and covers.
+Share now sits lower in song menus; Remove from playlist appears for playlist queues.
+Slim bottom navigation works in the flat themes. Comments tab is on by default.

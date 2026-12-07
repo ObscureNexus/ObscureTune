@@ -32,6 +32,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
+import com.metrolist.shared.generated.resources.ahu_queue_jump_to_current
 import com.metrolist.shared.generated.resources.ahu_queue_search_hint
 import com.metrolist.shared.generated.resources.clear_search
 import com.metrolist.shared.ui.icons.MetrolistIcons
@@ -195,3 +196,30 @@ fun AhuFloatingSearchButton(
         )
     }
 }
+
+/** Smaller companion of the search symbol: scrolls the queue back to the running song. */
+@Composable
+fun AhuFloatingJumpButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val outline = MaterialTheme.colorScheme.outline
+    Box(
+        modifier =
+            modifier
+                .size(JUMP_BUTTON_SIZE)
+                .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                .border(1.dp, outline)
+                .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            MetrolistIcons.Outlined.MusicNote,
+            contentDescription = stringResource(Res.string.ahu_queue_jump_to_current),
+            tint = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.size(20.dp),
+        )
+    }
+}
+
+private val JUMP_BUTTON_SIZE = 40.dp

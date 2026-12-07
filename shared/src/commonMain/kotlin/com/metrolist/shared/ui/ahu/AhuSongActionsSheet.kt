@@ -16,17 +16,15 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
-import com.metrolist.shared.generated.resources.action_download
 import com.metrolist.shared.generated.resources.action_like
 import com.metrolist.shared.generated.resources.add_to_playlist
 import com.metrolist.shared.generated.resources.add_to_queue
 import com.metrolist.shared.generated.resources.play_next
 import com.metrolist.shared.generated.resources.private_session
-import com.metrolist.shared.generated.resources.remove_download
+import com.metrolist.shared.generated.resources.remove_from_playlist
 import com.metrolist.shared.generated.resources.remove_from_queue
 import com.metrolist.shared.generated.resources.unlike
 import com.metrolist.shared.settings.Settings
@@ -35,12 +33,11 @@ import com.metrolist.shared.ui.components.PlayerMenuAction
 import com.metrolist.shared.ui.components.PlayerMenuActionGroup
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.viewmodels.PlayerViewModel
-import kotlinx.coroutines.flow.flowOf
 import org.jetbrains.compose.resources.stringResource
 
 /**
  * What can be done with the running song in one place: put it into a playlist, queue it again, or take it out of the
- * queue, and like it. Opened by the playlist button of the player pane; the like button lives here since the first cell is start radio.
+ * queue, and like it. Opened by the playlist button of the player pane; the like button lives here since the first cell is start radio. Downloading has its own button, so it is not repeated here.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -52,10 +49,7 @@ fun AhuSongActionsSheet(
     val song = ui.currentSong ?: return
     val songItem = song.toSongItem()
     val addToPlaylist = LocalAhuHostAudio.current?.addToPlaylist
-    val downloads = LocalAhuHostAudio.current?.downloads
-    val downloaded by remember(downloads, song.id) {
-        downloads?.observeDownloaded(song.id) ?: flowOf(false)
-    }.collectAsState(false)
+    val removeFromPlaylist = LocalAhuHostAudio.current?.removeFromQueuePlaylist?.invoke(songItem)
     val entryKey = ui.queueEntryKeys.getOrNull(ui.currentQueueIndex)
     val actions =
         listOfNotNull(
@@ -70,12 +64,11 @@ fun AhuSongActionsSheet(
                     onDismiss()
                 }
             },
-            downloads?.let {
-                PlayerMenuAction(
-                    icon = if (downloaded) MetrolistIcons.Outlined.OfflinePin else MetrolistIcons.Outlined.Download,
-                    title = stringResource(if (downloaded) Res.string.remove_download else Res.string.action_download),
-                    selected = downloaded,
-                ) { it.toggle(songItem, downloaded) }
+            removeFromPlaylist?.let {
+                PlayerMenuAction(MetrolistIcons.Outlined.Delete, stringResource(Res.string.remove_from_playlist)) {
+                    it()
+                    onDismiss()
+                }
             },
             PlayerMenuAction(
                 // The eye is crossed out while the session is private.

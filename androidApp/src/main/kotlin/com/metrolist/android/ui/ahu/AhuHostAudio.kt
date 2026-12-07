@@ -16,6 +16,7 @@ import com.metrolist.android.playback.AudioCacheManager
 import com.metrolist.android.playback.SongDownloadManager
 import com.metrolist.android.ui.component.rememberMetroEqProfilePicker
 import com.metrolist.android.ui.download.rememberDownloadPermissionGate
+import com.metrolist.android.ui.menu.rememberRemoveFromSourcePlaylist
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.could_not_queue_download
 import com.metrolist.shared.generated.resources.download_not_found
@@ -87,6 +88,7 @@ internal fun rememberAhuHostAudio(addToPlaylist: (List<SongItem>) -> Unit): AhuH
             rememberProfilePicker = { onPicked -> rememberMetroEqProfilePicker(onPicked) },
             addToPlaylist = addToPlaylist,
             downloads = downloads,
+            removeFromQueuePlaylist = { song -> rememberRemoveFromSourcePlaylist(song) },
         )
     }
 }

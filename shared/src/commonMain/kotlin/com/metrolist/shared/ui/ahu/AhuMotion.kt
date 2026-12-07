@@ -12,6 +12,12 @@ object AhuMotion {
     /** Panels and bars that slide in or out. */
     const val MODERATE_01 = 150
 
+    /** A whole pane that is pushed aside by its neighbour. */
+    const val SLIDE_PANE = 320
+
+    /** Starts and ends softly, so a pushed frame does not jerk at the edges. */
+    val Emphasized = CubicBezierEasing(0.2f, 0f, 0f, 1f)
+
     val Entrance = CubicBezierEasing(0f, 0f, 0.38f, 0.9f)
     val Exit = CubicBezierEasing(0.2f, 0f, 1f, 0.9f)
 }

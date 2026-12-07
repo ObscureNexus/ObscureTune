@@ -9,6 +9,7 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -51,12 +52,15 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.graphicsLayer
@@ -65,6 +69,7 @@ import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -75,6 +80,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.action_download
@@ -117,6 +123,7 @@ import com.metrolist.shared.ui.theme.rememberReducedMotion
 import com.metrolist.shared.viewmodels.PlayerViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.abs
 
@@ -215,6 +222,12 @@ fun AhuPlayerPane(
             }
         // No bottom padding: like the queue, the pane runs down to the system bar.
         val reducedMotion = rememberReducedMotion()
+        var swipeOffset by remember { mutableFloatStateOf(0f) }
+        var swipeCommit by remember { mutableStateOf(false) }
+        // How far the header marks the next tab: -1 to 1, 0 at rest. It only follows the finger, not the second half of a swipe.
+        var tabProgress by remember { mutableFloatStateOf(0f) }
+        var swipeWidth by remember { mutableFloatStateOf(1f) }
+        val swipeScope = rememberCoroutineScope()
         Column(Modifier.fillMaxSize()) {
             AnimatedVisibility(
                 visible = headerVisible || !compact,
@@ -222,23 +235,22 @@ fun AhuPlayerPane(
                     if (reducedMotion) {
                         EnterTransition.None
                     } else {
-                        expandVertically(
-                            tween(AhuMotion.MODERATE_01, easing = AhuMotion.Entrance),
-                        )
+                        expandVertically(tween(AhuMotion.SLIDE_PANE, easing = AhuMotion.Emphasized)) +
+                            fadeIn(tween(AhuMotion.SLIDE_PANE))
                     },
                 exit =
                     if (reducedMotion) {
                         ExitTransition.None
                     } else {
-                        shrinkVertically(
-                            tween(AhuMotion.MODERATE_01, easing = AhuMotion.Exit),
-                        )
+                        shrinkVertically(tween(AhuMotion.SLIDE_PANE, easing = AhuMotion.Emphasized)) +
+                            fadeOut(tween(AhuMotion.SLIDE_PANE))
                     },
             ) {
                 AhuPaneTabs(
                     selected = tab,
                     onSelect = selectTab,
                     tabs = tabs,
+                    swipeProgress = { tabProgress },
                     leading =
                         if (compact &&
                             onCollapse != null
@@ -264,15 +276,64 @@ fun AhuPlayerPane(
                         .fillMaxWidth()
                         .weight(1f)
                         .nestedScroll(hideHeaderOnScroll)
+                        .onSizeChanged { swipeWidth = it.width.toFloat().coerceAtLeast(1f) }
                         .pointerInput(tabs, tab) {
-                            // Swiping sideways moves to the neighbouring tab.
-                            var travelled = 0f
+                            // The pane follows the finger; letting go past the threshold pushes it out and the neighbour in.
+                            val limit = SWIPE_TAB_DISTANCE.toPx()
+                            val width = size.width.toFloat()
+                            val instant = reducedMotion || Settings.shared.liteMode
                             detectHorizontalDragGestures(
-                                onDragStart = { travelled = 0f },
-                                onHorizontalDrag = { _, amount -> travelled += amount },
+                                onHorizontalDrag = { change, amount ->
+                                    change.consume()
+                                    val towards = tabs.getOrNull(tabs.indexOf(tab) + if (swipeOffset + amount < 0) 1 else -1)
+                                    // Without a neighbour the pane gives only a little, so the end of the row is felt.
+                                    swipeOffset += if (towards != null) amount else amount * SWIPE_EDGE_RESISTANCE
+                                    tabProgress = if (towards != null) (-swipeOffset / swipeWidth).coerceIn(-1f, 1f) else 0f
+                                },
                                 onDragEnd = {
-                                    if (abs(travelled) > SWIPE_TAB_DISTANCE.toPx()) {
-                                        tabs.getOrNull(tabs.indexOf(tab) + if (travelled < 0) 1 else -1)?.let(selectTab)
+                                    val travelled = swipeOffset
+                                    val towards = tabs.getOrNull(tabs.indexOf(tab) + if (travelled < 0) 1 else -1)
+                                    swipeScope.launch {
+                                        if (towards != null && abs(travelled) > limit) {
+                                            val direction = if (travelled < 0) 1f else -1f
+                                            if (instant) {
+                                                selectTab(towards)
+                                                swipeOffset = 0f
+                                                tabProgress = 0f
+                                            } else {
+                                                swipeCommit = true
+                                                animate(travelled, -direction * width, animationSpec = tween(SWIPE_OUT_MS)) { value, _ ->
+                                                    swipeOffset = value
+                                                    tabProgress = (-value / width).coerceIn(-1f, 1f)
+                                                }
+                                                selectTab(towards)
+                                                tabProgress = 0f
+                                                swipeOffset = direction * width
+                                                animate(
+                                                    swipeOffset,
+                                                    0f,
+                                                    animationSpec = tween(AhuMotion.SLIDE_PANE, easing = AhuMotion.Emphasized),
+                                                ) { value, _ -> swipeOffset = value }
+                                                swipeCommit = false
+                                            }
+                                        } else {
+                                            animate(
+                                                travelled,
+                                                0f,
+                                                animationSpec = tween(AhuMotion.SLIDE_PANE, easing = AhuMotion.Emphasized),
+                                            ) { value, _ ->
+                                                swipeOffset = value
+                                                tabProgress = (-value / width).coerceIn(-1f, 1f)
+                                            }
+                                        }
+                                    }
+                                },
+                                onDragCancel = {
+                                    swipeScope.launch {
+                                        animate(swipeOffset, 0f) { value, _ ->
+                                            swipeOffset = value
+                                            tabProgress = (-value / swipeWidth).coerceIn(-1f, 1f)
+                                        }
                                     }
                                 },
                             )
@@ -283,22 +344,18 @@ fun AhuPlayerPane(
                     AnimatedContent(
                         targetState = tab,
                         transitionSpec = {
-                            if (reducedMotion || Settings.shared.liteMode) {
+                            if (reducedMotion || Settings.shared.liteMode || swipeCommit) {
                                 EnterTransition.None togetherWith ExitTransition.None
                             } else {
-                                // A short slide in the direction of the move, so the panes read as neighbours.
+                                // The frame is pushed aside: the old pane leaves in one direction while the new one follows
+                                // from the other side, both at the same pace and without a fade.
                                 val forward = order.indexOf(targetState) > order.indexOf(initialState)
-                                val shift = { full: Int -> if (forward) full / TAB_SLIDE_DIVISOR else -full / TAB_SLIDE_DIVISOR }
-                                (
-                                    slideInHorizontally(tween(AhuMotion.MODERATE_01, easing = AhuMotion.Entrance), shift) +
-                                        fadeIn(tween(AhuMotion.MODERATE_01))
-                                ) togetherWith
-                                    (
-                                        slideOutHorizontally(tween(AhuMotion.MODERATE_01, easing = AhuMotion.Exit)) { -shift(it) } +
-                                            fadeOut(tween(AhuMotion.MODERATE_01))
-                                    )
+                                val spec = tween<IntOffset>(AhuMotion.SLIDE_PANE, easing = AhuMotion.Emphasized)
+                                slideInHorizontally(spec) { full -> if (forward) full else -full } togetherWith
+                                    slideOutHorizontally(spec) { full -> if (forward) -full else full }
                             }
                         },
+                        modifier = Modifier.fillMaxSize().clipToBounds().graphicsLayer { translationX = swipeOffset },
                         label = "playerPaneTab",
                     ) { shownTab ->
                         when (shownTab) {
@@ -669,7 +726,8 @@ private fun speedLabel(speed: Float): String = (if (speed % 1f == 0f) speed.toIn
 private const val SPEED_EPSILON = 0.01f
 
 private val SWIPE_TAB_DISTANCE = 72.dp
-private const val TAB_SLIDE_DIVISOR = 8
+private const val SWIPE_EDGE_RESISTANCE = 0.25f
+private const val SWIPE_OUT_MS = 110
 private val AHU_GAP = 0.dp
 private val TIGHT_HEIGHT = 480.dp
 private val TIGHT_CELL_HEIGHT = 48.dp

@@ -173,7 +173,7 @@ fun PlayerMenu(
     val coroutineScope = rememberCoroutineScope()
     val database: MusicDatabase = koinInject()
     val removeFromPlaylist =
-        rememberRemoveFromSourcePlaylist(currentSong?.toSongItem(), uiState.queuePlaylistSource)
+        rememberRemoveFromSourcePlaylist(currentSong?.toSongItem())
     val deleteUploadAction = currentSong?.toSongItem()?.let { rememberDeleteUploadAction(it, database, onDismiss) }
     val downloadManager: SongDownloadManager = koinInject()
     val audioCacheManager: AudioCacheManager = koinInject()

@@ -74,6 +74,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -162,6 +163,7 @@ import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.AhuCircle
+import com.metrolist.shared.ui.ahu.AhuFloatingJumpButton
 import com.metrolist.shared.ui.ahu.AhuFloatingSearchButton
 import com.metrolist.shared.ui.ahu.AhuQueueSearchBar
 import com.metrolist.shared.ui.ahu.AhuQueueSyncButton
@@ -201,6 +203,7 @@ import com.metrolist.shared.utils.Logger
 import com.metrolist.shared.utils.formatQueueDuration
 import com.metrolist.shared.viewmodels.PlayerViewModel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.getPluralString
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.pluralStringResource
@@ -515,6 +518,13 @@ fun QueueScreen(
                     ?.let { state.tracks.size + queueHeadingCount + headerItems + 2 + it }
                 ?: -1
         }
+
+    val jumpScope = rememberCoroutineScope()
+    val awayFromCurrent by remember(currentListIndex) {
+        derivedStateOf {
+            currentListIndex >= 0 && lazyListState.layoutInfo.visibleItemsInfo.none { it.index == currentListIndex }
+        }
+    }
 
     LaunchedEffect(currentListIndex) {
         if (currentListIndex < 0) return@LaunchedEffect
@@ -929,10 +939,19 @@ fun QueueScreen(
                         }
                     }
                     if (searchBarEnabled && headerScrolls && !searchOpen) {
-                        AhuFloatingSearchButton(
-                            onClick = { searchOpen = true },
-                            modifier = Modifier.align(Alignment.BottomEnd).padding(AhuSpacing.M),
-                        )
+                        Row(
+                            Modifier.align(Alignment.BottomEnd).padding(AhuSpacing.M),
+                            horizontalArrangement = Arrangement.spacedBy(AhuSpacing.S),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            // Shown once the running song has scrolled out of view.
+                            if (awayFromCurrent) {
+                                AhuFloatingJumpButton(
+                                    onClick = { jumpScope.launch { lazyListState.animateScrollToItem(currentListIndex) } },
+                                )
+                            }
+                            AhuFloatingSearchButton(onClick = { searchOpen = true })
+                        }
                     }
                     if (searchQuery.isNotBlank()) {
                         // Search results replace the list while a query is typed; reordering is off then.

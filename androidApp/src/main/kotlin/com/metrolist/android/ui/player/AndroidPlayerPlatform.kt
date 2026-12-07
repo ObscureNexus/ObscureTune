@@ -522,7 +522,6 @@ class AndroidPlayerPlatform(
         onNavigateToListenTogether: () -> Unit,
     ) {
         val addToPlaylist = LocalPlaylistAdder.current
-        val playlistSource by playerConnection.queuePlaylistSource.collectAsState()
         AndroidQueueMenu(
             song = song,
             songTitle = song.title,
@@ -536,7 +535,7 @@ class AndroidPlayerPlatform(
             onDislike = { playerConnection.toggleDislike(song) },
             onDismiss = onDismiss,
             onRemoveFromQueue = onRemoveFromQueue,
-            onRemoveFromPlaylist = rememberRemoveFromSourcePlaylist(song, playlistSource),
+            onRemoveFromPlaylist = rememberRemoveFromSourcePlaylist(song),
             onPlayNext = onPlayNext,
             onStartRadio = onStartRadio,
             onAddToQueue = onAddToQueue,

@@ -22,8 +22,14 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.positionInParent
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
@@ -38,6 +44,7 @@ import com.metrolist.shared.generated.resources.ahu_tab_related
 import com.metrolist.shared.generated.resources.ahu_tab_video
 import com.metrolist.shared.generated.resources.lyrics
 import org.jetbrains.compose.resources.stringResource
+import kotlin.math.abs
 
 /** What the cover area of the player pane shows. */
 enum class PlayerPaneTab { COVER, QUEUE, COMMENTS, LYRICS, RELATED, VIDEO, CODECS }
@@ -49,6 +56,7 @@ fun AhuPaneTabs(
     onSelect: (PlayerPaneTab) -> Unit,
     modifier: Modifier = Modifier,
     tabs: List<PlayerPaneTab> = PlayerPaneTab.entries,
+    swipeProgress: () -> Float = { 0f },
     leading: (@Composable () -> Unit)? = null,
     trailing: (@Composable () -> Unit)? = null,
 ) {
@@ -79,14 +87,32 @@ fun AhuPaneTabs(
         BoxWithConstraints(Modifier.weight(1f).fillMaxHeight()) {
             // When the tabs do not fit next to the edge buttons (seven with comments on a phone), they scroll sideways at the width of their label.
             val scrolls = maxWidth < MIN_TAB_WIDTH * tabs.size
-            Row(Modifier.fillMaxSize().then(if (scrolls) Modifier.horizontalScroll(rememberScrollState()) else Modifier)) {
+            val scrollState = rememberScrollState()
+            val tabBounds = remember { mutableMapOf<PlayerPaneTab, Pair<Int, Int>>() }
+            val viewportPx = with(LocalDensity.current) { maxWidth.roundToPx() }
+            // The chosen tab, also after a swipe of the pane, moves to the middle of the bar instead of staying out of sight.
+            LaunchedEffect(selected, scrolls, viewportPx) {
+                val (start, width) = tabBounds[selected] ?: return@LaunchedEffect
+                if (scrolls) scrollState.animateScrollTo((start + width / 2 - viewportPx / 2).coerceIn(0, scrollState.maxValue))
+            }
+            Row(Modifier.fillMaxSize().then(if (scrolls) Modifier.horizontalScroll(scrollState) else Modifier)) {
+                // While the pane is dragged sideways the mark fades from the selected tab to its neighbour.
+                val progress = swipeProgress()
+                val neighbour = tabs.getOrNull(tabs.indexOf(selected) + if (progress > 0f) 1 else -1)?.takeIf { progress != 0f }
                 tabs.forEach { tab ->
                     val active = tab == selected
+                    val weight =
+                        when (tab) {
+                            selected -> 1f - abs(progress)
+                            neighbour -> abs(progress)
+                            else -> 0f
+                        }
                     Box(
                         modifier =
                             Modifier
                                 .then(if (scrolls) Modifier.widthIn(min = MIN_TAB_WIDTH) else Modifier.weight(1f))
                                 .fillMaxHeight()
+                                .onPlaced { tabBounds[tab] = it.positionInParent().x.toInt() to it.size.width }
                                 .clickable { onSelect(tab) }
                                 .semantics {
                                     role = Role.Tab
@@ -100,15 +126,15 @@ fun AhuPaneTabs(
                             maxLines = 1,
                             softWrap = false,
                             modifier = Modifier.padding(horizontal = if (scrolls) 12.dp else 0.dp),
-                            color = if (active) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
+                            color = lerp(MaterialTheme.colorScheme.onSurfaceVariant, MaterialTheme.colorScheme.onSurface, weight),
                         )
-                        if (active) {
+                        if (weight > 0f) {
                             Box(
                                 Modifier
                                     .align(Alignment.BottomCenter)
                                     .fillMaxWidth()
                                     .height(2.dp)
-                                    .background(MaterialTheme.colorScheme.primary),
+                                    .background(MaterialTheme.colorScheme.primary.copy(alpha = weight)),
                             )
                         }
                     }

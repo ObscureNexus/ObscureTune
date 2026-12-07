@@ -184,7 +184,10 @@ internal fun organizeSettingsRegistry(registry: SettingsUiRegistry): SettingsUiR
                         ),
                     ),
             )
-        pages[it.id] = it.copy(title = displayTitle, subtitle = displaySubtitle, groups = it.groups + buttons)
+        // The buttons come right before the navigation tabs, not at the very end of the page.
+        val tabsAt = it.groups.indexOfFirst { group -> group.id == "tabs" }
+        val groups = if (tabsAt >= 0) it.groups.take(tabsAt) + buttons + it.groups.drop(tabsAt) else it.groups + buttons
+        pages[it.id] = it.copy(title = displayTitle, subtitle = displaySubtitle, groups = groups)
     }
     pages[SettingsPageId.PLAYER]?.let { pages[it.id] = it.copy(title = playbackTitle, subtitle = playbackSubtitle) }
 
