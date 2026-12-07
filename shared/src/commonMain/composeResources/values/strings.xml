@@ -4362,6 +4362,13 @@
     <string name="show_player_cast_button">Cast button</string>
     <string name="show_player_video_button">Audio/video picker</string>
     <string name="onboarding_language_lyrics_description">Choose the app language and how lyrics appear.</string>
+    <string name="onboarding_start_title">Start page</string>
+    <string name="onboarding_start_description">Choose which automatic playlists and start page sections you see. You can change this later under Content.</string>
+    <string name="onboarding_look_title">List look</string>
+    <string name="onboarding_look_description">Choose how tall the rows are and whether they show cover images. The examples below show what a row looks like.</string>
+    <string name="onboarding_look_example_title">Song title</string>
+    <string name="onboarding_look_example_artist">Artist</string>
+    <string name="onboarding_look_example_duration">3:45</string>
     <string name="onboarding_playback_description">Choose whether to play music on TVs and speakers.</string>
     <string name="play_music_videos_description">Show the video for songs that have one (uses more data)</string>
     <string name="cast_description">Play music on your TV, Chromecast or Sonos speakers using the same Wi-Fi</string>

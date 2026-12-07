@@ -40,7 +40,7 @@ import com.metrolist.shared.generated.resources.lyrics
 import org.jetbrains.compose.resources.stringResource
 
 /** What the cover area of the player pane shows. */
-enum class PlayerPaneTab { COVER, QUEUE, LYRICS, CODECS, RELATED, VIDEO, COMMENTS }
+enum class PlayerPaneTab { COVER, QUEUE, COMMENTS, LYRICS, RELATED, VIDEO, CODECS }
 
 /** Cover, queue, lyrics (when switched on), codecs, related songs and (when the song has one) the music video as flat tabs above the cover area; the active tab carries a line in the accent colour. */
 @Composable

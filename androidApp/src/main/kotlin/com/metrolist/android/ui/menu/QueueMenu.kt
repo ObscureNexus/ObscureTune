@@ -58,6 +58,7 @@ fun QueueMenu(
     onRefetch: (() -> Unit)? = null,
     onShowInfo: (() -> Unit)? = null,
     onRemoveFromQueue: (() -> Unit)? = null,
+    onRemoveFromPlaylist: (() -> Unit)? = null,
     onNavigateToListenTogether: (() -> Unit)? = null,
     isDisliked: Boolean = false,
     onDislike: (() -> Unit)? = null,
@@ -100,6 +101,7 @@ fun QueueMenu(
             onRefetch = onRefetch,
             onShowInfo = showSongDetails,
             onRemoveFromQueue = onRemoveFromQueue,
+            onRemoveFromPlaylist = onRemoveFromPlaylist,
             onNavigateToListenTogether = onNavigateToListenTogether,
             onDislike = onDislike,
         )

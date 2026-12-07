@@ -384,7 +384,7 @@ class Settings(
     var legacyRecognition by preference(false)
     var legacySponsorBlock by preference(false)
     var legacyLyrics by preference(false)
-    var legacyComments by preference(false)
+    var legacyComments by preference(true)
     var savedQueuesJson by preference("")
 
     /** Colours the user changed in a flat theme, as JSON: theme name to (colour name to ARGB). Empty keeps the themes as they are. */

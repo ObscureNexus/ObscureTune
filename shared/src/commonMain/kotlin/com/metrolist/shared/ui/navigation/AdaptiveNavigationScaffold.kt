@@ -101,6 +101,7 @@ import com.metrolist.shared.constants.WideNavigationRailExpandedWidth
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.drag_to_reorder_x
 import com.metrolist.shared.generated.resources.expand_sidebar
+import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.haptics.HapticEvent
@@ -857,6 +858,8 @@ private fun <T> RowScope.FlatNavigationItems(
     onSelect: (T) -> Unit,
     itemModifier: @Composable (T) -> Modifier,
 ) {
+    // The slim option drops the labels and lowers the bar.
+    val slim = Settings.shared.slimNavBar
     run {
         items.forEach { item ->
             val selected = item.key == selectedKey
@@ -864,7 +867,7 @@ private fun <T> RowScope.FlatNavigationItems(
                 modifier =
                     itemModifier(item.key)
                         .weight(1f)
-                        .height(FLAT_BAR_HEIGHT)
+                        .height(if (slim) FLAT_SLIM_BAR_HEIGHT else FLAT_BAR_HEIGHT)
                         .background(if (selected) MaterialTheme.colorScheme.surfaceContainerHigh else Color.Transparent)
                         .selectable(selected = selected, role = Role.Tab, onClick = { onSelect(item.key) }),
                 contentAlignment = Alignment.Center,
@@ -881,16 +884,18 @@ private fun <T> RowScope.FlatNavigationItems(
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Icon(
                         imageVector = if (selected) item.selectedIcon else item.icon,
-                        contentDescription = null,
+                        contentDescription = if (slim) item.label else null,
                         tint = if (selected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(24.dp),
                     )
-                    Text(
-                        text = item.label,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = if (selected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                    )
+                    if (!slim) {
+                        Text(
+                            text = item.label,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = if (selected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                        )
+                    }
                 }
             }
         }
@@ -898,3 +903,4 @@ private fun <T> RowScope.FlatNavigationItems(
 }
 
 private val FLAT_BAR_HEIGHT = 56.dp
+private val FLAT_SLIM_BAR_HEIGHT = 44.dp

@@ -262,13 +262,13 @@ fun songMediaMenuModel(
 
     // Large-screen profile: the main actions are radio, add to playlist and, inside a playlist, removal.
     // Sharing is a regular list entry instead of a main button.
-    val removeAsPrimary = Ahu.active && onRemove != null
+    val removeAsPrimary = onRemove != null
     val removePrimaryAction =
         onRemove?.takeIf { removeAsPrimary }?.let {
             action(MetrolistIcons.Outlined.Delete, removeLabel ?: removeFromPlaylistLabel, onDismiss, it)
         }
     val displacedShareAction =
-        onShare?.takeIf { Ahu.active }?.let {
+        onShare?.let {
             action(MetrolistIcons.Outlined.Share, stringResource(Res.string.share), onDismiss, it, onLongClick = onAltShare)
         }
     val primaryActions =
@@ -279,7 +279,7 @@ fun songMediaMenuModel(
                 isGuest = isGuest,
                 onStartRadio = onStartRadio,
                 onAddToPlaylist = onAddToPlaylist,
-                onShare = onShare.takeUnless { Ahu.active },
+                onShare = null,
                 onAltShare = onAltShare,
             ) + listOfNotNull(removePrimaryAction) + trailingPrimaryActions
 
@@ -527,7 +527,7 @@ fun artistMediaMenuModel(
         fallbackIcon = MetrolistIcons.Outlined.AccountCircle,
         artistId = artist.id,
         description = artist.description,
-        primaryActions = primaryActions(onDismiss, onPlay, onShuffle, onShare.takeUnless { Ahu.active }),
+        primaryActions = primaryActions(onDismiss, onPlay, onShuffle, null),
         actionGroups =
             listOf(
                 queueActions(onDismiss, onPlayNext, onAddToQueue),
@@ -555,7 +555,7 @@ fun artistMediaMenuModel(
                 ),
                 additionalActions +
                     listOfNotNull(
-                        onShare?.takeIf { Ahu.active }?.let {
+                        onShare?.let {
                             action(MetrolistIcons.Outlined.Share, stringResource(Res.string.share), onDismiss, it)
                         },
                     ),
@@ -769,7 +769,6 @@ private fun collectionMediaMenuModel(
             listOfNotNull(
                 onShuffle?.let { action(MetrolistIcons.Rounded.Shuffle, shuffleLabel, onDismiss, it) },
                 extraPrimaryAction,
-                onShare?.takeUnless { Ahu.active }?.let { action(MetrolistIcons.Outlined.Share, shareLabel, onDismiss, it) },
             ),
         actionGroups =
             listOf(
@@ -783,7 +782,7 @@ private fun collectionMediaMenuModel(
             ) + trailingGroups +
                 listOfNotNull(
                     // Large-screen profile: sharing is an entry of the list, not a main button.
-                    onShare?.takeIf { Ahu.active }?.let { listOf(action(MetrolistIcons.Outlined.Share, shareLabel, onDismiss, it)) },
+                    onShare?.let { listOf(action(MetrolistIcons.Outlined.Share, shareLabel, onDismiss, it)) },
                 ),
     )
 }

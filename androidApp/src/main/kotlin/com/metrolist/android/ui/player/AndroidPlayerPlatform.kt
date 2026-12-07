@@ -46,6 +46,7 @@ import com.metrolist.android.playback.PlayerConnection
 import com.metrolist.android.playback.SongDownloadManager
 import com.metrolist.android.ui.component.AdaptiveModalBottomSheet
 import com.metrolist.android.ui.download.rememberDownloadPermissionGate
+import com.metrolist.android.ui.menu.rememberRemoveFromSourcePlaylist
 import com.metrolist.android.ui.screens.PlayerDeviceConnectSheet
 import com.metrolist.android.ui.theme.SystemBarAppearance
 import com.metrolist.android.utils.shareImage
@@ -521,6 +522,7 @@ class AndroidPlayerPlatform(
         onNavigateToListenTogether: () -> Unit,
     ) {
         val addToPlaylist = LocalPlaylistAdder.current
+        val playlistSource by playerConnection.queuePlaylistSource.collectAsState()
         AndroidQueueMenu(
             song = song,
             songTitle = song.title,
@@ -534,6 +536,7 @@ class AndroidPlayerPlatform(
             onDislike = { playerConnection.toggleDislike(song) },
             onDismiss = onDismiss,
             onRemoveFromQueue = onRemoveFromQueue,
+            onRemoveFromPlaylist = rememberRemoveFromSourcePlaylist(song, playlistSource),
             onPlayNext = onPlayNext,
             onStartRadio = onStartRadio,
             onAddToQueue = onAddToQueue,

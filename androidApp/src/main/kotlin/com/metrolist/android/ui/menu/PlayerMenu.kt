@@ -84,8 +84,10 @@ import com.metrolist.shared.generated.resources.percent_symbol
 import com.metrolist.shared.generated.resources.playback_speed
 import com.metrolist.shared.generated.resources.queued_song
 import com.metrolist.shared.generated.resources.remove_download
+import com.metrolist.shared.generated.resources.remove_from_playlist
 import com.metrolist.shared.generated.resources.removed_dislike
 import com.metrolist.shared.generated.resources.removed_download
+import com.metrolist.shared.generated.resources.share
 import com.metrolist.shared.generated.resources.song_details
 import com.metrolist.shared.generated.resources.suggested_to_host
 import com.metrolist.shared.generated.resources.system_equalizer_unavailable
@@ -170,6 +172,8 @@ fun PlayerMenu(
     val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
     val database: MusicDatabase = koinInject()
+    val removeFromPlaylist =
+        rememberRemoveFromSourcePlaylist(currentSong?.toSongItem(), uiState.queuePlaylistSource)
     val deleteUploadAction = currentSong?.toSongItem()?.let { rememberDeleteUploadAction(it, database, onDismiss) }
     val downloadManager: SongDownloadManager = koinInject()
     val audioCacheManager: AudioCacheManager = koinInject()
@@ -394,9 +398,21 @@ fun PlayerMenu(
                                                     onDismiss()
                                                 }
                                             },
-                                            onShare = playerViewModel::shareSong,
+                                            onShare = null,
                                             onAltShare = { playerViewModel.copySongLink() },
-                                        ),
+                                        ) +
+                                            listOfNotNull(
+                                                removeFromPlaylist?.let {
+                                                    PlayerMenuAction(
+                                                        icon = MetrolistIcons.Outlined.Delete,
+                                                        title = stringResource(Res.string.remove_from_playlist),
+                                                        onClick = {
+                                                            it()
+                                                            onDismiss()
+                                                        },
+                                                    )
+                                                },
+                                            ),
                                 )
                             }
 
@@ -452,6 +468,17 @@ fun PlayerMenu(
                                                     icon = MetrolistIcons.Outlined.Info,
                                                     title = stringResource(Res.string.song_details),
                                                     onClick = onShowSongDetails,
+                                                ),
+                                            )
+                                            add(
+                                                PlayerMenuAction(
+                                                    icon = MetrolistIcons.Outlined.Share,
+                                                    title = stringResource(Res.string.share),
+                                                    onClick = {
+                                                        playerViewModel.shareSong()
+                                                        onDismiss()
+                                                    },
+                                                    onLongClick = { playerViewModel.copySongLink() },
                                                 ),
                                             )
                                         },

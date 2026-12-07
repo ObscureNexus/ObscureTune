@@ -179,7 +179,7 @@ Technical measures for steady playback on a moving, unreliable connection. Items
 These come from Metrolist and are switched off by default. Enable them under Settings → *Legacy features*:
 
 - Lyrics (synced lyrics from several providers, translation)
-- Comments (a tab in the player that reads the top YouTube comments of the playing video, read only; not every track has comments)
+- Comments (a tab in the player that reads the top YouTube comments of the playing video, read only; not every track has comments). Unlike the others, this one is switched on by default.
 - Listen Together
 - Device Connect
 - Discord Rich Presence

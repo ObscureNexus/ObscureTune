@@ -39,6 +39,8 @@ import com.metrolist.shared.generated.resources.onboarding_finish_title
 import com.metrolist.shared.generated.resources.onboarding_language_lyrics_description
 import com.metrolist.shared.generated.resources.onboarding_library_migrated_description
 import com.metrolist.shared.generated.resources.onboarding_library_migrated_title
+import com.metrolist.shared.generated.resources.onboarding_look_description
+import com.metrolist.shared.generated.resources.onboarding_look_title
 import com.metrolist.shared.generated.resources.onboarding_migrate_library
 import com.metrolist.shared.generated.resources.onboarding_migration_complete_description
 import com.metrolist.shared.generated.resources.onboarding_migration_complete_title
@@ -50,6 +52,8 @@ import com.metrolist.shared.generated.resources.onboarding_notifications_denied
 import com.metrolist.shared.generated.resources.onboarding_notifications_description
 import com.metrolist.shared.generated.resources.onboarding_notifications_title
 import com.metrolist.shared.generated.resources.onboarding_playback_description
+import com.metrolist.shared.generated.resources.onboarding_start_description
+import com.metrolist.shared.generated.resources.onboarding_start_title
 import com.metrolist.shared.generated.resources.onboarding_welcome_description
 import com.metrolist.shared.generated.resources.onboarding_welcome_title
 import com.metrolist.shared.generated.resources.settings_localization
@@ -93,8 +97,9 @@ internal fun OnboardingScreen(
                 add(OnboardingPage.NOTIFICATIONS)
                 if (!Ahu.active) {
                     add(OnboardingPage.LANGUAGE_LYRICS)
-                    add(OnboardingPage.PLAYBACK)
                 }
+                add(OnboardingPage.START_PAGE)
+                add(OnboardingPage.LOOK)
                 add(OnboardingPage.FINISH)
             }
         }
@@ -182,6 +187,8 @@ internal fun OnboardingScreen(
                     OnboardingPage.NOTIFICATIONS -> MetrolistIcons.Outlined.NotificationsNone
                     OnboardingPage.LANGUAGE_LYRICS -> MetrolistIcons.Outlined.Language
                     OnboardingPage.PLAYBACK -> MetrolistIcons.Outlined.PlayArrow
+                    OnboardingPage.START_PAGE -> MetrolistIcons.Outlined.LibraryMusic
+                    OnboardingPage.LOOK -> MetrolistIcons.Outlined.Tune
                     OnboardingPage.FINISH -> MetrolistIcons.Filled.Check
                 },
             step = index + 1,
@@ -208,7 +215,7 @@ internal fun OnboardingScreen(
                         stringResource(Res.string.yes)
                     }
 
-                    OnboardingPage.LANGUAGE_LYRICS, OnboardingPage.PLAYBACK -> {
+                    OnboardingPage.LANGUAGE_LYRICS, OnboardingPage.PLAYBACK, OnboardingPage.START_PAGE, OnboardingPage.LOOK -> {
                         stringResource(Res.string.continue_action)
                     }
 
@@ -238,7 +245,7 @@ internal fun OnboardingScreen(
                         stringResource(Res.string.no)
                     }
 
-                    OnboardingPage.LANGUAGE_LYRICS, OnboardingPage.PLAYBACK -> {
+                    OnboardingPage.LANGUAGE_LYRICS, OnboardingPage.PLAYBACK, OnboardingPage.START_PAGE, OnboardingPage.LOOK -> {
                         null
                     }
 
@@ -277,7 +284,7 @@ internal fun OnboardingScreen(
                         }
                     }
 
-                    OnboardingPage.LANGUAGE_LYRICS, OnboardingPage.PLAYBACK -> {
+                    OnboardingPage.LANGUAGE_LYRICS, OnboardingPage.PLAYBACK, OnboardingPage.START_PAGE, OnboardingPage.LOOK -> {
                         nextPage()
                     }
 
@@ -327,7 +334,7 @@ internal fun OnboardingScreen(
                         )
                     }
 
-                    OnboardingPage.LANGUAGE_LYRICS, OnboardingPage.PLAYBACK -> {
+                    OnboardingPage.LANGUAGE_LYRICS, OnboardingPage.PLAYBACK, OnboardingPage.START_PAGE, OnboardingPage.LOOK -> {
                         null
                     }
 
@@ -395,6 +402,8 @@ private fun OnboardingPage.title(): String =
             OnboardingPage.NOTIFICATIONS -> Res.string.onboarding_notifications_title
             OnboardingPage.LANGUAGE_LYRICS -> Res.string.settings_localization
             OnboardingPage.PLAYBACK -> Res.string.settings_playback
+            OnboardingPage.START_PAGE -> Res.string.onboarding_start_title
+            OnboardingPage.LOOK -> Res.string.onboarding_look_title
             OnboardingPage.FINISH -> Res.string.onboarding_finish_title
         },
     )
@@ -410,6 +419,8 @@ private fun OnboardingPage.description(): String =
             OnboardingPage.NOTIFICATIONS -> Res.string.onboarding_notifications_description
             OnboardingPage.LANGUAGE_LYRICS -> Res.string.onboarding_language_lyrics_description
             OnboardingPage.PLAYBACK -> Res.string.onboarding_playback_description
+            OnboardingPage.START_PAGE -> Res.string.onboarding_start_description
+            OnboardingPage.LOOK -> Res.string.onboarding_look_description
             OnboardingPage.FINISH -> Res.string.onboarding_finish_description
         },
     )

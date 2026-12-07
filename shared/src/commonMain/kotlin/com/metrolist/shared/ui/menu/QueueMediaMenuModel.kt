@@ -12,6 +12,7 @@ import com.metrolist.shared.generated.resources.details_desc
 import com.metrolist.shared.generated.resources.listen_together
 import com.metrolist.shared.generated.resources.refetch
 import com.metrolist.shared.generated.resources.refetch_desc
+import com.metrolist.shared.generated.resources.remove_from_playlist
 import com.metrolist.shared.generated.resources.remove_from_queue
 import com.metrolist.shared.generated.resources.share
 import com.metrolist.shared.model.ArtistTiny
@@ -42,6 +43,7 @@ fun queueMediaMenuModel(
     onRefetch: (() -> Unit)?,
     onShowInfo: (() -> Unit)?,
     onRemoveFromQueue: (() -> Unit)?,
+    onRemoveFromPlaylist: (() -> Unit)? = null,
     onNavigateToListenTogether: (() -> Unit)?,
     onDislike: (() -> Unit)?,
     deleteUploadAction: PlayerMenuAction? = null,
@@ -61,9 +63,14 @@ fun queueMediaMenuModel(
                             onDismiss()
                         }
                     },
-                onShare = onShare.takeUnless { Ahu.active },
+                onShare = null,
                 onAltShare = onAltShare,
-            ),
+            ) +
+                listOfNotNull(
+                    onRemoveFromPlaylist?.let {
+                        action(MetrolistIcons.Outlined.Delete, stringResource(Res.string.remove_from_playlist), onDismiss, it)
+                    },
+                ),
         actionGroups =
             listOf(
                 listOfNotNull(
@@ -101,7 +108,7 @@ fun queueMediaMenuModel(
                         )
                     },
                     // Large-screen profile: sharing is a regular list entry, not a main button.
-                    onShare?.takeIf { Ahu.active }?.let {
+                    onShare?.let {
                         action(MetrolistIcons.Outlined.Share, stringResource(Res.string.share), onDismiss, it, onLongClick = onAltShare)
                     },
                 ),

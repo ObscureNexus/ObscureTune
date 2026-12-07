@@ -63,6 +63,9 @@ import org.jetbrains.compose.resources.stringResource
 import com.metrolist.shared.BuildConfig as SharedBuildConfig
 import com.metrolist.shared.ui.onboarding.OnboardingContent as SharedOnboardingContent
 
+private val PREFERENCE_PAGES =
+    setOf(OnboardingPage.LANGUAGE_LYRICS, OnboardingPage.PLAYBACK, OnboardingPage.START_PAGE, OnboardingPage.LOOK)
+
 @Composable
 internal fun OnboardingContent(
     content: OnboardingPageContent,
@@ -103,7 +106,7 @@ internal fun OnboardingContent(
             )
         },
         featureContent = { page ->
-            if (page == OnboardingPage.LANGUAGE_LYRICS || page == OnboardingPage.PLAYBACK) preferences(page)
+            if (page in PREFERENCE_PAGES) preferences(page)
             EditorialFeature(page, accounts, onLogin, onRestore)
             if (content.isWorking) {
                 ContainedLoadingIndicator(Modifier.padding(top = 28.dp).size(48.dp))
@@ -132,6 +135,8 @@ private fun EditorialFeature(
 
         OnboardingPage.LANGUAGE_LYRICS,
         OnboardingPage.PLAYBACK,
+        OnboardingPage.START_PAGE,
+        OnboardingPage.LOOK,
         OnboardingPage.WELCOME,
         OnboardingPage.CRASH_REPORTS,
         OnboardingPage.NOTIFICATIONS,

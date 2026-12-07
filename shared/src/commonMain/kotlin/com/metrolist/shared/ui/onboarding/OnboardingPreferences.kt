@@ -21,6 +21,14 @@ fun OnboardingPreferences(
     page: OnboardingPage,
     host: SharedSettingsHost,
 ) {
+    if (page == OnboardingPage.START_PAGE) {
+        OnboardingStartPageChoices()
+        return
+    }
+    if (page == OnboardingPage.LOOK) {
+        OnboardingListLookChoices()
+        return
+    }
     var settingsRevision by remember { mutableIntStateOf(0) }
     val registry = rememberMetrolistSettingsRegistry(host, settingsRevision)
     val entries =

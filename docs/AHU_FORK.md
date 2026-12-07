@@ -688,3 +688,11 @@ Source: the review in `docs/REPO_VALIDATION.md` (local, untracked). Applied:
 - **Tab animation:** the content of the player tabs slides by an eighth of the width and fades (150 ms, Carbon motion curves) in the direction of the move; none in lite mode or with reduced motion. Looked at only in stills on the emulator, so the motion itself has not been judged.
 - **Cover to album:** a tap on the cover in the player opens the album of the playing song when its album is known; the gesture mode keeps tap = play/pause. Checked in the three-pane layout; in the phone player the sheet collapses first (not checked).
 - **Already there, no change:** the library has a "Manual" sort with drag handles for playlists (checked on the emulator: handles appear), and downloads can go to any folder of the system picker, so also an SD card (not checked with a real SD card).
+
+- Comments tab: the Legacy switch is now on by default (`legacyComments` = true); existing installs keep their stored choice.
+
+- Player tabs: Comments sits next to Queue, Codecs is the last tab.
+- Menus: Share moved from the main buttons into the list of every song, album, artist and playlist menu. In the queue and in the full-screen player a main "Remove from playlist" button appears when the queue was loaded from a playlist the user can edit (`rememberRemoveFromSourcePlaylist`, uses the queue's playlist source). Not tested with a signed-in account.
+- Slim bottom navigation now also applies to the flat (Carbon) bar: no labels, 44 dp.
+- Settings: "Player buttons" group moved above "Navigation tabs".
+- First start: the empty "Playback" page is gone; new pages "Start page" (automatic playlists and the fixed start page sections) and "List look" (row density with example rows, cover images on or off). Comments tab is on by default.

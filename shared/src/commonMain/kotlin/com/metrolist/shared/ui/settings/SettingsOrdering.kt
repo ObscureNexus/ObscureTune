@@ -11,6 +11,7 @@ internal fun List<SettingsGroupRegistration>.prioritized(page: SettingsPageId): 
                     "uiProfile",
                     "nightAndScreen",
                     "playerAppearance",
+                    "playerButtons",
                     "tabs",
                     "desktopLayouts",
                     "gestures",
