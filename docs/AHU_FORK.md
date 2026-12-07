@@ -680,3 +680,11 @@ Source: the review in `docs/REPO_VALIDATION.md` (local, untracked). Applied:
 - The earlier note that automatic backups go to a chosen folder was wrong: they stay in the private storage of the app; the sync folder is new.
 - **Song menu:** artist and album entries now sit right after the queue actions in every song menu (before they were at the bottom of the list outside the player menu).
 - Version number is 1.0.2 (an earlier entry said 1.0.3 by mistake).
+
+## Accent colour, download quality, tab animation, cover to album (1.0.3 in preparation)
+
+- **Accent colour** (Display): `ahuAccentColor` replaces the accent of every flat theme (and of Mutagen Ooze) by one of nine colours; the text on it is black or white by luminance. 0 keeps the accent of the theme. Checked on the tablet emulator (orange: seek bar and play button). Not checked: every colour on every theme, the light variants, contrast of white on a light theme.
+- **Download quality** (Playback): `downloadAudioQuality`, "Same as above" by default; new downloads resolve the stream with it. Songs that were downloaded before stay as they are. Not checked: an actual download at a different quality.
+- **Tab animation:** the content of the player tabs slides by an eighth of the width and fades (150 ms, Carbon motion curves) in the direction of the move; none in lite mode or with reduced motion. Looked at only in stills on the emulator, so the motion itself has not been judged.
+- **Cover to album:** a tap on the cover in the player opens the album of the playing song when its album is known; the gesture mode keeps tap = play/pause. Checked in the three-pane layout; in the phone player the sheet collapses first (not checked).
+- **Already there, no change:** the library has a "Manual" sort with drag handles for playlists (checked on the emulator: handles appear), and downloads can go to any folder of the system picker, so also an SD card (not checked with a real SD card).

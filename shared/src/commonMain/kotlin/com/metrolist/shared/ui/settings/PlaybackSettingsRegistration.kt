@@ -108,6 +108,16 @@ internal fun SettingsUiRegistryBuilder.registerPlaybackSettings(host: SharedSett
                 settings.audioQualityMobile = it
                 host.onSettingChanged(SettingsChangeEffect.AUDIO, null)
             }
+            choice(
+                id = "downloadAudioQuality",
+                title = stringResource(Res.string.ahu_download_quality),
+                valueLabel = mobileChoices.firstOrNull { it.id == settings.downloadAudioQuality }?.label,
+                choices = mobileChoices,
+                selectedChoiceId = settings.downloadAudioQuality,
+                description = stringResource(Res.string.ahu_download_quality_desc),
+            ) {
+                settings.downloadAudioQuality = it
+            }
             if (host.platform != SettingsPlatform.IOS && Legacy.sponsorBlock) {
                 switch(
                     id = "sponsorBlockEnabled",

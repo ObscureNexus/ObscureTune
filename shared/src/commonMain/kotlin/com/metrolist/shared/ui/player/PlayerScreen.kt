@@ -1255,6 +1255,10 @@ fun PlayerScreen(
                                     bottomSheetState.collapseSoft()
                                     onNavigateToArtist(artistId)
                                 },
+                                onNavigateToAlbum = { albumId ->
+                                    bottomSheetState.collapseSoft()
+                                    onNavigateToAlbum(albumId)
+                                },
                                 modifier = Modifier.windowInsetsPadding(WindowInsets.safeDrawing),
                             )
                         }

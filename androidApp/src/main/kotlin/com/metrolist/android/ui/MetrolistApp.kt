@@ -2004,6 +2004,7 @@ fun MetrolistApp(
                                 leftCollapsed = ahuLeftCollapsed,
                                 onShowLeft = { Settings.shared.ahuLeftCollapsed = false },
                                 onNavigateToArtist = { artistId -> navigator.navigate(Screen.Artist(artistId)) },
+                                onNavigateToAlbum = { albumId -> navigator.navigate(Screen.Album(albumId)) },
                                 modifier = Modifier.align(if (ahuMirrored) Alignment.TopStart else Alignment.TopEnd).width(ahuPanesWidth),
                             )
                         }

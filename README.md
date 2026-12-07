@@ -57,6 +57,7 @@ On a phone you get the same flat, dense lists, the same themes and the same shor
 - Large buffer option for dropouts such as tunnels. The song cache is on by default, so fully cached tracks keep playing when the signal is lost; the cache has a size limit, so download the tracks you want to keep.
 - Music video tab in the player for tracks that have a video.
 - A separate audio quality for mobile data (Settings → Playback), so the car can use less data than Wi-Fi.
+- A separate quality for downloads (Settings → Playback → Download quality); "Same as above" follows the playback quality.
 - A sync folder (Settings → Data → Backup & import): pick a folder that your devices share, for example a cloud or Syncthing folder. The app keeps one backup file in it and asks at start whether to restore a newer one from another device. Nothing is restored without asking; the file contains your library and settings, so keep the folder private.
 - A private session: one button or menu entry pauses the local listening history, the YouTube history sync and scrobbling until you switch it off. Playback still contacts YouTube Music, and it does not undo anything that was sent earlier.
 
@@ -66,7 +67,7 @@ On a phone you get the same flat, dense lists, the same themes and the same shor
 - Playlists open from the stored copy first. When the network is slow the stored copy is shown after a short wait instead of an empty screen.
 - Offline mode, downloads from the song actions and a "download only on Wi-Fi" switch. Offline mode blocks new online requests from the app's guarded network clients (streams, covers, sign-in pages, Listen Together); only downloaded and cached songs play. Device Connect and Cast use the local network and stay available. Transfers that are already running and local-network playback have not been verified.
 - A switch in the library header shows only downloaded items.
-- Downloads can go to the app's private storage, the shared music folder or a folder you choose.
+- Downloads can go to the app's private storage, the shared music folder or a folder you choose. The folder can be on an SD card, as long as the system file picker offers it.
 - Library sorting includes the listening time of each track.
 
 ### Interface
@@ -75,6 +76,8 @@ On a phone you get the same flat, dense lists, the same themes and the same shor
 - Context menus open as a side panel instead of a bottom sheet on wide screens.
 - Ten freely assignable player buttons, the play button included: choose which of previous, rewind, play/pause, next, forward, radio, like, song actions, shuffle, repeat, audio, share, sleep timer, video, download, speed and private session sits on which button, with a preview in the settings.
 - Adjustable list density, touch target size and text size.
+- A free accent colour (Settings → Display): the colour of the main action, the progress and the focus ring can be set to blue, green, teal, yellow, orange, red, pink, purple or white on top of any flat theme.
+- Animated switching between the player tabs (cover, lyrics, codecs and so on): a short slide, off in lite mode and with reduced motion. The cover opens the album when you tap it (not in the cover gesture mode).
 - A gesture mode for the player cover (Settings → Car): tap to play or pause, swipe sideways for the next or previous song, swipe up or down for the volume.
 - In the full-screen player the tab header hides while a list scrolls down and returns when you scroll up; the queue search sits behind a floating search symbol.
 - The playlist you added to last comes first in the playlist picker and is already ticked.

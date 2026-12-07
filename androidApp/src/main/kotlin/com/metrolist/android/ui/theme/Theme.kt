@@ -122,11 +122,11 @@ fun MetrolistTheme(
     val mutagen = Ahu.mutagenTheme
     val carbon = Ahu.carbon
     val colorScheme =
-        remember(baseColorScheme, pureBlack, darkTheme, mutagen, carbon, Settings.shared.themeMode) {
+        remember(baseColorScheme, pureBlack, darkTheme, mutagen, carbon, Settings.shared.themeMode, Settings.shared.ahuAccentColor) {
             if (carbon) {
-                flatColorScheme(Settings.shared.themeMode)
+                flatColorScheme(Settings.shared.themeMode, Settings.shared.ahuAccentColor)
             } else if (mutagen) {
-                ahuColorScheme()
+                ahuColorScheme(Settings.shared.ahuAccentColor)
             } else if (darkTheme && pureBlack) {
                 baseColorScheme.pureBlack()
             } else {

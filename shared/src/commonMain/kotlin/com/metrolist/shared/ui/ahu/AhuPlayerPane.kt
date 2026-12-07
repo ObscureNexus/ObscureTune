@@ -5,14 +5,21 @@
 
 package com.metrolist.shared.ui.ahu
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -132,6 +139,7 @@ fun AhuPlayerPane(
     onCollapse: (() -> Unit)? = null,
     onMenu: (() -> Unit)? = null,
     onNavigateToArtist: ((String) -> Unit)? = null,
+    onNavigateToAlbum: ((String) -> Unit)? = null,
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val isLoading by viewModel.isPlaybackLoading.collectAsState()
@@ -271,66 +279,100 @@ fun AhuPlayerPane(
                         },
                     contentAlignment = Alignment.Center,
                 ) {
-                    when (tab) {
-                        PlayerPaneTab.CODECS -> {
-                            AhuTechPanel(viewModel, song.id, framed = false)
-                        }
-
-                        PlayerPaneTab.LYRICS -> {
-                            AhuLyricsPane(viewModel)
-                        }
-
-                        PlayerPaneTab.RELATED -> {
-                            AhuRelatedList(viewModel, song.id, framed = false)
-                        }
-
-                        PlayerPaneTab.COMMENTS -> {
-                            AhuCommentsPane(song.id)
-                        }
-
-                        PlayerPaneTab.QUEUE -> {
-                            QueueScreen(
-                                onClose = {},
-                                viewModel = viewModel,
-                                modifier = Modifier.fillMaxSize(),
-                                backHandlerEnabled = false,
-                                handleDismissalBack = false,
-                                showCollapse = false,
-                                headerScrolls = true,
-                            )
-                        }
-
-                        PlayerPaneTab.VIDEO -> {
-                            LocalPlayerPlatform.current.MusicVideoSurface(
-                                modifier = Modifier.fillMaxWidth().aspectRatio(VIDEO_ASPECT),
-                                cornerRadius = 0.dp,
-                                fillContainer = true,
-                                showControls = false,
-                                useSurfaceView = false,
-                                onFullscreenClick = null,
-                                onPiPClick = null,
-                            )
-                        }
-
-                        PlayerPaneTab.COVER -> {
-                            val coverGestures =
-                                if (Settings.shared.ahuGestureMode) {
-                                    Modifier.fillMaxSize().ahuCoverGestures(
-                                        viewModel,
+                    val order = PlayerPaneTab.entries
+                    AnimatedContent(
+                        targetState = tab,
+                        transitionSpec = {
+                            if (reducedMotion || Settings.shared.liteMode) {
+                                EnterTransition.None togetherWith ExitTransition.None
+                            } else {
+                                // A short slide in the direction of the move, so the panes read as neighbours.
+                                val forward = order.indexOf(targetState) > order.indexOf(initialState)
+                                val shift = { full: Int -> if (forward) full / TAB_SLIDE_DIVISOR else -full / TAB_SLIDE_DIVISOR }
+                                (
+                                    slideInHorizontally(tween(AhuMotion.MODERATE_01, easing = AhuMotion.Entrance), shift) +
+                                        fadeIn(tween(AhuMotion.MODERATE_01))
+                                ) togetherWith
+                                    (
+                                        slideOutHorizontally(tween(AhuMotion.MODERATE_01, easing = AhuMotion.Exit)) { -shift(it) } +
+                                            fadeOut(tween(AhuMotion.MODERATE_01))
                                     )
-                                } else {
-                                    Modifier
-                                }
-                            Box(coverGestures, contentAlignment = Alignment.Center) {
-                                AsyncImage(
-                                    url = song.displayThumbnail,
-                                    contentDescription = null,
-                                    modifier =
-                                        Modifier
-                                            .fillMaxHeight()
-                                            .aspectRatio(1f, matchHeightConstraintsFirst = true)
-                                            .clip(ahuRounded(if (Ahu.carbon) 0.dp else 8.dp)),
+                            }
+                        },
+                        label = "playerPaneTab",
+                    ) { shownTab ->
+                        when (shownTab) {
+                            PlayerPaneTab.CODECS -> {
+                                AhuTechPanel(viewModel, song.id, framed = false)
+                            }
+
+                            PlayerPaneTab.LYRICS -> {
+                                AhuLyricsPane(viewModel)
+                            }
+
+                            PlayerPaneTab.RELATED -> {
+                                AhuRelatedList(viewModel, song.id, framed = false)
+                            }
+
+                            PlayerPaneTab.COMMENTS -> {
+                                AhuCommentsPane(song.id)
+                            }
+
+                            PlayerPaneTab.QUEUE -> {
+                                QueueScreen(
+                                    onClose = {},
+                                    viewModel = viewModel,
+                                    modifier = Modifier.fillMaxSize(),
+                                    backHandlerEnabled = false,
+                                    handleDismissalBack = false,
+                                    showCollapse = false,
+                                    headerScrolls = true,
                                 )
+                            }
+
+                            PlayerPaneTab.VIDEO -> {
+                                LocalPlayerPlatform.current.MusicVideoSurface(
+                                    modifier = Modifier.fillMaxWidth().aspectRatio(VIDEO_ASPECT),
+                                    cornerRadius = 0.dp,
+                                    fillContainer = true,
+                                    showControls = false,
+                                    useSurfaceView = false,
+                                    onFullscreenClick = null,
+                                    onPiPClick = null,
+                                )
+                            }
+
+                            PlayerPaneTab.COVER -> {
+                                val coverGestures =
+                                    if (Settings.shared.ahuGestureMode) {
+                                        Modifier.fillMaxSize().ahuCoverGestures(
+                                            viewModel,
+                                        )
+                                    } else {
+                                        Modifier
+                                    }
+                                Box(coverGestures, contentAlignment = Alignment.Center) {
+                                    AsyncImage(
+                                        url = song.displayThumbnail,
+                                        contentDescription = null,
+                                        modifier =
+                                            Modifier
+                                                .fillMaxHeight()
+                                                .aspectRatio(1f, matchHeightConstraintsFirst = true)
+                                                .clip(ahuRounded(if (Ahu.carbon) 0.dp else 8.dp))
+                                                .then(
+                                                    // The cover opens the album, unless the gesture mode uses a tap for play and pause.
+                                                    song.albumId
+                                                        ?.takeIf {
+                                                            it.isNotBlank() && onNavigateToAlbum != null &&
+                                                                !Settings.shared.ahuGestureMode
+                                                        }?.let { albumId ->
+                                                            Modifier.clickable { onNavigateToAlbum?.invoke(albumId) }
+                                                        }
+                                                        ?: Modifier,
+                                                ),
+                                    )
+                                }
                             }
                         }
                     }
@@ -627,6 +669,7 @@ private fun speedLabel(speed: Float): String = (if (speed % 1f == 0f) speed.toIn
 private const val SPEED_EPSILON = 0.01f
 
 private val SWIPE_TAB_DISTANCE = 72.dp
+private const val TAB_SLIDE_DIVISOR = 8
 private val AHU_GAP = 0.dp
 private val TIGHT_HEIGHT = 480.dp
 private val TIGHT_CELL_HEIGHT = 48.dp

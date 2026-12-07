@@ -387,6 +387,9 @@ class Settings(
     var legacyComments by preference(false)
     var savedQueuesJson by preference("")
 
+    /** Accent colour (ARGB) that replaces the accent of a flat theme; 0 keeps the accent of the theme. */
+    var ahuAccentColor by preference(0L)
+
     /** Folder (tree URI) that holds the backup file shared between devices; empty when sync is off. */
     var syncFolderUri by preference("")
 
@@ -490,6 +493,9 @@ class Settings(
 
     /** Quality while the device uses mobile data: "SAME" keeps [audioQuality], otherwise one of its values. */
     var audioQualityMobile by preference("SAME")
+
+    /** Quality of new downloads: "SAME" follows the playback quality, otherwise one of the audio quality values. */
+    var downloadAudioQuality by preference("SAME")
     var audioNormalization by preference(false)
     var loudnessLevel by preference(LoudnessLevelKey, LoudnessLevel.BALANCED)
     var volume by preference(0.7f)

@@ -10,6 +10,7 @@ import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -499,7 +500,29 @@ internal fun flatTokens(mode: ThemeMode): AhuTokens =
         else -> CarbonGray100
     }
 
-internal fun flatColorScheme(mode: ThemeMode): ColorScheme = flatTokens(mode).toColorScheme()
+internal fun flatColorScheme(
+    mode: ThemeMode,
+    accentOverride: Long = 0L,
+): ColorScheme {
+    val tokens = flatTokens(mode)
+    if (accentOverride == 0L) return tokens.toColorScheme()
+    val accent = Color(accentOverride.toInt())
+    return tokens.copy(accent = accent, onAccent = onAccentFor(accent)).toColorScheme()
+}
+
+/** The text on an accent colour is black or white, whichever reads better. */
+internal fun onAccentFor(accent: Color): Color = if (accent.luminance() > ACCENT_DARK_TEXT_LUMINANCE) Color.Black else Color.White
+
+/** Above this luminance black text on the accent has the better contrast (the point where black and white are equally readable). */
+private const val ACCENT_DARK_TEXT_LUMINANCE = 0.179f
+
+/** The Mutagen Ooze scheme with a chosen accent in place of its green. */
+internal fun ahuColorScheme(accentOverride: Long): ColorScheme {
+    val base = ahuColorScheme()
+    if (accentOverride == 0L) return base
+    val accent = Color(accentOverride.toInt())
+    return base.copy(primary = accent, onPrimary = onAccentFor(accent), inversePrimary = accent)
+}
 
 internal fun AhuTokens.toColorScheme(): ColorScheme {
     val base = if (dark) darkColorScheme() else lightColorScheme()
