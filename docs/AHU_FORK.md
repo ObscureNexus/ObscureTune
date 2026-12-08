@@ -700,3 +700,5 @@ Source: the review in `docs/REPO_VALIDATION.md` (local, untracked). Applied:
 - README shortened to the highlights; features, layout, themes, keys and optional features moved to docs/FEATURES.md, playback measures to docs/PLAYBACK.md, build and project layout to docs/BUILD.md, pictures to docs/GALLERY.md. The "other projects" table was dropped. Contradictions about the updater and the default of the comments tab were removed.
 
 - README restructured around features and differences; privacy, credits, terms and contact moved to docs/PROJECT_INFO.md, with the non-affiliation line and the contact kept in the README. A collapsible screenshot gallery was added.
+
+- 1.0.4: the playlist a queue came from is saved with the queue; Remove from playlist for a queue selection; stored playlists open in the order YouTube returned last; toast crash fixed; crash screen follows the theme.

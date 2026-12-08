@@ -1,0 +1,5 @@
+Fixed a crash when removing a song from a playlist.
+The playlist a queue came from is remembered after a restart, so the sync symbol and Remove from playlist stay available.
+Remove from playlist also works on a selection in the queue.
+The library opens the stored playlists in the order YouTube returned last.
+The crash screen follows the chosen theme.
