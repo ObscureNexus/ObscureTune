@@ -179,8 +179,10 @@ fun PlayerMenu(
     val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
     val database: MusicDatabase = koinInject()
+    // The queue's own entry carries the identifier of its place in the playlist; the screen model does not.
+    val queueSong by (LocalPlayerConnection.current?.currentSong ?: remember { MutableStateFlow(null) }).collectAsState(null)
     val removeFromPlaylist =
-        rememberRemoveFromSourcePlaylist(currentSong?.toSongItem())
+        rememberRemoveFromSourcePlaylist(queueSong?.takeIf { it.id == currentSong?.id } ?: currentSong?.toSongItem())
     val deleteUploadAction = currentSong?.toSongItem()?.let { rememberDeleteUploadAction(it, database, onDismiss) }
     val downloadManager: SongDownloadManager = koinInject()
     val audioCacheManager: AudioCacheManager = koinInject()

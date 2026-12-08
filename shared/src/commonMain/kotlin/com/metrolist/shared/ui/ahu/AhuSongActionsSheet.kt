@@ -49,8 +49,10 @@ fun AhuSongActionsSheet(
     val song = ui.currentSong ?: return
     val songItem = song.toSongItem()
     val addToPlaylist = LocalAhuHostAudio.current?.addToPlaylist
-    val removeFromPlaylist = LocalAhuHostAudio.current?.removeFromQueuePlaylist?.invoke(listOf(songItem))
     val entryKey = ui.queueEntryKeys.getOrNull(ui.currentQueueIndex)
+    // The queue's own entry keeps the identifier of its place in the playlist.
+    val queueSong = entryKey?.let { viewModel.getQueueSongs(setOf(it)).firstOrNull() } ?: songItem
+    val removeFromPlaylist = LocalAhuHostAudio.current?.removeFromQueuePlaylist?.invoke(listOf(queueSong))
     val actions =
         listOfNotNull(
             PlayerMenuAction(

@@ -1,0 +1,3 @@
+Fixed Remove from playlist and the sync symbol missing when a saved playlist was opened.
+Remove from playlist takes out the exact entry when a song is in the playlist twice.
+The Remove from playlist button follows later changes of your editing rights.

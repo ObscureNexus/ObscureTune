@@ -499,7 +499,7 @@ fun PlaylistScreen(
                 withContext(
                     Dispatchers.Default,
                 ) { preparePlaylistPresentation(all, options.copy(listeningTimes = SongMetadataState.listeningTimes)).songs }
-            if (queue.isNotEmpty()) playerConnection?.shuffleQueue(queue, title, finite = true)
+            if (queue.isNotEmpty()) playerConnection?.shuffleQueue(queue, title, finite = true, sourcePlaylistId = playlistId)
         }
     }
 
@@ -609,8 +609,15 @@ fun PlaylistScreen(
         SongSelectionControls(
             selectedCount = selectedSongs.size,
             selectedSongs = selectedSongs,
-            onPlay = { playerConnection?.playQueue(selectedSongs, 0, playlistInfo?.title, finite = true) },
-            onShuffle = { playerConnection?.shuffleQueue(selectedSongs, playlistInfo?.title, finite = true) },
+            onPlay = { playerConnection?.playQueue(selectedSongs, 0, playlistInfo?.title, finite = true, sourcePlaylistId = playlistId) },
+            onShuffle = {
+                playerConnection?.shuffleQueue(
+                    selectedSongs,
+                    playlistInfo?.title,
+                    finite = true,
+                    sourcePlaylistId = playlistId,
+                )
+            },
             allSelected = selection.allSelected(displayedKeys),
             onDone = selection::exit,
             onSelectAll = { selection.toggleAll(displayedKeys) },
@@ -742,6 +749,7 @@ fun PlaylistScreen(
                                 playlistInfo?.title,
                                 finite = true,
                                 playlistPage = page.takeIf { searchQuery.isBlank() },
+                                sourcePlaylistId = playlistId,
                             )
                         }
                     },
@@ -768,7 +776,14 @@ fun PlaylistScreen(
                                     }
                                 val startIndex = queue.indexOfPlaylistOccurrence(song)
                                 if (startIndex >= 0) {
-                                    playerConnection?.playQueue(queue, startIndex, title, finite = true, playlistPage = playbackPage)
+                                    playerConnection?.playQueue(
+                                        queue,
+                                        startIndex,
+                                        title,
+                                        finite = true,
+                                        playlistPage = playbackPage,
+                                        sourcePlaylistId = playlistId,
+                                    )
                                 }
                             }
                         } else {
@@ -778,6 +793,7 @@ fun PlaylistScreen(
                                 playlistInfo?.title,
                                 finite = true,
                                 playlistPage = page,
+                                sourcePlaylistId = playlistId,
                             )
                         }
                     },
@@ -987,6 +1003,7 @@ fun PlaylistScreen(
                             playlist.title,
                             finite = true,
                             playlistPage = page.takeIf { searchQuery.isBlank() },
+                            sourcePlaylistId = playlistId,
                         )
                         showMenu = false
                     },

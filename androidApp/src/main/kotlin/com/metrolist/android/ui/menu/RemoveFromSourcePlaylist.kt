@@ -2,9 +2,10 @@ package com.metrolist.android.ui.menu
 
 import android.widget.Toast
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import com.metrolist.shared.db.MusicDatabase
 import com.metrolist.shared.generated.resources.Res
@@ -15,8 +16,12 @@ import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.playlist.QueuePlaylistSourceState
 import com.metrolist.shared.playlist.removeSongsFromStoredPlaylist
 import com.metrolist.shared.state.GlobalYouTubeRepository
+import com.metrolist.shared.youtube.playback.PlaybackEventKind
+import com.metrolist.shared.youtube.playback.PlaybackEventLog
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.getPluralString
@@ -39,10 +44,31 @@ fun rememberRemoveFromSourcePlaylist(songs: List<SongItem>): (() -> Unit)? {
     val scope: CoroutineScope = koinInject()
     val playlistId by QueuePlaylistSourceState.playlistId.collectAsState()
     val id = playlistId
-    val editable by produceState(false, id) {
-        value = id != null && database.dao().findPlaylistEntity(id)?.isEditable == true
+    // Watched, not read once: the background sync may correct the editing right after the menu was built.
+    val editable by
+        remember(id, database) {
+            database
+                .dao()
+                .allPlaylists()
+                .map { playlists ->
+                    val plain = id?.removePrefix("VL")
+                    val entity =
+                        playlists.firstOrNull { it.id == id } ?: playlists.firstOrNull { it.browseId?.removePrefix("VL") == plain }
+                    entity?.isEditable == true
+                }.distinctUntilChanged()
+        }.collectAsState(false)
+    val eligible = songs.isNotEmpty() && id != null && editable
+    LaunchedEffect(songs.isNotEmpty(), id, editable) {
+        // A missing button leaves no trace otherwise; the reason helps when a user reports it.
+        if (songs.isNotEmpty() && !eligible) {
+            PlaybackEventLog.debug(
+                PlaybackEventKind.QUEUE,
+                "Remove from playlist is not offered.",
+                details = mapOf("reason" to if (id == null) "no_queue_source" else "not_editable_or_unknown", "playlist" to (id ?: "")),
+            )
+        }
     }
-    if (songs.isEmpty() || id == null || !editable) return null
+    if (!eligible || id == null) return null
     return {
         scope.launch {
             val result = removeSongsFromStoredPlaylist(database, GlobalYouTubeRepository.instance, id, songs)

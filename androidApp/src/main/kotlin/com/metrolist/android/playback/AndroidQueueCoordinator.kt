@@ -317,6 +317,7 @@ internal class AndroidQueueCoordinator(
         finite: Boolean,
         playlistPage: PlaylistPage? = null,
         radioQueue: Boolean = false,
+        sourcePlaylistId: String? = null,
         replacement: () -> Unit,
     ) {
         val seed = songs.getOrNull(startIndex) ?: return
@@ -325,8 +326,10 @@ internal class AndroidQueueCoordinator(
             isRadioQueue = radioQueue
             isExplicitRadioQueue = radioQueue
             this.playlistPage = playlistPage
-            // Local playlists have no syncable id, so the id alone decides; a cached header can wrongly say "local".
-            (playlistPage?.sections?.get("header")?.firstOrNull() as? PlaylistItem)?.let { setQueuePlaylistSource(it.id) }
+            // The caller knows which playlist it started from; the page header is only a fallback, because a stored
+            // playlist opens without a page. Local playlists have no syncable id, so the id alone decides.
+            (sourcePlaylistId ?: (playlistPage?.sections?.get("header")?.firstOrNull() as? PlaylistItem)?.id)
+                ?.let { setQueuePlaylistSource(it) }
             queuedSongIds.addAll(songs.map(SongItem::id))
             replacement()
         }
@@ -346,6 +349,7 @@ internal class AndroidQueueCoordinator(
         startPlaying: Boolean = true,
         startVideo: Boolean = false,
         radioQueue: Boolean = false,
+        sourcePlaylistId: String? = null,
     ) {
         val (playableSongs, adjustedStartIndex) =
             filteredQueueSelection(songs, startIndex, BlockedContent.snapshot()::isBlocked) ?: return
@@ -372,7 +376,7 @@ internal class AndroidQueueCoordinator(
         ) {
             return
         }
-        replaceQueueSession(playableSongs, adjustedStartIndex, queueTitle, finite ?: true, playlistPage, radioQueue) {
+        replaceQueueSession(playableSongs, adjustedStartIndex, queueTitle, finite ?: true, playlistPage, radioQueue, sourcePlaylistId) {
             if (startVideo && !fromRemote) onVideoSelected(playableSongs[adjustedStartIndex])
             player.setQueue(
                 songs = playableSongs,

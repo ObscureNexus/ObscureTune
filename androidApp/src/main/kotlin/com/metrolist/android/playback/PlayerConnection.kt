@@ -983,6 +983,7 @@ class PlayerConnection(
         finite: Boolean = false,
         playlistPage: PlaylistPage? = null,
         songsOnly: Boolean = false,
+        sourcePlaylistId: String? = null,
     ) {
         val playableSongs = BlockedContent.filterPlayableSongs(songs)
         if (playableSongs.isEmpty()) return
@@ -995,6 +996,7 @@ class PlayerConnection(
             playlistPage = playlistPage,
             songsOnly = songsOnly,
             startVideo = false,
+            sourcePlaylistId = sourcePlaylistId,
         )
     }
 
@@ -1007,6 +1009,7 @@ class PlayerConnection(
         playlistPage: PlaylistPage? = null,
         songsOnly: Boolean = false,
         startVideo: Boolean = false,
+        sourcePlaylistId: String? = null,
     ) {
         if (songs.any { it.isUnavailable }) {
             val queue = MusicQueue().apply { setQueue(songs, startIndex) }
@@ -1020,12 +1023,13 @@ class PlayerConnection(
                     playlistPage,
                     songsOnly,
                     startVideo,
+                    sourcePlaylistId,
                 )
             }
             return
         }
         if (deferUntilConnected {
-                playQueue(songs, startIndex, queueTitle, finite, shuffleModeEnabled, playlistPage, songsOnly, startVideo)
+                playQueue(songs, startIndex, queueTitle, finite, shuffleModeEnabled, playlistPage, songsOnly, startVideo, sourcePlaylistId)
             }
         ) {
             return
@@ -1057,6 +1061,7 @@ class PlayerConnection(
                                 shuffleModeEnabled,
                                 songsOnly = songsOnly,
                                 startVideo = startVideo,
+                                sourcePlaylistId = sourcePlaylistId,
                             )
                         }
                     } catch (e: CancellationException) {
@@ -1094,6 +1099,7 @@ class PlayerConnection(
             songsOnly = songsOnly,
             startPlaying = localSongChangeStartsPlayback(),
             startVideo = startVideo,
+            sourcePlaylistId = sourcePlaylistId,
         )
     }
 
