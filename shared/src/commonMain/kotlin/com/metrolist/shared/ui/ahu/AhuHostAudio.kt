@@ -26,7 +26,7 @@ class AhuHostAudio(
     val addToPlaylist: ((List<SongItem>) -> Unit)? = null,
     val downloads: AhuHostDownloads? = null,
     /** Gives the action that takes the song out of the playlist the queue was loaded from, or null when there is none. */
-    val removeFromQueuePlaylist: (@Composable (SongItem) -> (() -> Unit)?)? = null,
+    val removeFromQueuePlaylist: (@Composable (List<SongItem>) -> (() -> Unit)?)? = null,
 )
 
 /** Download state and toggle of a single song, provided by the host platform. */

@@ -785,9 +785,19 @@ class LibraryViewModel(
                     add(PlaylistEntity.MONTHLY_MOST_PLAYLIST_ID)
                 }
             }
-        return dao.allPlaylists().first().filter { entity ->
-            entity.id !in autoPlaylistIds && (entity.bookmarkedAt != null || entity.isLocal)
-        }
+        val order =
+            Settings.shared.libraryPlaylistOrder
+                .split(
+                    ',',
+                ).filter { it.isNotEmpty() }
+                .withIndex()
+                .associate { it.value to it.index }
+        // The stored copy keeps the order YouTube returned last time; playlists it does not know yet follow by name.
+        return dao
+            .allPlaylists()
+            .first()
+            .filter { entity -> entity.id !in autoPlaylistIds && (entity.bookmarkedAt != null || entity.isLocal) }
+            .sortedBy { entity -> order[(entity.browseId ?: entity.id).removePrefix("VL")] ?: Int.MAX_VALUE }
     }
 
     private suspend fun loadLocalItemsWithHistory(database: MusicDatabase): List<YTItem> =
@@ -944,6 +954,10 @@ class LibraryViewModel(
             val now = Clock.System.now().toLocalDateTime(TimeZone.UTC)
             PodcastLibrary.synchronize(database, podcasts, episodes)
             database.syncRemotePlaylists(items.filterIsInstance<PlaylistItem>(), newerChoices.keys)
+            // Only a complete list may set the order; a partial one would push the missing playlists to the end.
+            items.filterIsInstance<PlaylistItem>().takeIf { reconcile && it.isNotEmpty() }?.let { remote ->
+                Settings.shared.libraryPlaylistOrder = remote.joinToString(",") { it.id.removePrefix("VL") }
+            }
             database.syncRemoteLibraryItems(items, now, newerChoices.keys)
             uploadedSongs?.let { database.synchronizeUploadedSongs(it) }
             if (reconcile) {

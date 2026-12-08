@@ -53,6 +53,8 @@ data class PersistPlayerState(
     val radioQueuePlaylistId: String? = null,
     val radioQueueParams: String? = null,
     val radioQueueExplicitFeed: Boolean? = null,
+    /** The playlist the queue was loaded from, so "Remove from playlist" and the sync symbol survive a restart. */
+    val queuePlaylistId: String? = null,
     val revision: String? = null,
 ) : java.io.Serializable
 

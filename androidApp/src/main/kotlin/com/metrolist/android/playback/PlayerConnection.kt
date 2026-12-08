@@ -32,6 +32,7 @@ import com.metrolist.shared.model.RadioQueueChip
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.isLive
 import com.metrolist.shared.model.isPodcast
+import com.metrolist.shared.model.isSyncablePlaylistId
 import com.metrolist.shared.playback.MusicQueue
 import com.metrolist.shared.playback.MusicQueueEntry
 import com.metrolist.shared.playback.MusicQueueSnapshot
@@ -533,6 +534,10 @@ class PlayerConnection(
                 _currentMediaItemIndex.value = snapshot.currentIndex
                 val song = snapshot.displayedItems.getOrNull(snapshot.currentIndex)
                 _queueTitle.value = state.queueTitle
+                state.queuePlaylistId?.takeIf { it.isSyncablePlaylistId() }?.let {
+                    _queuePlaylistSource.value = AhuPlaylistSync.key(it)
+                    QueuePlaylistSourceState.set(it)
+                }
                 _currentPosition.value = state.currentPosition
                 _duration.value = (song?.duration ?: 0) * 1000L
                 _shuffleModeEnabled.value = snapshot.isShuffled

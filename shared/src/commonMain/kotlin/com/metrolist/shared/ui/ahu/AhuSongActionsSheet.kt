@@ -49,7 +49,7 @@ fun AhuSongActionsSheet(
     val song = ui.currentSong ?: return
     val songItem = song.toSongItem()
     val addToPlaylist = LocalAhuHostAudio.current?.addToPlaylist
-    val removeFromPlaylist = LocalAhuHostAudio.current?.removeFromQueuePlaylist?.invoke(songItem)
+    val removeFromPlaylist = LocalAhuHostAudio.current?.removeFromQueuePlaylist?.invoke(listOf(songItem))
     val entryKey = ui.queueEntryKeys.getOrNull(ui.currentQueueIndex)
     val actions =
         listOfNotNull(

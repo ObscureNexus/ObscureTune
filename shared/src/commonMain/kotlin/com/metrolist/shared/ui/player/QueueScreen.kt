@@ -141,6 +141,7 @@ import com.metrolist.shared.generated.resources.queue_loading
 import com.metrolist.shared.generated.resources.queue_move_hint
 import com.metrolist.shared.generated.resources.queue_select_hint
 import com.metrolist.shared.generated.resources.queue_track_count_duration
+import com.metrolist.shared.generated.resources.remove_from_playlist
 import com.metrolist.shared.generated.resources.removed_from_queue
 import com.metrolist.shared.generated.resources.repeat_mode_all
 import com.metrolist.shared.generated.resources.repeat_mode_off
@@ -169,6 +170,7 @@ import com.metrolist.shared.ui.ahu.AhuQueueSearchBar
 import com.metrolist.shared.ui.ahu.AhuQueueSyncButton
 import com.metrolist.shared.ui.ahu.AhuSavedQueuesButton
 import com.metrolist.shared.ui.ahu.AhuSpacing
+import com.metrolist.shared.ui.ahu.LocalAhuHostAudio
 import com.metrolist.shared.ui.ahu.PlaylistSyncKey
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.ahu.ahuRounded
@@ -265,6 +267,8 @@ sealed class QueueEvent {
     data object ClearSelection : QueueEvent()
 
     data object DeleteSelected : QueueEvent()
+
+    data object RemoveSelectedFromPlaylist : QueueEvent()
 
     data object DownloadSelected : QueueEvent()
 
@@ -396,6 +400,8 @@ data class QueueScreenState(
     val currentEntryKey: Long? = null,
     val isPlaying: Boolean = false,
     val currentDuration: Long? = null,
+    /** The queue came from a playlist the user can edit, so the selection can be taken out of that playlist. */
+    val canRemoveFromPlaylist: Boolean = false,
 )
 
 @OptIn(ExperimentalFoundationApi::class)
@@ -474,6 +480,11 @@ fun QueueScreen(
                 PlayerMenuAction(MetrolistIcons.Outlined.Download, stringResource(Res.string.action_download)) {
                     onEvent(QueueEvent.DownloadSelected)
                 },
+                PlayerMenuAction(
+                    MetrolistIcons.Outlined.Delete,
+                    stringResource(Res.string.remove_from_playlist),
+                    enabled = canControlPlayback,
+                ) { onEvent(QueueEvent.RemoveSelectedFromPlaylist) }.takeIf { state.canRemoveFromPlaylist },
                 PlayerMenuAction(
                     MetrolistIcons.Outlined.Delete,
                     stringResource(Res.string.delete),
@@ -1891,6 +1902,11 @@ fun QueueScreen(
     val queueTitleFallback = stringResource(Res.string.queue)
     val snackbarHostState = remember { SnackbarHostState() }
     val currentEntryKey = uiState.queueEntryKeys.getOrNull(uiState.currentQueueIndex)
+    val selectedSongs =
+        remember(selectedEntryKeys, uiState.queueItems, uiState.queueEntryKeys) {
+            if (selectedEntryKeys.isEmpty()) emptyList() else viewModel.getQueueSongs(selectedEntryKeys)
+        }
+    val removeFromPlaylist = LocalAhuHostAudio.current?.removeFromQueuePlaylist?.invoke(selectedSongs)
 
     val tracks =
         remember(
@@ -1984,6 +2000,7 @@ fun QueueScreen(
             reorderableTracks,
             canControlPlayback,
             queueTitleFallback,
+            removeFromPlaylist != null,
         ) {
             QueueScreenState(
                 playlist =
@@ -2008,6 +2025,7 @@ fun QueueScreen(
                 currentEntryKey = currentEntryKey,
                 isPlaying = uiState.isPlaying,
                 currentDuration = uiState.duration,
+                canRemoveFromPlaylist = removeFromPlaylist != null,
             )
         }
 
@@ -2118,6 +2136,11 @@ fun QueueScreen(
 
                 QueueEvent.DeleteSelected -> {
                     removeQueueSongs(selectedEntryKeys)
+                }
+
+                QueueEvent.RemoveSelectedFromPlaylist -> {
+                    removeFromPlaylist?.invoke()
+                    selectedEntryKeys = emptySet()
                 }
 
                 QueueEvent.DownloadSelected -> {

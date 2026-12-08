@@ -178,6 +178,7 @@ internal class AndroidQueueCoordinator(
             radioQueuePlaylistId = radioQueuePlaylistId,
             radioQueueParams = radioQueueParams,
             radioQueueExplicitFeed = radioQueueExplicitFeed,
+            queuePlaylistId = _queuePlaylistSource.value?.playlistId,
         )
     }
 
@@ -235,6 +236,8 @@ internal class AndroidQueueCoordinator(
             _shuffleModeEnabled.value = player.isShuffleEnabled
             _repeatMode.value = if (restoreModes) state.repeatMode else Player.REPEAT_MODE_OFF
             player.seekTo(restoredPosition, PlaybackSeekSource("queue_restore", mapOf("reason" to "saved_queue")))
+            // Last, because changing the queue above may reset the session and with it the source.
+            state.queuePlaylistId?.let(::setQueuePlaylistSource)
             true
         }
 
@@ -322,9 +325,8 @@ internal class AndroidQueueCoordinator(
             isRadioQueue = radioQueue
             isExplicitRadioQueue = radioQueue
             this.playlistPage = playlistPage
-            (playlistPage?.sections?.get("header")?.firstOrNull() as? PlaylistItem)?.let {
-                if (!it.isLocal) setQueuePlaylistSource(it.id)
-            }
+            // Local playlists have no syncable id, so the id alone decides; a cached header can wrongly say "local".
+            (playlistPage?.sections?.get("header")?.firstOrNull() as? PlaylistItem)?.let { setQueuePlaylistSource(it.id) }
             queuedSongIds.addAll(songs.map(SongItem::id))
             replacement()
         }

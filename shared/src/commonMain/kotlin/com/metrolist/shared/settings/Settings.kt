@@ -110,6 +110,7 @@ import com.metrolist.shared.constants.LastRemoteLibraryItemKeysJsonKey
 import com.metrolist.shared.constants.LibraryGridColumnsKey
 import com.metrolist.shared.constants.LibraryManualOrderKey
 import com.metrolist.shared.constants.LibraryPinchColumnsKey
+import com.metrolist.shared.constants.LibraryPlaylistOrderKey
 import com.metrolist.shared.constants.LibrarySortDirectionKey
 import com.metrolist.shared.constants.LibrarySortingByFilterKey
 import com.metrolist.shared.constants.LibraryViewsByFilterKey
@@ -197,7 +198,6 @@ import com.metrolist.shared.constants.UseLegacyShuffleKey
 import com.metrolist.shared.constants.VarispeedKey
 import com.metrolist.shared.constants.VideoViewerVisibleKey
 import com.metrolist.shared.constants.VoiceSearchEnabledKey
-import com.metrolist.shared.constants.WrappedCardDismissedYearKey
 import com.metrolist.shared.constants.YouTubeCanvasModeKey
 import com.metrolist.shared.constants.YouTubeCanvasQualityKey
 import com.metrolist.shared.model.CollectionSort
@@ -890,6 +890,9 @@ class Settings(
     var blockedArtistsJson by preference("[]")
     var lastLibraryRefreshEpoch by preference(LastLibraryRefreshEpochKey, 0L)
     var lastLibraryRefreshAccount by preference(LastLibraryRefreshAccountKey, "")
+
+    /** Ids of the library playlists in the order YouTube last returned them, so the stored copy opens in that order. */
+    var libraryPlaylistOrder by preference(LibraryPlaylistOrderKey, "")
     var lastRemoteLibraryItemKeysJson by preference(LastRemoteLibraryItemKeysJsonKey, "[]")
     var pendingRemoteLibraryRemovalKeysJson by preference(PendingRemoteLibraryRemovalKeysJsonKey, "[]")
     var deletedPlaylistIdsJson by preference(DeletedPlaylistIdsJsonKey, "[]")

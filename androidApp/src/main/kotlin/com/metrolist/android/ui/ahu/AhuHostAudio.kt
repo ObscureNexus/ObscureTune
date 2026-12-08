@@ -88,7 +88,7 @@ internal fun rememberAhuHostAudio(addToPlaylist: (List<SongItem>) -> Unit): AhuH
             rememberProfilePicker = { onPicked -> rememberMetroEqProfilePicker(onPicked) },
             addToPlaylist = addToPlaylist,
             downloads = downloads,
-            removeFromQueuePlaylist = { song -> rememberRemoveFromSourcePlaylist(song) },
+            removeFromQueuePlaylist = { songs -> rememberRemoveFromSourcePlaylist(songs) },
         )
     }
 }

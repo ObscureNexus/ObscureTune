@@ -16,6 +16,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -28,6 +29,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -42,16 +44,19 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.ExtendedFloatingActionButton
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Shapes
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
@@ -67,6 +72,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -83,6 +89,9 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.metrolist.android.MainActivity
 import com.metrolist.android.R
+import com.metrolist.android.ui.theme.ahuColorScheme
+import com.metrolist.android.ui.theme.carbonTypography
+import com.metrolist.android.ui.theme.flatColorScheme
 import com.metrolist.android.update.GitHubRelease
 import com.metrolist.android.utils.CrashHandler
 import com.metrolist.android.utils.redactCrashLog
@@ -113,14 +122,20 @@ import com.metrolist.shared.generated.resources.crash_upload
 import com.metrolist.shared.generated.resources.crash_upload_disclosure
 import com.metrolist.shared.generated.resources.crash_upload_failed
 import com.metrolist.shared.generated.resources.crash_uploading
+import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.LocalIsTv
+import com.metrolist.shared.ui.ahu.Ahu
+import com.metrolist.shared.ui.ahu.AhuThemes
+import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.ahu.ahuRounded
+import com.metrolist.shared.ui.ahu.ahuRowDivider
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
 import com.metrolist.shared.ui.crash.CrashLogsScreen
 import com.metrolist.shared.ui.crash.CrashScreenshotHint
 import com.metrolist.shared.ui.crash.CrashScreenshotHintText
 import com.metrolist.shared.ui.icons.MetrolistIcons
+import com.metrolist.shared.ui.theme.CarbonShapes
 import com.metrolist.shared.ui.tv.tvHorizontalScrollFocus
 import com.metrolist.shared.ui.tv.tvVerticalScrollFocus
 import com.metrolist.shared.ui.utils.setText
@@ -158,7 +173,24 @@ class CrashActivity : ComponentActivity() {
 
         setContent {
             val darkTheme = isSystemInDarkTheme()
-            val colorScheme = if (darkTheme) darkColorScheme() else lightColorScheme()
+            // The crash screen wears the chosen theme, so it does not look like a different app. Any failure falls back to plain Material.
+            val flat = remember { runCatching { Ahu.carbon }.getOrDefault(false) }
+            val mutagen = remember { runCatching { Ahu.mutagenTheme }.getOrDefault(false) }
+            val colorScheme =
+                remember(darkTheme, flat, mutagen) {
+                    runCatching {
+                        when {
+                            flat -> flatColorScheme(Settings.shared.themeMode)
+                            mutagen -> ahuColorScheme()
+                            else -> null
+                        }
+                    }.getOrNull() ?: if (darkTheme) darkColorScheme() else lightColorScheme()
+                }
+            val lightBars = colorScheme.surface.luminance() > LIGHT_SURFACE
+            val typography =
+                remember(flat) {
+                    if (flat) runCatching { carbonTypography(AhuThemes.font(Settings.shared.themeMode)) }.getOrNull() else null
+                } ?: Typography()
             SideEffect {
                 if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
                     // Android 7 only supports light navigation icons.
@@ -174,11 +206,11 @@ class CrashActivity : ComponentActivity() {
                     window.navigationBarColor = navigationBarColor.toArgb()
                 }
                 WindowCompat.getInsetsController(window, window.decorView).apply {
-                    isAppearanceLightStatusBars = !darkTheme
-                    isAppearanceLightNavigationBars = !darkTheme
+                    isAppearanceLightStatusBars = lightBars
+                    isAppearanceLightNavigationBars = lightBars
                 }
             }
-            MaterialTheme(colorScheme = colorScheme) {
+            MaterialTheme(colorScheme = colorScheme, typography = typography, shapes = if (flat) CarbonShapes else Shapes()) {
                 CompositionLocalProvider(
                     LocalIsTv provides
                         (resources.configuration.uiMode and Configuration.UI_MODE_TYPE_MASK == Configuration.UI_MODE_TYPE_TELEVISION),
@@ -282,22 +314,9 @@ private fun CrashScreen(
                 },
                 colors =
                     TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.surface,
+                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
                     ),
-            )
-        },
-        floatingActionButton = {
-            ExtendedFloatingActionButton(
-                onClick = onShare,
-                icon = {
-                    Icon(
-                        MetrolistIcons.Outlined.Share,
-                        contentDescription = null,
-                    )
-                },
-                text = { Text(stringResource(Res.string.crash_share_logs)) },
-                containerColor = MaterialTheme.colorScheme.primaryContainer,
-                contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                modifier = Modifier.ahuRowDivider(),
             )
         },
         containerColor = MaterialTheme.colorScheme.surface,
@@ -311,6 +330,8 @@ private fun CrashScreen(
                     .verticalScroll(verticalScrollState)
                     .tvVerticalScrollFocus(verticalScrollState),
         ) {
+            Spacer(modifier = Modifier.height(16.dp))
+
             Text(
                 text = stringResource(Res.string.crash_description),
                 style = MaterialTheme.typography.bodyLarge,
@@ -330,38 +351,28 @@ private fun CrashScreen(
                     stringResource(Res.string.crash_logs),
                 )
             val actions = listOf(onRestart, onCopy, onLogs)
-            ButtonGroup(
-                overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it) },
-                modifier = Modifier.fillMaxWidth(),
-                expandedRatio = 1f,
-                horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 labels.forEachIndexed { index, label ->
-                    customItem(
-                        buttonGroupContent = {
-                            val interactionSource = remember { MutableInteractionSource() }
-                            val shapes =
-                                when (index) {
-                                    0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
-                                    labels.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
-                                    else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
-                                }
-                            Button(
-                                onClick = actions[index],
-                                modifier = Modifier.weight(1f).animateWidth(interactionSource, 12.dp),
-                                interactionSource = interactionSource,
-                                shapes = ButtonDefaults.shapes(shape = shapes.shape, pressedShape = shapes.pressedShape),
-                                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 12.dp),
-                            ) {
-                                Text(label, textAlign = TextAlign.Center)
-                            }
-                        },
-                        menuContent = {
-                            DropdownMenuItem(text = { Text(label) }, onClick = actions[index])
-                        },
-                    )
+                    FilledTonalButton(
+                        onClick = actions[index],
+                        modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                        shapes = ahuButtonShapes(),
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 12.dp),
+                    ) {
+                        Text(label, textAlign = TextAlign.Center)
+                    }
                 }
+            }
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            Button(
+                onClick = onShare,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                shapes = ahuButtonShapes(),
+            ) {
+                Icon(MetrolistIcons.Outlined.Share, contentDescription = null)
+                Text(stringResource(Res.string.crash_share_logs), modifier = Modifier.padding(start = 8.dp))
             }
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -371,7 +382,8 @@ private fun CrashScreen(
                     Modifier
                         .fillMaxWidth()
                         .clip(ahuRounded(16.dp))
-                        .background(MaterialTheme.colorScheme.surfaceContainerHighest)
+                        .background(MaterialTheme.colorScheme.surfaceContainer)
+                        .border(1.dp, MaterialTheme.colorScheme.outlineVariant, ahuRounded(16.dp))
                         .padding(16.dp),
             ) {
                 Text(
@@ -387,7 +399,9 @@ private fun CrashScreen(
                 )
             }
 
-            Spacer(modifier = Modifier.height(88.dp))
+            Spacer(modifier = Modifier.height(24.dp))
         }
     }
 }
+
+private const val LIGHT_SURFACE = 0.5f
