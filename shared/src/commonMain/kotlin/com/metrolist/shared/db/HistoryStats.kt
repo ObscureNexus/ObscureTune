@@ -86,7 +86,6 @@ private fun historyStatsQuery(
     suffix: String = "",
     songIds: List<String>? = null,
     suffixArgs: List<String> = emptyList(),
-    mergeSourcesByDay: Boolean = false,
     includeExcluded: Boolean = false,
 ): RoomRawQuery {
     val args = mutableListOf<Any>(sinceMs, untilMs)
@@ -113,23 +112,7 @@ private fun historyStatsQuery(
     args.addAll(suffixArgs)
     val where = filters.joinToString(" AND ")
     val tables = "JOIN song s ON s.id = e.songId LEFT JOIN history_snapshot h ON h.eventId = e.id"
-    val sql =
-        if (mergeSourcesByDay) {
-            // YouTube's date groups cannot identify individual local plays. Keep the larger count without deleting either source.
-            val day = "strftime('%Y-%m-%d', e.timestamp / 1000, 'unixepoch', 'localtime')"
-            // Android's system SQLite on API 24 does not support window functions.
-            "WITH eligible AS (SELECT e.*, $day AS localDay FROM event e $tables WHERE $where), " +
-                "local_counts AS (SELECT songId, localDay, COUNT(*) AS playCount FROM eligible " +
-                "WHERE source != 'YOUTUBE' GROUP BY songId, localDay), " +
-                "merged AS (SELECT e.* FROM eligible e LEFT JOIN local_counts l ON l.songId = e.songId AND l.localDay = e.localDay " +
-                "WHERE e.source != 'YOUTUBE' OR l.playCount IS NULL OR " +
-                "(SELECT COUNT(*) FROM eligible r WHERE r.songId = e.songId AND r.localDay = e.localDay AND r.source = 'YOUTUBE' AND " +
-                "(r.timestamp > e.timestamp OR (r.timestamp = e.timestamp AND " +
-                "(r.remoteOrder > e.remoteOrder OR (r.remoteOrder = e.remoteOrder AND r.id >= e.id))))) > l.playCount) " +
-                "$select FROM merged e $tables $suffix"
-        } else {
-            "$select FROM event e $tables WHERE $where $suffix"
-        }
+    val sql = "$select FROM event e $tables WHERE $where $suffix"
     return RoomRawQuery(sql) { statement ->
         args.forEachIndexed { index, value ->
             when (value) {
@@ -239,7 +222,6 @@ private suspend fun MusicDatabase.statGroups(
     untilMs: Long,
     catalogArtistIds: Boolean,
     songsOnly: Boolean = false,
-    mergeSourcesByDay: Boolean = false,
     groupByDay: Boolean = false,
     includeExcluded: Boolean = false,
 ): List<HistoryStatGroup> =
@@ -267,7 +249,6 @@ private suspend fun MusicDatabase.statGroups(
                         (if (groupByDay) ", strftime('%Y-%m-%d', e.timestamp / 1000, 'unixepoch', 'localtime')" else "") +
                         " ORDER BY lastPlayedAt DESC"
                 },
-                mergeSourcesByDay = mergeSourcesByDay,
                 includeExcluded = includeExcluded,
             ),
         )
@@ -467,27 +448,19 @@ suspend fun MusicDatabase.historyStatisticsSnapshot(
     catalogArtistIds: Boolean = false,
     localTime: Boolean = true,
     lastFm: List<LastFmListen> = emptyList(),
-): HistoryStatisticsSnapshot = statisticsSnapshot(sinceMs, untilMs, catalogArtistIds, localTime, mergeSourcesByDay = false, lastFm = lastFm)
-
-suspend fun MusicDatabase.wrappedStatisticsSnapshot(
-    sinceMs: Long,
-    untilMs: Long,
-    lastFm: List<LastFmListen> = emptyList(),
-): HistoryStatisticsSnapshot =
-    statisticsSnapshot(sinceMs, untilMs, catalogArtistIds = true, localTime = true, mergeSourcesByDay = true, lastFm = lastFm)
+): HistoryStatisticsSnapshot = statisticsSnapshot(sinceMs, untilMs, catalogArtistIds, localTime, lastFm = lastFm)
 
 private suspend fun MusicDatabase.statisticsSnapshot(
     sinceMs: Long,
     untilMs: Long,
     catalogArtistIds: Boolean,
     localTime: Boolean,
-    mergeSourcesByDay: Boolean,
     lastFm: List<LastFmListen> = emptyList(),
 ): HistoryStatisticsSnapshot =
     withContext(Dispatchers.Default) {
         withHistoryStatExclusions(sinceMs, untilMs) {
             val stored =
-                statGroups(sinceMs, untilMs, catalogArtistIds, mergeSourcesByDay = mergeSourcesByDay, groupByDay = lastFm.isNotEmpty())
+                statGroups(sinceMs, untilMs, catalogArtistIds, groupByDay = lastFm.isNotEmpty())
             val storedMetadata = artistMetadata(stored)
             val allGroups = if (lastFm.isEmpty()) stored else statGroups(sinceMs, untilMs, catalogArtistIds, includeExcluded = true)
             val visibleGroups = if (lastFm.isEmpty()) stored else statGroups(sinceMs, untilMs, catalogArtistIds)
@@ -529,17 +502,9 @@ private suspend fun MusicDatabase.statisticsSnapshot(
                 artistStatistics(groups, metadata),
                 albumStatistics(groups, metadata.groupBy({ it.songId }, { it.name }), catalogArtistIds),
                 HistoryTotals(groups.sumOf { it.playCount }, groups.sumOf { it.playTimeMs }),
-                if (mergeSourcesByDay) {
-                    emptyList()
-                } else {
-                    timeBuckets(sinceMs, untilMs, false, localTime, catalogArtistIds).withPlays(merged.addedPlayTimes, localTime)
-                },
-                if (mergeSourcesByDay) {
-                    emptyList()
-                } else {
-                    // Hourly stays local: merged plays are matched per day, so their hour cannot be told apart from a local play's.
-                    timeBuckets(sinceMs, untilMs, true, localTime, catalogArtistIds)
-                },
+                timeBuckets(sinceMs, untilMs, false, localTime, catalogArtistIds).withPlays(merged.addedPlayTimes, localTime),
+                // Hourly stays local: merged plays are matched per day, so their hour cannot be told apart from a local play's.
+                timeBuckets(sinceMs, untilMs, true, localTime, catalogArtistIds),
                 songItems = statisticsSongs(songs.filterNot { it.songId.startsWith("lastfm:") }.take(500)).distinctBy { it.id },
                 lastFmPlays = merged.included,
                 lastFmAmbiguousPlays = merged.ambiguous,
