@@ -4864,15 +4864,15 @@
     <string name="ahu_player_buttons">Player buttons</string>
     <string name="ahu_player_buttons_desc">Tap a button to choose what it does. All ten buttons of the player follow this choice, including the large centre button; a function sits on one button at most.</string>
     <string name="privacy_statement_title">Privacy statement</string>
-    <string name="privacy_statement_intro">ObscureTune has no user account, no tracking and no analytics, and it sends no crash reports. It checks GitHub for new releases once an hour unless you switch that off under Settings → Updates. Settings, library, history, downloads and sign-in data stay on this device.</string>
+    <string name="privacy_statement_intro">ObscureTune has no app account, tracking or analytics, and sends no crash reports. Automatic update checks are on by default and can be switched off under Settings → Updates. Local settings and library data stay in app storage unless you create or share a backup; backup ZIPs do not include audio files.</string>
     <string name="privacy_statement_youtube_title">YouTube Music</string>
-    <string name="privacy_statement_youtube">Search, browsing, playback and downloads contact YouTube Music, which receives your requests and your IP address. If you sign in, the account cookies are stored on this device and sent to YouTube Music only. Cover art loads from YouTube image servers.</string>
+    <string name="privacy_statement_youtube">Search, browsing, playback and downloads contact YouTube Music, which receives your requests and your IP address. If you sign in, account cookies are stored in the app's secure settings and sent to YouTube Music for authenticated requests. Backup archives can include these and other saved service credentials; keep them private. Cover art loads from YouTube image servers.</string>
     <string name="privacy_statement_lyrics_title">Lyrics</string>
     <string name="privacy_statement_lyrics">Lyrics are off until you enable them under Legacy features. Once enabled, the title, artist, album and duration of the playing track are sent to the lyrics services in the lyrics settings, all of which are enabled by default. Disable them there to stop these requests.</string>
     <string name="privacy_statement_optional_title">Optional services</string>
-    <string name="privacy_statement_optional">These stay off until you switch them on: Discord status, ListenBrainz scrobbling, Listen Together, SponsorBlock, lyrics translation, the artist blocklist download, and the comments tab (asks YouTube for the comments of the playing video). The automatic update check is on by default: it asks GitHub for the newest ObscureTune release once an hour and can be switched off under Settings → Updates. Each one sends only the data it needs to its own server. Artist pages use Last.fm for artist names, photos and biographies only when Scrobbling is enabled under Legacy features.</string>
+    <string name="privacy_statement_optional">By default, ObscureTune downloads its AI-artist blocklist from GitHub and reads public YouTube comments when you open the Comments tab. Other optional services are off until enabled: Discord status, ListenBrainz scrobbling, Listen Together, SponsorBlock and lyrics translation. Automatic update checks are on by default and ask GitHub for the latest ObscureTune release about once an hour; switch them off under Settings → Updates. Each service sends the data it needs to its provider. Artist pages use Last.fm for names, photos and biographies only when Scrobbling is enabled under Legacy features.</string>
     <string name="privacy_statement_local_title">Stored on this device</string>
-    <string name="privacy_statement_local">Library, listening history, cache, settings and key bindings live in the private storage of the app, and so do downloads unless you choose the shared music folder or another folder in the download settings. Uninstalling the app removes the private data; files in a shared or chosen folder stay. Backup files exist only if you export one or switch on automatic backups, and Android's cloud backup does not include the library database.</string>
+    <string name="privacy_statement_local">Library, history, settings and audio files are stored locally. Android cloud backup excludes the library database, secure settings and app-managed audio. Device-transfer rules exclude secure settings and app audio but allow the database; actual transfer depends on Android. ObscureTune backup ZIPs contain the database and settings but no audio files; settings include most saved service credentials, and ZIPs are not encrypted by the app. A ZIP is created when you export a backup, enable automatic backups or configure a shared backup folder. Keep exported or shared backups private. Downloads in a shared music folder or another chosen location can remain after uninstall.</string>
     <string name="ahu_keys_title">Keys and steering wheel buttons</string>
     <string name="ahu_keys_desc">Tap an action, then press the key or steering wheel button to assign. The navigation keys work wherever no text is being typed. W, A, S and D move, E selects and Q goes back by default.</string>
     <string name="ahu_keys_press">Press a key now</string>
@@ -4885,4 +4885,26 @@
     <string name="ahu_nav_right">Move right</string>
     <string name="ahu_nav_select">Select</string>
     <string name="ahu_nav_back">Back</string>
+    <string name="sd_card_audio_storage">SD card (app storage)</string>
+    <string name="sd_card_audio_storage_desc">Store audio on removable storage. Downloads are moved when this is selected; existing cache stays until evicted. Android deletes these files when the app is uninstalled. Keep the card inserted for offline playback.</string>
+    <string name="playlist_folders">Playlist folders</string>
+    <string name="playlist_folder_name">Folder name</string>
+    <string name="playlist_folder_create">Create folder</string>
+    <string name="playlist_folder_manage">Choose playlists</string>
+    <string name="playlist_folder_done">Done</string>
+    <string name="playlist_folder_empty">No playlists in this folder. Choose playlists to add them.</string>
+    <string name="playlist_folders_empty">Create a folder to organise your playlists locally.</string>
+    <string name="playlist_folder_delete_question">Delete this folder? The playlists inside it will be kept.</string>
+    <string name="playlist_folder_play_all">Play all</string>
+    <string name="playlist_folder_reorder">Drag to reorder</string>
+    <string name="playlist_folder_unavailable">Some playlists are unavailable in this library. Their folder references are kept.</string>
+    <string name="playlist_manual_order_hint">Choose Manual in the library sort menu, then drag a cover or use its move actions to reorder playlists.</string>
+    <string name="playlist_folder_load_failed">Could not load the folder. No playlists were changed.</string>
+    <string name="playlist_folder_no_playlists">No saved playlists available. Add a playlist to your library first.</string>
+    <plurals name="playlist_folder_count">
+        <item quantity="one">%1$d playlist</item>
+        <item quantity="other">%1$d playlists</item>
+    </plurals>
+    <string name="playlist_folder_no_playable_songs">No playable songs are available in this folder.</string>
+    <string name="playlist_folder_no_offline_songs">No downloaded songs are available in this folder. Download songs from its playlists first.</string>
 </resources>

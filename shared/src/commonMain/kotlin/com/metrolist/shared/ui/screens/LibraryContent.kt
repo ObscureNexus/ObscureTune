@@ -293,6 +293,7 @@ fun LibraryContent(
     onSearchDescendingChange: (Boolean) -> Unit = {},
     onPlayAlbum: ((AlbumItem) -> Unit)? = null,
     presentation: LibraryPresentation = remember { LibraryPresentation() },
+    playlistOrganization: (LazyGridScope.() -> Unit)? = null,
 ) {
     val currentSongIdState = rememberUpdatedState(currentSongId)
     val isPlayingState = rememberUpdatedState(isPlaying)
@@ -558,6 +559,9 @@ fun LibraryContent(
                                     onGridViewChange = onGridViewChange,
                                 )
                             }
+                        }
+                        if (playlistOrganization != null && (effectiveFilter == null || effectiveFilter == LibraryFilter.PLAYLISTS)) {
+                            playlistOrganization()
                         }
                         if (onSearchQueryChange != null) {
                             item(key = "library_search", contentType = "search", span = { GridItemSpan(maxLineSpan) }) {

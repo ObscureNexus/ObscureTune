@@ -239,3 +239,5 @@ val AndroidStorageAuditLocationKey = "androidStorageAuditLocation"
 val AndroidLastTrackedPlaylistSyncKey = "androidLastTrackedPlaylistSync"
 val PlaybackClientStatsJsonKey = "playbackClientStatsJson"
 val PlaybackClientStatsLaunchesKey = "playbackClientStatsLaunches"
+
+val LibraryPlaylistFoldersKey = "libraryPlaylistFolders"

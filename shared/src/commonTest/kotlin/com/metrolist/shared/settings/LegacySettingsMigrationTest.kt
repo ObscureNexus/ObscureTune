@@ -14,6 +14,20 @@ import com.russhwolf.settings.Settings as KmpSettings
 
 class LegacySettingsMigrationTest {
     @Test
+    fun backupRestoresFolderNamesMembershipAndPlaylistOrderWithoutResolvingReferences() {
+        val original = Settings(MapSettings())
+        val folders =
+            listOf(
+                PlaylistFolder("folder-one", "Road trips", listOf("local_first", "remote_not_loaded", "local_last")),
+                PlaylistFolder("folder-two", "Empty folder"),
+            )
+        original.libraryPlaylistFolders = encodePlaylistFolders(folders)
+        val restored = Settings(MapSettings())
+        restored.importBackupSettings(original.exportBackupSettings())
+        assertEquals(folders, decodePlaylistFolders(restored.libraryPlaylistFolders))
+    }
+
+    @Test
     fun legacyLocaleSentinelsAreRepairedEvenAfterEarlierMigrations() {
         for (version in listOf(0, 2, 11, 14)) {
             for (sentinel in listOf("SYSTEM_DEFAULT", "system", "SYSTEM")) {

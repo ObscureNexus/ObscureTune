@@ -54,10 +54,12 @@ ObscureTune is an Android player for YouTube Music, built for tablets, car head 
 - **Listen with or without an account:** search and play songs, albums, playlists and artists with background playback and no ads; sign in for your YouTube Music library, liked songs and history.
 - **Audio controls:** MetroEQ presets and AutoEQ, volume boost up to +12 dB, loudness normalisation, gapless album playback and crossfade. Choose separate quality levels for mobile data and downloads.
 - **Save a queue for later:** keep up to twenty named queues, preserving their displayed track order and the track that was playing, so you can return to a shuffled playlist.
+- **Organise playlists:** choose Manual sorting and drag covers to set your library order. Create local playlist folders shown directly in the library, reorder their contents and play or shuffle them from their entries. [Folder guide](docs/playlist-folders.md).
 - **Local library first:** stored library data appears immediately, with sync indicators. A slow playlist refresh falls back to the stored copy after eight seconds; eligible playlists refresh on an unmetered connection.
 - **Offline listening:** a downloaded-only library filter, Wi-Fi-only downloads and an offline mode. Save downloads in private storage, the shared music folder or a chosen folder, including an SD card offered by the system picker.
+- **SD-card storage:** choose removable storage for downloads and the audio cache in Settings → Storage. Existing downloads move to the selected location; new cache files use it too. Android removes app-specific files on uninstall; choose a custom folder for downloads you want to keep. [Storage details](docs/audio-cache.md#removable-storage-on-android).
 - **Useful playlist shortcuts:** sort by listening time, keep Play next tracks in insertion order, and find the last playlist used first and already selected when adding another song.
-- **Shared backup folder:** choose a folder shared through a service such as Syncthing. The app keeps one backup file there and asks before restoring a newer backup from another device.
+- **Shared backup folder:** sync library and settings through Syncthing, with confirmation before restoring from another device. Backups include most saved service credentials, no audio files, and are not encrypted by ObscureTune.
 - **Private session:** pause local listening history, YouTube history sync and scrobbling while it is active.
 
 ## Head units and customisation

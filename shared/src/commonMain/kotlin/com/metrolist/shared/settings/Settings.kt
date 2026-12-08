@@ -110,6 +110,7 @@ import com.metrolist.shared.constants.LastRemoteLibraryItemKeysJsonKey
 import com.metrolist.shared.constants.LibraryGridColumnsKey
 import com.metrolist.shared.constants.LibraryManualOrderKey
 import com.metrolist.shared.constants.LibraryPinchColumnsKey
+import com.metrolist.shared.constants.LibraryPlaylistFoldersKey
 import com.metrolist.shared.constants.LibraryPlaylistOrderKey
 import com.metrolist.shared.constants.LibrarySortDirectionKey
 import com.metrolist.shared.constants.LibrarySortingByFilterKey
@@ -661,6 +662,7 @@ class Settings(
     var maxSongCacheSize by preference(1024)
     var maxImageCacheSize by preference(512)
     var audioCacheLocation by preference("INTERNAL")
+    var removableAudioStoragePath by preference("")
     var downloadLocation by preference("INTERNAL")
     var customDownloadPath by preference("")
     var autoDownloadOnLike by preference(false)
@@ -831,6 +833,7 @@ class Settings(
     )
     var libraryContentSort by preference(LibraryContentSort.RECENTLY_ADDED)
     var libraryManualOrder by preference(LibraryManualOrderKey, "")
+    var libraryPlaylistFolders by preference(LibraryPlaylistFoldersKey, "[]")
     var playlistPickerSort by preference(PlaylistPickerSortKey, PlaylistPickerSort.LIBRARY)
     var playlistPickerSortDirection by preference(PlaylistPickerSortDirectionKey, SortDirection.ASCENDING)
     var playlistEditLock by preference(PlaylistEditLockKey, true)
@@ -1491,6 +1494,7 @@ class Settings(
                     "aiSlopBlocklistUpdatedAt",
                     SpeedDialArtworkRefreshTimesKey,
                     "customDownloadPath",
+                    "removableAudioStoragePath",
                     "knownUploadIdsJson",
                     "hasNewUploads",
                     "desktopOnboardingComplete",

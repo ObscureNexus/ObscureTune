@@ -4,6 +4,8 @@ To install the app, use the [installation guide](install/README.md) and the [And
 
 Start with [development.md](development.md) to build the app and find the code for your change. Then run the relevant [checks](checks.md). Read [strings.md](strings.md) when adding UI text or changing translations.
 
+For the Android architecture map and maintenance boundaries, see [ARCHITECTURE.md](ARCHITECTURE.md).
+
 Contributor rules are in [AGENTS.md](../AGENTS.md).
 
 ## References for specific changes
@@ -14,6 +16,7 @@ Read these when working on the corresponding feature. They are not prerequisites
 | --- | --- |
 | Package-manager recipes and distribution automation | [Distribution](distribution.md) |
 | Artwork, animated covers and system colors | [Rendering](rendering.md) |
+| Playlist folders and manual library ordering | [Playlist folders](playlist-folders.md) |
 | Media menus, action ownership and platform differences | [Media menus](media-menus.md) |
 | YouTube integration, pagination and live tests | [InnerTube](innertube.md) |
 | Cache, downloads and storage safety | [Audio caching](audio-cache.md) |

@@ -802,8 +802,11 @@ class AudioCacheManager(
                             }
 
                             else -> {
-                                LegacyAudioFile.fromPath(context, entry.filePath) != null ||
-                                    (!isContentUri(entry.filePath) && File(entry.filePath).parentFile == internalDirectory(KIND_DOWNLOAD))
+                                (
+                                    Settings.shared.downloadLocation == LOCATION_INTERNAL &&
+                                        LegacyAudioFile.fromPath(context, entry.filePath) != null
+                                ) ||
+                                    (!isContentUri(entry.filePath) && File(entry.filePath).parentFile == audioDirectory(KIND_DOWNLOAD))
                             }
                         }
                     if (alreadyMigrated) return@forEach
@@ -849,7 +852,7 @@ class AudioCacheManager(
                                 }
 
                                 else -> {
-                                    moveAudioToDirectory(sourceFile, internalDirectory(KIND_DOWNLOAD), "$safeId$extension")
+                                    moveAudioToDirectory(sourceFile, audioDirectory(KIND_DOWNLOAD), "$safeId$extension")
                                 }
                             }
                         }) { storedPath ->
@@ -1474,6 +1477,24 @@ class AudioCacheManager(
         if (reservedBytes > 0L && currentSize + reservedBytes > maxBytes) throw InsufficientAudioStorageException()
     }
 
+    fun removableAudioStorageDirectory(): File? =
+        context.getExternalFilesDirs(Environment.DIRECTORY_MUSIC).filterNotNull().firstOrNull {
+            Environment.isExternalStorageRemovable(it) && Environment.getExternalStorageState(it) == Environment.MEDIA_MOUNTED
+        }
+
+    fun selectRemovableAudioStorage(): Boolean {
+        val directory = removableAudioStorageDirectory() ?: return false
+        Settings.shared.removableAudioStoragePath = directory.absolutePath
+        return true
+    }
+
+    private fun removableDirectory(kind: String): File {
+        val path = Settings.shared.removableAudioStoragePath
+        // A portable backup does not include the device-specific volume path.
+        if (path.isBlank()) return internalDirectory(kind)
+        return File(path, if (kind == KIND_DOWNLOAD) "downloads" else "audio_cache")
+    }
+
     private fun internalDirectory(kind: String): File = File(context.filesDir, if (kind == KIND_DOWNLOAD) "downloads" else "audio_cache")
 
     @Suppress("DEPRECATION")
@@ -1495,6 +1516,7 @@ class AudioCacheManager(
         when (kind) {
             KIND_DOWNLOAD -> {
                 when (Settings.shared.downloadLocation) {
+                    LOCATION_SD_CARD -> removableDirectory(kind)
                     LOCATION_SHARED_MEDIA -> sharedMediaDirectory(kind)
                     else -> internalDirectory(kind)
                 }
@@ -1502,6 +1524,7 @@ class AudioCacheManager(
 
             else -> {
                 when (Settings.shared.audioCacheLocation) {
+                    LOCATION_SD_CARD -> removableDirectory(kind)
                     LOCATION_SHARED_MEDIA -> sharedMediaDirectory(kind)
                     else -> internalDirectory(kind)
                 }
@@ -1745,6 +1768,7 @@ class AudioCacheManager(
         const val LOCATION_INTERNAL = "INTERNAL"
         const val LOCATION_SHARED_MEDIA = "SHARED_MEDIA"
         const val LOCATION_CUSTOM = "CUSTOM"
+        const val LOCATION_SD_CARD = "SD_CARD"
 
         fun formatDocumentTreeUriLabel(
             uriString: String,

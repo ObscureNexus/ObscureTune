@@ -12,6 +12,12 @@ Readers hold leases. Clearing a cache removes future lookup without deleting byt
 
 Pre-cache resolves upcoming tracks without taking playback ownership. Preserve queue occurrence identity, cancellation and the configured storage limit. A track change or reordered queue must not publish an obsolete next-track result.
 
+## Removable storage on Android
+
+In Settings → Storage, Download location and Song cache location offer “SD card (app storage)” when Android reports mounted removable storage. This uses the first mounted removable volume exposed by Android (which may also be a USB drive). Downloads and streamed audio use separate app-specific directories on that volume, without a broad storage permission. The selected volume path is retained on this device; removing the card does not redirect new writes to internal storage. The path is excluded from portable backups. If no volume path is configured after restoring a backup, audio uses internal storage until a card is selected.
+
+Changing Download location migrates existing downloads through the normal validated publication flow; a failed move retains the original entry for retry. Changing Song cache location affects new cache writes; older entries remain readable at their recorded paths until eviction. Keep the volume inserted for offline playback. Android removes app-specific storage when the app is uninstalled. For downloads that should survive uninstall, use Custom folder and select a folder on the SD card through Android's document picker instead.
+
 ## Downloads
 
 Restore download queues before accepting mutations or draining work. Retain completed files when a later transfer or metadata write fails. Preserve existing destinations during replacement and migration. Reconcile missing files without replacing complete remote playlist membership with an offline snapshot.
@@ -63,3 +69,5 @@ Finite MP4/WebM files and supported finite HLS playlists have a 32 MiB per-file 
 Run affected [platform checks](checks.md#platform-checks). Use disposable storage to check cold-cache completion, seeks, crossfades, cache clear during capture, low disk space, failed migration and each download destination. On iOS, check that throttled capture does not block unrelated playback or republish after clear.
 
 On desktop, Auto download saved albums and playlists starts downloads only after saving succeeds. Albums finish loading their remaining tracks first. Playlists use complete stored membership or load all pages, and downloads continue after leaving the collection page. Unavailable and blocked songs are filtered through the normal download path.
+
+Verification of the removable-storage option: Debug packaging and both ktlint checks passed on 8 December 2026. Physical SD-card/USB storage, card removal, migration and restoration onto a different device have not been exercised on hardware.

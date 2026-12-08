@@ -19,6 +19,13 @@ object MetrolistIcons {
         )
     }
 
+    val Folder: ImageVector by lazy {
+        materialSymbol(
+            name = "Outlined.Folder",
+            pathData = "M160,-160Q127,-160 103.5,-183.5Q80,-207 80,-240V-720Q80,-753 103.5,-776.5Q127,-800 160,-800H400L480,-720H800Q833,-720 856.5,-696.5Q880,-673 880,-640V-240Q880,-207 856.5,-183.5Q833,-160 800,-160H160ZM160,-240H800V-640H447L367,-720H160V-240Z",
+        )
+    }
+
     object AutoMirrored {
         object Filled {
             val ArrowBack: ImageVector by lazy {

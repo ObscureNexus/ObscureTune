@@ -112,6 +112,8 @@ import com.metrolist.shared.generated.resources.import_playlist
 import com.metrolist.shared.generated.resources.local_playlist
 import com.metrolist.shared.generated.resources.more_options
 import com.metrolist.shared.generated.resources.new_playlist
+import com.metrolist.shared.generated.resources.playlist_folder_no_offline_songs
+import com.metrolist.shared.generated.resources.playlist_folder_no_playable_songs
 import com.metrolist.shared.generated.resources.playlist_name
 import com.metrolist.shared.generated.resources.remove_from_library
 import com.metrolist.shared.generated.resources.rename
@@ -132,7 +134,10 @@ import com.metrolist.shared.settings.HiddenLibraryItem
 import com.metrolist.shared.settings.HiddenLibraryItemType
 import com.metrolist.shared.settings.HiddenLibraryItems
 import com.metrolist.shared.settings.LibraryFilterType
+import com.metrolist.shared.settings.PlaylistFolder
 import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.settings.decodePlaylistFolders
+import com.metrolist.shared.settings.encodePlaylistFolders
 import com.metrolist.shared.settings.initialLibraryFilter
 import com.metrolist.shared.state.GlobalYouTubeRepository
 import com.metrolist.shared.state.SongLikeState
@@ -176,6 +181,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 import org.jetbrains.compose.resources.stringResource
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
+import java.util.UUID
 
 @OptIn(
     ExperimentalMaterial3Api::class,
@@ -200,6 +206,8 @@ fun LibraryScreen(
     val sharePodcastText = stringResource(Res.string.share_podcast)
     val shareSongText = stringResource(Res.string.share_song)
     val errorOccurredText = stringResource(Res.string.error_occurred)
+    val folderNoPlayableSongsText = stringResource(Res.string.playlist_folder_no_playable_songs)
+    val folderNoOfflineSongsText = stringResource(Res.string.playlist_folder_no_offline_songs)
 
     val playerConnection = LocalPlayerConnection.current
     val isGuestPlaybackLocked by AndroidListenTogetherManager.isGuestPlaybackLockedFlow.collectAsStateWithLifecycle()
@@ -230,6 +238,14 @@ fun LibraryScreen(
         }
     }
     var showNewPlaylistMenu by remember { mutableStateOf(false) }
+    var showCreateFolder by rememberSaveable { mutableStateOf(false) }
+    var selectedFolderId by rememberSaveable { mutableStateOf<String?>(null) }
+    var busyFolderId by remember { mutableStateOf<String?>(null) }
+    val storedFolders = Settings.shared.libraryPlaylistFolders
+    val decodedFolders = remember(storedFolders) { runCatching { decodePlaylistFolders(storedFolders) } }
+    val playlistFolders = decodedFolders.getOrDefault(emptyList())
+    val folderPlaylists = uiState.items.filterIsInstance<PlaylistItem>().distinctBy { it.id.removePrefix("VL") }
+
     var selectedFilter by
         remember {
             mutableStateOf(
@@ -453,6 +469,51 @@ fun LibraryScreen(
         }
     }
 
+    fun playFolder(
+        folder: PlaylistFolder,
+        shuffle: Boolean,
+    ) {
+        if (busyFolderId != null) return
+        busyFolderId = folder.id
+        navigationScope.launch {
+            try {
+                val available = folderPlaylists.associateBy { it.id.removePrefix("VL") }
+                val offline = Settings.shared.offlineMode || !networkAvailable
+                val songs =
+                    folder.playlistIds.mapNotNull { available[it.removePrefix("VL")] }.flatMap { playlist ->
+                        if (offline) {
+                            // Library entries expose browse IDs; playlist_song_map uses the stored primary key.
+                            val storedPlaylist = database.dao().findPlaylistEntity(playlist.id) ?: return@flatMap emptyList<SongItem>()
+                            database
+                                .dao()
+                                .playlistSongs(storedPlaylist.id)
+                                .first()
+                                .map { it.song.toSongItem() }
+                                .filter { it.isKeptOffline() }
+                        } else {
+                            loadSongs(playlist)
+                        }
+                    }
+                if (!currentRootActive) return@launch
+                if (songs.isEmpty()) {
+                    Toast.makeText(context, if (offline) folderNoOfflineSongsText else folderNoPlayableSongsText, Toast.LENGTH_LONG).show()
+                    return@launch
+                }
+                if (shuffle) {
+                    playerConnection?.shuffleQueue(songs, queueTitle = folder.name, finite = true)
+                } else {
+                    playerConnection?.playQueue(songs, queueTitle = folder.name, finite = true, shuffleModeEnabled = false)
+                }
+            } catch (error: CancellationException) {
+                throw error
+            } catch (_: Exception) {
+                Toast.makeText(context, errorOccurredText, Toast.LENGTH_SHORT).show()
+            } finally {
+                busyFolderId = null
+            }
+        }
+    }
+
     val onFilterChange: (LibraryFilter?) -> Unit = {
         selectedFilter = it
         Settings.shared.libraryFilter =
@@ -490,6 +551,16 @@ fun LibraryScreen(
             }
         } else {
             LibraryContent(
+                playlistOrganization = {
+                    playlistFoldersSection(
+                        folders = playlistFolders,
+                        failedToRead = decodedFolders.isFailure,
+                        busyFolderId = busyFolderId,
+                        onCreate = { showCreateFolder = true },
+                        onOpen = { selectedFolderId = it.id },
+                        onPlay = ::playFolder,
+                    )
+                },
                 presentation = viewModel.presentation,
                 text = libraryContentText(),
                 items = uiState.items.let { all -> if (Settings.shared.libraryDownloadedOnly) all.filter { it.isKeptOffline() } else all },
@@ -585,6 +656,40 @@ fun LibraryScreen(
                 scrollState = activeLibraryGridState,
             )
         }
+    }
+
+    if (showCreateFolder && rootActive && decodedFolders.isSuccess) {
+        PlaylistFolderNameDialog(
+            creating = true,
+            onDismiss = { showCreateFolder = false },
+            onSave = { name ->
+                val created = PlaylistFolder(UUID.randomUUID().toString(), name)
+                Settings.shared.libraryPlaylistFolders = encodePlaylistFolders(playlistFolders + created)
+                showCreateFolder = false
+                selectedFolderId = created.id
+            },
+        )
+    }
+    playlistFolders.firstOrNull { it.id == selectedFolderId }?.takeIf { rootActive }?.let { folder ->
+        PlaylistFolderDialog(
+            folder = folder,
+            playlists = folderPlaylists,
+            busy = busyFolderId != null,
+            onDismiss = { selectedFolderId = null },
+            onUpdate = { updated ->
+                Settings.shared.libraryPlaylistFolders =
+                    encodePlaylistFolders(playlistFolders.map { if (it.id == updated.id) updated else it })
+            },
+            onDelete = {
+                Settings.shared.libraryPlaylistFolders = encodePlaylistFolders(playlistFolders.filterNot { it.id == folder.id })
+                selectedFolderId = null
+            },
+            onOpenPlaylist = { playlist ->
+                selectedFolderId = null
+                onNavigateToPlaylist(playlist.id, playlist.thumbnail)
+            },
+            onPlay = { playFolder(folder, it) },
+        )
     }
 
     menuItem?.takeIf { rootActive }?.let { (hiddenItem, item) ->

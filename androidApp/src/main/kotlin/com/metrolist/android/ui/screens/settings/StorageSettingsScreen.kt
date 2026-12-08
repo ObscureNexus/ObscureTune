@@ -95,6 +95,8 @@ import com.metrolist.shared.generated.resources.music_video_quality_desc
 import com.metrolist.shared.generated.resources.music_video_quality_resolution
 import com.metrolist.shared.generated.resources.ok
 import com.metrolist.shared.generated.resources.retry
+import com.metrolist.shared.generated.resources.sd_card_audio_storage
+import com.metrolist.shared.generated.resources.sd_card_audio_storage_desc
 import com.metrolist.shared.generated.resources.select_download_directory
 import com.metrolist.shared.generated.resources.settings_download_folder_summary
 import com.metrolist.shared.generated.resources.song_cache
@@ -206,7 +208,11 @@ fun StorageSettingsScreen(
     var maxAnimatedCoverCacheSize by remember { mutableIntStateOf(Settings.shared.animatedArtworkCacheSize) }
     var cacheLimitRequestId by remember { mutableIntStateOf(0) }
 
-    val selectDownloadLocation: (String) -> Unit = { location ->
+    val selectDownloadLocation: (String) -> Unit = selectLocation@{ location ->
+        if (location == AudioCacheManager.LOCATION_SD_CARD && !audioCacheManager.selectRemovableAudioStorage()) {
+            storageOperationFailed = true
+            return@selectLocation
+        }
         Settings.shared.downloadLocation = location
         downloadLocation = location
         migrationFailed = false
@@ -702,6 +708,10 @@ fun StorageSettingsScreen(
                                 title = stringResource(Res.string.download_location),
                                 description =
                                     when (downloadLocation) {
+                                        AudioCacheManager.LOCATION_SD_CARD -> {
+                                            stringResource(Res.string.sd_card_audio_storage_desc)
+                                        }
+
                                         AudioCacheManager.LOCATION_SHARED_MEDIA -> {
                                             audioCacheManager.downloadDirectoryLabel(
                                                 stringResource(Res.string.song_cache_location_internal),
@@ -729,10 +739,21 @@ fun StorageSettingsScreen(
                                         AudioCacheManager.LOCATION_INTERNAL,
                                         AudioCacheManager.LOCATION_SHARED_MEDIA,
                                         AudioCacheManager.LOCATION_CUSTOM,
-                                    ),
+                                    ) +
+                                        if (audioCacheManager.removableAudioStorageDirectory() != null ||
+                                            downloadLocation == AudioCacheManager.LOCATION_SD_CARD
+                                        ) {
+                                            listOf(AudioCacheManager.LOCATION_SD_CARD)
+                                        } else {
+                                            emptyList()
+                                        },
                                 selectedOption = downloadLocation,
                                 optionToString = {
                                     when (it) {
+                                        AudioCacheManager.LOCATION_SD_CARD -> {
+                                            stringResource(Res.string.sd_card_audio_storage)
+                                        }
+
                                         AudioCacheManager.LOCATION_SHARED_MEDIA -> {
                                             stringResource(
                                                 Res.string.song_cache_location_shared_media,
@@ -874,6 +895,10 @@ fun StorageSettingsScreen(
                                 title = stringResource(Res.string.song_cache_location),
                                 description =
                                     when (audioCacheLocation) {
+                                        AudioCacheManager.LOCATION_SD_CARD -> {
+                                            stringResource(Res.string.sd_card_audio_storage_desc)
+                                        }
+
                                         AudioCacheManager.LOCATION_SHARED_MEDIA -> {
                                             stringResource(
                                                 Res.string.song_cache_location_shared_media_desc,
@@ -884,11 +909,21 @@ fun StorageSettingsScreen(
                                             stringResource(Res.string.song_cache_location_internal_desc)
                                         }
                                     },
-                                options = listOf(AudioCacheManager.LOCATION_INTERNAL, AudioCacheManager.LOCATION_SHARED_MEDIA),
+                                options =
+                                    listOf(AudioCacheManager.LOCATION_INTERNAL, AudioCacheManager.LOCATION_SHARED_MEDIA) +
+                                        if (audioCacheManager.removableAudioStorageDirectory() != null ||
+                                            audioCacheLocation == AudioCacheManager.LOCATION_SD_CARD
+                                        ) {
+                                            listOf(AudioCacheManager.LOCATION_SD_CARD)
+                                        } else {
+                                            emptyList()
+                                        },
                                 selectedOption = audioCacheLocation,
                                 optionToString = {
                                     stringResource(
-                                        if (it ==
+                                        if (it == AudioCacheManager.LOCATION_SD_CARD) {
+                                            Res.string.sd_card_audio_storage
+                                        } else if (it ==
                                             AudioCacheManager.LOCATION_SHARED_MEDIA
                                         ) {
                                             Res.string.song_cache_location_shared_media
@@ -897,7 +932,13 @@ fun StorageSettingsScreen(
                                         },
                                     )
                                 },
-                                onOptionSelected = { location ->
+                                onOptionSelected = selectCache@{ location ->
+                                    if (location == AudioCacheManager.LOCATION_SD_CARD &&
+                                        !audioCacheManager.selectRemovableAudioStorage()
+                                    ) {
+                                        storageOperationFailed = true
+                                        return@selectCache
+                                    }
                                     Settings.shared.audioCacheLocation = location
                                     audioCacheLocation = Settings.shared.audioCacheLocation
                                 },

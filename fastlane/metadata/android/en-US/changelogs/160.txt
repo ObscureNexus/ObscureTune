@@ -1,0 +1,5 @@
+Update checking is now on by default. If you switched it off before, it stays off.
+Library refreshes at every start; favourite stars match saved playlists.
+Player menu: sleep timer, video, private session and volume.
+SD-card storage for downloads and audio cache; downloads move when changing location. App files are removed on uninstall.
+Local playlist folders with Play/Shuffle, ordering, rename and backups. Manual library ordering by dragging covers.

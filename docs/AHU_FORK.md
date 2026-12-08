@@ -670,6 +670,9 @@ Source: the review in `docs/REPO_VALIDATION.md` (local, untracked). Applied:
 
 - The existing updater of Metrolist (`AppUpdateManager`, Settings → Updates) is switched on (`UPDATER_ENABLED=true`) and points at `github.com/ObscureNexus/ObscureTune/releases`; it offers the newest stable release with the changelog from the release text, downloads the APK named `ObscureTune-<version>.apk`, checks it against the SHA-256 digest GitHub lists for the asset and installs it through the system installer. Nightly builds are removed (there are none); the update cache source was renamed so old upstream data is dropped.
 - **Off by default:** `checkForUpdates` now starts as false (it was true), so a fresh install contacts GitHub only after the user switches the check on or presses "Check for updates". The switch carries a description saying what is sent. The in-app privacy statement and the README name the check.
+- **Changed after 1.0.4** (`dba53e1e9`): update checking now defaults to on. Existing saved choices are retained. The off-by-default description above records the 1.0.2 behavior. Favourites now match saved playlists with or without the VL prefix, and Library refreshes at every startup.
+- Also after 1.0.4 (`b8f15fbdb`), the player menu gained sleep timer, video, private session and volume actions. These changes are included in the draft release notes for versionCode 160.
+
 - Checked end to end on the API 36 emulator: a release build 1.0.0 (versionCode 150, own key) found 1.0.1 (13.6 MB, changelog from the release), downloaded it, verified the digest, asked for the permission to install apps and updated itself to 1.0.1. Not checked: root/Shizuku install methods, the automatic install, a real device, a release with a wrong digest (the failure text exists upstream, not triggered here).
 - The tab bar of the player pane keeps scrolling sideways when its tabs do not fit; the tabs now take the width of their label (84 dp at least), so the last tab (Comments) is fully visible at the end of the scroll on a phone. Before, the label was cut at the right edge.
 
@@ -702,3 +705,52 @@ Source: the review in `docs/REPO_VALIDATION.md` (local, untracked). Applied:
 - README restructured around features and differences; privacy, credits, terms and contact moved to docs/PROJECT_INFO.md, with the non-affiliation line and the contact kept in the README. A collapsible screenshot gallery was added.
 
 - 1.0.4: the playlist a queue came from is saved with the queue; Remove from playlist for a queue selection; stored playlists open in the order YouTube returned last; toast crash fixed; crash screen follows the theme.
+
+## SD-Karten für Downloads und Audiocache (unveröffentlicht)
+
+- Einstellungen → Speicher bietet app-eigenen Wechselspeicher für Downloads und Audiocache an. Android kann dort auch einen USB-Datenträger melden; gewählt wird der erste eingehängte Wechseldatenträger.
+- Downloads werden über die bestehende Migrationslogik verschoben; der Cacheort gilt für neue Dateien. Bei entfernter Karte bleibt der gespeicherte Pfad erhalten. Android löscht app-eigene Dateien bei der Deinstallation; für dauerhaft erhaltene Downloads kann weiterhin ein eigener Ordner über den Dateipicker gewählt werden.
+- Der gerätespezifische Pfad wird von portablen Backups ausgeschlossen. Fehlt er nach einer Wiederherstellung, wird interner Speicher verwendet, bis wieder eine Karte gewählt wird.
+- Prüfung: Debug-Build und beide ktlint-Prüfungen auch nach der Backup-Korrektur erfolgreich (8. Dezember 2026). Hardwareprüfung mit SD-Karte/USB, Entnahme und Wiederherstellung auf einem anderen Gerät steht aus.
+- Release-Notiz für den nächsten versionCode: `fastlane/metadata/android/en-US/changelogs/160.txt`; Versionsnummer und versionCode sind unverändert.
+
+## Lokale Playlistordner und manuelle Sortierung (unveröffentlicht)
+
+- Bestehende Bibliothekssortierung „Manuell“ verwendet weiterhin gespeicherte Reihenfolge und Ziehen am Cover samt Verschiebeaktionen. Die Ordnerverwaltung erläutert diese Bedienung.
+- Bibliothek → Alle/Playlists → Playlist folders: Ordner anlegen, umbenennen, nach Bestätigung löschen und Playlists mehreren Ordnern zuordnen. Das Löschen entfernt ausschließlich den Ordner.
+- Ordnerinhalte können per Griff oder Auf/Ab-Aktion sortiert werden. Alle abspielen/Shuffle lädt die verfügbaren Playlists in eine gemeinsame Queue; offline werden heruntergeladene Titel aus der gespeicherten Zuordnung verwendet.
+- Einstellungen sichern Ordnernamen, Referenzen und Reihenfolgen im vorhandenen Backup. Nicht verfügbare Playlistreferenzen bleiben erhalten. Unlesbare Ordnerdaten werden nicht durch eine leere Liste überschrieben.
+- Bedienung und Grenzen: [playlist-folders.md](playlist-folders.md). Keine Versionsänderung.
+
+Prüfung der Ordner: Debug-Build und beide ktlint-Prüfungen erfolgreich; 35 Settings-Migrationstests einschließlich Ordner-Backup bestanden. API-36-Emulator: Anlegen, Zuordnen zweier lokaler Testplaylists, Persistenz nach Neustart, Verschiebeaktion und Ziehgriff sowie Ordnerlöschen ohne Playlistverlust geprüft. Kombinierte Wiedergabe mit befüllten Playlists und Offline-Wiedergabe noch nicht manuell geprüft; Details in der Bedienungsdoku.
+
+### Ordnerbedienung überarbeitet (unveröffentlicht)
+
+- Eigener Ordnerabschnitt in Bibliothek → Alle/Playlists mit Symbol, Playlistanzahl und direktem Play/Shuffle pro Eintrag.
+- Create folder öffnet nur einen Namensdialog. Ordneransicht und Verwaltungsmenü sind davon getrennt; die gewählte Ordner-ID und Verwaltungsmodi werden bei Konfigurationsänderungen erhalten.
+- Sichtbar bleibt pro Playlist nur der Ziehgriff (lang drücken). Tippen öffnet Auf/Ab im Menü; beide Aktionen stehen auch für Barrierefreiheit bereit.
+- Speicherung, Backup und Playlistreferenzen verwenden das bestehende Format weiter.
+
+Prüfung der überarbeiteten Bedienung: Debug-Build und beide ktlint-Prüfungen erfolgreich. Auf API 36 mit Debug-App: separaten Anlegen-Dialog, Bibliothekseintrag samt Anzahl, Öffnen, Verwaltungsmenü und Umbenennen geprüft; dieselbe Ordneransicht blieb beim Wechsel von Quer- auf Hochformat geöffnet. Langdruck-Menü und Barrierefreiheitsaktionen mit befülltem Ordner noch nicht erneut manuell geprüft.
+
+Abschluss: Ordnersymbol im finalen Debug-APK sichtbar geprüft, Testordner wieder entfernt, Emulatoranzeige auf 2560×1600/320 dpi zurückgesetzt. Direkte Ordnerwiedergabe mit befüllten Playlists bleibt ungeprüft.
+
+## Prüfprotokoll der Playlistordner (aus der Bedienungsanleitung übernommen)
+
+### Verification (8 December 2026)
+
+The initial folder implementation passed Debug packaging and both ktlint checks. All 35 tests in the existing settings migration suite passed, including a new backup round trip preserving folder names, playlist order and references to unavailable playlists. No UI test suite was added.
+
+Initial manual checks used only API 36 emulator-5554 with com.obscure.tune.debug, at 1024×600/240 dpi and 720×1280/320 dpi. A disposable folder and two empty local playlists were created; playlist assignment, persistence after APK replacement/restart, Move down and drag-handle reordering were observed. Deleting the folder preserved both playlists, which were then removed separately. The emulator display was restored to 2560×1600/320 dpi. These checks preceded the revised folder-entry and menu layout described above.
+
+The revised layout also passed Debug packaging and both ktlint checks. On the same API 36 debug emulator, the separate creation dialog, visible library entry with zero-playlist count, folder opening, management menu and rename dialog were exercised. Changing from 1024×600/240 dpi to 720×1280/320 dpi kept the renamed folder open. The corrected folder icon was verified in the final APK; the temporary folder was deleted and the display restored to 2560×1600/320 dpi. The revised long-press handle menu and its accessibility actions have not yet been exercised with populated folders.
+
+Combined playback/shuffle with populated remote playlists, offline folder playback, multiple-folder assignment and physical head-unit input remain unverified manually. Build and backup checks do not establish those runtime behaviors.
+
+## Korrekturen an Ordner-Offlinewiedergabe und Leerzustand (unveröffentlicht)
+
+- Ordner-Offlinewiedergabe löst die Bibliotheks-/YouTube-ID über findPlaylistEntity auf und liest die gespeicherte Mitgliedschaft mit deren interner Primärschlüssel-ID. Heruntergeladene Titel werden weiterhin über die bestehende Zuordnung geladen.
+- Keine spielbaren Titel beziehungsweise keine heruntergeladenen Titel im Offlinefall ergeben eigene Meldungen. Die Queue wird in diesen Fällen nicht ersetzt.
+- Die Bedienungsanleitung enthält nur Bedienung und Verhalten; das bisherige Prüfprotokoll steht hier.
+
+Prüfung dieser Korrektur (8. Dezember 2026): Offline-Debug-Build sowie Android- und Shared-ktlint erfolgreich, XML und Diff geprüft. Die Abweichung zwischen Browse-ID und interner ID ist anhand des DAO und Playlist-Modells belegt; dieser konkrete Offline-Fall und die neuen Toasts wurden nicht erneut im Emulator ausgeführt. Keine neuen Tests hinzugefügt oder bestehenden Tests in diesem Korrekturschritt ausgeführt.

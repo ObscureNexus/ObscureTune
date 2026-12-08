@@ -4,9 +4,9 @@ Back to the [README](../README.md).
 
 ## Privacy
 
-- No analytics and no crash reports. The app talks to YouTube Music for search, playback and downloads; if you sign in, the account cookies stay on the device.
-- Library, history, cache and settings are stored in the app's private storage, and so are downloads unless you choose the shared music folder or another folder; files there stay when you uninstall. Android's cloud backup does not include the library database.
-- Lyrics, Listen Together, Discord, scrobbling and the other online extras are off until you switch them on; only the comments tab, which reads public YouTube comments, is on by default. Artist pages ask Last.fm for names, photos and biographies only when you enable Scrobbling. With lyrics on, the title, artist, album and duration of the playing track go to the lyrics services you enabled. The comments tab reads public comments from YouTube.
+- No analytics and no crash reports. The app talks to YouTube Music for search, playback and downloads; sign-in cookies are stored in the app's secure settings and used for authenticated YouTube Music requests.
+- Library, history, settings and audio files are stored locally. Android cloud backup excludes the library database, secure settings and app-managed audio. Device-transfer rules exclude secure settings and app audio but allow the database; actual transfer depends on Android. Explicit ObscureTune backup ZIPs contain the database and settings but no audio files; settings include most saved service credentials, and the ZIPs are not encrypted by the app. Keep exported or synced backups private. Downloads in a shared music folder or another chosen location can remain after uninstall.
+- Listen Together, Discord, scrobbling, SponsorBlock and lyrics translation are off until enabled. The public comments tab and AI-artist blocklist are enabled by default; comments load from YouTube when opened and the blocklist downloads from GitHub. Artist pages use Last.fm for names, photos and biographies only when you enable Scrobbling. With lyrics on, the playing track's title, artist, album and duration go to the lyrics services you enabled.
 - The update check is on by default: once an hour the app asks the GitHub releases of this project whether a newer version exists, and nothing else. Switch it off under Settings → Updates.
 
 The full statement is in the app under Settings → Data → *Privacy statement*.
