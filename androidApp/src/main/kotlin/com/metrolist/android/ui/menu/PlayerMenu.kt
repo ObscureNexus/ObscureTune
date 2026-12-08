@@ -82,12 +82,14 @@ import com.metrolist.shared.generated.resources.music_video_resolution_current
 import com.metrolist.shared.generated.resources.music_video_resolution_desc
 import com.metrolist.shared.generated.resources.percent_symbol
 import com.metrolist.shared.generated.resources.playback_speed
+import com.metrolist.shared.generated.resources.private_session
 import com.metrolist.shared.generated.resources.queued_song
 import com.metrolist.shared.generated.resources.remove_download
 import com.metrolist.shared.generated.resources.remove_from_playlist
 import com.metrolist.shared.generated.resources.removed_dislike
 import com.metrolist.shared.generated.resources.removed_download
 import com.metrolist.shared.generated.resources.share
+import com.metrolist.shared.generated.resources.sleep_timer
 import com.metrolist.shared.generated.resources.song_details
 import com.metrolist.shared.generated.resources.suggested_to_host
 import com.metrolist.shared.generated.resources.system_equalizer_unavailable
@@ -95,9 +97,12 @@ import com.metrolist.shared.generated.resources.tempo_and_pitch
 import com.metrolist.shared.generated.resources.unknown
 import com.metrolist.shared.generated.resources.unknown_artist
 import com.metrolist.shared.generated.resources.unlike
+import com.metrolist.shared.generated.resources.video
 import com.metrolist.shared.generated.resources.volume
 import com.metrolist.shared.listentogether.ListenTogetherRoomRole
 import com.metrolist.shared.model.previewAspectRatio
+import com.metrolist.shared.playback.LocalPlayerSession
+import com.metrolist.shared.playback.SleepTimerState
 import com.metrolist.shared.settings.MusicVideoQuality
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.displayName
@@ -105,6 +110,7 @@ import com.metrolist.shared.settings.targetHeight
 import com.metrolist.shared.state.SongLikeState
 import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.ahu.Ahu
+import com.metrolist.shared.ui.ahu.AhuSleepTimerDialog
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.PlayerMenuAction
@@ -134,6 +140,7 @@ import com.metrolist.shared.ui.navigation.rememberNavigationMotion
 import com.metrolist.shared.ui.theme.ComponentShapes
 import com.metrolist.shared.utils.formatPlaybackSpeed
 import com.metrolist.shared.viewmodels.PlayerViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.pluralStringResource
@@ -195,6 +202,14 @@ fun PlayerMenu(
     val isTv = LocalIsTv.current
     val menuSheetState = rememberModalSheetState()
     var showPlaybackSpeed by remember { mutableStateOf(false) }
+    var showSleepTimer by remember { mutableStateOf(false) }
+    val sleepTimerState by (
+        LocalPlayerSession.current?.sleepTimerState ?: remember {
+            MutableStateFlow(
+                SleepTimerState(),
+            )
+        }
+    ).collectAsState()
     var showEqualizer by remember { mutableStateOf(false) }
     if (showEqualizer) {
         EqualizerDialog(
@@ -232,6 +247,10 @@ fun PlayerMenu(
                     }
                 },
         )
+        if (!isTv) return
+    }
+    if (showSleepTimer) {
+        AhuSleepTimerDialog(onDismiss = onDismiss)
         if (!isTv) return
     }
     var showVideoResolution by remember { mutableStateOf(false) }
@@ -316,8 +335,7 @@ fun PlayerMenu(
                                 item { PlayerMenuActionGroup(actions = extraActions) }
                             }
 
-                            // The volume lives in the audio panel of the player; the menu has no slider.
-                            if (!Ahu.carbon) {
+                            run {
                                 item {
                                     Card(
                                         modifier = Modifier.fillMaxWidth(),
@@ -624,6 +642,38 @@ fun PlayerMenu(
                                                 }
                                             }),
                                             tempoPitchMenuAction(Settings.shared.varispeed) { showPlaybackSpeed = true },
+                                            PlayerMenuAction(
+                                                icon = MetrolistIcons.Outlined.Bedtime,
+                                                title = stringResource(Res.string.sleep_timer),
+                                                selected = sleepTimerState.isActive,
+                                                onClick = {
+                                                    if (isTv) {
+                                                        showSleepTimer = true
+                                                    } else {
+                                                        coroutineScope.launch { if (menuSheetState.hide()) showSleepTimer = true }
+                                                    }
+                                                },
+                                            ),
+                                            PlayerMenuAction(
+                                                icon = MetrolistIcons.Filled.Movie,
+                                                title = stringResource(Res.string.video),
+                                                selected = uiState.isVideoModeActive,
+                                                onClick = {
+                                                    playerViewModel.toggleVideoMode()
+                                                    onDismiss()
+                                                },
+                                            ).takeIf { uiState.isVideoAvailable && !isInListenTogetherRoom },
+                                            PlayerMenuAction(
+                                                icon =
+                                                    if (Settings.shared.pauseListenHistory) {
+                                                        MetrolistIcons.Filled.VisibilityOff
+                                                    } else {
+                                                        MetrolistIcons.Filled.Visibility
+                                                    },
+                                                title = stringResource(Res.string.private_session),
+                                                selected = Settings.shared.pauseListenHistory,
+                                                onClick = { Settings.shared.pauseListenHistory = !Settings.shared.pauseListenHistory },
+                                            ),
                                         ),
                                 )
                             }

@@ -563,7 +563,7 @@ fun AhuPlayerPane(
 
 /** The sleep timer dialog, wired to the session the same way the full player does it. */
 @Composable
-private fun AhuSleepTimerDialog(onDismiss: () -> Unit) {
+fun AhuSleepTimerDialog(onDismiss: () -> Unit) {
     val session = LocalPlayerSession.current ?: return
     val state by session.sleepTimerState.collectAsState()
     SleepTimerDialog(
