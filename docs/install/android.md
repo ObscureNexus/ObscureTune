@@ -19,7 +19,7 @@ If the app is missing, report the phone and Android versions, the Android Auto a
 
 ## Update and uninstall
 
-[Export a backup](README.md#before-updating-or-uninstalling) first. Install an APK with the same app ID and signing key over the existing app. The in-app updater is switched off in this fork, so updates are installed by hand.
+[Export a backup](README.md#before-updating-or-uninstalling) first. Install an APK with the same app ID and signing key over the existing app. The in-app updater (Settings → Updates) checks this project's GitHub releases once an hour; you can switch that off and install updates by hand.
 
 Uninstalling removes private settings, library and downloads. Files exported to shared storage can remain; keep those and your backups before deleting data.
 

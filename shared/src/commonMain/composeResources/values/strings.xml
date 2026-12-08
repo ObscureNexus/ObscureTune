@@ -654,7 +654,7 @@
     <string name="ahu_sync_folder_saved">Saved to the sync folder</string>
     <string name="ahu_sync_folder_failed">The sync folder could not be written</string>
     <string name="ahu_sync_folder_uptodate">This device is up to date</string>
-    <string name="ahu_updates_auto_check_desc">Off by default. When on, the app asks GitHub once an hour whether a newer ObscureTune release exists; nothing else is sent.</string>
+    <string name="ahu_updates_auto_check_desc">On by default. The app asks GitHub once an hour whether a newer ObscureTune release exists; nothing else is sent.</string>
     <string name="ahu_comments_empty">No comments for this track</string>
     <string name="ahu_comments_load_more">Load more</string>
     <plurals name="ahu_comments_replies">
@@ -4864,13 +4864,13 @@
     <string name="ahu_player_buttons">Player buttons</string>
     <string name="ahu_player_buttons_desc">Tap a button to choose what it does. All ten buttons of the player follow this choice, including the large centre button; a function sits on one button at most.</string>
     <string name="privacy_statement_title">Privacy statement</string>
-    <string name="privacy_statement_intro">ObscureTune has no user account, no tracking and no analytics, and it sends no crash reports. It does not check for updates. Settings, library, history, downloads and sign-in data stay on this device.</string>
+    <string name="privacy_statement_intro">ObscureTune has no user account, no tracking and no analytics, and it sends no crash reports. It checks GitHub for new releases once an hour unless you switch that off under Settings → Updates. Settings, library, history, downloads and sign-in data stay on this device.</string>
     <string name="privacy_statement_youtube_title">YouTube Music</string>
     <string name="privacy_statement_youtube">Search, browsing, playback and downloads contact YouTube Music, which receives your requests and your IP address. If you sign in, the account cookies are stored on this device and sent to YouTube Music only. Cover art loads from YouTube image servers.</string>
     <string name="privacy_statement_lyrics_title">Lyrics</string>
     <string name="privacy_statement_lyrics">Lyrics are off until you enable them under Legacy features. Once enabled, the title, artist, album and duration of the playing track are sent to the lyrics services in the lyrics settings, all of which are enabled by default. Disable them there to stop these requests.</string>
     <string name="privacy_statement_optional_title">Optional services</string>
-    <string name="privacy_statement_optional">These stay off until you switch them on: Discord status, ListenBrainz scrobbling, Listen Together, SponsorBlock, lyrics translation, the artist blocklist download, the comments tab (asks YouTube for the comments of the playing video) and the automatic update check (asks GitHub for the newest ObscureTune release once an hour). Each one sends only the data it needs to its own server. Artist pages use Last.fm for artist names, photos and biographies only when Scrobbling is enabled under Legacy features.</string>
+    <string name="privacy_statement_optional">These stay off until you switch them on: Discord status, ListenBrainz scrobbling, Listen Together, SponsorBlock, lyrics translation, the artist blocklist download, and the comments tab (asks YouTube for the comments of the playing video). The automatic update check is on by default: it asks GitHub for the newest ObscureTune release once an hour and can be switched off under Settings → Updates. Each one sends only the data it needs to its own server. Artist pages use Last.fm for artist names, photos and biographies only when Scrobbling is enabled under Legacy features.</string>
     <string name="privacy_statement_local_title">Stored on this device</string>
     <string name="privacy_statement_local">Library, listening history, cache, settings and key bindings live in the private storage of the app, and so do downloads unless you choose the shared music folder or another folder in the download settings. Uninstalling the app removes the private data; files in a shared or chosen folder stay. Backup files exist only if you export one or switch on automatic backups, and Android's cloud backup does not include the library database.</string>
     <string name="ahu_keys_title">Keys and steering wheel buttons</string>

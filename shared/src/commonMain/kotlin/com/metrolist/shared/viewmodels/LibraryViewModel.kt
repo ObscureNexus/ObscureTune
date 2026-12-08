@@ -316,7 +316,8 @@ class LibraryViewModel(
                 _uiState.update { it.copy(isLoading = true, items = emptyList()) }
             }
             if (cachedAccount.isBlank()) Settings.shared.lastLibraryRefreshAccount = accountKey
-            refresh(force = accountChanged)
+            // A new start always syncs, even inside the usual few minutes; the stored copy is already shown meanwhile.
+            refresh(force = true)
         }
     }
 

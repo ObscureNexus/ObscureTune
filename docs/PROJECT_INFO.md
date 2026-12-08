@@ -7,7 +7,7 @@ Back to the [README](../README.md).
 - No analytics and no crash reports. The app talks to YouTube Music for search, playback and downloads; if you sign in, the account cookies stay on the device.
 - Library, history, cache and settings are stored in the app's private storage, and so are downloads unless you choose the shared music folder or another folder; files there stay when you uninstall. Android's cloud backup does not include the library database.
 - Lyrics, Listen Together, Discord, scrobbling and the other online extras are off until you switch them on; only the comments tab, which reads public YouTube comments, is on by default. Artist pages ask Last.fm for names, photos and biographies only when you enable Scrobbling. With lyrics on, the title, artist, album and duration of the playing track go to the lyrics services you enabled. The comments tab reads public comments from YouTube.
-- The update check is off until you switch it on.
+- The update check is on by default: once an hour the app asks the GitHub releases of this project whether a newer version exists, and nothing else. Switch it off under Settings → Updates.
 
 The full statement is in the app under Settings → Data → *Privacy statement*.
 

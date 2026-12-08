@@ -90,7 +90,7 @@ See the [full feature guide](docs/FEATURES.md), [playback notes](docs/PLAYBACK.m
 
 Download an APK from [Releases](https://github.com/ObscureNexus/ObscureTune/releases), check its SHA-256 sum and install on Android 7.0 or newer. The release package `com.obscure.tune` installs alongside Metrolist; debug builds use `com.obscure.tune.debug`.
 
-Optional update checks and automatic installation are separate settings under *Settings → Updates*, both off by default. Updates require the same application ID and signing key. See the [installation guide](docs/install/README.md) or [build from source](docs/BUILD.md).
+The update check is on by default under *Settings → Updates* and can be switched off there; automatic installation is a separate option and is off by default. Updates require the same application ID and signing key. See the [installation guide](docs/install/README.md) or [build from source](docs/BUILD.md).
 
 ## Links and credits
 

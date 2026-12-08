@@ -419,7 +419,7 @@ fun LibraryContent(
                 if (Ahu.carbon && !reorderEnabled && favorites.isNotEmpty()) {
                     // Favourite playlists first, otherwise in the chosen order.
                     val ids = Settings.shared.favoritePlaylistIdSet()
-                    val (top, rest) = ordered.partition { it is PlaylistItem && it.id in ids }
+                    val (top, rest) = ordered.partition { it is PlaylistItem && it.id.removePrefix("VL") in ids }
                     top + rest
                 } else {
                     ordered
@@ -616,7 +616,7 @@ fun LibraryContent(
                         val favoriteCount =
                             if (Ahu.carbon && !reorderEnabled && favorites.isNotEmpty()) {
                                 val ids = Settings.shared.favoritePlaylistIdSet()
-                                searchedItems.takeWhile { it is PlaylistItem && it.id in ids }.size
+                                searchedItems.takeWhile { it is PlaylistItem && it.id.removePrefix("VL") in ids }.size
                             } else {
                                 0
                             }

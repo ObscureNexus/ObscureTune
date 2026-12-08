@@ -672,7 +672,7 @@ class Settings(
     var androidStorageAuditLocation by preference(AndroidStorageAuditLocationKey, "")
     var androidLastTrackedPlaylistSync by preference(AndroidLastTrackedPlaylistSyncKey, 0L)
 
-    var checkForUpdates by preference(false)
+    var checkForUpdates by preference(true)
     var updateNotifications by preference(true)
     var updateChannel by preference("")
 
@@ -1402,21 +1402,23 @@ class Settings(
         homeSectionVisibility = Json.encodeToString(getHomeSectionVisibilityMap() + (sectionTitle to visible))
     }
 
+    /** The ids without the "VL" prefix: the stored library and the YouTube list write the same playlist differently. */
     fun favoritePlaylistIdSet(): Set<String> =
         favoritePlaylistIds
             .split(",")
-            .map { it.trim() }
+            .map { it.trim().removePrefix("VL") }
             .filter { it.isNotEmpty() }
             .toSet()
 
-    fun isPlaylistFavorite(id: String): Boolean = id in favoritePlaylistIdSet()
+    fun isPlaylistFavorite(id: String): Boolean = id.removePrefix("VL") in favoritePlaylistIdSet()
 
     fun setPlaylistFavorite(
         id: String,
         favorite: Boolean,
     ) {
         if (id.isBlank()) return
-        favoritePlaylistIds = (if (favorite) favoritePlaylistIdSet() + id else favoritePlaylistIdSet() - id).joinToString(",")
+        val plain = id.removePrefix("VL")
+        favoritePlaylistIds = (if (favorite) favoritePlaylistIdSet() + plain else favoritePlaylistIdSet() - plain).joinToString(",")
     }
 
     fun getBlockedSongIdSet(): Set<String> =
