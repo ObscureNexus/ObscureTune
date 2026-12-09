@@ -570,7 +570,7 @@ fun LibraryScreen(
                 error = uiState.error,
                 onRetry = { viewModel.refresh() },
                 syncState = uiState.syncState,
-                onSync = { viewModel.refresh() },
+                onSync = { viewModel.refreshManually() },
                 onHistory = onNavigateToHistory,
                 isGridView = isGridView,
                 selectedFilter = selectedFilter,

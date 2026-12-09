@@ -93,6 +93,7 @@ import com.metrolist.shared.youtube.playback.PlaybackBandwidthMeter
 import com.metrolist.shared.youtube.playback.PlaybackEventKind
 import com.metrolist.shared.youtube.playback.PlaybackEventLog
 import com.metrolist.shared.youtube.playback.PlaybackResource
+import com.metrolist.shared.youtube.playback.WebPoTokenHealth
 import com.metrolist.shared.youtube.playback.matchingLiveState
 import com.metrolist.shared.youtube.playback.sabrAudioPlaybackChunks
 import com.metrolist.shared.youtube.playback.toPlaybackLogDetails
@@ -127,6 +128,7 @@ import timber.log.Timber
 import java.io.IOException
 import java.util.WeakHashMap
 import java.util.concurrent.TimeoutException
+import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicLong
 import kotlin.math.abs
 import kotlin.time.Duration.Companion.milliseconds
@@ -137,6 +139,7 @@ private const val RELEASE_STATS_TIMEOUT_MS = 2_000L
 private const val MUSIC_VIDEO_TAG = "MusicVideo"
 private const val RESTART_CURRENT_ITEM_THRESHOLD_MS = 5_000L
 private const val SWITCH_READY_BUFFER_MS = 500L
+private const val AUDIO_HANDOFF_ACK_TIMEOUT_MS = 1_000L
 private const val SWITCH_RETARGET_THRESHOLD_MS = 100L
 private const val MAX_SWITCH_RETARGETS = 3
 private const val STATE_UPDATE_INTERVAL_MS = 100L
@@ -330,18 +333,20 @@ internal fun transferPlaybackAudioFocus(
     enablePromotedPlayer()
 }
 
-internal fun replaceAudioOutput(
-    outgoing: Player,
-    incoming: Player,
-    releaseOutgoing: () -> Unit,
-    promoteIncoming: () -> Unit,
-) {
-    incoming.volume = 0f
+private suspend fun awaitMutedAudioOutput(outgoing: ExoPlayer): Boolean {
+    val muted = CompletableDeferred<Unit>()
     outgoing.volume = 0f
-    outgoing.pause()
-    // Volume and pause messages use separate playback threads; release must finish before unmuting.
-    releaseOutgoing()
-    promoteIncoming()
+    outgoing.setAudioAttributes(outgoing.audioAttributes, false)
+    // Confirm both renderer mute and focus retirement on the outgoing playback thread.
+    val marker = outgoing.createMessage { _, _ -> muted.complete(Unit) }.send()
+    return try {
+        withTimeoutOrNull(AUDIO_HANDOFF_ACK_TIMEOUT_MS) {
+            muted.await()
+            true
+        } == true
+    } finally {
+        marker.cancel()
+    }
 }
 
 internal fun cancelSecondaryPlayback(
@@ -404,6 +409,7 @@ class ExoPlaybackPlayer(
     private val pendingVolumeLogs = mutableMapOf<Player, Job>()
     private val systemAudioEffects = SystemAudioEffects(this.context)
     private var sharedAudioSessionId = Util.generateAudioSessionIdV21(this.context)
+    private val playbackWifiLock = PlaybackWifiLock(this.context)
     private var exo = createPlayer()
     private val _playbackState = MutableStateFlow(exo.playbackState)
     private val tempoPitchLock = Any()
@@ -453,10 +459,12 @@ class ExoPlaybackPlayer(
             .setRenderersFactory(silence.renderersFactory)
             .setLoadControl(createPlaybackLoadControl(bufferForPlaybackMs))
             .setAudioAttributes(playbackAudioAttributes, role.handlesAudioFocus && appMayTakeAudioFocus(context))
-            .setWakeMode(C.WAKE_MODE_NETWORK)
+            // Wi-Fi Binder calls run on playbackWifiLock's worker, not the audio looper.
+            .setWakeMode(C.WAKE_MODE_LOCAL)
             .build()
             .apply {
                 createdPlayer = this
+                playbackWifiLock.attach(this)
                 setAudioSessionId(audioSessionId)
                 setHandleAudioBecomingNoisy(true)
                 normalizationProcessors[this] = normalization
@@ -554,6 +562,7 @@ class ExoPlaybackPlayer(
     }
 
     private fun releasePlayer(player: ExoPlayer) {
+        playbackWifiLock.detach(player)
         pendingVolumeLogs.remove(player)?.cancel()
         recordPlayerOutput(player, "release requested")
         systemAudioEffects.detach(player)
@@ -1571,6 +1580,7 @@ class ExoPlaybackPlayer(
         activeVideoSource = null
         sabrPlaybackCache.clear()
         releasePlayer(exo)
+        playbackWifiLock.close()
         if (stoppedInstance > 0L) playbackReporter.onPlaybackStopped(stoppedInstance, stoppedPosition)
         val reporters = playbackReporters.toList()
         scope.launch(Dispatchers.IO) {
@@ -2693,9 +2703,17 @@ class ExoPlaybackPlayer(
                 (previousAudioSource as? SabrInputStream)?.takeIf {
                     recoveryPlaybackInstanceId == null && currentResource?.hasSameSabrAudio(preparedResource) == true
                 }
+            // Range prefetch can fail while Media3 still has enough samples to report READY.
+            val rejectedResponse = AtomicInteger()
+
+            fun sourceRejection(): IOException? =
+                rejectedResponse.get().takeIf { it != 0 }?.let { IOException("Replacement media source rejected with HTTP $it") }
             val mediaSource =
                 buildSource(
                     resource = preparedResource,
+                    onResponseStatus = { status ->
+                        if (status in setOf(401, 403, 404, 410)) rejectedResponse.compareAndSet(0, status)
+                    },
                     onAudioSourceOpened = { source -> nextAudioSource = source },
                     onVideoSourceOpened = { source -> nextVideoSource = source },
                     deferAudioStart = cachedAudioSource != null,
@@ -2746,6 +2764,7 @@ class ExoPlaybackPlayer(
                 ),
             )
             var sourceCommitted = false
+            var outgoingMutedForHandoff = false
             var sourceSeekPending = false
             val sourceSeekListener =
                 object : Player.Listener {
@@ -2793,6 +2812,9 @@ class ExoPlaybackPlayer(
                                         var playoutCheckpoint: AudioPlayoutTracker.Checkpoint? = null
                                         val playoutTracker = checkNotNull(silenceSupport[candidate]).playoutTracker
                                         while (shouldCommit() && exo === previousPlayer) {
+                                            sourceRejection()?.let {
+                                                return@withTimeoutOrNull MediaPreparationResult.Failed(it)
+                                            }
                                             val liveTargetPosition = currentTargetPosition()
                                             candidate.playerError?.let {
                                                 return@withTimeoutOrNull MediaPreparationResult.Failed(it)
@@ -2937,6 +2959,19 @@ class ExoPlaybackPlayer(
                     return@withContext false
                 }
 
+                sourceRejection()?.let { error ->
+                    PlaybackEventLog.warn(
+                        PlaybackEventKind.RECOVERY,
+                        "Android replacement rejected after an HTTP source failure; retaining current player.",
+                        videoId = preparedResource.videoId,
+                        clientName = preparedResource.clientName,
+                        profileId = preparedResource.profileId,
+                        error = error,
+                        details = mapOf("httpStatus" to rejectedResponse.get().toString()),
+                    )
+                    onPrepareFailure(error)
+                    return@withContext false
+                }
                 val targetPosition =
                     if (prepareInBackground || recoveryPlaybackInstanceId != null) {
                         currentTargetPosition()
@@ -2980,31 +3015,61 @@ class ExoPlaybackPlayer(
                         candidate.seekTo(committedPosition)
                     }
                     candidate.playWhenReady = continuePlaying
+                    val handoffStartedMs = SystemClock.elapsedRealtime()
+                    outgoingMutedForHandoff = true
+                    if (!awaitMutedAudioOutput(previousPlayer)) {
+                        recordPlaybackState("Android audio output handoff acknowledgement timed out; retaining current player.")
+                        return@withContext false
+                    }
+                    if (sourceRejection() != null || !shouldCommit() || exo !== previousPlayer ||
+                        (recoveryPlaybackInstanceId != null && recoveryPlaybackInstanceId != currentInstance) ||
+                        (
+                            !stalledSourceReplacement &&
+                                shouldRetargetWarmedReplacement(currentTargetPosition(), candidate.currentPosition, warmingPlayback())
+                        )
+                    ) {
+                        recordPlaybackState("Android audio output handoff discarded after acknowledgement.")
+                        return@withContext false
+                    }
+                    val muteAcknowledgedMs = SystemClock.elapsedRealtime()
+                    val handoffPlaying = targetPlaying()
                     val surface = activeVideoSurface
                     removeVideoSurface(previousPlayer, surface)
                     detachPlayerListeners(previousPlayer)
+                    // Focus retirement was acknowledged before the incoming player can acquire focus.
+                    previousPlayer.pause()
                     // Keep the shared effects session open while the outgoing player releases.
                     if (!freshAudioSession) systemAudioEffects.attach(candidate)
-                    replaceAudioOutput(
-                        outgoing = previousPlayer,
-                        incoming = candidate,
-                        releaseOutgoing = { releasePlayer(previousPlayer) },
-                        promoteIncoming = {
-                            offloadSleepStallTracker.reset()
-                            exo = candidate
-                            if (freshAudioSession) sharedAudioSessionId = candidate.audioSessionId
-                            currentResource = preparedResource
-                            activeAudioSource = nextAudioSource
-                            activeVideoSource = nextVideoSource
-                            updateVideoProducer(activeVideoSource, activeVideoSurface != null)
-                            sourceCommitted = true
-                            attachPlayerListeners(candidate)
-                            setVideoTrackEnabled(candidate, shouldEnableVideoTrackAfterWarmup(preparedResource.hasVideo, surface != null))
-                            applyVideoSurface(candidate, surface)
-                            candidate.setAudioAttributes(playbackAudioAttributes, appMayTakeAudioFocus(context))
-                            applyPlaybackGains()
-                            candidate.playWhenReady = continuePlaying
-                        },
+                    offloadSleepStallTracker.reset()
+                    exo = candidate
+                    if (freshAudioSession) sharedAudioSessionId = candidate.audioSessionId
+                    currentResource = preparedResource
+                    activeAudioSource = nextAudioSource
+                    activeVideoSource = nextVideoSource
+                    updateVideoProducer(activeVideoSource, activeVideoSurface != null)
+                    sourceCommitted = true
+                    attachPlayerListeners(candidate)
+                    setVideoTrackEnabled(candidate, shouldEnableVideoTrackAfterWarmup(preparedResource.hasVideo, surface != null))
+                    applyVideoSurface(candidate, surface)
+                    candidate.setAudioAttributes(playbackAudioAttributes, appMayTakeAudioFocus(context))
+                    applyPlaybackGains()
+                    candidate.playWhenReady = handoffPlaying
+                    val activatedMs = SystemClock.elapsedRealtime()
+                    // Incoming gain is already queued on its independent playback thread before the blocking teardown.
+                    releasePlayer(previousPlayer)
+                    val releasedMs = SystemClock.elapsedRealtime()
+                    PlaybackEventLog.info(
+                        PlaybackEventKind.PLAYER,
+                        "Android audio output handed over before outgoing player release.",
+                        videoId = preparedResource.videoId,
+                        details =
+                            mapOf(
+                                "muteAcknowledgementMs" to (muteAcknowledgedMs - handoffStartedMs).toString(),
+                                "activationQueuedAfterMuteMs" to (activatedMs - muteAcknowledgedMs).toString(),
+                                "outgoingReleaseMs" to (releasedMs - activatedMs).toString(),
+                                "handoffTotalMs" to (releasedMs - handoffStartedMs).toString(),
+                                "playWhenReady" to handoffPlaying.toString(),
+                            ),
                     )
                 } else {
                     currentResource = preparedResource
@@ -3165,6 +3230,10 @@ class ExoPlaybackPlayer(
                 )
                 true
             } finally {
+                if (outgoingMutedForHandoff && !sourceCommitted && exo === previousPlayer && currentInstance == previousInstance) {
+                    previousPlayer.setAudioAttributes(playbackAudioAttributes, appMayTakeAudioFocus(context))
+                    applyPlaybackGains()
+                }
                 previousPlayer.removeListener(sourceSeekListener)
                 if (candidate !== exo) releasePlayer(candidate)
                 if (!sourceCommitted) {
@@ -3191,6 +3260,7 @@ class ExoPlaybackPlayer(
 
     private fun buildSource(
         resource: PlaybackResource,
+        onResponseStatus: (Int) -> Unit = {},
         onAudioSourceOpened: (SeekableMediaSource) -> Unit = {},
         onVideoSourceOpened: (SeekableMediaSource) -> Unit = {},
         deferAudioStart: Boolean = false,
@@ -3198,6 +3268,11 @@ class ExoPlaybackPlayer(
         context = context,
         resource = resource,
         httpClient = GlobalYouTube.client,
+        onResponseStatus = { status ->
+            // Observe rejection at fetch time, before buffered playback surfaces it as a player error.
+            if (status == 403 && resource.profileId.endsWith("__po")) WebPoTokenHealth.recordRejection()
+            onResponseStatus(status)
+        },
         onAudioSourceOpened = onAudioSourceOpened,
         onVideoSourceOpened = onVideoSourceOpened,
         deferAudioStart = deferAudioStart,

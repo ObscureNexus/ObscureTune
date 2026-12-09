@@ -7,6 +7,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
+import com.metrolist.android.playback.LocalPlayerConnection
 import com.metrolist.shared.db.MusicDatabase
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.could_not_finish_removing_songs
@@ -40,6 +41,7 @@ fun rememberRemoveFromSourcePlaylist(song: SongItem?): (() -> Unit)? = rememberR
 fun rememberRemoveFromSourcePlaylist(songs: List<SongItem>): (() -> Unit)? {
     val database: MusicDatabase = koinInject()
     val context = LocalContext.current
+    val playerConnection = LocalPlayerConnection.current
     // The menu closes right away, so the work runs in the application scope.
     val scope: CoroutineScope = koinInject()
     val playlistId by QueuePlaylistSourceState.playlistId.collectAsState()
@@ -68,10 +70,38 @@ fun rememberRemoveFromSourcePlaylist(songs: List<SongItem>): (() -> Unit)? {
             )
         }
     }
-    if (!eligible || id == null) return null
+    if (!eligible) return null
+    val sourceId = id ?: return null
     return {
         scope.launch {
-            val result = removeSongsFromStoredPlaylist(database, GlobalYouTubeRepository.instance, id, songs)
+            val queue = playerConnection?.queueState?.value
+            val available = queue?.entries.orEmpty().toMutableList()
+            val removedKeys =
+                songs
+                    .mapNotNull { song ->
+                        available
+                            .firstOrNull { entry ->
+                                entry.song.id == song.id && song.playlistSetVideoId != null &&
+                                    entry.song.playlistSetVideoId == song.playlistSetVideoId
+                            }?.also(available::remove)
+                            ?.key
+                    }.toSet()
+            val result = removeSongsFromStoredPlaylist(database, GlobalYouTubeRepository.instance, sourceId, songs)
+            if (result.isSuccess && removedKeys.isNotEmpty()) {
+                withContext(Dispatchers.Main) {
+                    if (QueuePlaylistSourceState.playlistId.value == sourceId) {
+                        val stillMatching =
+                            playerConnection
+                                ?.queueState
+                                ?.value
+                                ?.entries
+                                .orEmpty()
+                                .filter { it.key in removedKeys }
+                                .all { current -> queue?.entries?.any { it.key == current.key && it.song == current.song } == true }
+                        if (stillMatching) playerConnection?.removeQueueEntries(removedKeys)
+                    }
+                }
+            }
             val message =
                 result.fold(
                     onSuccess = { getPluralString(Res.plurals.removed_songs_from_playlist, songs.size, songs.size) },

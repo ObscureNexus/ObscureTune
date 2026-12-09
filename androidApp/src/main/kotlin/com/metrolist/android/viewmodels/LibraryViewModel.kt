@@ -10,13 +10,15 @@ import com.metrolist.shared.playlist.deleteStoredPlaylist
 import com.metrolist.shared.playlist.renameStoredPlaylist
 import com.metrolist.shared.state.GlobalYouTubeRepository
 import com.metrolist.shared.viewmodels.LibraryViewModel
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
 class LibraryViewModel(
     private val database: MusicDatabase,
+    private val applicationScope: CoroutineScope,
 ) : ViewModel() {
     private val sharedViewModel =
-        LibraryViewModel(viewModelScope, database)
+        LibraryViewModel(viewModelScope, database, contentSyncScope = applicationScope)
     val uiState = sharedViewModel.uiState
     val presentation = sharedViewModel.presentation
     val contentMatchedSongs = sharedViewModel.contentMatchedSongs
@@ -31,6 +33,8 @@ class LibraryViewModel(
     fun setActive(active: Boolean) = sharedViewModel.setActive(active)
 
     fun refresh(force: Boolean = true) = sharedViewModel.refresh(force)
+
+    fun refreshManually() = sharedViewModel.refreshManually()
 
     fun refreshAfterHomeLoaded() = sharedViewModel.refreshAfterHomeLoaded()
 

@@ -1,3 +1,4 @@
-Fixed Remove from playlist and the sync symbol missing when a saved playlist was opened.
-Remove from playlist takes out the exact entry when a song is in the playlist twice.
-The Remove from playlist button follows later changes of your editing rights.
+Fixed Remove from playlist for saved YouTube playlists. It removes the exact track from the live queue and follows updated editing rights.
+Manual library refresh loads the list first, then playlist contents in the background. Startup refresh loads the list only.
+Sync playlist now appears beside Shuffle.
+Stream renewal rejects failed replacement streams and shortens audio handoff. Wi-Fi lock operations no longer block the audio thread.

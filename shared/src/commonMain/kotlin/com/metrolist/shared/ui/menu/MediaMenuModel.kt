@@ -618,6 +618,7 @@ fun playlistMediaMenuModel(
         removeDownloadLabel =
             if (playlist.id == "auto:downloaded") stringResource(Res.string.remove_all_downloads) else null,
         downloadIsPodcast = false,
+        extraPrimaryAction = syncPlaylistAction,
         extraLibraryAction = collectionLibraryAction(isFavorite, onFavorite, onDismiss),
         trailingGroups =
             listOf(
@@ -625,7 +626,6 @@ fun playlistMediaMenuModel(
                     onExport?.let {
                         action(MetrolistIcons.Outlined.Share, exportPlaylistLabel, onDismiss, it)
                     },
-                    syncPlaylistAction,
                 ),
                 listOfNotNull(
                     onSelect?.let {

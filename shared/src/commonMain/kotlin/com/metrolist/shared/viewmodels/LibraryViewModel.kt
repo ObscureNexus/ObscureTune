@@ -9,7 +9,7 @@ import com.metrolist.shared.db.entities.PlaylistEntity
 import com.metrolist.shared.db.entities.toSongItem
 import com.metrolist.shared.db.preserveKnownPlaylistEditability
 import com.metrolist.shared.db.refreshHistoryPlaylists
-import com.metrolist.shared.db.repairRemotePlaylistMembership
+import com.metrolist.shared.db.refreshStoredPlaylist
 import com.metrolist.shared.db.syncRemoteLibraryItems
 import com.metrolist.shared.db.syncRemotePlaylists
 import com.metrolist.shared.db.synchronizeUploadedSongs
@@ -176,6 +176,7 @@ class LibraryViewModel(
     private val repository: YouTubeRepository = GlobalYouTubeRepository.instance,
     private val downloadedSongDates: Flow<Map<String, Long>>? = null,
     private val syncRetryDelays: List<Duration> = LIBRARY_SYNC_RETRY_DELAYS,
+    private val contentSyncScope: CoroutineScope = scope,
 ) {
     private val _uiState = MutableStateFlow(LibraryUiState(isLoading = database != null))
     private var downloadedKeys: Set<String> = emptySet()
@@ -391,6 +392,15 @@ class LibraryViewModel(
             localReloads.trySend(Unit)
         }
 
+    private var manualContentRefreshRequested = false
+    private var manualContentRefreshJob: Job? = null
+
+    fun refreshManually() {
+        manualContentRefreshJob?.cancel()
+        manualContentRefreshRequested = true
+        refresh(force = true)
+    }
+
     fun refresh(force: Boolean = true) = refresh(force, retryAttempt = 0)
 
     private fun refresh(
@@ -564,6 +574,35 @@ class LibraryViewModel(
                     onRefreshFailed(accountKey, retryAttempt, networkFailure, accountSession)
                 }
                 localReloads.trySend(Unit)
+                if (completeRefresh && manualContentRefreshRequested && !pendingRefresh &&
+                    generation == refreshGeneration && accountSession == AhuPlaylistSync.session()
+                ) {
+                    manualContentRefreshRequested = false
+                    manualContentRefreshJob?.cancel()
+                    val playlists =
+                        musicItems
+                            .filterIsInstance<PlaylistItem>()
+                            .filter { !it.isLocal && !it.id.startsWith("auto:") }
+                            .distinctBy { it.id.removePrefix("VL") }
+                    manualContentRefreshJob =
+                        contentSyncScope.launch(Dispatchers.IO) {
+                            val db = database ?: return@launch
+                            for (playlist in playlists) {
+                                if (generation != refreshGeneration || currentLibraryAccountKey() != accountKey ||
+                                    accountSession != AhuPlaylistSync.session()
+                                ) {
+                                    return@launch
+                                }
+                                try {
+                                    db.refreshStoredPlaylist(repository, playlist.id)
+                                } catch (error: CancellationException) {
+                                    throw error
+                                } catch (error: Exception) {
+                                    YtLogger.e("LibrarySync", "Playlist content refresh failed type=${error::class.simpleName}")
+                                }
+                            }
+                        }
+                }
                 countResolutionJob =
                     scope.launch {
                         try {
@@ -607,21 +646,6 @@ class LibraryViewModel(
                         } catch (e: CancellationException) {
                             throw e
                         } catch (_: Exception) {
-                        }
-                        database?.let { db ->
-                            val hasDownloads =
-                                downloadedSongIds?.first()?.isNotEmpty()
-                                    ?: db
-                                        .dao()
-                                        .cachedAudioIdsByKind("DOWNLOAD")
-                                        .first()
-                                        .isNotEmpty()
-                            if (hasDownloads) {
-                                db.repairRemotePlaylistMembership(repository, musicItems.filterIsInstance<PlaylistItem>()) {
-                                    generation == refreshGeneration &&
-                                        (currentLibraryAccountKey() == accountKey && AhuPlaylistSync.session() == accountSession)
-                                }
-                            }
                         }
                     }
             } catch (e: CancellationException) {
