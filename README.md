@@ -151,9 +151,9 @@ Technical measures for steady playback on a moving, unreliable connection. Items
 
 - **Next track is loaded ahead** (Metrolist): shortly after a track starts, the following track is resolved and buffered, so the change does not wait for the network.
 - **Gapless and crossfade** (Metrolist): consecutive tracks of one album can be joined without a gap, otherwise a second player crossfades. A prepared next track is discarded if the audio mode changed in the meantime.
-- **Large buffer by default** (*fork*): extended buffering is enabled by default. See [PLAYBACK.md](docs/PLAYBACK.md) for buffer thresholds, allocator limits and normal-profile settings.
+- **Large buffer by default** (*fork*): extended buffering is enabled by default. See [playback notes](docs/playback.md#playback-measures) for buffer thresholds, allocator limits and normal-profile settings.
 - **Song cache on by default** (*fork*): fully cached tracks stay playable when the signal drops, within the cache size limit; explicit downloads are kept.
-- **Playlist refresh on Wi-Fi** (*fork*): eligible library playlists are refreshed on an unmetered connection. See the [playback notes](docs/PLAYBACK.md) for implementation details.
+- **Playlist refresh on Wi-Fi** (*fork*): eligible library playlists are refreshed on an unmetered connection. See the [playback notes](docs/playback.md#playback-measures) for implementation details.
 - **Stored copy first** (*fork*): library and playlists open from the device copy; if the network is slow, a playlist falls back to the stored copy after 8 seconds.
 - **Offline mode and "download only on Wi-Fi"** (*fork* settings).
 - **Prefer IPv4** (*fork*, off by default): sorts IPv4 addresses first for networks where IPv6 is flaky.
@@ -177,7 +177,7 @@ Metrolist supplies most of the playback engine, library functionality and YouTub
 
 Additional interface refinements include icon-only navigation tabs with labels on long press, hover or focus; a settings shortcut in the header; history access in the library header; a single mini-player style with swipe-to-dismiss; and Carbon-style notification and Android Auto symbols. The full-screen player opens on Queue and supports swiping between tabs.
 
-See the [full feature guide](docs/FEATURES.md), [playback notes](docs/PLAYBACK.md) and [fork change log](docs/AHU_FORK.md) for a detailed account of the changes.
+See the [full feature guide](docs/FEATURES.md), [playback notes](docs/playback.md#playback-measures) and [fork change log](docs/AHU_FORK.md) for a detailed account of the changes.
 
 ## Documentation
 
@@ -185,7 +185,7 @@ See the [full feature guide](docs/FEATURES.md), [playback notes](docs/PLAYBACK.m
 | --- | --- |
 | [Features](docs/FEATURES.md) | Detailed feature reference |
 | [Gallery](docs/GALLERY.md) | Screenshots and demos |
-| [Playback](docs/PLAYBACK.md) | Playback behaviour and reliability |
+| [Playback](docs/playback.md#playback-measures) | Playback behaviour and reliability |
 | [Playlist folders](docs/playlist-folders.md) | Organising playlists |
 | [Audio cache and storage](docs/audio-cache.md) | Cache and removable storage |
 | [Installation](docs/install/README.md) | APK installation and updates |

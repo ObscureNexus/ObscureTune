@@ -142,7 +142,7 @@ The commands and build results are recorded below. “Not run” means there is 
 ## Documentation ownership
 
 - User-visible features, installation and compatibility: [README](../README.md), [feature guide](FEATURES.md), and [installation guide](install/README.md).
-- Playback/cache behavior: [playback](PLAYBACK.md) and [audio cache](audio-cache.md).
+- Playback/cache behavior: [playback](playback.md#playback-measures) and [audio cache](audio-cache.md).
 - Build and contributor setup: [build guide](BUILD.md), [development guide](development.md), and [checks](checks.md). Some inherited sections describe removed desktop/iOS targets and must not be used as Android instructions without checking.
 - Fork decisions: [AHU_FORK.md](AHU_FORK.md).
 
