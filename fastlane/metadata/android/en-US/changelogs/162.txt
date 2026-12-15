@@ -1,0 +1,2 @@
+The Discord login is no longer part of exported backups; restoring a backup keeps the login of this device.
+Privacy texts explain that Discord signs in with a limited presence permission and never gives the app your account token.

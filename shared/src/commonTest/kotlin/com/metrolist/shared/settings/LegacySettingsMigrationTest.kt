@@ -28,6 +28,32 @@ class LegacySettingsMigrationTest {
     }
 
     @Test
+    fun backupLeavesOutTheDiscordLoginAndKeepsTheLocalOneOnRestore() {
+        val original = Settings(MapSettings())
+        original.discordAccessToken = "access-secret"
+        original.discordRefreshToken = "refresh-secret"
+        original.discordExpiresAt = 1234L
+        original.discordDeviceVendorId = "vendor"
+        original.discordClientUuid = "client"
+        original.listenBrainzToken = "other-service-token"
+        val exported =
+            original
+                .exportBackupSettings()
+                .entries
+                .map { it.key }
+                .toSet()
+        for (key in listOf("discordAccessToken", "discordRefreshToken", "discordExpiresAt", "discordDeviceVendorId", "discordClientUuid")) {
+            assertTrue(key !in exported, "$key must not be exported")
+        }
+        assertTrue("listenBrainzToken" in exported)
+        val device = Settings(MapSettings())
+        device.discordAccessToken = "this-device"
+        device.importBackupSettings(original.exportBackupSettings())
+        assertEquals("this-device", device.discordAccessToken)
+        assertEquals("other-service-token", device.listenBrainzToken)
+    }
+
+    @Test
     fun legacyLocaleSentinelsAreRepairedEvenAfterEarlierMigrations() {
         for (version in listOf(0, 2, 11, 14)) {
             for (sentinel in listOf("SYSTEM_DEFAULT", "system", "SYSTEM")) {

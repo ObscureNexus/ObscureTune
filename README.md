@@ -92,7 +92,7 @@ The goal is not to replace Metrolist, but to offer an alternative for users who 
 - Downloads can go to the app’s private storage, the shared music folder or a folder you choose, including an SD card offered by the system picker.
 - **Removable storage:** Settings → Storage lets you choose removable storage for downloads and the audio cache. Existing downloads move to the selected location; new cache files use it too. Android removes app-specific files on uninstall; use a custom folder for downloads you want to keep. [Storage details](docs/audio-cache.md#removable-storage-on-android).
 - **Playlist organisation:** choose Manual sorting and drag covers to set your library order. Create local playlist folders, reorder their contents and play or shuffle them from their entries. [Folder guide](docs/playlist-folders.md).
-- **Shared backup folder:** synchronise library and settings through Syncthing, with confirmation before restoring from another device. Backups include most saved service credentials, contain no audio files and are not encrypted by ObscureTune.
+- **Shared backup folder:** synchronise library and settings through Syncthing, with confirmation before restoring from another device. Backups include most saved service credentials (not the Discord login), contain no audio files and are not encrypted by ObscureTune.
 - Play next tracks retain insertion order.
 - Library sorting includes the listening time of each track.
 
@@ -115,7 +115,7 @@ The goal is not to replace Metrolist, but to offer an alternative for users who 
 
 Settings are grouped into Display, Car, Playback, YouTube Music, Data and Legacy features. The Car page collects the options for driving: night dimming, screen saver, resume on start, buffer and key bindings.
 
-- **Optional integrations:** lyrics (including synchronisation and translation), Listen Together, Device Connect, Discord Rich Presence, Last.fm and ListenBrainz scrobbling, playlist import, music recognition and SponsorBlock are off by default and can be enabled under Settings → Legacy features. Disabled features hide their entry points and stop their background services; comments are controlled separately and are on by default.
+- **Optional integrations:** lyrics (including synchronisation and translation), Listen Together, Device Connect, Discord Rich Presence (limited OAuth permission, no account token), Last.fm and ListenBrainz scrobbling, playlist import, music recognition and SponsorBlock are off by default and can be enabled under Settings → Legacy features. Disabled features hide their entry points and stop their background services; comments are controlled separately and are on by default.
 
 ## Layout and design
 

@@ -1483,6 +1483,9 @@ class Settings(
                     "listenTogetherPairedRoomCode",
                     "deviceConnectPairedDevices",
                     "spotifySession",
+                    // A Discord login belongs to this device and is easy to renew; it stays out of backups.
+                    "discordAccessToken",
+                    "discordRefreshToken",
                     LyricsOpenRouterOAuthSessionKey,
                     DiscordPendingAuthSessionKey,
                 )
@@ -1495,6 +1498,9 @@ class Settings(
                     SpeedDialArtworkRefreshTimesKey,
                     "customDownloadPath",
                     "removableAudioStoragePath",
+                    "discordExpiresAt",
+                    "discordDeviceVendorId",
+                    "discordClientUuid",
                     "knownUploadIdsJson",
                     "hasNewUploads",
                     "desktopOnboardingComplete",
