@@ -525,6 +525,10 @@
     <string name="theme_light_variant_desc">Use the light version of this theme</string>
     <string name="theme_mode_e_ink">E-Ink</string>
     <string name="ahu_queue_search_hint">Search the queue</string>
+    <plurals name="ahu_queue_search_results">
+        <item quantity="one">%1$d result</item>
+        <item quantity="other">%1$d results</item>
+    </plurals>
     <string name="ahu_queue_jump_to_current">Back to the playing song</string>
     <string name="queue_search_bar">Search bar in the queue</string>
     <string name="queue_search_bar_desc">A fuzzy search for the queue: typing letters in order finds titles and artists. In the full-screen player it hides behind a search symbol</string>
@@ -534,6 +538,10 @@
     <string name="ahu_video_tab">Music video tab</string>
     <string name="ahu_video_tab_desc">Shows the music video in the player pane for songs that have one. Do not watch it while driving</string>
     <string name="show_list_artwork">Cover images in lists</string>
+    <string name="bold_list_titles">Bold titles in lists</string>
+    <string name="bold_list_titles_desc">Song and playlist titles in semi-bold. Off: regular weight, as in IBM Carbon</string>
+    <string name="ahu_switch_on">On</string>
+    <string name="ahu_switch_off">Off</string>
     <string name="show_list_artwork_desc">Start page, queue, library and search. Off: rows show text only</string>
     <string name="ahu_tab_queue">Queue</string>
     <string name="ahu_dp_value">%1$d dp</string>

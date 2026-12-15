@@ -34,9 +34,11 @@ import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.ahu_queue_jump_to_current
 import com.metrolist.shared.generated.resources.ahu_queue_search_hint
+import com.metrolist.shared.generated.resources.ahu_queue_search_results
 import com.metrolist.shared.generated.resources.clear_search
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.player.QueueTrack
+import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 private const val SCORE_MATCH = 10
@@ -124,6 +126,7 @@ fun AhuQueueSearchBar(
     query: String,
     onQueryChange: (String) -> Unit,
     modifier: Modifier = Modifier,
+    resultCount: Int? = null,
     onClose: (() -> Unit)? = null,
 ) {
     val focusRequester = remember { FocusRequester() }
@@ -159,6 +162,14 @@ fun AhuQueueSearchBar(
                 cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                 modifier = Modifier.fillMaxWidth().focusRequester(focusRequester),
+            )
+        }
+        if (resultCount != null) {
+            Text(
+                text = pluralStringResource(Res.plurals.ahu_queue_search_results, resultCount, resultCount),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(end = AhuSpacing.S),
             )
         }
         if (onClose != null || query.isNotEmpty()) {

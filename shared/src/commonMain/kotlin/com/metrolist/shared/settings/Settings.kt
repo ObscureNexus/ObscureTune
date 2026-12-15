@@ -360,6 +360,9 @@ class Settings(
     /** The cover of the player turns into a gesture surface: tap plays or pauses, swipes skip and change the volume. */
     var ahuGestureMode by preference(false)
     var showListArtwork by preference(true)
+
+    /** Row titles of the flat themes in semi-bold; off is the Carbon default weight (400). */
+    var boldListTitles by preference(false)
     var playerPaneTab by preference("COVER")
     var playerPaneTabCompact by preference("QUEUE")
     var uiProfile by preference(UiProfile.AUTO)

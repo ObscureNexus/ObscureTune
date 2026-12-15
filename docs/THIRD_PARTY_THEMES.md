@@ -13,3 +13,7 @@ The colour values of these themes were taken from the VS Code themes below. Only
 The revisions were read on 6 December 2026. Kawaii (dark and light) uses an own palette of pink and plum tones chosen for this app. Pink Bow uses the Material pink ramp (Material Design colours such as `#E91E63` and `#F48FB1`), the same ramp the Hello Kitty VS Code theme (https://github.com/oguzhan18/hello-kitty-vscode-theme, no licence file) is built on; no theme file was copied. It has a neutral name because "Hello Kitty" is a Sanrio trademark.
 
 GitHub colours are from the public Primer palette, not read from the theme files. Tokens live in `androidApp/.../ui/theme/AhuTheme.kt`.
+
+## Contrast adjustments
+
+To keep text readable (WCAG AA, 4.5:1) the secondary text of Gruvbox Material light and Tokyo Night light and the text on the accent of Gruvbox Material light were darkened or lightened slightly from the original VS Code values. A unit test (`AhuThemeContrastTest`) checks the text, accent and error colours of every flat theme.

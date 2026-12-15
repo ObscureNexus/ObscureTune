@@ -85,10 +85,13 @@ internal fun AhuPlayerButtonsEditor() =
                     PlayerButtonSlot(slot, cells[slot], pick, Modifier.weight(1f).fillMaxHeight())
                 }
             }
-            TextButton(onClick = {
-                AhuPlayerCells.reset()
-                cells = AhuPlayerCells.current()
-            }) { Text(stringResource(Res.string.ahu_keys_reset)) }
+            TextButton(
+                onClick = {
+                    AhuPlayerCells.reset()
+                    cells = AhuPlayerCells.current()
+                },
+                shapes = ahuButtonShapes(),
+            ) { Text(stringResource(Res.string.ahu_keys_reset)) }
         }
     }
 
@@ -175,6 +178,7 @@ private fun KeyBindingsContent(host: AhuKeyHost) {
                 version++
             },
             modifier = Modifier.padding(horizontal = 8.dp),
+            shapes = ahuButtonShapes(),
         ) { Text(stringResource(Res.string.ahu_keys_reset)) }
     }
     capturing?.let { action ->

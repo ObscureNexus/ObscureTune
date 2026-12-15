@@ -30,8 +30,12 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.setProgress
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
@@ -73,8 +77,18 @@ fun AhuSeekFrame(
                 .fillMaxWidth()
                 .height(height)
                 .ahuEdges(frameColor, top = true, bottom = true)
-                .semantics { contentDescription = label }
-                .pointerInput(songId, total) {
+                .semantics {
+                    contentDescription = label
+                    // A screen reader announces the bar as adjustable and can set the position itself.
+                    if (total > 0) {
+                        progressBarRangeInfo = ProgressBarRangeInfo(shownMs.toFloat().coerceIn(0f, total.toFloat()), 0f..total.toFloat())
+                        stateDescription = "$elapsed / ${formatClock(total)}"
+                        setProgress { target ->
+                            viewModel.seekToPosition(target.toLong().coerceIn(0L, total))
+                            true
+                        }
+                    }
+                }.pointerInput(songId, total) {
                     if (total <= 0) return@pointerInput
                     detectTapGestures { offset -> viewModel.seekToPosition((offset.x / size.width * total).toLong().coerceIn(0L, total)) }
                 }.pointerInput(songId, total) {

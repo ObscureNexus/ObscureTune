@@ -118,13 +118,21 @@ fun Modifier.ahuRowHeight(fallbackMin: androidx.compose.ui.unit.Dp): Modifier =
         heightIn(min = if (Ahu.active) Ahu.listRowDp.dp else fallbackMin)
     }
 
+/** Weight of a row title in the flat themes: Carbon's regular 400, or semi-bold when the user prefers it. */
+fun ahuRowTitleWeight(): androidx.compose.ui.text.font.FontWeight =
+    if (com.metrolist.shared.settings.Settings.shared.boldListTitles) {
+        androidx.compose.ui.text.font.FontWeight.SemiBold
+    } else {
+        androidx.compose.ui.text.font.FontWeight.Normal
+    }
+
 /** Title style of a list row; the queue's, so every list reads the same in the flat themes. */
 @Composable
 fun ahuRowTitleStyle(default: androidx.compose.ui.text.TextStyle): androidx.compose.ui.text.TextStyle =
     if (Ahu.carbon) {
         MaterialTheme.typography.titleMedium.copy(
             fontSize = 15.sp,
-            fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
+            fontWeight = ahuRowTitleWeight(),
             lineHeight = 20.sp,
             letterSpacing = 0.15.sp,
         )

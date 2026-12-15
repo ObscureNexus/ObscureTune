@@ -253,6 +253,12 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     checked = settings.showListArtwork,
                 ) { settings.showListArtwork = it }
                 switch(
+                    id = "boldListTitles",
+                    title = stringResource(Res.string.bold_list_titles),
+                    description = stringResource(Res.string.bold_list_titles_desc),
+                    checked = settings.boldListTitles,
+                ) { settings.boldListTitles = it }
+                switch(
                     id = "ahuVideoTab",
                     title = stringResource(Res.string.ahu_video_tab),
                     description = stringResource(Res.string.ahu_video_tab_desc),

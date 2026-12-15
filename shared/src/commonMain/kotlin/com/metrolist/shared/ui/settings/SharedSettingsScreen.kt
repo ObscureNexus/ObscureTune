@@ -567,7 +567,7 @@ private fun SettingsNavigationPane(
                             Text(
                                 text = group.title,
                                 style = MaterialTheme.typography.labelLarge,
-                                color = MaterialTheme.colorScheme.primary,
+                                color = settingsHeadingColor(),
                                 modifier = Modifier.padding(start = 16.dp, top = 16.dp, bottom = 8.dp),
                             )
                         }
@@ -971,7 +971,7 @@ private fun SettingsRootGroup(
             Text(
                 text = group.title,
                 style = MaterialTheme.typography.titleSmall,
-                color = MaterialTheme.colorScheme.primary,
+                color = settingsHeadingColor(),
                 fontWeight = FontWeight.Medium,
                 modifier = Modifier.padding(start = 16.dp, end = 32.dp, top = 8.dp, bottom = 12.dp),
             )
@@ -1086,7 +1086,7 @@ internal fun SettingsItemGroup(
                 Text(
                     text = group.title,
                     style = MaterialTheme.typography.titleSmall,
-                    color = MaterialTheme.colorScheme.primary,
+                    color = settingsHeadingColor(),
                     fontWeight = FontWeight.Medium,
                     modifier = Modifier.semantics { heading() },
                 )
@@ -1254,7 +1254,17 @@ private fun SettingsItemRow(
             Spacer(Modifier.width(16.dp))
             when (item.control) {
                 SettingsControl.SWITCH, SettingsControl.MAIN_SWITCH -> {
-                    ExpressiveSwitch(checked = item.checked == true, onCheckedChange = null, enabled = item.enabled)
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        if (Ahu.carbon) {
+                            // The state is also written out, as in Carbon's toggle, so it does not rest on colour alone.
+                            Text(
+                                text = stringResource(if (item.checked == true) Res.string.ahu_switch_on else Res.string.ahu_switch_off),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = descriptionColor.copy(alpha = if (item.enabled) 1f else 0.38f),
+                            )
+                        }
+                        ExpressiveSwitch(checked = item.checked == true, onCheckedChange = null, enabled = item.enabled)
+                    }
                 }
 
                 SettingsControl.CHOICE, SettingsControl.SLIDER, SettingsControl.TEXT -> {
@@ -1400,3 +1410,8 @@ internal fun connectedShape(
         bottomEnd = if (last) outer else inner,
     )
 }
+
+/** Section headings are neutral in the flat themes (Carbon); the accent stays with the controls. */
+@Composable
+private fun settingsHeadingColor(): Color =
+    if (Ahu.carbon) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.primary

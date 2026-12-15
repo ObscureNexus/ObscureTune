@@ -122,6 +122,7 @@ import com.metrolist.shared.ui.ahu.ahuRowDivider
 import com.metrolist.shared.ui.ahu.ahuRowHeight
 import com.metrolist.shared.ui.ahu.ahuRowSubtitleStyle
 import com.metrolist.shared.ui.ahu.ahuRowTitleStyle
+import com.metrolist.shared.ui.ahu.ahuRowTitleWeight
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.menu.artworkMenuActions
@@ -891,7 +892,7 @@ fun YTListItem(
                 text = (item as? SongItem)?.let(SongMetadataState::apply)?.title ?: item.displayTitle,
                 isExplicit = isDesktop && (item as? SongItem)?.isExplicit == true,
                 style = ahuRowTitleStyle(MaterialTheme.typography.bodyMedium),
-                fontWeight = if (Ahu.carbon) FontWeight.SemiBold else FontWeight.Medium,
+                fontWeight = if (Ahu.carbon) ahuRowTitleWeight() else FontWeight.Medium,
                 color = contentColor,
             )
 
@@ -1210,7 +1211,7 @@ fun ListCard(
             Text(
                 title,
                 style = ahuRowTitleStyle(MaterialTheme.typography.bodyMedium.copy(lineHeight = 17.sp)),
-                fontWeight = if (Ahu.carbon) FontWeight.SemiBold else FontWeight.Medium,
+                fontWeight = if (Ahu.carbon) ahuRowTitleWeight() else FontWeight.Medium,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = titleModifier,

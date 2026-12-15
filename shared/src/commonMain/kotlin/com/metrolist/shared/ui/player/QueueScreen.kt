@@ -147,6 +147,7 @@ import com.metrolist.shared.generated.resources.repeat_mode_all
 import com.metrolist.shared.generated.resources.repeat_mode_off
 import com.metrolist.shared.generated.resources.repeat_mode_one
 import com.metrolist.shared.generated.resources.saved_to_library
+import com.metrolist.shared.generated.resources.search_no_results
 import com.metrolist.shared.generated.resources.select_all
 import com.metrolist.shared.generated.resources.select_songs
 import com.metrolist.shared.generated.resources.select_track_by_artist
@@ -175,6 +176,7 @@ import com.metrolist.shared.ui.ahu.PlaylistSyncKey
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.ahu.ahuRowDivider
+import com.metrolist.shared.ui.ahu.ahuRowTitleWeight
 import com.metrolist.shared.ui.ahu.ahuToggleableShapes
 import com.metrolist.shared.ui.ahu.fuzzyRankTracks
 import com.metrolist.shared.ui.components.ChipShelf
@@ -463,6 +465,8 @@ fun QueueScreen(
     val showReorderHandleSpace = !isTv && isUnlocked && canControlPlayback
     val navigationBarBottomPadding = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     val allTracks = remember(state.tracks, state.suggestedTracks) { state.tracks + state.suggestedTracks }
+    val searchResults =
+        remember(searchQuery, allTracks) { if (searchQuery.isBlank()) emptyList() else fuzzyRankTracks(searchQuery, allTracks) }
     val queueSelectionActions =
         if (hasSelection) {
             listOfNotNull(
@@ -966,11 +970,20 @@ fun QueueScreen(
                     }
                     if (searchQuery.isNotBlank()) {
                         // Search results replace the list while a query is typed; reordering is off then.
-                        val results = remember(searchQuery, allTracks) { fuzzyRankTracks(searchQuery, allTracks) }
+                        val results = searchResults
                         Surface(
                             Modifier.fillMaxSize(),
                             color = if (Ahu.carbon) MaterialTheme.colorScheme.background else MaterialTheme.colorScheme.surface,
                         ) {
+                            if (results.isEmpty()) {
+                                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                                    Text(
+                                        stringResource(Res.string.search_no_results),
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                }
+                            }
                             LazyColumn(Modifier.fillMaxSize()) {
                                 items(results, key = { it.uniqueKey }) { track ->
                                     val active = track.entryKey == state.currentEntryKey
@@ -998,6 +1011,7 @@ fun QueueScreen(
                     AhuQueueSearchBar(
                         query = searchQuery,
                         onQueryChange = { searchQuery = it },
+                        resultCount = searchResults.size.takeIf { searchQuery.isNotBlank() },
                         onClose =
                             if (headerScrolls) {
                                 {
@@ -1684,7 +1698,7 @@ private fun TrackItem(
                         style =
                             MaterialTheme.typography.titleMedium.copy(
                                 fontSize = 15.sp,
-                                fontWeight = FontWeight.SemiBold,
+                                fontWeight = ahuRowTitleWeight(),
                                 lineHeight = 20.sp,
                                 letterSpacing = 0.15.sp,
                             ),
