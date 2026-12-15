@@ -29,7 +29,7 @@ Read these when working on the corresponding feature. They are not prerequisites
 
 ## Release and CI
 
-- [Releasing](releasing.md) covers version changes and releases of the original project; its workflows are not part of this fork.
+- [Releasing](releasing.md) covers the local build, signing and publication of ObscureTune releases.
 - [Build performance](build-performance.md) covers release build bottlenecks, caching and compiler settings.
 - [Test fixtures](test-fixtures.md) records provenance and regeneration commands.
 - [Romanization and language detection](romanization.md) covers glyphmind, dictionary downloads and local translation decisions.
