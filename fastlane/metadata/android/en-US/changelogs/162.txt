@@ -1,2 +1,7 @@
 The Discord login is no longer part of exported backups; restoring a backup keeps the login of this device.
 Privacy texts explain that Discord signs in with a limited presence permission and never gives the app your account token.
+List titles use the regular weight (Settings, Display: Bold titles in lists brings back semi-bold). Settings headings are neutral, switches say On or Off, the seek bar works with screen readers, the queue search shows the number of results.
+Better contrast in five themes (FakeDonald's, GameBoy, Gruvbox light, Tokyo Night light, Pink Bow).
+Playback stays paused after another app takes audio focus for good, and resumes when Bluetooth connects.
+Fixes from Metrolist 14.1.0: Previous works offline, removing another queue item keeps playback, cached songs can be saved as downloads, full storage no longer breaks caching, download timeouts show a connection error, watch controls and sleep timer.
+New setting under Storage: Cache whole song while playing (off by default).
