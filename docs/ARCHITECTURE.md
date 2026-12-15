@@ -201,6 +201,14 @@ Result: **BUILD SUCCESSFUL, exit 0, 5m49s**; 252 tasks (228 executed, 24 from ca
 
 This verifies the current checkout against the existing dependency/build cache, not a clean-room clone. No device or emulator tests were run. In particular, playlist removal and the update download/sign/install path remain unverified in this run. No cache was cleared.
 
+### Reference state 1.0.7 (15 December 2026)
+
+Checkout `15eae69ae` (tag `v1.0.7`, `origin/main`), version code 162, submodules at the gitlinks listed above, JDK 25.0.5.1, Gradle 9.8.2, Android SDK at `~/Android/Sdk`, NDK 30.0.16248370. The Gradle cache and build outputs were populated, so this is not a clean-cache run.
+
+`./gradlew --continue :shared:ktlintCheck :androidApp:ktlintCheck :androidApp:lintDebug :shared:testAndroidHostTest :androidApp:testDebugUnitTest` finished with **BUILD SUCCESSFUL, exit 0, 13 s**. Several tasks were restored from the build cache or up to date; `lintDebug` and `:shared:testAndroidHostTest` ran. The test result files report 391 test cases with no failures, errors or skips. `lintDebug` reports **45 warnings and 1 hint**.
+
+Cold-process start of the Debug build (`am force-stop`, then `am start -W`, 10 runs) on the `obscure_a16` emulator (Android 16, x86_64): TotalTime 1385–1436 ms, median about 1413 ms, with existing app data present. This is not comparable with the earlier 630 → 440 ms figure, whose build type and device are not recorded here; compare only against runs of the same build type and emulator. Startup network requests were not counted. Instrumented tests, backup restore and the update path were not run.
+
 ### Fresh-checkout replay (7 December 2026)
 
 A temporary clone of commit `3ebe51235` was created from the local repository object store, with both submodules checked out at the exact gitlink revisions listed above. No network access was used. The clone began without project build outputs; the SDK path was passed with `ANDROID_HOME` rather than copying the original checkout's `local.properties`.
