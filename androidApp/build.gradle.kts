@@ -2,6 +2,7 @@
 
 import buildlogic.BundledLanguages
 import buildlogic.LyprioSettings
+import buildlogic.NavDisplayPatch
 import com.android.build.api.instrumentation.AsmClassVisitorFactory
 import com.android.build.api.instrumentation.ClassContext
 import com.android.build.api.instrumentation.ClassData
@@ -10,6 +11,8 @@ import com.android.build.api.instrumentation.InstrumentationParameters
 import com.android.build.api.instrumentation.InstrumentationScope
 import com.android.build.api.variant.BuildConfigField
 import org.gradle.api.DefaultTask
+import org.gradle.api.artifacts.component.ModuleComponentIdentifier
+import org.gradle.api.attributes.Attribute
 import org.gradle.api.file.ConfigurableFileCollection
 import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.provider.Property
@@ -24,8 +27,6 @@ import org.gradle.api.tasks.PathSensitivity
 import org.gradle.api.tasks.TaskAction
 import org.gradle.api.tasks.testing.Test
 import org.objectweb.asm.ClassVisitor
-import org.objectweb.asm.MethodVisitor
-import org.objectweb.asm.Opcodes
 import org.w3c.dom.Element
 import org.w3c.dom.Node
 import java.util.Properties
@@ -142,43 +143,39 @@ abstract class VerifyComposeResourcesTask : DefaultTask() {
     }
 }
 
-// navigation3-ui 1.3.0-alpha04 drops z-indices of settled scenes that AnimatedContent can still build
-// transitions for, so NavDisplay's zIndices[key] throws NoSuchElementException. A missing z-index reads as 0.
 abstract class NavDisplayZIndexFallback : AsmClassVisitorFactory<InstrumentationParameters.None> {
     override fun createClassVisitor(
         classContext: ClassContext,
         nextClassVisitor: ClassVisitor,
-    ): ClassVisitor =
-        object : ClassVisitor(Opcodes.ASM9, nextClassVisitor) {
-            override fun visitMethod(
-                access: Int,
-                name: String?,
-                descriptor: String?,
-                signature: String?,
-                exceptions: Array<out String>?,
-            ): MethodVisitor =
-                object : MethodVisitor(Opcodes.ASM9, super.visitMethod(access, name, descriptor, signature, exceptions)) {
-                    override fun visitMethodInsn(
-                        opcode: Int,
-                        owner: String,
-                        name: String,
-                        descriptor: String,
-                        isInterface: Boolean,
-                    ) {
-                        if (owner == "androidx/collection/MutableObjectFloatMap" && name == "get" &&
-                            descriptor == "(Ljava/lang/Object;)F"
-                        ) {
-                            super.visitInsn(Opcodes.FCONST_0)
-                            super.visitMethodInsn(opcode, owner, "getOrDefault", "(Ljava/lang/Object;F)F", isInterface)
-                        } else {
-                            super.visitMethodInsn(opcode, owner, name, descriptor, isInterface)
-                        }
-                    }
-                }
-        }
+    ): ClassVisitor = NavDisplayPatch.classVisitor(nextClassVisitor)
 
-    override fun isInstrumentable(classData: ClassData): Boolean =
-        classData.className.startsWith("androidx.navigation3.ui.NavDisplayKt__NavDisplayKt")
+    override fun isInstrumentable(classData: ClassData): Boolean = classData.className.startsWith(NavDisplayPatch.TARGET_CLASS_PREFIX)
+}
+
+@CacheableTask
+abstract class VerifyNavDisplayPatchTask : DefaultTask() {
+    @get:Input
+    abstract val libraryVersion: Property<String>
+
+    @get:InputFiles
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val libraryClasses: ConfigurableFileCollection
+
+    @TaskAction
+    fun verify() {
+        val classes =
+            libraryClasses.files.asSequence().flatMap { jar ->
+                ZipFile(jar).use { zip ->
+                    zip
+                        .entries()
+                        .asSequence()
+                        .filter { it.name.endsWith(".class") }
+                        .map { it.name.removeSuffix(".class") to zip.getInputStream(it).use { input -> input.readBytes() } }
+                        .toList()
+                }
+            }
+        NavDisplayPatch.verify(libraryVersion.get(), classes)
+    }
 }
 
 plugins {
@@ -391,6 +388,30 @@ androidComponents {
         variant.buildConfigFields?.put("LYPRIO_BASE_URL", lyprio.map { BuildConfigField("String", "\"${it.first}\"", null) })
         variant.buildConfigFields?.put("LYPRIO_HMAC_KEY", lyprio.map { BuildConfigField("String", "\"${it.second}\"", null) })
         variant.sources.res?.addGeneratedSourceDirectory(generateAndroidStrings, GenerateAndroidStringsTask::outputDirectory)
+        val variantName = variant.name.replaceFirstChar(Char::uppercaseChar)
+        val navigationArtifacts =
+            variant.runtimeConfiguration.incoming
+                .artifactView {
+                    attributes.attribute(Attribute.of("artifactType", String::class.java), "android-classes-jar")
+                    componentFilter { id ->
+                        id is ModuleComponentIdentifier && id.group == "androidx.navigation3" && id.module.startsWith("navigation3-ui")
+                    }
+                }.artifacts
+        val navDisplayPatchCheck =
+            tasks.register<VerifyNavDisplayPatchTask>("verify${variantName}NavDisplayPatch") {
+                libraryVersion.set(
+                    navigationArtifacts.resolvedArtifacts.map { artifacts ->
+                        artifacts
+                            .map { (it.id.componentIdentifier as ModuleComponentIdentifier).version }
+                            .distinct()
+                            .single()
+                    },
+                )
+                libraryClasses.from(navigationArtifacts.artifactFiles)
+            }
+        tasks.configureEach {
+            if (name == "pre${variantName}Build") dependsOn(navDisplayPatchCheck)
+        }
         variant.instrumentation.transformClassesWith(NavDisplayZIndexFallback::class.java, InstrumentationScope.ALL) {}
         variant.instrumentation.setAsmFramesComputationMode(FramesComputationMode.COMPUTE_FRAMES_FOR_INSTRUMENTED_METHODS)
     }
