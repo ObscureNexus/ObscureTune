@@ -1,16 +1,19 @@
 @file:Suppress("UnstableApiUsage")
 
 import buildlogic.BundledLanguages
+import buildlogic.LyprioSettings
 import com.android.build.api.instrumentation.AsmClassVisitorFactory
 import com.android.build.api.instrumentation.ClassContext
 import com.android.build.api.instrumentation.ClassData
 import com.android.build.api.instrumentation.FramesComputationMode
 import com.android.build.api.instrumentation.InstrumentationParameters
 import com.android.build.api.instrumentation.InstrumentationScope
+import com.android.build.api.variant.BuildConfigField
 import org.gradle.api.DefaultTask
 import org.gradle.api.file.ConfigurableFileCollection
 import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.provider.Property
+import org.gradle.api.provider.Provider
 import org.gradle.api.tasks.CacheableTask
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.InputDirectory
@@ -25,6 +28,7 @@ import org.objectweb.asm.MethodVisitor
 import org.objectweb.asm.Opcodes
 import org.w3c.dom.Element
 import org.w3c.dom.Node
+import java.util.Properties
 import java.util.zip.ZipFile
 import javax.xml.parsers.DocumentBuilderFactory
 import javax.xml.transform.TransformerFactory
@@ -358,8 +362,40 @@ val generateAndroidStrings =
         outputDirectory.set(layout.buildDirectory.dir("generated/androidStrings/res"))
     }
 
+val localPropertiesFile = rootProject.file("local.properties")
+val localProperties = Properties()
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.inputStream().use { localProperties.load(it) }
+}
+
+fun optionalSetting(name: String): Provider<String> {
+    val fromLocalProperties = localProperties.getProperty(name).orEmpty()
+    return providers
+        .gradleProperty(name)
+        .filter { it.isNotEmpty() }
+        .orElse(providers.environmentVariable(name).filter { it.isNotEmpty() })
+        .orElse(providers.provider { fromLocalProperties }.filter { it.isNotEmpty() })
+        .orElse("")
+        .map(String::trim)
+}
+
+val lyprioBaseUrlSetting = optionalSetting("LYPRIO_BASE_URL")
+val lyprioHmacKeySetting = optionalSetting("LYPRIO_HMAC_KEY")
+
 androidComponents {
     onVariants { variant ->
+        // The fork's Izzy build never carries Lyprio credentials. The values are read lazily, so only a requested variant is checked.
+        val isDebugBuildType = variant.buildType == "debug"
+        val lyprio =
+            if (variant.buildType == "izzy") {
+                providers.provider { "" to "" }
+            } else {
+                lyprioBaseUrlSetting.zip(lyprioHmacKeySetting) { baseUrl, hmacKey ->
+                    LyprioSettings.check(baseUrl, hmacKey, debug = isDebugBuildType)
+                }
+            }
+        variant.buildConfigFields?.put("LYPRIO_BASE_URL", lyprio.map { BuildConfigField("String", "\"${it.first}\"", null) })
+        variant.buildConfigFields?.put("LYPRIO_HMAC_KEY", lyprio.map { BuildConfigField("String", "\"${it.second}\"", null) })
         variant.sources.res?.addGeneratedSourceDirectory(generateAndroidStrings, GenerateAndroidStringsTask::outputDirectory)
         variant.instrumentation.transformClassesWith(NavDisplayZIndexFallback::class.java, InstrumentationScope.ALL) {}
         variant.instrumentation.setAsmFramesComputationMode(FramesComputationMode.COMPUTE_FRAMES_FOR_INSTRUMENTED_METHODS)

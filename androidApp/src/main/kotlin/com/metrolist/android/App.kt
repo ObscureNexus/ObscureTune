@@ -57,6 +57,7 @@ import com.metrolist.android.widget.RecognizerWidgetReceiver
 import com.metrolist.android.widget.RecognizerWidgets
 import com.metrolist.android.widget.TurntableWidgetReceiver
 import com.metrolist.android.widget.WidgetThemeConfig
+import com.metrolist.shared.BuildVariantConfig
 import com.metrolist.shared.api.lastfm.LastFM
 import com.metrolist.shared.api.lastfm.LastFmGalleryBrowser
 import com.metrolist.shared.auth.AuthManager
@@ -166,6 +167,7 @@ class App :
         super.onCreate()
         Timber.plant(AppFailureTree())
         instance = this
+        BuildVariantConfig.install(BuildConfig.LYPRIO_BASE_URL, BuildConfig.LYPRIO_HMAC_KEY, BuildConfig.DEBUG)
         AndroidContextProvider.applicationContext = applicationContext
         val processName = currentProcessName()
         if (processName == packageName) {

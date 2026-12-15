@@ -1,6 +1,6 @@
 package com.metrolist.shared.api.lyrics
 
-import com.metrolist.shared.BuildConfig
+import com.metrolist.shared.BuildVariantConfig
 import com.metrolist.shared.api.parseRetryAfter
 import com.metrolist.shared.network.ExpectedHttpFailureStatusCodes
 import com.metrolist.shared.network.readTextLimited
@@ -53,7 +53,7 @@ internal suspend fun HttpStatement.readLyricsText(maxBytes: Int = 1024 * 1024): 
 fun isExpectedLyricsServiceFailure(
     url: String?,
     statusCode: Int,
-): Boolean = isExpectedLyricsServiceFailure(url, statusCode, BuildConfig.LYPRIO_BASE_URL)
+): Boolean = isExpectedLyricsServiceFailure(url, statusCode, BuildVariantConfig.lyprioBaseUrl)
 
 internal fun isExpectedLyricsServiceFailure(
     url: String?,

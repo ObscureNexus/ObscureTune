@@ -75,6 +75,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.BuildConfig
+import com.metrolist.shared.BuildVariantConfig
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.about
 import com.metrolist.shared.generated.resources.about_affiliation
@@ -120,7 +121,7 @@ fun AboutScreen(
     appName: String = "",
     version: String = BuildConfig.APP_VERSION,
     architecture: String = remember { getAppArchitecture().uppercase() },
-    isDebug: Boolean = BuildConfig.DEBUG,
+    isDebug: Boolean = BuildVariantConfig.debug,
     colorScheme: ColorScheme = MaterialTheme.colorScheme,
     contentPadding: PaddingValues = PaddingValues(16.dp),
     bottomInset: Dp = 0.dp,
