@@ -302,13 +302,7 @@ android {
                 .dir("generated/assets/copyAndroidMainComposeResourcesToAndroidAssets")
                 .get()
                 .asFile.absolutePath
-        getByName("benchmark") {
-            kotlin.directories += "src/debug/kotlin"
-            manifest.srcFile("src/benchmark/AndroidManifest.xml")
-        }
-        // The fork reports nothing: every variant that is not debug uses the no-op reporters of the debug source set.
-        getByName("izzy").kotlin.directories += "src/debug/kotlin"
-        getByName("release").kotlin.directories += "src/debug/kotlin"
+        getByName("benchmark").manifest.srcFile("src/benchmark/AndroidManifest.xml")
     }
 
     packaging {
