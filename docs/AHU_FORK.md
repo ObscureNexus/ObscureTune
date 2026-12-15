@@ -4,6 +4,8 @@ Dieser Fork ist ein eigenständiges Projekt auf Basis von Metrolist (GPL-3.0, Ur
 
 Eigenständiger Fork von Metrolist für Android-Tablets/Head Units (8–14 Zoll, u. a. 1280×720, 1920×720, 1024×600). Nur Touch. Gestaltung nach `../docs/TUI_HANDBUCH_MUTAGEN_OOZE.md` (Prinzipien, nicht TUI-Spezifika).
 
+> **Hinweis (Stand 1.0.7):** Diese Datei ist das chronologische Änderungsprotokoll des Forks und bleibt als Historie erhalten. Frühe Abschnitte beschreiben Zwischenstände, die später geändert oder entfernt wurden; maßgeblich sind der Code und die aktuellen Anleitungen ([BUILD.md](BUILD.md), [releasing.md](releasing.md), [checks.md](checks.md), [playback.md](playback.md)). Der Abschnitt „Git / Upstream“ gibt den Ablauf aus der Anfangszeit wieder: Aktuell liegt `origin/main` auf dem Branch `publish`, `upstream` ist Metrolist, und Änderungen von dort werden einzeln übernommen statt als Vollmerge.
+
 ## Git / Upstream
 
 - Remote `upstream` = mostafaalagamy/Metrolist. Branch `main` bleibt unverändert Upstream-Spiegel, Arbeit auf `ahu/main`.
