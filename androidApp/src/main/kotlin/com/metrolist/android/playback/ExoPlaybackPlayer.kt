@@ -5,7 +5,6 @@ import android.content.Context
 import android.content.Intent
 import android.media.AudioDeviceInfo
 import android.media.AudioManager
-import android.net.Uri
 import android.os.Build
 import android.os.Looper
 import android.os.PowerManager
@@ -16,6 +15,7 @@ import android.view.SurfaceHolder
 import android.view.SurfaceView
 import android.view.TextureView
 import androidx.compose.runtime.snapshotFlow
+import androidx.core.net.toUri
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.media3.common.AudioAttributes
@@ -4024,7 +4024,7 @@ private fun buildDirectDataSourceFactory(
     val size = if (video) resource.videoContentLengthBytes else resource.contentLengthBytes
     val url = if (video) checkNotNull(resource.videoUrl) else resource.url
     if (url.startsWith("${LegacyAudioFile.SCHEME}:")) {
-        val path = checkNotNull(Uri.parse(url).path)
+        val path = checkNotNull(url.toUri().path)
         val manifest = checkNotNull(LegacyAudioFile.fromPath(context, path))
         val source = LegacyAudioSource(manifest).also(onSourceOpened)
         return DataSource.Factory { SeekableMediaDataSource(source) }
