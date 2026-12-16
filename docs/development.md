@@ -40,18 +40,43 @@ Use a connected device or booted emulator running Android 7 or later. Releases u
 
 Debug APKs include unshrunk code and debugging dependencies, so compare release APKs when measuring shipped size. Incremental ZIP packaging can retain unused bytes; delete the APK output directory and package again before comparing sizes.
 
+### Desktop
+
+```bash
+./gradlew :desktopApp:run
+./gradlew :desktopApp:build
+```
+
+The second command runs desktop checks but not shared tests. Linux login needs system WebKitGTK libraries. Audio decoding uses the bundled FFmpeg libraries. See desktop.md for platform prerequisites, packaging and troubleshooting.
+
+### iOS
+
+Use macOS with Xcode, its command-line tools and an installed iOS Simulator runtime. Boot a simulator before using `--run`.
+
+```bash
+./scripts/build_ios.sh --sim --run
+```
+
+The script builds the shared Kotlin framework through the Xcode project and copies the simulator app to `dist/Metrolist.app`. Open `iosApp/iosApp.xcodeproj` to debug the Swift host or configure signing. Direct Xcode builds and the script both derive bundle version metadata from `appVersion` through `scripts/ios_version.sh`.
+
+```bash
+./scripts/build_ios.sh --ipa
+```
+
+This produces an unsigned `dist/Metrolist.ipa`. It needs signing or a sideloading tool before device installation. Linux can compile shared iOS sources but cannot build or run the Xcode app.
+
 ## Find the code for a change
 
-See [AGENTS.md](../AGENTS.md#modules) for modules and source sets. Put reusable logic in `shared`; keep platform APIs and native lifecycle handling in their platform source sets.
+See [AGENTS.md](../AGENTS.md#modules) for modules and source sets. Put reusable logic in `shared`; keep platform APIs and native lifecycle handling in their platform source sets. Desktop Kotlin is under `desktopApp/src/jvmMain/kotlin/`, but its resources belong in `desktopApp/src/desktopMain/resources/`. The iOS Swift host is under `iosApp/`; its shared Compose entry point is `shared/src/iosMain/kotlin/com/metrolist/shared/MainViewController.kt`.
 
 | Change | Start here |
 | --- | --- |
-| Screens and components | `androidApp/src/main/kotlin/com/metrolist/android/ui/` and `shared/src/commonMain/kotlin/com/metrolist/shared/ui/` |
+| Screens and components | `androidApp/src/main/kotlin/com/metrolist/android/ui/`, `desktopApp/src/jvmMain/kotlin/com/metrolist/desktop/ui/`, and `shared/src/commonMain/kotlin/com/metrolist/shared/ui/` |
 | Screen state and loading | `shared/src/commonMain/kotlin/com/metrolist/shared/viewmodels/`; Android also has wrappers under `androidApp/.../viewmodels/` |
 | YouTube requests and parsing | `shared/src/commonMain/kotlin/com/metrolist/shared/api/YouTubeRepository.kt` and the adjacent API operations; stream extraction is under `shared/.../youtube/` |
 | Database entities and queries | `shared/src/commonMain/kotlin/com/metrolist/shared/db/`, starting with `MusicDatabase.kt` |
 | Preferences | `shared/.../constants/PreferenceKeys.kt` and `shared/.../settings/Settings.kt` |
-| Playback | Shared `ui/playback/PlaybackController.kt` and Android `playback/PlayerConnection.kt` |
+| Playback | Shared `ui/playback/PlaybackController.kt`, Android `playback/PlayerConnection.kt`, desktop `state/playback/`, and shared `iosMain/.../playback/` |
 | Casting | `shared/src/jvmSharedMain/kotlin/com/metrolist/shared/cast/` |
 
 For example, Android's `ui/screens/HomeScreen.kt` uses the Android `HomeViewModel`, which wraps the shared `HomeViewModel`. The shared class loads API data through `YouTubeRepository` and reads local state through `MusicDatabase`. Follow a screen's imports rather than assuming every platform uses the same wrapper. Koin registrations are in the platform `di/` directories and shared `youtube/di/SharedModule.kt`.
@@ -149,6 +174,12 @@ The shared mobile player shows only the song/video toggle spinner during a visib
 The shared full player, Android desktop-mode bar and desktop fullscreen-video controls hold a released seek target until both the sampled and rendered positions are closer to the target than to the pre-seek position. This accepts overshoot and keyframe snapping without accepting the old position. Timers show the same target. A new drag, track, duration or seek-permission change clears the hold; a five-second timeout releases it if the backend rejects the seek.
 
 Android video preload promotion updates video mode before publishing the new song, including manual Next, end of file and crossfade. Queue and recovery resources keep the audio-to-video counterpart map, so switching back to Song uses the matching audio timestamp.
+
+### iOS playback
+
+iOS playback uses AVPlayer time observers and KVO for readiness, rate, buffering and output-volume changes. Progress samples run every 100 ms of media time while the mobile UI is resumed and every second otherwise; paused or stalled players need no polling loop. Media-time boundaries trigger preparation, silence skips, crossfade entry and corrected endings independently of that cadence. Only active gain ramps get fine updates (20 ms for crossfade, 100 ms for end-of-song sleep fades), without publishing progress to the UI. Volume and sleep-timer gain changes read the native position to keep crossfade progress between samples. Sync, seeks and persistence read the native position on demand. The `playbackObservation` cinterop protocol exposes the Objective-C KVO callback to Kotlin; observers belong to each player or item and are removed on replacement or release.
+
+iOS screen privacy covers app content while the app is inactive and during screen recording or mirroring. It cannot prevent ordinary screenshots.
 
 ## Queue
 
@@ -437,6 +468,10 @@ Last.fm and ListenBrainz login dialogs link to account registration; ListenBrain
 The ListenBrainz dialog takes an optional server URL for ListenBrainz-compatible servers such as Koito. Enter the API root that ends before `/submit-listens`, for example `https://koito.example/apis/listenbrainz/1`. The dialog validates the token against that server and saves the URL only after it connects; an empty field uses `https://api.listenbrainz.org/1`.
 
 Last.fm session keys only work with the API key that issued them. When Last.fm answers a scrobble or now-playing update with error 9, the account is marked as needing sign-in: Last.fm plays stay queued and are not sent, and the Last.fm settings page offers to sign in again. Signing back into the same account keeps and sends the held plays; another account still clears them.
+
+## Desktop stored playback
+
+Queue transitions and preloading prefer downloaded or cached audio, matching manual track selection, including video-type tracks. An explicit playback-client override bypasses stored audio. Video-viewer resolution still uses the explicit video request path.
 
 ## Android music widgets
 
