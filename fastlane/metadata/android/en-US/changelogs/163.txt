@@ -1,1 +1,2 @@
-Internal cleanups only: the build now configures Lyprio and the debug flag per app variant, and checks the Navigation3 patch against the library version. No visible changes.
+The playback buffer setting now also applies to streams that use SABR: they buffer further ahead, so short connection drops are less likely to pause playback.
+Internal cleanups: the build configures Lyprio and the debug flag per app variant and checks the Navigation3 patch against the library version.
