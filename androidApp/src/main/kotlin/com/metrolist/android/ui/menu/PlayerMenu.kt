@@ -473,7 +473,8 @@ fun PlayerMenu(
                                 item { PlayerMenuActionGroup(actions = listOf(action)) }
                             }
 
-                            item {
+                            // Carbon moves the rarely used entries (details, share) to the end of the menu.
+                            val artistDetailsGroup: @Composable () -> Unit = {
                                 PlayerMenuActionGroup(
                                     actions =
                                         buildList {
@@ -504,6 +505,7 @@ fun PlayerMenu(
                                         },
                                 )
                             }
+                            if (!Ahu.carbon) item { artistDetailsGroup() }
 
                             if (uiState.isVideoModeActive && !isInListenTogetherRoom) {
                                 item {
@@ -679,6 +681,7 @@ fun PlayerMenu(
                                         ),
                                 )
                             }
+                            if (Ahu.carbon) item { artistDetailsGroup() }
                         }
                     }
                 }

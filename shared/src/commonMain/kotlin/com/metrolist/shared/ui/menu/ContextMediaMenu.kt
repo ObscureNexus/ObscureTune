@@ -439,7 +439,7 @@ fun MediaContextMenu(
                 } else {
                     listOf(menu.headerActions) + menu.actionGroups
                 }
-            ).filter { it.isNotEmpty() }
+            ).ahuOrdered().filter { it.isNotEmpty() }
         Column(Modifier.width(360.dp).padding(horizontal = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             MediaContextMenuHeader(
                 menu.title,
@@ -452,7 +452,10 @@ fun MediaContextMenu(
                 menu.thumbnailAspectRatio,
             )
             ExpressiveMenuPrimaryActions(if (topActions.size <= 3) topActions else menu.primaryActions)
-            groups.forEachIndexed { index, actions -> ExpressiveMenuActionGroup(actions, index, groups.size) }
+            groups.forEachIndexed { index, actions ->
+                if (index > 0) AhuMenuGroupDivider()
+                ExpressiveMenuActionGroup(actions, index, groups.size)
+            }
         }
     }
 }

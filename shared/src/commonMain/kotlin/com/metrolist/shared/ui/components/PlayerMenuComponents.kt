@@ -153,7 +153,7 @@ fun PlayerMenuPrimaryActions(
                 modifier =
                     Modifier
                         .weight(1f)
-                        .height(if (Ahu.carbon) 72.dp else 86.dp)
+                        .height(86.dp)
                         .semantics { role = Role.Button }
                         .tvFocusHighlight(shape)
                         .navigationPopupSource(shape)
