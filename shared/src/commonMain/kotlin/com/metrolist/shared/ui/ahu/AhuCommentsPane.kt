@@ -69,11 +69,14 @@ import com.metrolist.shared.generated.resources.ahu_comments_reply
 import com.metrolist.shared.generated.resources.ahu_comments_replying_to
 import com.metrolist.shared.generated.resources.ahu_comments_sent
 import com.metrolist.shared.generated.resources.ahu_comments_show_bar
+import com.metrolist.shared.generated.resources.ahu_comments_sign_in
 import com.metrolist.shared.generated.resources.ahu_comments_sort_newest
 import com.metrolist.shared.generated.resources.ahu_comments_sort_top
 import com.metrolist.shared.generated.resources.ahu_comments_write
+import com.metrolist.shared.generated.resources.ahu_comments_writing_off
 import com.metrolist.shared.generated.resources.cancel
 import com.metrolist.shared.generated.resources.close
+import com.metrolist.shared.generated.resources.comment_writing
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.state.GlobalYouTubeRepository
 import com.metrolist.shared.ui.components.images.AsyncImage
@@ -341,6 +344,7 @@ fun AhuCommentsPane(
                 notice = notice,
                 replyTarget = replyTarget,
                 onCancelReply = { replyTarget = null },
+                writing = writing,
                 canWrite = writing && state.canPost,
                 draft = draft,
                 onDraft = { draft = it },
@@ -516,6 +520,7 @@ private fun CommentBarContent(
     notice: StringResource?,
     replyTarget: VideoComment?,
     onCancelReply: () -> Unit,
+    writing: Boolean,
     canWrite: Boolean,
     draft: String,
     onDraft: (String) -> Unit,
@@ -597,7 +602,17 @@ private fun CommentBarContent(
                     }
                 }
             } else {
-                Spacer(Modifier.weight(1f))
+                Text(
+                    text =
+                        if (writing) {
+                            stringResource(Res.string.ahu_comments_sign_in)
+                        } else {
+                            stringResource(Res.string.ahu_comments_writing_off, stringResource(Res.string.comment_writing))
+                        },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.weight(1f).padding(horizontal = AhuSpacing.M),
+                )
             }
             if (sortCount >= 2) {
                 var open by remember { mutableStateOf(false) }
