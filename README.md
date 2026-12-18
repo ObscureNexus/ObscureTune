@@ -32,7 +32,7 @@ ObscureTune is an independent fork of [Metrolist](https://github.com/MetrolistGr
 - **Backup:** library and settings synchronised through a shared folder such as Syncthing.
 - **Optional integrations:** lyrics providers, Listen Together, Device Connect, casting, Discord presence, Last.fm and ListenBrainz scrobbling, playlist import, music recognition and SponsorBlock, all off until you switch them on.
 
-![Library, queue and player side by side on a tablet](docs/media/library-three-panes.webp)
+![Library, queue and player side by side on a tablet](docs/media/library-queue-player.webp)
 
 ![Queue and the Comments tab with replies and likes](docs/media/comments-tab.webp)
 
