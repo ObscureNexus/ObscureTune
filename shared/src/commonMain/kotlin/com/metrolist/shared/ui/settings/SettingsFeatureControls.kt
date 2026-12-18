@@ -396,6 +396,8 @@ internal fun ThemeModePreview(
             ThemeMode.MATRIX, ThemeMode.E_INK, ThemeMode.GITHUB_DARK, ThemeMode.GITHUB_LIGHT,
             ThemeMode.GRUVBOX_DARK, ThemeMode.GRUVBOX_LIGHT, ThemeMode.TOKYO_NIGHT, ThemeMode.TOKYO_NIGHT_LIGHT, ThemeMode.DRACULA,
             ThemeMode.AMOLED_BLACK, ThemeMode.FAIRYFLOSS, ThemeMode.KAWAII_DARK, ThemeMode.KAWAII_LIGHT, ThemeMode.PINK_BOW,
+            ThemeMode.DARK_MAGIC_LIGHT, ThemeMode.REMEDY_BRIGHT, ThemeMode.AMETHYST_LIGHT, ThemeMode.SNAZZY_LIGHT, ThemeMode.MIDNIGHT_SYNTH,
+            ThemeMode.VUE_HIGH_CONTRAST, ThemeMode.JELLYFISH, ThemeMode.NIGHT_OWL, ThemeMode.AYU_DARK,
             -> {
                 val spec = AhuThemes.of(mode)
                 Box(Modifier.weight(3f).fillMaxHeight().background(spec?.previewBackground ?: Color.Black))

@@ -525,6 +525,15 @@
     <string name="theme_mode_fairyfloss">fairyfloss</string>
     <string name="theme_mode_kawaii">Kawaii</string>
     <string name="theme_mode_pink_bow">Pink Bow</string>
+    <string name="theme_mode_dark_magic_light">Dark Magic Light</string>
+    <string name="theme_mode_remedy_bright">Remedy Bright</string>
+    <string name="theme_mode_amethyst_light">Amethyst Light</string>
+    <string name="theme_mode_snazzy_light">Snazzy Light</string>
+    <string name="theme_mode_midnight_synth">Midnight Synth</string>
+    <string name="theme_mode_vue_high_contrast">Vue High Contrast</string>
+    <string name="theme_mode_jellyfish">JellyFish</string>
+    <string name="theme_mode_night_owl">Night Owl</string>
+    <string name="theme_mode_ayu_dark">Ayu Dark</string>
     <string name="theme_light_variant">Light variant</string>
     <string name="theme_light_variant_desc">Use the light version of this theme</string>
     <string name="theme_mode_e_ink">E-Ink</string>
@@ -958,7 +967,7 @@
     <string name="about_license_title">Licence</string>
     <string name="about_license">Free software under the GNU General Public License, version 3. It comes with no warranty, to the extent permitted by law. Tap to read the licence.</string>
     <string name="about_components_title">Included components</string>
-    <string name="about_components">IBM Plex Sans (SIL Open Font License 1.1), the colour palettes of the GitHub, Gruvbox Material, Tokyo Night, Dracula and fairyfloss themes (MIT licence) and open source libraries under their own licences.</string>
+    <string name="about_components">IBM Plex Sans (SIL Open Font License 1.1), the colour palettes of fourteen VS Code themes, including GitHub, Gruvbox Material, Tokyo Night, Dracula and Night Owl (MIT, BSD-3-Clause and Apache-2.0 licences) and open source libraries under their own licences.</string>
     <string name="about_privacy_title">Privacy</string>
     <string name="about_privacy">The privacy statement is under Settings, Data.</string>
     <!-- Translators: Label for sponsor android development; retained for translation compatibility but not currently referenced by app code. -->

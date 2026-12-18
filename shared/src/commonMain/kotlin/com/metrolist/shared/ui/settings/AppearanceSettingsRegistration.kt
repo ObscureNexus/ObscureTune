@@ -74,6 +74,15 @@ private fun themeLabel(mode: ThemeMode) =
         ThemeMode.FAIRYFLOSS -> Res.string.theme_mode_fairyfloss
         ThemeMode.KAWAII_DARK, ThemeMode.KAWAII_LIGHT -> Res.string.theme_mode_kawaii
         ThemeMode.PINK_BOW -> Res.string.theme_mode_pink_bow
+        ThemeMode.DARK_MAGIC_LIGHT -> Res.string.theme_mode_dark_magic_light
+        ThemeMode.REMEDY_BRIGHT -> Res.string.theme_mode_remedy_bright
+        ThemeMode.AMETHYST_LIGHT -> Res.string.theme_mode_amethyst_light
+        ThemeMode.SNAZZY_LIGHT -> Res.string.theme_mode_snazzy_light
+        ThemeMode.MIDNIGHT_SYNTH -> Res.string.theme_mode_midnight_synth
+        ThemeMode.VUE_HIGH_CONTRAST -> Res.string.theme_mode_vue_high_contrast
+        ThemeMode.JELLYFISH -> Res.string.theme_mode_jellyfish
+        ThemeMode.NIGHT_OWL -> Res.string.theme_mode_night_owl
+        ThemeMode.AYU_DARK -> Res.string.theme_mode_ayu_dark
         else -> Res.string.theme_mode_carbon
     }
 

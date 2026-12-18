@@ -32,6 +32,15 @@ enum class ThemeMode {
     KAWAII_DARK,
     KAWAII_LIGHT,
     PINK_BOW,
+    DARK_MAGIC_LIGHT,
+    REMEDY_BRIGHT,
+    AMETHYST_LIGHT,
+    SNAZZY_LIGHT,
+    MIDNIGHT_SYNTH,
+    VUE_HIGH_CONTRAST,
+    JELLYFISH,
+    NIGHT_OWL,
+    AYU_DARK,
 }
 
 /** How the app reacts to the system night mode: not at all, dimming the whole app, or switching to the night theme. */

@@ -478,6 +478,159 @@ internal val PinkBow =
         error = Color(0xFFD32F2F),
     )
 
+/** Dark Magic Light (Dark Magic Studios, MIT): lavender canvas, deep blue text, mint green darkened to stay readable. */
+internal val DarkMagicLight =
+    AhuTokens(
+        dark = false,
+        background = Color(0xFFEAEAFF),
+        layer01 = Color(0xFFC6C6FF),
+        layer02 = Color(0xFFA0A0FB),
+        layer03 = Color(0xFF8C8CF0),
+        borderStrong = Color(0xFF5A5AA8),
+        text = Color(0xFF1B1C3A),
+        textSecondary = Color(0xFF3E3F54),
+        accent = Color(0xFF00753A),
+        onAccent = Color(0xFFEAEAFF),
+        accentAlt = Color(0xFF0064B0),
+        error = Color(0xFFC20000),
+    )
+
+/** Remedy Bright, Straight (Robert Rossmann, BSD-3-Clause): warm parchment with brown text and an orange-red accent. */
+internal val RemedyBright =
+    AhuTokens(
+        dark = false,
+        background = Color(0xFFF9E7C4),
+        layer01 = Color(0xFFF0D9AE),
+        layer02 = Color(0xFFE4C996),
+        layer03 = Color(0xFFC9BA9B),
+        borderStrong = Color(0xFF8A7650),
+        text = Color(0xFF533F17),
+        textSecondary = Color(0xFF6E5A38),
+        accent = Color(0xFFB04A35),
+        onAccent = Color(0xFFFFF8E8),
+        accentAlt = Color(0xFF3F6D67),
+        error = Color(0xFFA54242),
+    )
+
+/** Amethyst Light (Eric Amodio, MIT): pale violet canvas with a purple accent. */
+internal val AmethystLight =
+    AhuTokens(
+        dark = false,
+        background = Color(0xFFEDDDFF),
+        layer01 = Color(0xFFEACFFC),
+        layer02 = Color(0xFFD297F8),
+        layer03 = Color(0xFFB57BE8),
+        borderStrong = Color(0xFF8A5FB0),
+        text = Color(0xFF090012),
+        textSecondary = Color(0xFF4F3A66),
+        accent = Color(0xFF7D16BF),
+        onAccent = Color(0xFFFFFFFF),
+        accentAlt = Color(0xFFAC4CEB),
+        error = Color(0xFFC43D3D),
+    )
+
+/** Snazzy Light (Florian Reuschel, MIT): near-white canvas, blue accent and green as the second colour, both darkened to stay readable. */
+internal val SnazzyLight =
+    AhuTokens(
+        dark = false,
+        background = Color(0xFFFAFBFC),
+        layer01 = Color(0xFFF3F4F5),
+        layer02 = Color(0xFFE7E8E6),
+        layer03 = Color(0xFFDEDFE0),
+        borderStrong = Color(0xFF9194A2),
+        text = Color(0xFF565869),
+        textSecondary = Color(0xFF5F605F),
+        accent = Color(0xFF0872B4),
+        onAccent = Color(0xFFFFFFFF),
+        accentAlt = Color(0xFF1F8A43),
+        error = Color(0xFFD33A35),
+    )
+
+/** Midnight Synth (Eric Kelley, MIT): deep violet canvas with a neon pink accent and cyan. */
+internal val MidnightSynth =
+    AhuTokens(
+        dark = true,
+        background = Color(0xFF0C0020),
+        layer01 = Color(0xFF1A0B3A),
+        layer02 = Color(0xFF340F5A),
+        layer03 = Color(0xFF4A2A7A),
+        borderStrong = Color(0xFF6D2980),
+        text = Color(0xFFDBD4FA),
+        textSecondary = Color(0xFFA79CD0),
+        accent = Color(0xFFFF7EDB),
+        onAccent = Color(0xFF0C0020),
+        accentAlt = Color(0xFF03EDF9),
+        error = Color(0xFFFE4450),
+    )
+
+/** Vue High Contrast (Mário Rodeghiero, MIT): dark teal canvas with a mint accent. */
+internal val VueHighContrast =
+    AhuTokens(
+        dark = true,
+        background = Color(0xFF002933),
+        layer01 = Color(0xFF00323F),
+        layer02 = Color(0xFF0A4556),
+        layer03 = Color(0xFF096981),
+        borderStrong = Color(0xFF1B8A9C),
+        text = Color(0xFFE6E6E6),
+        textSecondary = Color(0xFFA0B9C4),
+        accent = Color(0xFF14C5AB),
+        onAccent = Color(0xFF002933),
+        accentAlt = Color(0xFF00B7FF),
+        error = Color(0xFFFF5C7A),
+    )
+
+/** JellyFish (Pawel Borkar, Apache-2.0): midnight blue with a hot pink accent and cyan. */
+internal val Jellyfish =
+    AhuTokens(
+        dark = true,
+        background = Color(0xFF00002C),
+        layer01 = Color(0xFF12123F),
+        layer02 = Color(0xFF1C1C55),
+        layer03 = Color(0xFF2A2A70),
+        borderStrong = Color(0xFF4A4A9A),
+        text = Color(0xFFEEFFFF),
+        textSecondary = Color(0xFFA0A0D8),
+        accent = Color(0xFFFF0055),
+        onAccent = Color(0xFF00002C),
+        accentAlt = Color(0xFF00FFF2),
+        error = Color(0xFFFF5370),
+    )
+
+/** Night Owl (Sarah Drasner, MIT): navy canvas with a periwinkle accent. */
+internal val NightOwl =
+    AhuTokens(
+        dark = true,
+        background = Color(0xFF011627),
+        layer01 = Color(0xFF0B253A),
+        layer02 = Color(0xFF1D3B53),
+        layer03 = Color(0xFF234D70),
+        borderStrong = Color(0xFF5F7E97),
+        text = Color(0xFFD6DEEB),
+        textSecondary = Color(0xFF89A4BB),
+        accent = Color(0xFF82AAFF),
+        onAccent = Color(0xFF011627),
+        accentAlt = Color(0xFFC792EA),
+        error = Color(0xFFEF5350),
+    )
+
+/** Ayu Dark (Ike Kurghinyan, MIT): ink canvas with an amber accent. */
+internal val AyuDark =
+    AhuTokens(
+        dark = true,
+        background = Color(0xFF10141C),
+        layer01 = Color(0xFF141821),
+        layer02 = Color(0xFF1B1F29),
+        layer03 = Color(0xFF2D3340),
+        borderStrong = Color(0xFF565B66),
+        text = Color(0xFFBEBDB6),
+        textSecondary = Color(0xFF8A919E),
+        accent = Color(0xFFE6B450),
+        onAccent = Color(0xFF10141C),
+        accentAlt = Color(0xFF59C2FF),
+        error = Color(0xFFF06B73),
+    )
+
 /** Tokens of any flat theme; Carbon for modes that are not one. */
 internal fun flatTokens(mode: ThemeMode): AhuTokens =
     when (mode) {
@@ -500,6 +653,15 @@ internal fun flatTokens(mode: ThemeMode): AhuTokens =
         ThemeMode.KAWAII_DARK -> KawaiiDark
         ThemeMode.KAWAII_LIGHT -> KawaiiLight
         ThemeMode.PINK_BOW -> PinkBow
+        ThemeMode.DARK_MAGIC_LIGHT -> DarkMagicLight
+        ThemeMode.REMEDY_BRIGHT -> RemedyBright
+        ThemeMode.AMETHYST_LIGHT -> AmethystLight
+        ThemeMode.SNAZZY_LIGHT -> SnazzyLight
+        ThemeMode.MIDNIGHT_SYNTH -> MidnightSynth
+        ThemeMode.VUE_HIGH_CONTRAST -> VueHighContrast
+        ThemeMode.JELLYFISH -> Jellyfish
+        ThemeMode.NIGHT_OWL -> NightOwl
+        ThemeMode.AYU_DARK -> AyuDark
         else -> CarbonGray100
     }
 

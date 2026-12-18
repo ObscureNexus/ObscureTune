@@ -23,6 +23,7 @@ Carbon theme
 • Flat settings lists that follow the list density.
 • Help texts and main list subtitles behind an info button; On/Off labels gone.
 • Colour chooser (field and hue bar) for theme colours.
+• Nine new themes: Dark Magic Light, Remedy Bright, Amethyst Light, Snazzy Light, Midnight Synth, Vue High Contrast, JellyFish, Night Owl, Ayu Dark.
 
 Settings
 • Legacy features is now Optional features.

@@ -1460,11 +1460,13 @@ class Settings(
         when (themeMode) {
             ThemeMode.LIGHT, ThemeMode.CARBON_LIGHT, ThemeMode.GAMEBOY_LIGHT, ThemeMode.E_INK,
             ThemeMode.GITHUB_LIGHT, ThemeMode.GRUVBOX_LIGHT, ThemeMode.TOKYO_NIGHT_LIGHT, ThemeMode.KAWAII_LIGHT, ThemeMode.PINK_BOW,
+            ThemeMode.DARK_MAGIC_LIGHT, ThemeMode.REMEDY_BRIGHT, ThemeMode.AMETHYST_LIGHT, ThemeMode.SNAZZY_LIGHT,
             -> false
 
             ThemeMode.DARK, ThemeMode.PURE_BLACK, ThemeMode.MUTAGEN_OOZE, ThemeMode.CARBON, ThemeMode.MS_DOS,
             ThemeMode.FAKEDONALDS, ThemeMode.MATRIX, ThemeMode.GITHUB_DARK, ThemeMode.GRUVBOX_DARK, ThemeMode.TOKYO_NIGHT,
             ThemeMode.DRACULA, ThemeMode.AMOLED_BLACK, ThemeMode.FAIRYFLOSS, ThemeMode.KAWAII_DARK,
+            ThemeMode.MIDNIGHT_SYNTH, ThemeMode.VUE_HIGH_CONTRAST, ThemeMode.JELLYFISH, ThemeMode.NIGHT_OWL, ThemeMode.AYU_DARK,
             -> true
 
             ThemeMode.AUTO -> systemInDarkTheme
