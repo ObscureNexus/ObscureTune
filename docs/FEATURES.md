@@ -44,7 +44,7 @@ Everything ObscureTune does, in one place. The [README](../README.md) names the 
 
 ## Settings
 
-Settings are grouped into Display, Car, Playback, YouTube Music, Data and Legacy features. The Car page collects the options for driving: night dimming, screen saver, resume on start, buffer and key bindings.
+Settings are grouped into Display, Car, Playback, YouTube Music, Data and Optional features. The Car page collects the options for driving: night dimming, screen saver, resume on start, buffer and key bindings.
 
 ## Layout and design
 
@@ -120,7 +120,7 @@ A second switch, *Write comments* (off by default), adds Like, Reply and a field
 
 ## Optional features
 
-These come from Metrolist. They are switched off by default. Enable or disable them under Settings → *Legacy features*:
+These come from Metrolist. They are switched off by default. Enable or disable them under Settings → *Optional features*:
 
 - Lyrics (synced lyrics from several providers, translation)
 - Listen Together

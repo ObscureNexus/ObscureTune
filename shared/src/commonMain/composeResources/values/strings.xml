@@ -603,7 +603,7 @@
     <string name="show_advanced_features">Android Auto and AI translation</string>
     <string name="show_advanced_features_description">Hidden by default in the large-screen layout</string>
     <string name="settings_account_signed_out">Not signed in</string>
-    <string name="legacy_features">Legacy features</string>
+    <string name="legacy_features">Optional features</string>
     <string name="legacy_features_overview">Rarely needed features, switched off completely until you enable them</string>
     <string name="legacy_integrations">Integrations</string>
     <string name="legacy_more">More</string>
