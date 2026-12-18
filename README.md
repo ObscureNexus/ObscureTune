@@ -23,6 +23,7 @@ ObscureTune is an independent fork of [Metrolist](https://github.com/MetrolistGr
 - **Sound:** equalizer with presets and AutoEQ, volume boost up to +12 dB, loudness normalisation, crossfade and gapless playback.
 - **Queue:** drag-and-drop with search and up to twenty saved queues.
 - **Library and downloads:** the library opens instantly from the stored copy; manual playlist order and local playlist folders; downloads to private storage, a folder or an SD card, a downloaded-only filter and Wi-Fi-only downloads.
+- **Android head units:** touch targets of 56, 64 or 72 dp, configurable keyboard and steering-wheel keys, night dimming, a screen saver, resume on start with a start volume, and a lite mode for older devices.
 - **Built for weak connections:** large buffer, song cache and offline mode.
 - **Backup:** library and settings synchronised through a shared folder such as Syncthing.
 - **Optional integrations:** lyrics providers, Listen Together, Device Connect, casting, Discord presence, Last.fm and ListenBrainz scrobbling, playlist import, music recognition and SponsorBlock, all off until you switch them on.
