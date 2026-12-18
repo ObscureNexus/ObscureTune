@@ -14,7 +14,8 @@ import kotlinx.serialization.json.contentOrNull
 /**
  * One comment of a video. [likes] and [published] are the texts YouTube shows ("1.2K", "3 years ago").
  * [repliesToken] loads the replies of a top-level comment and is null when there are none; [liked] is the signed-in
- * viewer's own like and [hearted] the creator's heart.
+ * viewer's own like and [hearted] the creator's heart. The action tokens are only present for a signed-in session:
+ * [likeAction] and [unlikeAction] toggle the like, [replyParams] starts a reply.
  */
 data class VideoComment(
     val id: String,
@@ -26,12 +27,19 @@ data class VideoComment(
     val repliesToken: String? = null,
     val liked: Boolean = false,
     val hearted: Boolean = false,
+    val likeAction: String? = null,
+    val unlikeAction: String? = null,
+    val replyParams: String? = null,
 )
 
-/** A page of comments; [continuation] loads the next one and is null on the last page. */
+/**
+ * A page of comments; [continuation] loads the next one and is null on the last page. [createParams] posts a new
+ * top-level comment and is only sent with the first page of a signed-in session.
+ */
 data class CommentsPage(
     val comments: List<VideoComment>,
     val continuation: String?,
+    val createParams: String? = null,
 )
 
 private const val COMMENTS_PANEL = "engagement-panel-comments-section"
@@ -95,7 +103,12 @@ internal fun parseCommentsPage(body: JsonObject): CommentsPage {
             .obj()
             ?.path("continuationItemRenderer", "continuationEndpoint", "continuationCommand", "token")
             .str()
-    return CommentsPage(comments, next)
+    val createParams =
+        items
+            .firstNotNullOfOrNull { it.obj()?.get("commentsHeaderRenderer") }
+            ?.collect("createCommentParams")
+            ?.firstNotNullOfOrNull { it.str() }
+    return CommentsPage(comments, next, createParams)
 }
 
 /** Reads the replies of one comment and the token of the next page from a replies continuation response. */
@@ -126,7 +139,7 @@ private fun continuationItems(body: JsonObject): List<JsonElement> =
         }
     }
 
-/** The comment and toolbar-state payloads of a response by their entity key. */
+/** The comment, toolbar-state and toolbar-surface payloads of a response by their entity key. */
 private fun commentEntities(body: JsonObject): Map<String, JsonObject> =
     body
         .path("frameworkUpdates", "entityBatchUpdate", "mutations")
@@ -134,7 +147,11 @@ private fun commentEntities(body: JsonObject): Map<String, JsonObject> =
         .orEmpty()
         .mapNotNull { mutation ->
             val payload = mutation.obj()?.get("payload").obj()
-            (payload?.get("commentEntityPayload") ?: payload?.get("engagementToolbarStateEntityPayload")).obj()
+            (
+                payload?.get("commentEntityPayload")
+                    ?: payload?.get("engagementToolbarStateEntityPayload")
+                    ?: payload?.get("engagementToolbarSurfaceEntityPayload")
+            ).obj()
         }.mapNotNull { payload -> payload["key"].str()?.let { it to payload } }
         .toMap()
 
@@ -156,6 +173,7 @@ private fun toVideoComment(
     val payload = entities[key] ?: return null
     val text = payload.path("properties", "content", "content").str()?.takeIf { it.isNotBlank() } ?: return null
     val state = entities[model?.get("toolbarStateKey").str()]
+    val surface = entities[model?.get("toolbarSurfaceKey").str()]
     return VideoComment(
         id = payload.path("properties", "commentId").str() ?: key.orEmpty(),
         author = payload.path("author", "displayName").str().orEmpty(),
@@ -171,5 +189,15 @@ private fun toVideoComment(
         repliesToken = repliesToken,
         liked = state?.get("likeState").str() == "TOOLBAR_LIKE_STATE_LIKED",
         hearted = state?.get("heartState").str() == "TOOLBAR_HEART_STATE_HEARTED",
+        likeAction = surface?.commentAction("likeCommand"),
+        unlikeAction = surface?.commentAction("unlikeCommand"),
+        replyParams =
+            surface
+                ?.path("replyCommand", "innertubeCommand", "createCommentReplyDialogEndpoint")
+                ?.collect("createReplyParams")
+                ?.firstNotNullOfOrNull { it.str() },
     )
 }
+
+private fun JsonObject.commentAction(command: String): String? =
+    path(command, "innertubeCommand", "performCommentActionEndpoint", "action").str()

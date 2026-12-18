@@ -103,4 +103,50 @@ class YouTubeCommentsTest {
         assertEquals("more", page.continuation)
         assertEquals(listOf(VideoComment("c1.r1", "@b", "Reply", "now", "", 0)), page.comments)
     }
+
+    @Test
+    fun readsTheActionTokensOfASignedInResponse() {
+        val body =
+            json(
+                """{"onResponseReceivedEndpoints":[{"reloadContinuationItemsCommand":{"continuationItems":[
+                    {"commentsHeaderRenderer":{"createRenderer":{"commentSimpleboxRenderer":{"submitButton":{"buttonRenderer":{
+                      "serviceEndpoint":{"createCommentEndpoint":{"createCommentParams":"create"}}}}}}}},
+                    {"commentThreadRenderer":{"commentViewModel":{"commentViewModel":{
+                      "commentKey":"k1","toolbarSurfaceKey":"s1"}}}}
+                  ]}}],
+                 "frameworkUpdates":{"entityBatchUpdate":{"mutations":[
+                  {"payload":{"commentEntityPayload":{"key":"k1",
+                    "properties":{"commentId":"c1","content":{"content":"Hello"},"publishedTime":"now"},
+                    "author":{"displayName":"@a"},"toolbar":{"likeCountNotliked":"","replyCount":"0"}}}},
+                  {"payload":{"engagementToolbarSurfaceEntityPayload":{"key":"s1",
+                    "likeCommand":{"innertubeCommand":{"performCommentActionEndpoint":{"action":"like"}}},
+                    "unlikeCommand":{"innertubeCommand":{"performCommentActionEndpoint":{"action":"unlike"}}},
+                    "replyCommand":{"innertubeCommand":{"createCommentReplyDialogEndpoint":{"dialog":{"commentReplyDialogRenderer":{
+                      "replyButton":{"buttonRenderer":{"serviceEndpoint":{"createCommentReplyEndpoint":{"createReplyParams":"reply"}}}}}}}}}}}}
+                 ]}}}""",
+            )
+        val page = parseCommentsPage(body)
+        assertEquals("create", page.createParams)
+        val comment = page.comments.single()
+        assertEquals("like", comment.likeAction)
+        assertEquals("unlike", comment.unlikeAction)
+        assertEquals("reply", comment.replyParams)
+    }
+
+    @Test
+    fun aSignedOutResponseHasNoActionTokens() {
+        val body =
+            json(
+                """{"onResponseReceivedEndpoints":[{"reloadContinuationItemsCommand":{"continuationItems":[
+                    {"commentThreadRenderer":{"commentViewModel":{"commentViewModel":{"commentKey":"k1"}}}}]}}],
+                 "frameworkUpdates":{"entityBatchUpdate":{"mutations":[
+                  {"payload":{"commentEntityPayload":{"key":"k1",
+                    "properties":{"commentId":"c1","content":{"content":"Hello"},"publishedTime":"now"},
+                    "author":{"displayName":"@a"},"toolbar":{"likeCountNotliked":"","replyCount":"0"}}}}
+                 ]}}}""",
+            )
+        val page = parseCommentsPage(body)
+        assertNull(page.createParams)
+        assertNull(page.comments.single().likeAction)
+    }
 }

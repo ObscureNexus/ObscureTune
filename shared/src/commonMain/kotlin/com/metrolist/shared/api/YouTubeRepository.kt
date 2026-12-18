@@ -1902,11 +1902,14 @@ class YouTubeRepository(
             invalidateUploadedSongs()
         }
 
-    private suspend fun runSongVote(request: suspend (InnerTube.SessionSnapshot) -> HttpResponse): Boolean =
-        runSongVote(innerTube.sessionSnapshot(), request)
+    private suspend fun runSongVote(
+        label: String = "Song vote",
+        request: suspend (InnerTube.SessionSnapshot) -> HttpResponse,
+    ): Boolean = runSongVote(innerTube.sessionSnapshot(), label, request)
 
     private suspend fun runSongVote(
         requestSession: InnerTube.SessionSnapshot,
+        label: String = "Song vote",
         request: suspend (InnerTube.SessionSnapshot) -> HttpResponse,
     ): Boolean {
         if (!innerTube.hasSapCookieAuth(requestSession)) return false
@@ -1926,7 +1929,7 @@ class YouTubeRepository(
             invalidateExpiredSession(requestSession)
             return false
         }
-        check(response.status.isSuccess()) { "Song vote failed with HTTP ${response.status.value}" }
+        check(response.status.isSuccess()) { "$label failed with HTTP ${response.status.value}" }
         return true
     }
 
@@ -2477,6 +2480,22 @@ class YouTubeRepository(
 
     /** One page of the replies to a top-level comment, loaded with its [VideoComment.repliesToken] or a returned continuation. */
     suspend fun loadReplies(continuation: String): CommentsPage = parseRepliesPage(commentsResponse(continuation = continuation))
+
+    /** Likes or unlikes a comment with the [VideoComment.likeAction] or [VideoComment.unlikeAction] it was loaded with. */
+    suspend fun performCommentAction(action: String): Boolean =
+        runSongVote("Comment action") { session -> innerTube.performCommentAction(YouTubeClient.WEB, action, session) }
+
+    /** Posts a top-level comment with the [CommentsPage.createParams] of the loaded page. */
+    suspend fun createComment(
+        createParams: String,
+        text: String,
+    ): Boolean = runSongVote("Comment") { session -> innerTube.createComment(YouTubeClient.WEB, createParams, text, session) }
+
+    /** Posts a reply with the [VideoComment.replyParams] of the comment it answers. */
+    suspend fun createCommentReply(
+        replyParams: String,
+        text: String,
+    ): Boolean = runSongVote("Comment reply") { session -> innerTube.createCommentReply(YouTubeClient.WEB, replyParams, text, session) }
 
     private suspend fun commentsResponse(
         videoId: String? = null,
