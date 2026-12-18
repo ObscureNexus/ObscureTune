@@ -4,6 +4,7 @@ import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.youtube.playback.ExtractionHttpCooldown
 import com.metrolist.shared.youtube.playback.PlaybackEventKind
 import com.metrolist.shared.youtube.playback.PlaybackEventLog
+import com.metrolist.shared.youtube.playback.YouTubeAddressFamily
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.HttpClientEngine
 import io.ktor.client.engine.okhttp.OkHttp
@@ -22,8 +23,10 @@ import okhttp3.OkHttpClient
 import okhttp3.Response
 import java.io.IOException
 import java.io.InterruptedIOException
+import java.net.ConnectException
 import java.net.Inet4Address
 import java.net.InetAddress
+import java.net.NoRouteToHostException
 import java.net.SocketTimeoutException
 import java.util.concurrent.TimeUnit
 
@@ -39,34 +42,57 @@ private object OfflineModeInterceptor : Interceptor {
     }
 }
 
+/** Unpins a network whose IPv4 cannot connect at all, so that a pinned family without a route does not cost every track. */
+private object YouTubeConnectGuard : Interceptor {
+    override fun intercept(chain: Interceptor.Chain): Response =
+        try {
+            chain.proceed(chain.request())
+        } catch (error: ConnectException) {
+            YouTubeAddressFamily.onConnectFailed(chain.request().url.host)
+            throw error
+        } catch (error: NoRouteToHostException) {
+            YouTubeAddressFamily.onConnectFailed(chain.request().url.host)
+            throw error
+        }
+}
+
 val sharedOkHttpClient: OkHttpClient by lazy {
-    OkHttpClient
-        .Builder()
-        .connectionPool(ConnectionPool(10, 5, TimeUnit.MINUTES))
-        .dns(PreferIpv4Dns)
-        .addInterceptor(OfflineModeInterceptor)
-        .eventListenerFactory {
-            object : EventListener() {
-                override fun callFailed(
-                    call: Call,
-                    ioe: IOException,
-                ) {
-                    if (Settings.shared.offlineMode || !shouldLogHttpCallFailure(call.isCanceled(), ioe)) return
-                    PlaybackEventLog.error(
-                        PlaybackEventKind.NETWORK,
-                        "HttpClient",
-                        "HTTP call failed for ${call.request().url.host}",
-                        ioe,
-                    )
+    val client =
+        OkHttpClient
+            .Builder()
+            .connectionPool(ConnectionPool(10, 5, TimeUnit.MINUTES))
+            .dns(PreferIpv4Dns)
+            .addInterceptor(OfflineModeInterceptor)
+            .addInterceptor(YouTubeConnectGuard)
+            .eventListenerFactory {
+                object : EventListener() {
+                    override fun callFailed(
+                        call: Call,
+                        ioe: IOException,
+                    ) {
+                        if (Settings.shared.offlineMode || !shouldLogHttpCallFailure(call.isCanceled(), ioe)) return
+                        PlaybackEventLog.error(
+                            PlaybackEventKind.NETWORK,
+                            "HttpClient",
+                            "HTTP call failed for ${call.request().url.host}",
+                            ioe,
+                        )
+                    }
                 }
-            }
-        }.build()
+            }.build()
+    // The API client derived from this one shares its pool, so one eviction covers both.
+    YouTubeAddressFamily.evictConnections = { client.connectionPool.evictAll() }
+    client
 }
 
 /** Lists IPv4 addresses first when the user asked for it; read per lookup, so the switch works at once. */
 private object PreferIpv4Dns : Dns {
     override fun lookup(hostname: String): List<InetAddress> {
         val all = Dns.SYSTEM.lookup(hostname)
+        if (YouTubeAddressFamily.isYouTubeHost(hostname) && YouTubeAddressFamily.ipv4Only()) {
+            // A host without an IPv4 address keeps all of its own: a fetch over the wrong family can still work.
+            return all.filterIsInstance<Inet4Address>().ifEmpty { all }
+        }
         if (!Settings.shared.preferIpv4) return all
         return all.filterIsInstance<Inet4Address>() + all.filterNot { it is Inet4Address }
     }

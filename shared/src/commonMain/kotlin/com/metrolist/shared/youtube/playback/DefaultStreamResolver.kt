@@ -272,8 +272,11 @@ class DefaultStreamResolver(
                 .firstOrNull { it.id == PlaybackClientCatalog.manifestIdFromProfileId(profileId) }
                 ?.transports
                 ?.contains(PlaybackTransport.DIRECT) == true
+        // A refused link may come from the address family and not from the client: ask the same client once more over IPv4.
+        val retryOverIpv4 = effectiveCategory == PlaybackFailureCategory.CDN_FORBIDDEN && YouTubeAddressFamily.onLinkRefused()
         val failureKeys =
             buildSet {
+                if (retryOverIpv4) return@buildSet
                 if (effectiveCategory == PlaybackFailureCategory.URL_EXPIRED) return@buildSet
                 profileId?.takeIf { it.isNotBlank() }?.let(::add)
                 if ((!untokenizedProfile403 && responseCode == 403 && !directProfile) || isEmpty()) {
@@ -295,6 +298,10 @@ class DefaultStreamResolver(
                     }
                 failureKeys.forEach { failures[it] = expiresAt }
             }
+        }
+        if (retryOverIpv4) {
+            YtLogger.w(TAG, "playback refused client=$clientName http=$responseCode; asking again with YouTube on IPv4")
+            return
         }
         if (effectiveCategory == PlaybackFailureCategory.CDN_FORBIDDEN && !untokenizedProfile403) {
             invalidateAttestation()
@@ -345,6 +352,7 @@ class DefaultStreamResolver(
         profileId: String?,
         hints: ContentHints,
     ) {
+        YouTubeAddressFamily.onPlaybackSucceeded()
         PlaybackClientStats.recordPlayback(profileId)
         PlaybackClientCatalog.manifestIdFromProfileId(profileId)?.let { manifestId ->
             clientHealthTracker.recordSuccess(
