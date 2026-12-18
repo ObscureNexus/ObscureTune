@@ -13,6 +13,7 @@ Playback
 • Waits for the connection after a long outage.
 • Keeps trying other stream profiles instead of stopping.
 • Token provider stays ready six minutes after playback stops.
+• Selecting several songs: add to or remove from the library in one step.
 
 Carbon theme
 • Queue: accent edge on the current track, different fill for selected tracks.

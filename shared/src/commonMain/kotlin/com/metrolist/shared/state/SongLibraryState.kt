@@ -30,23 +30,40 @@ object SongLibraryState {
 
     fun isInLibrary(song: SongItem): Boolean = choices.value[song.id] ?: SongMetadataState.isInLibrary(song)
 
-    fun toggle(song: SongItem) {
-        val saved = !isInLibrary(song)
-        choices.update { it + (song.id to saved) }
+    fun toggle(song: SongItem) = set(listOf(song), !isInLibrary(song))
+
+    /** True when every song that can be saved is already in the library, so the next action removes them. */
+    fun allInLibrary(songs: List<SongItem>): Boolean =
+        songs.filter(::canToggle).let { saveable ->
+            saveable.isNotEmpty() &&
+                saveable.all(::isInLibrary)
+        }
+
+    /** Adds or removes every song of [songs] that can be saved and is not in that state yet. */
+    fun set(
+        songs: List<SongItem>,
+        saved: Boolean,
+    ) {
+        val changed = songs.filter { canToggle(it) && isInLibrary(it) != saved }.distinctBy { it.id }
+        if (changed.isEmpty()) return
+        choices.update { current -> current + changed.associate { it.id to saved } }
         scope.launch {
-            try {
-                val database = KoinPlatform.getKoin().get<MusicDatabase>()
-                database.setSongInLibrary(song, saved, Clock.System.now().toLocalDateTime(TimeZone.UTC))
-                val token = if (saved) song.libraryAddToken else song.libraryRemoveToken
-                val innerTube = GlobalInnerTube.instance
-                if (token != null && innerTube.hasSapCookieAuth()) {
-                    val response = innerTube.feedback(YouTubeClient.WEB_REMIX, listOf(token))
-                    check(response.status.isSuccess()) { "Library feedback failed with HTTP ${response.status.value}" }
+            val database = KoinPlatform.getKoin().get<MusicDatabase>()
+            val now = Clock.System.now().toLocalDateTime(TimeZone.UTC)
+            changed.forEach { song ->
+                try {
+                    database.setSongInLibrary(song, saved, now)
+                    val token = if (saved) song.libraryAddToken else song.libraryRemoveToken
+                    val innerTube = GlobalInnerTube.instance
+                    if (token != null && innerTube.hasSapCookieAuth()) {
+                        val response = innerTube.feedback(YouTubeClient.WEB_REMIX, listOf(token))
+                        check(response.status.isSuccess()) { "Library feedback failed with HTTP ${response.status.value}" }
+                    }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    YtLogger.e(TAG, "Could not update the library", e)
                 }
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                YtLogger.e(TAG, "Could not update the library", e)
             }
         }
     }

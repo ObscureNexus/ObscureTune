@@ -10,6 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
+import com.metrolist.shared.generated.resources.add_to_library
 import com.metrolist.shared.generated.resources.add_to_playlist
 import com.metrolist.shared.generated.resources.cancel
 import com.metrolist.shared.generated.resources.deselect_all
@@ -17,10 +18,12 @@ import com.metrolist.shared.generated.resources.dislike_all
 import com.metrolist.shared.generated.resources.like_all
 import com.metrolist.shared.generated.resources.n_selected
 import com.metrolist.shared.generated.resources.play
+import com.metrolist.shared.generated.resources.remove_from_library
 import com.metrolist.shared.generated.resources.remove_from_playlist
 import com.metrolist.shared.generated.resources.select_all
 import com.metrolist.shared.generated.resources.shuffle
 import com.metrolist.shared.model.SongItem
+import com.metrolist.shared.state.SongLibraryState
 import com.metrolist.shared.state.SongLikeState
 import com.metrolist.shared.ui.components.ModalBottomSheet
 import com.metrolist.shared.ui.components.PlayerMenuAction
@@ -51,6 +54,7 @@ fun songSelectionMenuModel(
     onRemove: (() -> Unit)? = null,
     removeLabel: String? = null,
     onLikeAll: (() -> Unit)? = null,
+    showLibraryAction: Boolean = !isGuest,
     additionalActions: List<PlayerMenuAction> = emptyList(),
 ): MediaMenuModel {
     val playLabel = stringResource(Res.string.play)
@@ -60,6 +64,8 @@ fun songSelectionMenuModel(
     val dislikeAllLabel = stringResource(Res.string.dislike_all)
     val removeFromPlaylistLabel = stringResource(Res.string.remove_from_playlist)
     val title = pluralStringResource(Res.plurals.n_selected, songs.size, songs.size)
+    val addToLibraryLabel = stringResource(Res.string.add_to_library)
+    val removeFromLibraryLabel = stringResource(Res.string.remove_from_library)
     val allLiked = songs.isNotEmpty() && songs.all { SongLikeState.isLiked(it.id) }
 
     val headerActions =
@@ -87,10 +93,25 @@ fun songSelectionMenuModel(
             },
         )
 
+    val saveable = songs.filter(SongLibraryState::canToggle)
+    val allInLibrary = SongLibraryState.allInLibrary(songs)
+    val libraryAction =
+        if (showLibraryAction && saveable.isNotEmpty()) {
+            action(
+                if (allInLibrary) MetrolistIcons.Outlined.LibraryMusic else MetrolistIcons.Outlined.LibraryAdd,
+                if (allInLibrary) removeFromLibraryLabel else addToLibraryLabel,
+                onDismiss,
+                { SongLibraryState.set(saveable, !allInLibrary) },
+            )
+        } else {
+            null
+        }
+
     val actionGroups =
         listOf(
             if (isGuest) emptyList() else queueActions(onDismiss, onPlayNext, onAddToQueue),
             listOfNotNull(
+                libraryAction,
                 downloadAction(downloadState, 0, false, onDismiss, onDownload),
                 onRemove?.let {
                     action(MetrolistIcons.Outlined.Delete, removeLabel ?: removeFromPlaylistLabel, onDismiss, it)
