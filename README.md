@@ -34,9 +34,9 @@ ObscureTune is an independent fork of [Metrolist](https://github.com/MetrolistGr
 
 ![Library, queue and player side by side on a tablet](docs/media/library-three-panes.webp)
 
-![Queue and the Codecs tab: codec, bitrate, buffer, download rate and network](docs/media/codecs-tab.webp)
+![Queue and the Comments tab with replies and likes](docs/media/comments-tab.webp)
 
-![The queue in the phone layout](docs/media/phone-queue.webp)
+![The Codecs tab in the phone layout](docs/media/phone-codecs.webp)
 
 <details>
 <summary><b>Screenshot gallery</b></summary>
