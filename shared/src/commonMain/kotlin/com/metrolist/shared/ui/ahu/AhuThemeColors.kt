@@ -5,14 +5,19 @@
 
 package com.metrolist.shared.ui.ahu
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.drag
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -20,7 +25,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -32,8 +36,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -43,13 +52,10 @@ import com.metrolist.shared.generated.resources.theme_color_accent
 import com.metrolist.shared.generated.resources.theme_color_accent_alt
 import com.metrolist.shared.generated.resources.theme_color_background
 import com.metrolist.shared.generated.resources.theme_color_border
-import com.metrolist.shared.generated.resources.theme_color_brightness
 import com.metrolist.shared.generated.resources.theme_color_error
-import com.metrolist.shared.generated.resources.theme_color_hue
 import com.metrolist.shared.generated.resources.theme_color_layer01
 import com.metrolist.shared.generated.resources.theme_color_layer02
 import com.metrolist.shared.generated.resources.theme_color_layer03
-import com.metrolist.shared.generated.resources.theme_color_saturation
 import com.metrolist.shared.generated.resources.theme_color_text
 import com.metrolist.shared.generated.resources.theme_color_text_secondary
 import com.metrolist.shared.generated.resources.theme_colors
@@ -220,7 +226,10 @@ private fun ColorRow(
     }
 }
 
-/** Hue, saturation and brightness sliders for one colour; every move applies at once. */
+/**
+ * Colour chooser for one colour: a field that shows every saturation (left to right) and brightness (bottom to top) of the
+ * chosen hue, and a bar with all hues. Touching or dragging either one applies the colour at once.
+ */
 @Composable
 private fun ColorPicker(
     argb: Long,
@@ -230,7 +239,7 @@ private fun ColorPicker(
     var hue by remember { mutableFloatStateOf(initial[0]) }
     var saturation by remember { mutableFloatStateOf(initial[1]) }
     var brightness by remember { mutableFloatStateOf(initial[2]) }
-    // Grey and black carry no hue; keep the last one while the sliders move.
+    // Grey and black carry no hue; keep the last one while the colour is chosen.
     LaunchedEffect(argb) {
         val hsv = toHsv(argb)
         if (hsv[1] > 0f && hsv[2] > 0f) hue = hsv[0]
@@ -239,36 +248,61 @@ private fun ColorPicker(
     }
 
     fun apply() = onChange(0xFF000000L or (Color.hsv(hue, saturation, brightness).toArgb().toLong() and 0xFFFFFFL))
-    Column(Modifier.fillMaxWidth()) {
-        PickerSlider(stringResource(Res.string.theme_color_hue), hue / 360f) {
-            hue = it * 360f
-            apply()
+    val outline = MaterialTheme.colorScheme.outline
+    val marker = MaterialTheme.colorScheme.onSurface
+    val hueColors = remember { (0..6).map { Color.hsv(it * 60f, 1f, 1f) } }
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Canvas(
+            Modifier
+                .fillMaxWidth()
+                .height(160.dp)
+                .border(1.dp, outline)
+                .pointerInput(Unit) {
+                    fun pick(position: Offset) {
+                        saturation = (position.x / size.width).coerceIn(0f, 1f)
+                        brightness = 1f - (position.y / size.height).coerceIn(0f, 1f)
+                        apply()
+                    }
+                    awaitEachGesture {
+                        val down = awaitFirstDown()
+                        pick(down.position)
+                        drag(down.id) {
+                            pick(it.position)
+                            it.consume()
+                        }
+                    }
+                },
+        ) {
+            drawRect(Brush.horizontalGradient(listOf(Color.White, Color.hsv(hue, 1f, 1f))))
+            drawRect(Brush.verticalGradient(listOf(Color.Transparent, Color.Black)))
+            val centre = Offset(saturation * size.width, (1f - brightness) * size.height)
+            drawCircle(Color.Black, radius = 9.dp.toPx(), center = centre, style = Stroke(3.dp.toPx()))
+            drawCircle(Color.White, radius = 9.dp.toPx(), center = centre, style = Stroke(1.5.dp.toPx()))
         }
-        PickerSlider(stringResource(Res.string.theme_color_saturation), saturation) {
-            saturation = it
-            apply()
+        Canvas(
+            Modifier
+                .fillMaxWidth()
+                .height(32.dp)
+                .border(1.dp, outline)
+                .pointerInput(Unit) {
+                    fun pick(position: Offset) {
+                        hue = (position.x / size.width).coerceIn(0f, 1f) * 360f
+                        apply()
+                    }
+                    awaitEachGesture {
+                        val down = awaitFirstDown()
+                        pick(down.position)
+                        drag(down.id) {
+                            pick(it.position)
+                            it.consume()
+                        }
+                    }
+                },
+        ) {
+            drawRect(Brush.horizontalGradient(hueColors))
+            val x = hue / 360f * size.width
+            drawRect(marker, topLeft = Offset(x - 2.dp.toPx(), 0f), size = Size(4.dp.toPx(), size.height))
         }
-        PickerSlider(stringResource(Res.string.theme_color_brightness), brightness) {
-            brightness = it
-            apply()
-        }
-    }
-}
-
-@Composable
-private fun PickerSlider(
-    label: String,
-    value: Float,
-    onValueChange: (Float) -> Unit,
-) {
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Text(
-            label,
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.width(96.dp),
-        )
-        Slider(value = value.coerceIn(0f, 1f), onValueChange = onValueChange, modifier = Modifier.weight(1f))
     }
 }
 
