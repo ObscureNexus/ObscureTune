@@ -43,13 +43,17 @@ ObscureTune is an independent fork of [Metrolist](https://github.com/MetrolistGr
 
 ![A short tour: player tabs and collapsible library](docs/media/three-panes-tour.webp)
 
-![Choose the function of each player button](docs/media/player-buttons.webp)
+![Library with the related songs tab](docs/media/library-related.webp)
+
+![Queue and the Comments tab in the Mutagen Ooze theme](docs/media/queue-comments.webp)
 
 ![Switching themes under Display](docs/media/themes.webp)
 
-![Theme overview](docs/media/themes-overview.webp)
+![Choose the function of each player button under Display, on a phone](docs/media/phone-display.webp)
 
-![Queue search on a phone](docs/media/phone.webp)
+![Car settings on a phone](docs/media/phone-car.webp)
+
+![Car settings: night mode, screen and steering-wheel keys](docs/media/phone-car-keys.webp)
 
 </details>
 

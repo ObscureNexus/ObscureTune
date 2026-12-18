@@ -40,7 +40,7 @@ Everything ObscureTune does, in one place. The [README](../README.md) names the 
 - A lite mode (Display) for weak head units and older phones: no animated covers, no screen transitions, no loading shimmer, and fewer covers kept in memory, decoded in 16 bit (the image part applies after a restart). Other animations, such as sheets and the seek bar, stay.
 - A split-screen player for narrow windows.
 
-![Choosing the function of every player button under Display](media/player-buttons.webp)
+![Choosing the function of every player button under Display, on a phone](media/phone-display.webp)
 
 ## Settings
 
@@ -55,13 +55,13 @@ The look follows a flat, IBM-Carbon-like design language: square corners, ruled 
 | 640 dp wide or more, a track loaded or not | Content, queue and player side by side (three panes), or queue and player alone (two panes) when the library column is folded away |
 | Narrower windows (split screen, phone) | One column, bottom navigation, player as a sheet; the same flat design and themes |
 
-With the library column folded away, the queue and the player share the window; the player's Codecs tab shows the live technical details of the stream:
+With the library column folded away, the queue and the player share the window; the player's tabs, such as Comments, Related and Codecs, sit next to the queue:
 
-![Queue and the Codecs tab: codec, bitrate, buffer, download rate and network](media/codecs-tab.webp)
+![Queue and the Comments tab with replies and likes](media/comments-tab.webp)
 
 On a phone the player takes the whole screen and the same settings sit in one column:
 
-![The queue and its search field in the phone layout](media/phone.webp)
+![The Codecs tab in the phone layout: codec, bitrate, buffer, download rate and network](media/phone-codecs.webp)
 
 The large-screen layout is chosen from the physical display, not from the current window (smallest side at least 540 dp, or a landscape-built display with a longest side of at least 640 dp), so entering split screen does not rebuild the whole interface. You can force it on or off under Display → Layout profile.
 
@@ -71,7 +71,6 @@ Every theme is a fixed palette; there are no colours generated from the album ar
 
 ![Switching themes under Display: Carbon with its light variant, MS-DOS Editor, GameBoy Classic Light, Hacker Green, E-Ink, Mutagen Ooze](media/themes.webp)
 
-![Carbon dark and light, Mutagen Ooze, fairyfloss, Kawaii dark and light, Dracula, AMOLED black, Pink Bow](media/themes-overview.webp)
 
 | Theme | Light variant |
 | --- | --- |
