@@ -74,7 +74,6 @@ fun queueMediaMenuModel(
         actionGroups =
             listOf(
                 listOfNotNull(
-                    dislikeMenuAction(isDisliked, onDismiss, onDislike),
                     onRemoveFromQueue?.let {
                         action(MetrolistIcons.Outlined.Delete, stringResource(Res.string.remove_from_queue), onDismiss, it)
                     },
@@ -89,6 +88,7 @@ fun queueMediaMenuModel(
                     artistNavigationMenuAction(artists, onGoToArtist, onDismiss),
                     albumNavigationMenuAction(onDismiss, onGoToAlbum.takeUnless { albumName.isNullOrBlank() }, albumName),
                 ),
+                listOfNotNull(dislikeMenuAction(isDisliked, onDismiss, onDislike)),
                 listOfNotNull(
                     onRefetch?.let {
                         action(

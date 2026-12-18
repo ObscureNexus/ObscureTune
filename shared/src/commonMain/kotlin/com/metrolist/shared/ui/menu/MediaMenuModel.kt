@@ -320,16 +320,12 @@ fun songMediaMenuModel(
                         )
                     },
                 ),
+            download = listOfNotNull(download, deleteUploadAction),
             library =
                 listOfNotNull(
-                    download.takeIf { isPlayerMenu },
                     pinAction(isPinned, onDismiss, onTogglePin),
                     libraryAction,
                     hideAction(onDismiss, onHideFromLibrary),
-                    dislikeMenuAction(isDisliked, onDismiss, onDislike),
-                    blockArtistMenuAction(onDismiss, onBlockArtist),
-                    download.takeUnless { isPlayerMenu },
-                    deleteUploadAction,
                     onEdit?.let {
                         PlayerMenuAction(
                             MetrolistIcons.Outlined.Edit,
@@ -338,6 +334,8 @@ fun songMediaMenuModel(
                             onClick = it,
                         )
                     },
+                    dislikeMenuAction(isDisliked, onDismiss, onDislike),
+                    blockArtistMenuAction(onDismiss, onBlockArtist),
                 ),
             navigation =
                 buildList {
@@ -389,10 +387,11 @@ internal fun songMenuNavigation(song: SongItem): SongMenuNavigation =
 internal fun <T> songMenuActionGroups(
     queue: List<T>,
     removal: List<T>,
+    download: List<T>,
     library: List<T>,
     navigation: List<T>,
     additional: List<T>,
-): List<List<T>> = listOf(queue, removal, navigation, library, additional)
+): List<List<T>> = listOf(queue, removal, download, navigation, library, additional)
 
 @Composable
 fun albumMediaMenuModel(

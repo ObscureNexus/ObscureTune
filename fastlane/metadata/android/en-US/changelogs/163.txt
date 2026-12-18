@@ -29,3 +29,4 @@ In the Carbon theme the help texts in Settings are hidden; an info button next t
 In the Carbon theme all song and playlist menus share one flat look with the same header (cover, like, play), and the queue menu gained a play button. Settings rows follow the list density like the queue rows.
 Edit theme colours has a colour chooser (colour field and hue bar) for every colour besides the hex field.
 In the Carbon theme the On and Off labels beside the switches are gone, and the subtitles of the main settings list are behind the info button too.
+In the Carbon theme the song menus place Dislike with the other library actions, Download in its own group after the queue actions, and Block artist at the end of its group.
