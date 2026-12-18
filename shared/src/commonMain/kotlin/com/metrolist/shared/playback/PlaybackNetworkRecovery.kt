@@ -81,7 +81,13 @@ object PlaybackNetworkRecovery {
                         pausedAttemptRevision = pausedRevision
                     }
                     val position = positionMs()
-                    stalledMs = if (!wantsPlayback() || position != previousPosition) 0L else stalledMs + (now - previousTime)
+                    // Time without a connection is not a failed recovery; the stall limit counts only connected time.
+                    stalledMs =
+                        when {
+                            !wantsPlayback() || position != previousPosition -> 0L
+                            connected() -> stalledMs + (now - previousTime)
+                            else -> stalledMs
+                        }
                     previousTime = now
                     previousPosition = position
                     onReconnecting(stalledMs >= 1_000L)
