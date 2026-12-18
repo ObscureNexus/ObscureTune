@@ -12,3 +12,4 @@ Casting checks the requested byte range before it answers a receiver.
 Leaving the music recognition screen with the back arrow stops the recognition service.
 A denied Quick Settings tile refresh no longer breaks the recognition status.
 Concurrent backup imports no longer share state.
+The lyrics editor limits its undo history and prepares autosaves off the main thread.
