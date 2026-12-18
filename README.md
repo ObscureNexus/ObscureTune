@@ -18,11 +18,11 @@ ObscureTune is an independent fork of [Metrolist](https://github.com/MetrolistGr
 
 - **Three panes on wide screens:** library, queue and player side by side; one column with a player sheet on phones.
 - **Direct control:** ten assignable player buttons, cover gestures, keyboard and D-pad navigation.
-- **Player tabs:** cover, queue, lyrics with timing offset, codecs, related songs, comments with replies and likes, and video, each with a maximize button.
+- **Player tabs:** cover, queue, lyrics with timing offset, codecs, related songs, comments with replies and likes, and video, each with a maximise button.
 - **Live playback diagnostics:** codec, bitrate, buffer, download rate and network in the Codecs tab.
 - **Sound:** equalizer with presets and AutoEQ, volume boost up to +12 dB, loudness normalisation, crossfade and gapless playback.
 - **Queue:** drag-and-drop, fuzzy search that ignores accents ("bljn" finds "Billie Jean") and up to twenty saved queues.
-- **Library and downloads:** library and playlists are cached on the device and open instantly from the stored copy, even on a slow network; manual playlist order and local playlist folders; downloads to private storage, a folder or an SD card, a downloaded-only filter and Wi-Fi-only downloads.
+- **Library and downloads:** library and playlists are cached on the device and open from the stored copy first (on a slow network a playlist falls back to it after 8 seconds); manual playlist order and local playlist folders; downloads to private storage, a folder or an SD card, a downloaded-only filter and Wi-Fi-only downloads.
 - **Android head units:** touch targets of 56, 64 or 72 dp, configurable keyboard and steering-wheel keys, night dimming, a screen saver, resume on start with a start volume, and a lite mode for older devices.
 - **Built for weak connections:** large buffer, song cache and offline mode.
 - **Backup:** library and settings synchronised through a shared folder such as Syncthing.
@@ -66,7 +66,7 @@ ObscureTune is an independent fork of [Metrolist](https://github.com/MetrolistGr
 
 ObscureTune searches, plays and queues YouTube Music, with or without signing in, and downloads tracks for offline listening. Playback engine, YouTube Music integration and most library code come from Metrolist; ObscureTune changes the interface, input methods, large-screen layouts and defaults. It is an alternative for users who prefer dense interfaces and persistent controls, not a replacement.
 
-The look is flat and IBM-Carbon-like: square corners, ruled lists, 56 dp rows, one accent colour for the main action and IBM Plex Sans. Rows show title, artist and duration; technical details such as codecs are one tab away. Six principles guide it: information over decoration, persistent context over nested navigation, direct access over extra taps, configurable controls over fixed workflows, consistent colours over artwork-generated palettes, and optional integrations over background activity.
+The look is a Carbon-inspired design system: square corners, ruled lists, rows of 56 dp by default, one accent colour for the main action and IBM Plex Sans. Rows show title, artist and duration; technical details such as codecs are one tab away. Six principles guide it: information over decoration, persistent context over nested navigation, direct access over extra taps, configurable controls over fixed workflows, consistent colours over artwork-generated palettes, and optional integrations over background activity.
 
 ## Features
 
@@ -94,7 +94,7 @@ The look is flat and IBM-Carbon-like: square corners, ruled lists, 56 dp rows, o
 
 - **Layout:** with the large-screen profile and a window of at least 640 dp, three panes show content, queue and player. A button next to the home tab folds the left column away so queue and player share the window; the choice is remembered, and empty panes stay in place when nothing plays. Mirroring puts the player on the left; context menus open as a side panel. Narrower windows (split screen, phone) get one column with bottom navigation and a player sheet, with the same lists, themes and controls, and a split-screen player. The profile follows the physical display (smallest side at least 540 dp, or a landscape-built display with a longest side of at least 640 dp); force it under Display → Layout profile, for example on a landscape phone.
 - Ten freely assignable player buttons, the play button included: previous, rewind, play/pause, next, forward, radio, like, song actions, shuffle, repeat, audio, share, sleep timer, video, download, speed or private session, with a preview in the settings. The Download button reflects the download state.
-- A maximize button on every player tab slides the title and player buttons away, so the cover, comments or a list use the whole pane; a second tap brings them back.
+- A maximise button on every player tab slides the title and player buttons away, so the cover, comments or a list use the whole pane; a second tap brings them back.
 - Adjustable list density, touch target size and text size. Settings lists are flat, with thin rules and help texts behind an info button.
 - **Themes and palettes:** fifteen presets, five with light variants, including Carbon, Mutagen Ooze, AMOLED black and retro styles. Edit single colours with a colour field and hue bar or by hex value, with live preview and reset; each theme keeps its own palette, independent of album art. Retro typefaces are optional. [Theme credits](docs/THIRD_PARTY_THEMES.md).
 - **Keyboard and D-pad:** WASD moves focus, E selects, Q goes back by default; bind playback, seek, like, radio, shuffle and repeat under Settings → Car → Keys. Focus rings are visible, focused text fields get typing first and unbound keys pass through.
@@ -109,7 +109,7 @@ The look is flat and IBM-Carbon-like: square corners, ruled lists, 56 dp rows, o
 
 Groups: Display, Car, Playback, YouTube Music, Data and Optional features. Car collects options for driving (night dimming, screen saver, resume on start, buffer, key bindings); Data holds storage, backup, downloads and network options.
 
-- **Optional integrations:** lyrics (synchronisation and translation), Listen Together, Device Connect, Discord Rich Presence (limited OAuth permission, no account token), Last.fm and ListenBrainz scrobbling, playlist import, music recognition and SponsorBlock are off by default and enabled under Settings → Optional features. Disabled features hide their entry points and stop their background services. The Comments tab is controlled under Display → Player and is on by default.
+- **Optional integrations:** lyrics (synchronisation and translation), Listen Together, Device Connect, Discord Rich Presence (limited OAuth permission, no account token), Last.fm and ListenBrainz scrobbling, playlist import, music recognition and SponsorBlock are off by default and enabled under Settings → Optional features; casting has its own switch under Settings → Playback and is off by default. Disabled features hide their entry points and stop their background services. The Comments tab is controlled under Display → Player and is on by default.
 
 ## Playback reliability and engineering
 
@@ -141,7 +141,7 @@ Metrolist supplies most of the playback engine, library functionality and YouTub
 
 Additional interface refinements include icon-only navigation tabs with labels on long press, hover or focus; a settings shortcut in the header; history access in the library header; a single mini-player style with swipe-to-dismiss; and Carbon-style notification and Android Auto symbols. The full-screen player opens on Queue and supports swiping between tabs.
 
-See the [full feature guide](docs/FEATURES.md), [playback notes](docs/playback.md#playback-measures) and [fork change log](docs/AHU_FORK.md) for a detailed account of the changes.
+See the [full feature guide](docs/FEATURES.md), [playback notes](docs/playback.md#playback-measures) and [fork changelog](docs/AHU_FORK.md) for a detailed account of the changes.
 
 ## Documentation
 
@@ -155,7 +155,7 @@ See the [full feature guide](docs/FEATURES.md), [playback notes](docs/playback.m
 | [Installation](docs/install/README.md) | APK installation and updates |
 | [Build](docs/BUILD.md) | Current build requirements |
 | [Developer documentation](docs/README.md) | Technical documentation |
-| [Fork change log](docs/AHU_FORK.md) | Detailed changes from Metrolist |
+| [Fork changelog](docs/AHU_FORK.md) | Detailed changes from Metrolist |
 | [Project information](docs/PROJECT_INFO.md) | Privacy, credits, terms and contact |
 
 ## Project information
