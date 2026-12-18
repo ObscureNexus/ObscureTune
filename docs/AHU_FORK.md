@@ -828,6 +828,7 @@ Comments
 • A liked comment shows a filled, bold arrow.
 • Compact tab with profile pictures, thread lines, sort order (top or newest) and comment box.
 • Comments switch moved from Legacy features to Display, Player.
+• Comment box takes focus and opens the keyboard when the bar opens; flat field with the height of the queue search line.
 
 Player
 • Maximize button on every pane tab hides title and buttons.
