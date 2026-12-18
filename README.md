@@ -18,11 +18,16 @@ ObscureTune is an independent fork of [Metrolist](https://github.com/MetrolistGr
 
 - **Three panes on wide screens:** library, queue and player side by side; one column with a player sheet on phones.
 - **Direct control:** ten assignable player buttons, cover gestures, keyboard and D-pad navigation.
+- **Player tabs:** cover, queue, lyrics with timing offset, codecs, related songs, comments with replies and likes, and video, each with a maximize button.
 - **Live playback diagnostics:** codec, bitrate, buffer, download rate and network in the Codecs tab.
+- **Sound:** equalizer with presets and AutoEQ, volume boost up to +12 dB, loudness normalisation, crossfade and gapless playback.
+- **Queue and library:** drag-and-drop queue with search, up to twenty saved queues, manual playlist order and local playlist folders.
 - **Built for weak connections:** large buffer, song cache, offline mode and downloads to private storage, a folder or an SD card.
-- **Comments, lyrics and Listen Together** as optional features that you switch on or off.
-- **Your layout and colours:** collapsible and mirrored panes, editable palettes and adjustable density.
-- **No analytics or crash reports;** optional integrations are off by default.
+- **Backup:** library and settings synchronised through a shared folder such as Syncthing.
+- **Optional integrations:** lyrics providers, Listen Together, Device Connect, casting, Discord presence, Last.fm and ListenBrainz scrobbling, playlist import, music recognition and SponsorBlock, all off until you switch them on.
+- **Private session:** one button pauses listening history, history sync and scrobbling.
+- **Your layout and colours:** fifteen themes with editable palettes, collapsible and mirrored panes, adjustable density, touch size and text size.
+- **No analytics or crash reports.**
 
 **[Download the latest APK](https://github.com/ObscureNexus/ObscureTune/releases/latest)** · [Installation guide](docs/install/README.md) · [Screenshots and demo](docs/GALLERY.md) · [Report a problem](https://github.com/ObscureNexus/ObscureTune/issues)
 
