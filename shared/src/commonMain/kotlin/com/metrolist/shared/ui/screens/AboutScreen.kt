@@ -30,6 +30,7 @@ import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
@@ -83,6 +84,7 @@ import com.metrolist.shared.generated.resources.about_components
 import com.metrolist.shared.generated.resources.about_components_title
 import com.metrolist.shared.generated.resources.about_features
 import com.metrolist.shared.generated.resources.about_features_title
+import com.metrolist.shared.generated.resources.about_github_button
 import com.metrolist.shared.generated.resources.about_license
 import com.metrolist.shared.generated.resources.about_license_title
 import com.metrolist.shared.generated.resources.about_nexus_button
@@ -93,6 +95,7 @@ import com.metrolist.shared.generated.resources.about_privacy
 import com.metrolist.shared.generated.resources.about_privacy_title
 import com.metrolist.shared.generated.resources.about_summary
 import com.metrolist.shared.generated.resources.about_summary_title
+import com.metrolist.shared.generated.resources.about_website_button
 import com.metrolist.shared.generated.resources.app_name
 import com.metrolist.shared.generated.resources.back
 import com.metrolist.shared.generated.resources.build_type_debug
@@ -103,6 +106,7 @@ import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.icons.MetrolistIcons
+import com.metrolist.shared.ui.icons.MetrolistIconsBrand
 import com.metrolist.shared.ui.utils.toPolygonShape
 import com.metrolist.shared.ui.utils.verticalScrollWithDrag
 import com.metrolist.shared.utils.getAppArchitecture
@@ -180,6 +184,8 @@ fun AboutScreen(
                 architecture = architecture,
                 isDebug = isDebug,
                 colorScheme = colorScheme,
+                onOpenProject = { runCatching { uriHandler.openUri(PROJECT_URL) } },
+                onOpenWebsite = { runCatching { uriHandler.openUri(WEBSITE_URL) } },
             )
 
             if (nexusContent != null) {
@@ -213,6 +219,8 @@ fun AboutScreen(
 
 private const val GPL_URL = "https://www.gnu.org/licenses/gpl-3.0.html"
 private const val METROLIST_URL = "https://github.com/MetrolistGroup/Metrolist"
+private const val PROJECT_URL = "https://github.com/ObscureNexus/ObscureTune"
+private const val WEBSITE_URL = "https://www.obscurenexus.com"
 
 @Composable
 private fun AboutSection(
@@ -251,6 +259,8 @@ private fun AppHeaderCard(
     architecture: String,
     isDebug: Boolean,
     colorScheme: ColorScheme,
+    onOpenProject: () -> Unit,
+    onOpenWebsite: () -> Unit,
 ) {
     Card(
         shape = ahuRounded(28.dp),
@@ -310,6 +320,17 @@ private fun AppHeaderCard(
                     colorScheme.secondaryContainer,
                     colorScheme.onSecondaryContainer,
                 )
+            }
+
+            Spacer(Modifier.height(12.dp))
+
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilledTonalIconButton(onClick = onOpenProject) {
+                    Icon(MetrolistIconsBrand.Github, contentDescription = stringResource(Res.string.about_github_button))
+                }
+                FilledTonalIconButton(onClick = onOpenWebsite) {
+                    Icon(MetrolistIcons.Filled.Link, contentDescription = stringResource(Res.string.about_website_button))
+                }
             }
         }
     }

@@ -29,6 +29,7 @@ Settings
 • Download, Wi-Fi and network options moved to Data.
 • Display layout options split into Layout, Lists and Home.
 • Devtools always listed below About; logo tap and Developer tools switch gone.
+• About has GitHub and website icon buttons in the logo card; its text no longer claims there is no update check.
 
 App icon
 • New app icon, store icon, info logo and TV banner: a violet octagon with a mint play symbol.
