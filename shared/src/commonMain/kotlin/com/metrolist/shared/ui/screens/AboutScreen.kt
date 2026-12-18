@@ -325,10 +325,10 @@ private fun AppHeaderCard(
             Spacer(Modifier.height(12.dp))
 
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilledTonalIconButton(onClick = onOpenProject) {
+                FilledTonalIconButton(onClick = onOpenProject, shape = ahuRounded(8.dp)) {
                     Icon(MetrolistIconsBrand.Github, contentDescription = stringResource(Res.string.about_github_button))
                 }
-                FilledTonalIconButton(onClick = onOpenWebsite) {
+                FilledTonalIconButton(onClick = onOpenWebsite, shape = ahuRounded(8.dp)) {
                     Icon(MetrolistIcons.Filled.Link, contentDescription = stringResource(Res.string.about_website_button))
                 }
             }
