@@ -2475,6 +2475,9 @@ class YouTubeRepository(
         return parseCommentsPage(commentsResponse(continuation = token))
     }
 
+    /** One page of the replies to a top-level comment, loaded with its [VideoComment.repliesToken] or a returned continuation. */
+    suspend fun loadReplies(continuation: String): CommentsPage = parseRepliesPage(commentsResponse(continuation = continuation))
+
     private suspend fun commentsResponse(
         videoId: String? = null,
         continuation: String? = null,

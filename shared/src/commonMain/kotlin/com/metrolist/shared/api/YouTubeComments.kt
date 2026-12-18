@@ -11,7 +11,11 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.contentOrNull
 
-/** One top-level comment of a video. [likes] and [published] are the texts YouTube shows ("1.2K", "3 years ago"). */
+/**
+ * One comment of a video. [likes] and [published] are the texts YouTube shows ("1.2K", "3 years ago").
+ * [repliesToken] loads the replies of a top-level comment and is null when there are none; [liked] is the signed-in
+ * viewer's own like and [hearted] the creator's heart.
+ */
 data class VideoComment(
     val id: String,
     val author: String,
@@ -19,6 +23,9 @@ data class VideoComment(
     val published: String,
     val likes: String,
     val replies: Int,
+    val repliesToken: String? = null,
+    val liked: Boolean = false,
+    val hearted: Boolean = false,
 )
 
 /** A page of comments; [continuation] loads the next one and is null on the last page. */
@@ -74,45 +81,13 @@ internal fun findCommentsToken(body: JsonObject): String? {
 
 /** Reads the comment threads and the token of the next page from a comments continuation response. */
 internal fun parseCommentsPage(body: JsonObject): CommentsPage {
-    val items =
-        buildList {
-            for (endpoint in body["onResponseReceivedEndpoints"].arr().orEmpty()) {
-                val command = endpoint.obj()?.let { it["reloadContinuationItemsCommand"] ?: it["appendContinuationItemsAction"] }
-                addAll(
-                    command
-                        .obj()
-                        ?.get("continuationItems")
-                        .arr()
-                        .orEmpty(),
-                )
-            }
-        }
-    val payloads =
-        body
-            .path("frameworkUpdates", "entityBatchUpdate", "mutations")
-            .arr()
-            .orEmpty()
-            .mapNotNull { it.obj()?.path("payload", "commentEntityPayload").obj() }
-            .mapNotNull { payload -> payload["key"].str()?.let { it to payload } }
-            .toMap()
+    val items = continuationItems(body)
+    val entities = commentEntities(body)
     val comments =
         items.mapNotNull { item ->
-            val key = item.obj()?.path("commentThreadRenderer", "commentViewModel", "commentViewModel", "commentKey").str()
-            val payload = payloads[key] ?: return@mapNotNull null
-            val text = payload.path("properties", "content", "content").str()?.takeIf { it.isNotBlank() } ?: return@mapNotNull null
-            VideoComment(
-                id = payload.path("properties", "commentId").str() ?: key.orEmpty(),
-                author = payload.path("author", "displayName").str().orEmpty(),
-                text = text,
-                published = payload.path("properties", "publishedTime").str().orEmpty(),
-                likes = payload.path("toolbar", "likeCountNotliked").str().orEmpty(),
-                replies =
-                    payload
-                        .path("toolbar", "replyCount")
-                        .str()
-                        ?.filter { it.isDigit() }
-                        ?.toIntOrNull() ?: 0,
-            )
+            val thread = item.obj()?.get("commentThreadRenderer").obj()
+            val model = thread?.path("commentViewModel", "commentViewModel").obj()
+            toVideoComment(model, entities, repliesToken(thread))
         }
     val next =
         items
@@ -121,4 +96,80 @@ internal fun parseCommentsPage(body: JsonObject): CommentsPage {
             ?.path("continuationItemRenderer", "continuationEndpoint", "continuationCommand", "token")
             .str()
     return CommentsPage(comments, next)
+}
+
+/** Reads the replies of one comment and the token of the next page from a replies continuation response. */
+internal fun parseRepliesPage(body: JsonObject): CommentsPage {
+    val items = continuationItems(body)
+    val entities = commentEntities(body)
+    val replies = items.mapNotNull { item -> toVideoComment(item.obj()?.get("commentViewModel").obj(), entities, null) }
+    val next =
+        items
+            .lastOrNull()
+            .obj()
+            ?.path("continuationItemRenderer", "button", "buttonRenderer", "command", "continuationCommand", "token")
+            .str()
+    return CommentsPage(replies, next)
+}
+
+private fun continuationItems(body: JsonObject): List<JsonElement> =
+    buildList {
+        for (endpoint in body["onResponseReceivedEndpoints"].arr().orEmpty()) {
+            val command = endpoint.obj()?.let { it["reloadContinuationItemsCommand"] ?: it["appendContinuationItemsAction"] }
+            addAll(
+                command
+                    .obj()
+                    ?.get("continuationItems")
+                    .arr()
+                    .orEmpty(),
+            )
+        }
+    }
+
+/** The comment and toolbar-state payloads of a response by their entity key. */
+private fun commentEntities(body: JsonObject): Map<String, JsonObject> =
+    body
+        .path("frameworkUpdates", "entityBatchUpdate", "mutations")
+        .arr()
+        .orEmpty()
+        .mapNotNull { mutation ->
+            val payload = mutation.obj()?.get("payload").obj()
+            (payload?.get("commentEntityPayload") ?: payload?.get("engagementToolbarStateEntityPayload")).obj()
+        }.mapNotNull { payload -> payload["key"].str()?.let { it to payload } }
+        .toMap()
+
+private fun repliesToken(thread: JsonObject?): String? =
+    thread
+        ?.path("replies", "commentRepliesRenderer", "contents")
+        .arr()
+        .orEmpty()
+        .firstNotNullOfOrNull {
+            it.obj()?.path("continuationItemRenderer", "continuationEndpoint", "continuationCommand", "token").str()
+        }
+
+private fun toVideoComment(
+    model: JsonObject?,
+    entities: Map<String, JsonObject>,
+    repliesToken: String?,
+): VideoComment? {
+    val key = model?.get("commentKey").str()
+    val payload = entities[key] ?: return null
+    val text = payload.path("properties", "content", "content").str()?.takeIf { it.isNotBlank() } ?: return null
+    val state = entities[model?.get("toolbarStateKey").str()]
+    return VideoComment(
+        id = payload.path("properties", "commentId").str() ?: key.orEmpty(),
+        author = payload.path("author", "displayName").str().orEmpty(),
+        text = text,
+        published = payload.path("properties", "publishedTime").str().orEmpty(),
+        likes = payload.path("toolbar", "likeCountNotliked").str().orEmpty(),
+        replies =
+            payload
+                .path("toolbar", "replyCount")
+                .str()
+                ?.filter { it.isDigit() }
+                ?.toIntOrNull() ?: 0,
+        repliesToken = repliesToken,
+        liked = state?.get("likeState").str() == "TOOLBAR_LIKE_STATE_LIKED",
+        hearted = state?.get("heartState").str() == "TOOLBAR_HEART_STATE_HEARTED",
+    )
 }

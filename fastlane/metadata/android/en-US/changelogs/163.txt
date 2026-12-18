@@ -15,3 +15,4 @@ Backup imports that run at the same time no longer interfere with each other.
 The lyrics editor limits its undo history and prepares autosaves off the main thread.
 Discord presence stays visible while paused or browsing, shows a loading state, reconnects after the gateway drops and explains the activity-sharing setting.
 The token provider stays available for six minutes after playback stops, so playback resumes faster after a pause.
+The Comments tab can show the replies to a comment, and marks comments hearted by the creator and comments you liked.

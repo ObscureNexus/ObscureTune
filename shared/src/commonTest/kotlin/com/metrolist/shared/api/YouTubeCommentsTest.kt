@@ -60,4 +60,47 @@ class YouTubeCommentsTest {
             )
         assertNull(parseCommentsPage(body).continuation)
     }
+
+    @Test
+    fun readsTheRepliesTokenAndTheToolbarState() {
+        val body =
+            json(
+                """{"onResponseReceivedEndpoints":[{"reloadContinuationItemsCommand":{"continuationItems":[
+                    {"commentThreadRenderer":{
+                      "replies":{"commentRepliesRenderer":{"contents":[
+                        {"continuationItemRenderer":{"continuationEndpoint":{"continuationCommand":{"token":"replies"}}}}]}},
+                      "commentViewModel":{"commentViewModel":{"commentKey":"k1","toolbarStateKey":"t1"}}}}
+                  ]}}],
+                 "frameworkUpdates":{"entityBatchUpdate":{"mutations":[
+                  {"payload":{"commentEntityPayload":{"key":"k1",
+                    "properties":{"commentId":"c1","content":{"content":"Hello"},"publishedTime":"1 year ago"},
+                    "author":{"displayName":"@a"},"toolbar":{"likeCountNotliked":"3","replyCount":"2"}}}},
+                  {"payload":{"engagementToolbarStateEntityPayload":{"key":"t1",
+                    "likeState":"TOOLBAR_LIKE_STATE_LIKED","heartState":"TOOLBAR_HEART_STATE_HEARTED"}}}
+                 ]}}}""",
+            )
+        val comment = parseCommentsPage(body).comments.single()
+        assertEquals("replies", comment.repliesToken)
+        assertEquals(true, comment.liked)
+        assertEquals(true, comment.hearted)
+    }
+
+    @Test
+    fun readsRepliesAndTheShowMoreToken() {
+        val body =
+            json(
+                """{"onResponseReceivedEndpoints":[{"appendContinuationItemsAction":{"continuationItems":[
+                    {"commentViewModel":{"commentKey":"r1","toolbarStateKey":"t1"}},
+                    {"continuationItemRenderer":{"button":{"buttonRenderer":{"command":{"continuationCommand":{"token":"more"}}}}}}
+                  ]}}],
+                 "frameworkUpdates":{"entityBatchUpdate":{"mutations":[
+                  {"payload":{"commentEntityPayload":{"key":"r1",
+                    "properties":{"commentId":"c1.r1","content":{"content":"Reply"},"publishedTime":"now"},
+                    "author":{"displayName":"@b"},"toolbar":{"likeCountNotliked":"","replyCount":"0"}}}}
+                 ]}}}""",
+            )
+        val page = parseRepliesPage(body)
+        assertEquals("more", page.continuation)
+        assertEquals(listOf(VideoComment("c1.r1", "@b", "Reply", "now", "", 0)), page.comments)
+    }
 }

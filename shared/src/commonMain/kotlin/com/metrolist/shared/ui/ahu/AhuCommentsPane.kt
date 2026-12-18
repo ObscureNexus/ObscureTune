@@ -48,7 +48,14 @@ private class CommentsState(
     val loading: Boolean = true,
 )
 
-/** Reads the top comments of the playing video; "Load more" fetches the next page. Read only. */
+private class RepliesState(
+    val replies: List<VideoComment> = emptyList(),
+    val continuation: String? = null,
+    val loading: Boolean = false,
+    val expanded: Boolean = true,
+)
+
+/** Reads the top comments of the playing video and, on request, their replies; "Load more" fetches the next page. Read only. */
 @Composable
 fun AhuCommentsPane(
     videoId: String,
@@ -72,6 +79,26 @@ fun AhuCommentsPane(
         state = CommentsState(merged, page.continuation, loading = false)
     }
     LaunchedEffect(videoId) { load(null) }
+
+    var replyStates by remember(videoId) { mutableStateOf<Map<String, RepliesState>>(emptyMap()) }
+
+    suspend fun loadReplies(
+        commentId: String,
+        token: String,
+    ) {
+        val previous = replyStates[commentId] ?: RepliesState()
+        replyStates = replyStates + (commentId to RepliesState(previous.replies, previous.continuation, loading = true))
+        val page =
+            try {
+                withContext(Dispatchers.IO) { GlobalYouTubeRepository.instance.loadReplies(token) }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                CommentsPage(emptyList(), null)
+            }
+        replyStates =
+            replyStates + (commentId to RepliesState((previous.replies + page.comments).distinctBy { it.id }, page.continuation))
+    }
 
     Box(modifier.fillMaxSize()) {
         val current = state
@@ -97,7 +124,47 @@ fun AhuCommentsPane(
                     modifier = Modifier.fillMaxSize().ahuScrollbar(list),
                 ) {
                     items(current.comments, key = { it.id }) { comment ->
-                        CommentRow(comment)
+                        val repliesState = replyStates[comment.id]
+                        CommentRow(
+                            comment = comment,
+                            onToggleReplies =
+                                comment.repliesToken?.let { token ->
+                                    {
+                                        when {
+                                            repliesState == null -> {
+                                                scope.launch { loadReplies(comment.id, token) }
+                                            }
+
+                                            else -> {
+                                                replyStates =
+                                                    replyStates +
+                                                    (
+                                                        comment.id to
+                                                            RepliesState(
+                                                                repliesState.replies,
+                                                                repliesState.continuation,
+                                                                repliesState.loading,
+                                                                !repliesState.expanded,
+                                                            )
+                                                    )
+                                            }
+                                        }
+                                    }
+                                },
+                        )
+                        if (repliesState != null && repliesState.expanded) {
+                            repliesState.replies.forEach { reply ->
+                                CommentRow(reply, modifier = Modifier.padding(start = AhuSpacing.L))
+                            }
+                            repliesState.continuation?.let { next ->
+                                TextButton(
+                                    onClick = { scope.launch { loadReplies(comment.id, next) } },
+                                    enabled = !repliesState.loading,
+                                    shapes = ahuButtonShapes(),
+                                    modifier = Modifier.padding(start = AhuSpacing.L, end = AhuSpacing.M),
+                                ) { Text(stringResource(Res.string.ahu_comments_load_more)) }
+                            }
+                        }
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                     }
                     if (current.continuation != null) {
@@ -117,21 +184,30 @@ fun AhuCommentsPane(
 }
 
 @Composable
-private fun CommentRow(comment: VideoComment) {
-    Column(Modifier.fillMaxWidth().padding(horizontal = AhuSpacing.M, vertical = AhuSpacing.S)) {
+private fun CommentRow(
+    comment: VideoComment,
+    modifier: Modifier = Modifier,
+    onToggleReplies: (() -> Unit)? = null,
+) {
+    Column(modifier.fillMaxWidth().padding(horizontal = AhuSpacing.M, vertical = AhuSpacing.S)) {
         Text(
             text = listOf(comment.author, comment.published).filter { it.isNotBlank() }.joinToString("  ·  "),
             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Medium),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Text(text = comment.text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
-        val meta =
-            listOfNotNull(
-                comment.likes.takeIf { it.isNotBlank() && it != "0" }?.let { "▲ $it" },
-                comment.replies.takeIf { it > 0 }?.let { pluralStringResource(Res.plurals.ahu_comments_replies, it, it) },
-            ).joinToString("  ·  ")
+        val likes = comment.likes.takeIf { it.isNotBlank() && it != "0" }?.let { "▲ $it" }
+        val replies = comment.replies.takeIf { it > 0 }?.let { pluralStringResource(Res.plurals.ahu_comments_replies, it, it) }
+        val meta = listOfNotNull(likes, replies.takeIf { onToggleReplies == null }, "♥".takeIf { comment.hearted }).joinToString("  ·  ")
         if (meta.isNotEmpty()) {
-            Text(text = meta, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(
+                text = meta,
+                style = MaterialTheme.typography.labelSmall,
+                color = if (comment.liked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        if (onToggleReplies != null && replies != null) {
+            TextButton(onClick = onToggleReplies, shapes = ahuButtonShapes()) { Text(replies) }
         }
     }
 }
