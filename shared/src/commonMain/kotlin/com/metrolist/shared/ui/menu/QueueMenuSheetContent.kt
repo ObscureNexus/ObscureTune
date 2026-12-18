@@ -46,6 +46,7 @@ import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.action_like
 import com.metrolist.shared.generated.resources.unlike
 import com.metrolist.shared.ui.ahu.Ahu
+import com.metrolist.shared.ui.ahu.AhuMenuGroupDivider
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.ahu.ahuOrdered
 import com.metrolist.shared.ui.ahu.ahuRounded
@@ -93,6 +94,7 @@ fun QueueMenuSheetContent(
         orderedGroups.forEachIndexed { index, actions ->
             if (index == 0 || actions.isNotEmpty()) {
                 item {
+                    if (index > 0) AhuMenuGroupDivider()
                     Spacer(modifier = Modifier.height(if (Ahu.carbon) 8.dp else 16.dp))
                     actionGroup(actions)
                 }

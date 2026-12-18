@@ -23,3 +23,4 @@ Settings: Legacy features is now called Optional features.
 The Codecs panel is grouped into audio stream, connection and playback, uses aligned digits and marks a low buffer or no network in red.
 In the Carbon theme the current track in the queue has an accent edge, and selected tracks use a different fill so the two no longer look alike.
 In the Carbon theme the track and context menus are more compact, so all actions including Remove fit on tablet screens without scrolling.
+In the Carbon theme the context menus list removals first, rarely used entries (Details, Refetch, Share) last, and separate the groups with thin lines.

@@ -102,7 +102,10 @@ fun AhuSongActionsSheet(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(bottom = 12.dp),
             )
-            listOf(actions).ahuOrdered().forEach { PlayerMenuActionGroup(actions = it, modifier = Modifier.padding(bottom = 8.dp)) }
+            listOf(actions).ahuOrdered().forEachIndexed { index, group ->
+                if (index > 0) AhuMenuGroupDivider()
+                PlayerMenuActionGroup(actions = group, modifier = Modifier.padding(bottom = 8.dp))
+            }
         }
     }
 }

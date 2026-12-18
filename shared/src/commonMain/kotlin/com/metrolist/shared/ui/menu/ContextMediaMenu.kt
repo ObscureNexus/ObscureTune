@@ -95,6 +95,7 @@ import androidx.compose.ui.window.PopupProperties
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.more_options
 import com.metrolist.shared.ui.ahu.Ahu
+import com.metrolist.shared.ui.ahu.AhuMenuGroupDivider
 import com.metrolist.shared.ui.ahu.ahuOrdered
 import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.ahu.destructiveColor
@@ -386,6 +387,7 @@ fun MediaContextMenu(
 
             val groups = actionGroups.ahuOrdered().filter { it.isNotEmpty() }
             groups.forEachIndexed { groupIndex, actions ->
+                if (groupIndex > 0) AhuMenuGroupDivider()
                 ExpressiveMenuActionGroup(actions, groupIndex, groups.size)
             }
         }
