@@ -26,6 +26,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
@@ -60,7 +61,7 @@ fun Material3CardsGroup(
                 shape = ahuRounded(24.dp),
                 colors =
                     CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f),
+                        containerColor = if (Ahu.carbon) Color.Transparent else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f),
                     ),
                 elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
             ) {
@@ -73,7 +74,7 @@ fun Material3CardsGroup(
 
         Column(
             modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
+            verticalArrangement = Arrangement.spacedBy(if (Ahu.carbon) 0.dp else 4.dp),
         ) {
             items.forEachIndexed { index, item ->
                 val shape =
@@ -108,7 +109,14 @@ fun Material3CardsGroup(
                     shape = shape,
                     colors =
                         CardDefaults.cardColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f),
+                            containerColor =
+                                if (Ahu.carbon) {
+                                    Color.Transparent
+                                } else {
+                                    MaterialTheme.colorScheme.surfaceVariant.copy(
+                                        alpha = 0.3f,
+                                    )
+                                },
                         ),
                     elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
                 ) {

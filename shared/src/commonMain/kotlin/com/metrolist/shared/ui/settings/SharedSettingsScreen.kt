@@ -1285,7 +1285,7 @@ private fun SettingsItemRow(
             }
             Spacer(Modifier.width(if (Ahu.carbon) 8.dp else 16.dp))
             if (hideHelp) {
-                IconButton(onClick = { helpOpen = !helpOpen }, modifier = Modifier.size(Ahu.MIN_TOUCH_DP.dp)) {
+                IconButton(onClick = { helpOpen = !helpOpen }, modifier = Modifier.size((Ahu.listRowDp - 8).dp)) {
                     Icon(
                         MetrolistIcons.Outlined.Info,
                         contentDescription = stringResource(Res.string.ahu_settings_help),

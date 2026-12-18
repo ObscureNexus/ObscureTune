@@ -2241,6 +2241,7 @@ fun QueueScreen(
                     } else {
                         null
                     },
+                onPlay = { viewModel.playQueueEntry(menuEntryKey) },
                 onPlayNext = {
                     viewModel.playNextQueueEntry(menuEntryKey)
                 },

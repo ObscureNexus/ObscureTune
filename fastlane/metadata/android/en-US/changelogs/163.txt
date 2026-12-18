@@ -26,3 +26,4 @@ In the Carbon theme the track and context menus are more compact, so all actions
 In the Carbon theme the context menus list removals first, rarely used entries (Details, Refetch, Share) last, and separate the groups with thin lines.
 In the Carbon theme the settings lists are flat: rows sit directly on the page and are separated by thin lines instead of separate tiles.
 In the Carbon theme the help texts in Settings are hidden; an info button next to the title shows or hides them.
+In the Carbon theme all song and playlist menus share one flat look with the same header (cover, like, play), and the queue menu gained a play button. Settings rows follow the list density like the queue rows.

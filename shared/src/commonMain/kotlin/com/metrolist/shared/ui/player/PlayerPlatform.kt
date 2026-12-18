@@ -143,6 +143,7 @@ interface PlayerPlatform {
         isLiked: Boolean,
         onDismiss: () -> Unit,
         onRemoveFromQueue: (() -> Unit)?,
+        onPlay: () -> Unit,
         onPlayNext: () -> Unit,
         onStartRadio: () -> Unit,
         onAddToQueue: () -> Unit,

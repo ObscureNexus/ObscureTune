@@ -65,7 +65,7 @@ fun PlayerMenuActionGroup(
 
     Column(
         modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(2.dp),
+        verticalArrangement = Arrangement.spacedBy(if (Ahu.carbon) 0.dp else 2.dp),
     ) {
         actions.forEachIndexed { index, action ->
             val shape =
@@ -88,7 +88,8 @@ fun PlayerMenuActionGroup(
                 shape = shape,
                 colors =
                     CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                        // Carbon lists are flat: the rows sit on the sheet without a fill.
+                        containerColor = if (Ahu.carbon) Color.Transparent else MaterialTheme.colorScheme.surfaceContainerHigh,
                     ),
                 elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
             ) {
@@ -96,7 +97,7 @@ fun PlayerMenuActionGroup(
                     modifier =
                         Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 20.dp, vertical = if (Ahu.carbon) 8.dp else 16.dp),
+                            .padding(horizontal = 20.dp, vertical = if (Ahu.carbon) 10.dp else 16.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     PlayerMenuActionIcon(action, Modifier.size(24.dp))

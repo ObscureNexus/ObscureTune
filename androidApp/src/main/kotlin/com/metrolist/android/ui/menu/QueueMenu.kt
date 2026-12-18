@@ -20,17 +20,25 @@ import androidx.compose.ui.graphics.Color
 import com.metrolist.android.ui.component.Material3CardItem
 import com.metrolist.android.ui.component.Material3CardsGroup
 import com.metrolist.shared.db.MusicDatabase
+import com.metrolist.shared.generated.resources.Res
+import com.metrolist.shared.generated.resources.action_like
+import com.metrolist.shared.generated.resources.play
+import com.metrolist.shared.generated.resources.unlike
 import com.metrolist.shared.model.ArtistTiny
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.destructiveColor
 import com.metrolist.shared.ui.ahu.isDestructive
+import com.metrolist.shared.ui.components.PlayerMenuAction
 import com.metrolist.shared.ui.components.rememberModalSheetState
+import com.metrolist.shared.ui.icons.MetrolistIcons
+import com.metrolist.shared.ui.menu.MediaMenuSheetContent
 import com.metrolist.shared.ui.menu.QueueMenuSheetContent
 import com.metrolist.shared.ui.menu.queueMediaMenuModel
 import com.metrolist.shared.ui.menu.rememberDeleteUploadAction
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -58,6 +66,7 @@ fun QueueMenu(
     onRefetch: (() -> Unit)? = null,
     onShowInfo: (() -> Unit)? = null,
     onRemoveFromQueue: (() -> Unit)? = null,
+    onPlay: (() -> Unit)? = null,
     onRemoveFromPlaylist: (() -> Unit)? = null,
     onNavigateToListenTogether: (() -> Unit)? = null,
     isDisliked: Boolean = false,
@@ -105,6 +114,41 @@ fun QueueMenu(
             onNavigateToListenTogether = onNavigateToListenTogether,
             onDislike = onDislike,
         )
+    if (Ahu.carbon) {
+        // Carbon shows the same sheet as every other song menu.
+        val likeLabel = stringResource(if (isLiked) Res.string.unlike else Res.string.action_like)
+        val playLabel = stringResource(Res.string.play)
+        val carbonModel =
+            model.copy(
+                subtitle = listOfNotNull(artistName, duration).joinToString(" \u2022 "),
+                headerActions =
+                    listOfNotNull(
+                        onLike?.let {
+                            PlayerMenuAction(
+                                icon = if (isLiked) MetrolistIcons.Filled.Favorite else MetrolistIcons.Outlined.FavoriteBorder,
+                                title = likeLabel,
+                                selected = isLiked,
+                                onClick = it,
+                            )
+                        },
+                        onPlay?.let {
+                            PlayerMenuAction(
+                                icon = MetrolistIcons.Rounded.PlayArrow,
+                                title = playLabel,
+                                prominent = true,
+                                onClick = {
+                                    it()
+                                    onDismiss()
+                                },
+                            )
+                        },
+                    ),
+            )
+        MediaMenuBottomSheet(model = carbonModel, onDismissRequest = onDismiss, sheetState = menuSheetState) {
+            MediaMenuSheetContent(carbonModel)
+        }
+        return
+    }
     MediaMenuBottomSheet(onDismissRequest = onDismiss, scrollContent = false, sheetState = menuSheetState) {
         QueueMenuSheetContent(model, duration, isLiked, onLike) { actions ->
             Material3CardsGroup(

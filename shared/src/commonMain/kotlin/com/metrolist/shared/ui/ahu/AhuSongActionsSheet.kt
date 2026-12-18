@@ -32,6 +32,8 @@ import com.metrolist.shared.ui.components.ModalBottomSheet
 import com.metrolist.shared.ui.components.PlayerMenuAction
 import com.metrolist.shared.ui.components.PlayerMenuActionGroup
 import com.metrolist.shared.ui.icons.MetrolistIcons
+import com.metrolist.shared.ui.menu.ExpressiveMediaMenuHeader
+import com.metrolist.shared.ui.menu.MediaMenuHeaderAction
 import com.metrolist.shared.viewmodels.PlayerViewModel
 import org.jetbrains.compose.resources.stringResource
 
@@ -55,11 +57,6 @@ fun AhuSongActionsSheet(
     val removeFromPlaylist = LocalAhuHostAudio.current?.removeFromQueuePlaylist?.invoke(listOf(queueSong))
     val actions =
         listOfNotNull(
-            PlayerMenuAction(
-                icon = if (ui.isLiked) MetrolistIcons.Filled.Favorite else MetrolistIcons.Outlined.FavoriteBorder,
-                title = stringResource(if (ui.isLiked) Res.string.unlike else Res.string.action_like),
-                selected = ui.isLiked,
-            ) { viewModel.toggleLike() },
             addToPlaylist?.let {
                 PlayerMenuAction(MetrolistIcons.AutoMirrored.Outlined.PlaylistAdd, stringResource(Res.string.add_to_playlist)) {
                     it(listOf(songItem))
@@ -95,12 +92,21 @@ fun AhuSongActionsSheet(
         )
     ModalBottomSheet(onDismissRequest = onDismiss) {
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp)) {
-            Text(song.title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(bottom = 4.dp))
-            Text(
-                song.artists.joinToString(", ") { it.name },
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            ExpressiveMediaMenuHeader(
+                title = song.title,
+                subtitle = song.artists.joinToString(", ") { it.name },
+                thumbnail = songItem.thumbnail,
                 modifier = Modifier.padding(bottom = 12.dp),
+                actions =
+                    listOf(
+                        MediaMenuHeaderAction(
+                            icon = if (ui.isLiked) MetrolistIcons.Filled.Favorite else MetrolistIcons.Outlined.FavoriteBorder,
+                            contentDescription = stringResource(if (ui.isLiked) Res.string.unlike else Res.string.action_like),
+                            onClick = viewModel::toggleLike,
+                            isToggle = true,
+                            isChecked = ui.isLiked,
+                        ),
+                    ),
             )
             listOf(actions).ahuOrdered().forEachIndexed { index, group ->
                 if (index > 0) AhuMenuGroupDivider()
