@@ -36,6 +36,7 @@ ObscureTune is an independent fork of [Metrolist](https://github.com/MetrolistGr
 
 <p align="center">
   <img src="docs/media/comments-tab.webp" alt="Queue and the Comments tab with replies and likes" height="380" />
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
   <img src="docs/media/phone-codecs.webp" alt="The Codecs tab in the phone layout" height="380" />
 </p>
 
