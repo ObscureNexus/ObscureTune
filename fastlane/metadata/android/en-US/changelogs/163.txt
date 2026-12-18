@@ -5,3 +5,4 @@ Internal cleanups: the build configures Lyprio and the debug flag per app varian
 Discord presence text is limited by byte length, so long non-Latin titles are no longer rejected.
 Listen Together hosts finish publishing the room before changes are observed.
 Listen Together no longer keeps an idle server connection open.
+Listen Together guests see the current mute state on the volume icon.
