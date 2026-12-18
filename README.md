@@ -55,8 +55,6 @@ ObscureTune is an independent fork of [Metrolist](https://github.com/MetrolistGr
 
 - [Overview and design philosophy](#overview-and-design-philosophy)
 - [Features](#features)
-- [Layout and design](#layout-and-design)
-- [Android head units and tablets](#android-head-units-and-tablets)
 - [Playback reliability and engineering](#playback-reliability-and-engineering)
 - [Build from source](docs/BUILD.md)
 - [Project layout](docs/development.md)
@@ -66,108 +64,68 @@ ObscureTune is an independent fork of [Metrolist](https://github.com/MetrolistGr
 
 ## Overview and design philosophy
 
-ObscureTune lets you search, play and queue music from YouTube Music, with or without signing in, and download tracks for offline listening. The playback engine, YouTube Music integration and most of the library code come from Metrolist. ObscureTune takes a different approach to the interface, input methods, large-screen layouts and default settings.
+ObscureTune searches, plays and queues YouTube Music, with or without signing in, and downloads tracks for offline listening. Playback engine, YouTube Music integration and most library code come from Metrolist; ObscureTune changes the interface, input methods, large-screen layouts and defaults. It is an alternative for users who prefer dense interfaces and persistent controls, not a replacement.
 
-The design follows six principles: information over decoration, persistent context over nested navigation, direct access over additional taps, configurable controls over fixed workflows, consistent colours over artwork-generated palettes, and optional integrations over unnecessary background activity.
-
-On phones, the same structured lists, themes and controls are available in a single-column layout with bottom navigation and a player sheet. With the large-screen profile enabled and a window at least 640 dp wide, the library, queue and player can be shown together. A phone in landscape can use this layout by selecting the large-screen option under Display → Layout profile.
-
-The goal is not to replace Metrolist, but to offer an alternative for users who prefer dense interfaces and persistent controls.
+The look is flat and IBM-Carbon-like: square corners, ruled lists, 56 dp rows, one accent colour for the main action and IBM Plex Sans. Rows show title, artist and duration; technical details such as codecs are one tab away. Six principles guide it: information over decoration, persistent context over nested navigation, direct access over extra taps, configurable controls over fixed workflows, consistent colours over artwork-generated palettes, and optional integrations over background activity.
 
 ## Features
 
 ### Playback
 
-- Search YouTube Music and play songs, albums, playlists and artists, with background playback and no ads.
-- Sign in to see your library, playlists, liked songs and history; or use the app without an account.
-- Queue with drag handles, swipe-to-remove with undo, search and a shortcut to jump to the playing song.
-- Save up to twenty named queues, preserving displayed track order and the track that was playing, including shuffled playlists.
-- Equalizer (MetroEQ, with presets and AutoEQ), volume boost of up to +12 dB, loudness normalisation and crossfade.
-- Large buffer option for dropouts such as tunnels. The song cache is on by default, so fully cached tracks keep playing when the signal is lost; the cache has a size limit, so download the tracks you want to keep.
-- Player tabs include Cover, Queue (full screen), Lyrics with timing offset and the lyrics menu, Codecs, Related, Comments and Video where available. The Comments tab shows replies and the comments you liked or the creator hearted; it is on by default and can be switched off. Like, Reply and posting your own comment need the Write comments switch (off by default) and a signed-in account.
-- Separate audio quality settings for mobile data and downloads (Settings → Playback).
-- A private session: one button or menu entry pauses the local listening history, the YouTube history sync and scrobbling until you switch it off. Playback still contacts YouTube Music, and it does not undo anything that was sent earlier.
+- Search and play songs, albums, playlists and artists with background playback and no ads. Sign in for library, playlists, liked songs and history, or use no account.
+- Queue with drag handles, swipe-to-remove with undo, search and a jump to the playing song. Up to twenty named saved queues keep the displayed order and playing track, shuffled playlists included.
+- Equalizer (MetroEQ, presets, AutoEQ), volume boost up to +12 dB, loudness normalisation, crossfade.
+- Large buffer option for dropouts such as tunnels. The song cache is on by default, so fully cached tracks keep playing without signal; it has a size limit, so download what you want to keep.
+- Player tabs: Cover, Queue (full screen), Lyrics (timing offset, lyrics menu), Codecs, Related, Comments and Video where available. Comments show replies and mark comments you liked or the creator hearted; the tab is on by default and can be switched off. Like, Reply and posting need the Write comments switch (off by default) and a signed-in account.
+- Separate audio quality for mobile data and downloads (Settings → Playback).
+- Private session: one button or menu entry pauses local history, YouTube history sync and scrobbling until you switch it off. Playback still contacts YouTube Music, and nothing sent earlier is undone.
 
 ### Library and offline use
 
-- The library is kept on the device and shown immediately; a sync symbol shows whether the copy is stored, refreshing, current or failed.
-- Playlists open from the stored copy first. When the network is slow the stored copy is shown after a short wait instead of an empty screen.
-- Offline mode, downloads from the song actions and a "download only on Wi-Fi" switch. Offline mode blocks new online requests from the app's guarded network clients (streams, covers, sign-in pages, Listen Together); only downloaded and cached songs play. Device Connect and Cast use the local network and stay available. Offline mode is not a system-wide network firewall; see the current feature guide for its limits.
-- A switch in the library header shows only downloaded items.
-- Downloads can go to the app’s private storage, the shared music folder or a folder you choose, including an SD card offered by the system picker.
-- **Removable storage:** Settings → Storage lets you choose removable storage for downloads and the audio cache. Existing downloads move to the selected location; new cache files use it too. Android removes app-specific files on uninstall; use a custom folder for downloads you want to keep. [Storage details](docs/audio-cache.md#removable-storage-on-android).
-- **Playlist organisation:** choose Manual sorting and drag covers to set your library order. Create local playlist folders, reorder their contents and play or shuffle them from their entries. [Folder guide](docs/playlist-folders.md).
-- **Shared backup folder:** synchronise library and settings through Syncthing, with confirmation before restoring from another device. Backups include most saved service credentials (not the Discord login), contain no audio files and are not encrypted by ObscureTune.
-- Play next tracks retain insertion order.
-- Library sorting includes the listening time of each track.
+- The library is kept on the device and shown immediately; a sync symbol shows stored, refreshing, current or failed. Playlists open from the stored copy first; on a slow network it appears after a short wait instead of an empty screen.
+- Offline mode, downloads from the song actions and a "download only on Wi-Fi" switch. Offline mode blocks new online requests from the app's guarded network clients (streams, covers, sign-in pages, Listen Together), so only downloaded and cached songs play; Device Connect and Cast use the local network and stay available. It is not a system-wide firewall; see the feature guide.
+- A library-header switch shows only downloaded items. Library sorting includes each track's listening time; Play next keeps insertion order.
+- Downloads go to private storage, the shared music folder or a folder you choose, including an SD card from the system picker.
+- **Removable storage:** Settings → Storage selects it for downloads and the audio cache; existing downloads move and new cache files follow. Android removes app-specific files on uninstall, so use a custom folder for downloads you keep. [Storage details](docs/audio-cache.md#removable-storage-on-android).
+- **Playlist organisation:** Manual sorting with draggable covers; local playlist folders whose contents you reorder and play or shuffle from their entries. [Folder guide](docs/playlist-folders.md).
+- **Shared backup folder:** library and settings sync through Syncthing, with confirmation before restoring from another device. Backups include most saved service credentials (not the Discord login), contain no audio and are not encrypted by ObscureTune.
 
 ### Interface
 
-- Three panes on wide screens: content on the left, queue in the middle, player on the right. A button next to the home tab folds the left column away; queue and player then share the whole window as two panes, and the choice is remembered. The panes stay in place, empty, when nothing is playing. Mirror the layout to put the player on the left.
-- Context menus open as a side panel instead of a bottom sheet on wide screens.
-- Ten freely assignable player buttons, the play button included: choose which of previous, rewind, play/pause, next, forward, radio, like, song actions, shuffle, repeat, audio, share, sleep timer, video, download, speed and private session sits on which button, with a preview in the settings. The Download button reflects the current download state.
-- A maximize button on every player tab slides the title and the player buttons away, so the cover, comments or a list use the whole pane; a second tap brings them back.
-- Adjustable list density, touch target size and text size. Settings lists are flat, with thin rules between rows and help texts behind an info button.
-- **Themes and palettes:** fifteen presets, five with light variants, including Carbon, Mutagen Ooze, AMOLED black and retro styles. Edit individual colours with a colour field and hue bar or by hex value, with live preview and reset; each theme retains its own palette, independent of album art. Retro typefaces are optional. [Theme credits](docs/THIRD_PARTY_THEMES.md).
-- **Keyboard and D-pad control:** WASD moves focus, E selects and Q goes back by default. Bind playback, seek, like, radio, shuffle and repeat under Settings → Car → Keys. Visible focus rings support navigation; focused text fields receive typing first and unbound keys pass through.
-- A gesture mode for the player cover (Settings → Car): tap to play or pause, swipe sideways for the next or previous song, swipe up or down for the volume.
-- In the full-screen player the tab header hides while a list scrolls down and returns when you scroll up; the queue search sits behind a floating search symbol.
-- The playlist you added to last comes first in the playlist picker and is already ticked.
-- IBM Carbon icons instead of Material Symbols (brand logos and song status badges keep their own shape).
-- A lite mode (Display) for low-powered head units and older phones: no animated covers, no screen transitions, no loading shimmer, and fewer covers kept in memory, decoded in 16 bit (the image part applies after a restart). Other animations, such as sheets and the seek bar, stay.
-- A split-screen player for narrow windows.
+- **Layout:** with the large-screen profile and a window of at least 640 dp, three panes show content, queue and player. A button next to the home tab folds the left column away so queue and player share the window; the choice is remembered, and empty panes stay in place when nothing plays. Mirroring puts the player on the left; context menus open as a side panel. Narrower windows (split screen, phone) get one column with bottom navigation and a player sheet, with the same lists, themes and controls, and a split-screen player. The profile follows the physical display (smallest side at least 540 dp, or a landscape-built display with a longest side of at least 640 dp); force it under Display → Layout profile, for example on a landscape phone.
+- Ten freely assignable player buttons, the play button included: previous, rewind, play/pause, next, forward, radio, like, song actions, shuffle, repeat, audio, share, sleep timer, video, download, speed or private session, with a preview in the settings. The Download button reflects the download state.
+- A maximize button on every player tab slides the title and player buttons away, so the cover, comments or a list use the whole pane; a second tap brings them back.
+- Adjustable list density, touch target size and text size. Settings lists are flat, with thin rules and help texts behind an info button.
+- **Themes and palettes:** fifteen presets, five with light variants, including Carbon, Mutagen Ooze, AMOLED black and retro styles. Edit single colours with a colour field and hue bar or by hex value, with live preview and reset; each theme keeps its own palette, independent of album art. Retro typefaces are optional. [Theme credits](docs/THIRD_PARTY_THEMES.md).
+- **Keyboard and D-pad:** WASD moves focus, E selects, Q goes back by default; bind playback, seek, like, radio, shuffle and repeat under Settings → Car → Keys. Focus rings are visible, focused text fields get typing first and unbound keys pass through.
+- Cover gestures (Settings → Car): tap to play or pause, swipe sideways for the next or previous song, up or down for the volume.
+- In the full-screen player the tab header hides while a list scrolls down and returns on scroll up; the queue search sits behind a floating symbol.
+- The playlist you added to last comes first in the picker, already ticked.
+- IBM Carbon icons instead of Material Symbols; brand logos and song status badges keep their own shape.
+- Lite mode (Display) for low-powered head units and older phones: no animated covers, screen transitions or loading shimmer, and fewer covers kept in memory, decoded in 16 bit (the image part applies after a restart). Other animations, such as sheets and the seek bar, stay.
+- **Android head units and tablets:** touch targets of 56, 64 or 72 dp; keyboard and steering-wheel keys where the device exposes compatible key events; night dimming or separate day and night themes; a screen saver with cover, title and clock; resume on start with a start volume; pause for navigation prompts on Android 8.0 or newer; extended buffering, mobile-data audio quality, offline mode, Wi-Fi-only downloads and an optional IPv4 preference. Compatibility depends on the device and its Android implementation; these options aim at usability and resilience and do not guarantee uninterrupted streaming or safe interaction while driving.
 
 ### Settings
 
-Settings are grouped into Display, Car, Playback, YouTube Music, Data and Optional features. The Car page collects the options for driving: night dimming, screen saver, resume on start, buffer and key bindings. Data holds storage, backup, downloads and network options.
+Groups: Display, Car, Playback, YouTube Music, Data and Optional features. Car collects options for driving (night dimming, screen saver, resume on start, buffer, key bindings); Data holds storage, backup, downloads and network options.
 
-- **Optional integrations:** lyrics (including synchronisation and translation), Listen Together, Device Connect, Discord Rich Presence (limited OAuth permission, no account token), Last.fm and ListenBrainz scrobbling, playlist import, music recognition and SponsorBlock are off by default and can be enabled under Settings → Optional features. Disabled features hide their entry points and stop their background services; the Comments tab is controlled under Display → Player and is on by default.
-
-## Layout and design
-
-The look follows a flat, IBM-Carbon-like design language: square corners, ruled lists, 56 dp rows, one accent colour used for the main action only, and IBM Plex Sans as the default typeface. Rows show title, artist and duration and nothing decorative; technical details such as codecs are one tab away in the player pane.
-
-| Window | Layout |
-| --- | --- |
-| 640 dp wide or more, with the large-screen profile enabled, a track loaded or not | Content, queue and player side by side (three panes), or queue and player alone (two panes) when the library column is folded away |
-| Narrower windows (split screen, phone) | One column, bottom navigation, player as a sheet; the same flat design and themes |
-
-With the library column folded away, the queue and the player share the window; the player’s Codecs tab shows the live technical details of the stream.
-
-On a phone the player takes the whole screen and the same settings sit in one column.
-
-The layout profile is chosen from the physical display, not from the current window: a smallest side of at least 540 dp, or a landscape-built display with a longest side of at least 640 dp. The available window width determines whether the multi-pane arrangement is shown. You can force it on or off under Display → Layout profile.
-
-## Android head units and tablets
-
-The large-screen profile is designed for landscape displays and touch or hardware-key input. It can be enabled manually, including on phones in landscape.
-
-- Adjustable touch targets (56, 64 or 72 dp), list density and text size.
-- Configurable keyboard and steering-wheel keys where the device exposes compatible key events; visible focus rings for keyboard and D-pad navigation.
-- Resume on start with a configurable start volume, and pause for navigation prompts on Android 8.0 or newer.
-- Night dimming or separate day and night themes; a screen saver with cover, title and clock.
-- Extended buffering, mobile-data audio quality, offline mode, Wi-Fi-only downloads and optional IPv4 preference.
-- Lite mode for resource-constrained devices, with reduced animations and cover memory usage.
-
-Head-unit compatibility depends on the device and its Android implementation. These options are intended to improve usability and playback resilience, not to guarantee uninterrupted streaming or safe interaction while driving.
+- **Optional integrations:** lyrics (synchronisation and translation), Listen Together, Device Connect, Discord Rich Presence (limited OAuth permission, no account token), Last.fm and ListenBrainz scrobbling, playlist import, music recognition and SponsorBlock are off by default and enabled under Settings → Optional features. Disabled features hide their entry points and stop their background services. The Comments tab is controlled under Display → Player and is on by default.
 
 ## Playback reliability and engineering
 
-Technical measures for steady playback on a moving, unreliable connection. Items marked *fork* were added or changed here; the others come from Metrolist.
+Measures for steady playback on an unreliable, moving connection. Items marked *fork* were added or changed here; the others come from Metrolist.
 
-- **Next track is loaded ahead** (Metrolist): shortly after a track starts, the following track is resolved and buffered, so the change does not wait for the network.
-- **Gapless and crossfade** (Metrolist): consecutive tracks of one album can be joined without a gap, otherwise a second player crossfades. A prepared next track is discarded if the audio mode changed in the meantime.
-- **Large buffer by default** (*fork*): extended buffering is enabled by default. See [playback notes](docs/playback.md#playback-measures) for buffer thresholds, allocator limits and normal-profile settings.
-- **Song cache on by default** (*fork*): fully cached tracks stay playable when the signal drops, within the cache size limit; explicit downloads are kept.
-- **Playlist refresh on Wi-Fi** (*fork*): eligible library playlists are refreshed on an unmetered connection. See the [playback notes](docs/playback.md#playback-measures) for implementation details.
-- **Stored copy first** (*fork*): library and playlists open from the device copy; if the network is slow, a playlist falls back to the stored copy after 8 seconds.
-- **Offline mode and "download only on Wi-Fi"** (*fork* settings).
+- **Next track loaded ahead** (Metrolist): shortly after a track starts, the next one is resolved and buffered, so the change does not wait for the network.
+- **Gapless and crossfade** (Metrolist): consecutive tracks of one album can join without a gap, otherwise a second player crossfades; a prepared next track is discarded if the audio mode changed meanwhile.
+- **Large buffer, song cache, offline mode and "download only on Wi-Fi"** (*fork*): buffer and song cache are on by default, so fully cached tracks stay playable when the signal drops, within the size limit; explicit downloads are kept. Buffer thresholds, allocator limits and normal-profile settings are in the [playback notes](docs/playback.md#playback-measures).
+- **Playlist refresh on Wi-Fi** (*fork*): eligible library playlists refresh on an unmetered connection; details in the [playback notes](docs/playback.md#playback-measures).
+- **Stored copy first** (*fork*): library and playlists open from the device copy; on a slow network a playlist falls back to it after 8 seconds.
 - **Prefer IPv4** (*fork*, off by default): sorts IPv4 addresses first for networks where IPv6 is flaky.
 - **Live status** (*fork*): the Codecs tab shows the buffer ahead, the recent download rate, the boost and the network type.
 
 ## Differences from Metrolist
 
-Metrolist supplies most of the playback engine, library functionality and YouTube Music connection. ObscureTune takes a different approach to interface design, input methods, large-screen layouts and defaults. The goal is to offer an alternative, not to diminish the upstream project.
+Metrolist supplies most of the playback engine, library functionality and YouTube Music connection; ObscureTune differs in interface, input methods, large-screen layouts and defaults.
 
 | Area | Changes in ObscureTune |
 | --- | --- |
