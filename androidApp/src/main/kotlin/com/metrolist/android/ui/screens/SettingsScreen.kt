@@ -236,10 +236,8 @@ fun SettingsScreen(
             }
             add(SettingsPageId.ABOUT)
             add(SettingsPageId.SUPPORTED_LINKS)
-            if (SharedPreferences.shared.devtoolsUnlocked) {
-                add(SettingsPageId.DEVTOOLS)
-                add(SettingsPageId.PLAYBACK_BENCHMARK)
-            }
+            add(SettingsPageId.DEVTOOLS)
+            add(SettingsPageId.PLAYBACK_BENCHMARK)
             if (!Ahu.hideExtras) add(SettingsPageId.ANDROID_AUTO)
         }
 

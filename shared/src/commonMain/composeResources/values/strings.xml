@@ -1088,8 +1088,8 @@
     <!-- Translators: Label for devtools enabled in the About screen. -->
     <string name="devtools_enabled" translatable="false">Devtools enabled</string>
     <string name="devtools_disable_title" translatable="false">Disable developer tools?</string>
-    <string name="devtools_disable_message" translatable="false">This will turn off developer tools and reset the playback client override and benchmark selection.</string>
-    <string name="devtools_switch_description" translatable="false">Turn off to hide Devtools and reset the playback client override</string>
+    <string name="devtools_disable_message" translatable="false">This will reset the playback client override and the benchmark selection.</string>
+    <string name="devtools_switch_description" translatable="false">Turn off to reset the playback client override and the benchmark selection</string>
     <!-- Translators: Label for client in the playback developer tools. -->
     <string name="devtools_playback_client" translatable="false">Playback client</string>
     <!-- Translators: Supporting text beneath the client option; retained for translation compatibility but not currently referenced by app code. -->

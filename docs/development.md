@@ -309,7 +309,7 @@ The soundtrack starts by itself once when Wrapped opens, if playback allows it, 
 
 ## Settings
 
-To unlock Devtools, open Settings, About and tap the logo three times. Devtools then appears in Settings and the Android account menu.
+Devtools is always listed in Settings below About. Tapping the logo in About three times also adds it to the Android account menu.
 
 The shared playback log keeps the latest 500 events in a ring buffer. Recording assigns an ID and timestamp without copying the log. Export reads a snapshot; the visible log refreshes at most four times per second. Clearing keeps event IDs increasing.
 
