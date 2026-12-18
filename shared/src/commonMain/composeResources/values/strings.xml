@@ -669,7 +669,10 @@
     <string name="ahu_comments_empty">No comments for this track</string>
     <string name="ahu_comments_load_more">Load more</string>
     <string name="ahu_comments_write">Write a comment</string>
-    <string name="ahu_comments_write_reply">Write a reply</string>
+    <string name="ahu_comments_replying_to">Replying to %1$s</string>
+    <string name="ahu_comments_show_bar">Show comment box and sort order</string>
+    <string name="ahu_comments_sort_top">Top</string>
+    <string name="ahu_comments_sort_newest">Newest</string>
     <string name="ahu_comments_post">Post</string>
     <string name="ahu_comments_reply">Reply</string>
     <string name="ahu_comments_like">Like</string>

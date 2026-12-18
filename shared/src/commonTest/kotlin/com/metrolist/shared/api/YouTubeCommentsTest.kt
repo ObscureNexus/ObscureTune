@@ -149,4 +149,29 @@ class YouTubeCommentsTest {
         assertEquals(false, page.canPost)
         assertNull(page.comments.single().likeAction)
     }
+
+    @Test
+    fun readsTheSortTokensOfTheCommentsPanelAndTheAvatar() {
+        val panel =
+            json(
+                """{"engagementPanels":[{"engagementPanelSectionListRenderer":{"panelIdentifier":"engagement-panel-comments-section",
+                    "header":{"engagementPanelTitleHeaderRenderer":{"menu":{"sortFilterSubMenuRenderer":{"subMenuItems":[
+                      {"title":"Top","serviceEndpoint":{"continuationCommand":{"token":"top"}}},
+                      {"title":"Newest","serviceEndpoint":{"continuationCommand":{"token":"newest"}}}]}}}}}}]}""",
+            )
+        assertEquals(listOf("top", "newest"), findCommentSorts(panel))
+        val page =
+            parseCommentsPage(
+                json(
+                    """{"onResponseReceivedEndpoints":[{"reloadContinuationItemsCommand":{"continuationItems":[
+                        {"commentThreadRenderer":{"commentViewModel":{"commentViewModel":{"commentKey":"k1"}}}}]}}],
+                     "frameworkUpdates":{"entityBatchUpdate":{"mutations":[
+                      {"payload":{"commentEntityPayload":{"key":"k1",
+                        "properties":{"commentId":"c1","content":{"content":"Hello"},"publishedTime":"now"},
+                        "author":{"displayName":"@a","avatarThumbnailUrl":"https://example.test/a.jpg"},
+                        "toolbar":{"likeCountNotliked":"","replyCount":"0"}}}}]}}}""",
+                ),
+            )
+        assertEquals("https://example.test/a.jpg", page.comments.single().avatarUrl)
+    }
 }

@@ -15,7 +15,7 @@ import kotlinx.serialization.json.contentOrNull
  * One comment of a video. [likes] and [published] are the texts YouTube shows ("1.2K", "3 years ago").
  * [repliesToken] loads the replies of a top-level comment and is null when there are none; [liked] is the signed-in
  * viewer's own like and [hearted] the creator's heart. The action tokens are only present for a signed-in session:
- * [likeAction] and [unlikeAction] toggle the like, [replyParams] starts a reply.
+ * [likeAction] and [unlikeAction] toggle the like, [replyParams] starts a reply. [avatarUrl] is the author's picture.
  */
 data class VideoComment(
     val id: String,
@@ -30,16 +30,19 @@ data class VideoComment(
     val likeAction: String? = null,
     val unlikeAction: String? = null,
     val replyParams: String? = null,
+    val avatarUrl: String? = null,
 )
 
 /**
  * A page of comments; [continuation] loads the next one and is null on the last page. [canPost] is true when the header
- * of the first page carries a comment box, which YouTube only sends to a signed-in session.
+ * of the first page carries a comment box, which YouTube only sends to a signed-in session. [sortCount] is the number
+ * of sort orders the video offers (top, newest) and is only set on the first page.
  */
 data class CommentsPage(
     val comments: List<VideoComment>,
     val continuation: String?,
     val canPost: Boolean = false,
+    val sortCount: Int = 0,
 )
 
 private const val COMMENTS_PANEL = "engagement-panel-comments-section"
@@ -77,15 +80,25 @@ private fun JsonElement.collect(
     return out
 }
 
+private fun commentsPanel(body: JsonObject): JsonElement? =
+    body
+        .collect("engagementPanelSectionListRenderer")
+        .firstOrNull { it.obj()?.get("panelIdentifier").str() == COMMENTS_PANEL }
+
 /** Token that loads the first page of comments, taken from the comments panel of a watch-next response; null when there is none. */
 internal fun findCommentsToken(body: JsonObject): String? {
-    val panel =
-        body
-            .collect("engagementPanelSectionListRenderer")
-            .firstOrNull { it.obj()?.get("panelIdentifier").str() == COMMENTS_PANEL }
-            ?: return null
+    val panel = commentsPanel(body) ?: return null
     return panel.collect("continuationCommand").firstNotNullOfOrNull { it.obj()?.get("token").str() }
 }
+
+/** Tokens that load the first page of comments in each sort order the panel offers, in the order of its sort menu (top, newest). */
+internal fun findCommentSorts(body: JsonObject): List<String> =
+    commentsPanel(body)
+        ?.obj()
+        ?.path("header", "engagementPanelTitleHeaderRenderer", "menu", "sortFilterSubMenuRenderer", "subMenuItems")
+        .arr()
+        .orEmpty()
+        .mapNotNull { it.obj()?.path("serviceEndpoint", "continuationCommand", "token").str() }
 
 /** Reads the comment threads and the token of the next page from a comments continuation response. */
 internal fun parseCommentsPage(body: JsonObject): CommentsPage {
@@ -191,6 +204,7 @@ private fun toVideoComment(
         hearted = state?.get("heartState").str() == "TOOLBAR_HEART_STATE_HEARTED",
         likeAction = surface?.commentAction("likeCommand"),
         unlikeAction = surface?.commentAction("unlikeCommand"),
+        avatarUrl = payload.path("author", "avatarThumbnailUrl").str(),
         replyParams =
             surface
                 ?.path("replyCommand", "innertubeCommand", "createCommentReplyDialogEndpoint")

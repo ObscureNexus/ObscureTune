@@ -2468,14 +2468,19 @@ class YouTubeRepository(
 
     /**
      * Comments of a video as YouTube's web page shows them: the first call finds the comments panel of the watch page,
-     * a call with the returned [CommentsPage.continuation] loads the next page. Empty when the video has no comments.
+     * a call with the returned [CommentsPage.continuation] loads the next page. [sort] picks the sort order of the first
+     * page (0 top, 1 newest) and is ignored for later pages. Empty when the video has no comments.
      */
     suspend fun loadComments(
         videoId: String,
         continuation: String? = null,
+        sort: Int = 0,
     ): CommentsPage {
-        val token = continuation ?: findCommentsToken(commentsResponse(videoId = videoId)) ?: return CommentsPage(emptyList(), null)
-        return parseCommentsPage(commentsResponse(continuation = token))
+        if (continuation != null) return parseCommentsPage(commentsResponse(continuation = continuation))
+        val watch = commentsResponse(videoId = videoId)
+        val sorts = findCommentSorts(watch)
+        val token = sorts.getOrNull(sort) ?: findCommentsToken(watch) ?: return CommentsPage(emptyList(), null)
+        return parseCommentsPage(commentsResponse(continuation = token)).copy(sortCount = sorts.size)
     }
 
     /** One page of the replies to a top-level comment, loaded with its [VideoComment.repliesToken] or a returned continuation. */
