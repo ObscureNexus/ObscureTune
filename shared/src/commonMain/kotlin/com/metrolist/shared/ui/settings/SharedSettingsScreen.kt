@@ -111,6 +111,7 @@ import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.ahu.ahuRounded
+import com.metrolist.shared.ui.ahu.ahuRowDivider
 import com.metrolist.shared.ui.components.ExpressiveSwitch
 import com.metrolist.shared.ui.components.RefreshIndicator
 import com.metrolist.shared.ui.components.SwipeBackLayout
@@ -995,7 +996,7 @@ private fun SettingsRootGroup(
         }
         Column(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
+            verticalArrangement = Arrangement.spacedBy(if (Ahu.carbon) 0.dp else 4.dp),
         ) {
             group.pages.forEachIndexed { index, pageId ->
                 registry[pageId]?.let { page ->
@@ -1036,7 +1037,11 @@ internal fun SettingsNavigationRow(
     val pressed by interactionSource.collectIsPressedAsState()
     val shape = segmentedGroupShape(first, last, pressed)
     val containerColor by animateColorAsState(
-        if (pressed) MaterialTheme.colorScheme.surfaceContainerHighest else MaterialTheme.colorScheme.surfaceContainer,
+        when {
+            pressed -> MaterialTheme.colorScheme.surfaceContainerHighest
+            Ahu.carbon -> Color.Transparent
+            else -> MaterialTheme.colorScheme.surfaceContainer
+        },
         label = "settingsRootRow",
     )
     Row(
@@ -1047,6 +1052,7 @@ internal fun SettingsNavigationRow(
                 .then(focusModifier(shape))
                 .clip(shape)
                 .background(containerColor)
+                .ahuRowDivider()
                 .focusOutline(shape)
                 .clickable(interactionSource = interactionSource, indication = ripple(), onClick = onClick)
                 .padding(horizontal = 16.dp, vertical = if (Ahu.carbon) 8.dp else 16.dp),
@@ -1118,7 +1124,7 @@ internal fun SettingsItemGroup(
         }
         Column(
             modifier = Modifier.fillMaxWidth().padding(horizontal = horizontalPadding),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
+            verticalArrangement = Arrangement.spacedBy(if (Ahu.carbon) 0.dp else 4.dp),
         ) {
             group.items.forEachIndexed { index, item ->
                 SettingsItemRow(
@@ -1215,6 +1221,7 @@ private fun SettingsItemRow(
                     .heightIn(min = if (Ahu.carbon) (Ahu.listRowDp + 8).dp else 72.dp)
                     .clip(shape)
                     .background(background)
+                    .ahuRowDivider()
                     .focusOutline(shape)
                     .then(
                         if (item.control == SettingsControl.SWITCH && item.checked != null) {

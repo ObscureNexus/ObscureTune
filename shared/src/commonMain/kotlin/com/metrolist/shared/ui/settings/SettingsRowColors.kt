@@ -11,7 +11,8 @@ fun ColorScheme.settingsRowContainerColor(pressed: Boolean = false): Color {
         if (pressed) {
             surfaceContainerHighest
         } else if (Ahu.carbon) {
-            surfaceContainer
+            // Flat list: the rows sit directly on the page and a thin line separates them.
+            return Color.Transparent
         } else {
             surfaceContainerHigh
         }
