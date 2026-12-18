@@ -2,7 +2,6 @@
 
 package com.metrolist.android.ui.screens.settings
 
-import android.content.Intent
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -10,10 +9,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -40,11 +36,7 @@ import com.metrolist.android.utils.CrashHandler
 import com.metrolist.innertubex.extraction.strategy.PlaybackClientCatalog
 import com.metrolist.innertubex.extraction.strategy.PlaybackClientManifest
 import com.metrolist.shared.generated.resources.Res
-import com.metrolist.shared.generated.resources.cancel
-import com.metrolist.shared.generated.resources.cd_devtools
 import com.metrolist.shared.generated.resources.crash_logs
-import com.metrolist.shared.generated.resources.devtools_disable_message
-import com.metrolist.shared.generated.resources.devtools_disable_title
 import com.metrolist.shared.generated.resources.devtools_playback_benchmark_description
 import com.metrolist.shared.generated.resources.devtools_playback_benchmark_title
 import com.metrolist.shared.generated.resources.devtools_playback_client_automatic
@@ -58,15 +50,11 @@ import com.metrolist.shared.generated.resources.devtools_playback_direct_clients
 import com.metrolist.shared.generated.resources.devtools_playback_direct_clients_description
 import com.metrolist.shared.generated.resources.devtools_playback_sabr_clients
 import com.metrolist.shared.generated.resources.devtools_playback_sabr_clients_description
-import com.metrolist.shared.generated.resources.devtools_switch_description
 import com.metrolist.shared.generated.resources.devtools_title
-import com.metrolist.shared.generated.resources.disable
 import com.metrolist.shared.generated.resources.settings_crash_reports_summary
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.ahu.ahuRounded
-import com.metrolist.shared.ui.components.AlertDialog
-import com.metrolist.shared.ui.components.PopupVisibility
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.settings.CapabilityStatusKey
 import com.metrolist.shared.ui.settings.ClientAccessKey
@@ -81,7 +69,6 @@ fun DevtoolsSettingsScreen(
     onNavigateToPlaybackBenchmark: () -> Unit,
 ) {
     val crashContext = LocalContext.current
-    var showDisableConfirmation by remember { mutableStateOf(false) }
     val storedClientId = Settings.shared.devtoolsPlaybackClient
     val initialClientId =
         storedClientId.takeIf {
@@ -140,9 +127,6 @@ fun DevtoolsSettingsScreen(
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        DevtoolsMasterCard(
-            onTurnOff = { showDisableConfirmation = true },
-        )
         PlaybackEventLogSection()
         PlaybackBenchmarkEntry(onOpen = onNavigateToPlaybackBenchmark)
         ClientCapabilityLegend()
@@ -166,51 +150,10 @@ fun DevtoolsSettingsScreen(
                 Settings.shared.devtoolsPlaybackClient = clientId
             },
         )
-        PopupVisibility(visible = showDisableConfirmation) {
-            AlertDialog(
-                onDismissRequest = { showDisableConfirmation = false },
-                title = { Text(stringResource(Res.string.devtools_disable_title)) },
-                text = { Text(stringResource(Res.string.devtools_disable_message)) },
-                confirmButton = {
-                    TextButton(
-                        onClick = {
-                            showDisableConfirmation = false
-                            Settings.shared.setDevtoolsEnabled(false)
-                            onNavigateBack()
-                        },
-                        shapes = ahuButtonShapes(),
-                    ) { Text(stringResource(Res.string.disable)) }
-                },
-                dismissButton = {
-                    TextButton(
-                        onClick = { showDisableConfirmation = false },
-                        shapes = ahuButtonShapes(),
-                    ) { Text(stringResource(Res.string.cancel)) }
-                },
-            )
-        }
     }
 }
 
 private val CardShape = ahuRounded(20.dp)
-
-@Composable
-private fun DevtoolsMasterCard(onTurnOff: () -> Unit) {
-    Material3SettingsGroup(
-        horizontalPadding = 16.dp,
-        items =
-            listOf(
-                Material3SettingsItem(
-                    title = { Text(stringResource(Res.string.cd_devtools)) },
-                    description = { Text(stringResource(Res.string.devtools_switch_description)) },
-                    icon = MetrolistIcons.Default.Settings,
-                    checked = true,
-                    trailingContent = { ExpressiveSwitch(checked = true, onCheckedChange = null) },
-                    onClick = onTurnOff,
-                ),
-            ),
-    )
-}
 
 @Composable
 private fun PlaybackBenchmarkEntry(onOpen: () -> Unit) {

@@ -30,10 +30,7 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
-fun AndroidAboutScreen(
-    onNavigateBack: () -> Unit,
-    onDevtoolsUnlocked: () -> Unit = {},
-) {
+fun AndroidAboutScreen(onNavigateBack: () -> Unit) {
     val miniPlayerInset = LocalMiniPlayerBottomInset.current
 
     AboutScreen(
@@ -45,7 +42,6 @@ fun AndroidAboutScreen(
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 24.dp),
         bottomInset = miniPlayerInset,
         onNavigateBack = onNavigateBack.takeUnless { LocalSettingsPageHasTopBar.current },
-        onDevtoolsUnlocked = onDevtoolsUnlocked,
         nexusContent = { onClose -> AhuNexusDialog(onClose) },
     )
 }

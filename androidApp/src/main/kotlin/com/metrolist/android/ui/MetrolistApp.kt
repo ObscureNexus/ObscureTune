@@ -1720,24 +1720,6 @@ fun MetrolistApp(
                                                             )
                                                         }
                                                     }
-                                                    if (Settings.shared.devtoolsUnlocked) {
-                                                        TopBarIconButton(
-                                                            floating = useFloatingTopBar,
-                                                            onClick = { navigator.navigate(Screen.Devtools) },
-                                                            modifier =
-                                                                Modifier.tvFocusHighlight(
-                                                                    AhuCircle,
-                                                                    scale = 1.08f,
-                                                                    bringIntoView = false,
-                                                                ),
-                                                        ) {
-                                                            Icon(
-                                                                MetrolistIcons.Outlined.Settings,
-                                                                contentDescription = stringResource(Res.string.devtools_title),
-                                                                modifier = Modifier.size(24.dp),
-                                                            )
-                                                        }
-                                                    }
                                                     if (Legacy.listenTogether && Settings.shared.listenTogetherEnabled &&
                                                         Screen.ListenTogether !in railScreens
                                                     ) {
@@ -2921,7 +2903,6 @@ fun getEntryProvider(
         entry<Screen.About>(metadata = navTabMetadata) {
             AndroidAboutScreen(
                 onNavigateBack = { navigator.goBack() },
-                onDevtoolsUnlocked = { navigator.navigate(Screen.Devtools) },
             )
         }
 

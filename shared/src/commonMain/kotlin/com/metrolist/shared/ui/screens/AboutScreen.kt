@@ -97,8 +97,6 @@ import com.metrolist.shared.generated.resources.app_name
 import com.metrolist.shared.generated.resources.back
 import com.metrolist.shared.generated.resources.build_type_debug
 import com.metrolist.shared.generated.resources.build_type_release
-import com.metrolist.shared.generated.resources.devmode_already_active
-import com.metrolist.shared.generated.resources.devtools_enabled
 import com.metrolist.shared.generated.resources.play
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
@@ -126,30 +124,11 @@ fun AboutScreen(
     contentPadding: PaddingValues = PaddingValues(16.dp),
     bottomInset: Dp = 0.dp,
     onNavigateBack: (() -> Unit)? = null,
-    onDevtoolsUnlocked: () -> Unit = {},
     nexusContent: (@Composable (onClose: () -> Unit) -> Unit)? = null,
 ) {
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     var showNexus by rememberSaveable { mutableStateOf(false) }
-    var logoClickCount by rememberSaveable { mutableIntStateOf(0) }
-    var devtoolsUnlocked by remember { mutableStateOf(Settings.shared.devtoolsUnlocked) }
-    val coroutineScope = rememberCoroutineScope()
-    val snackbarHostState = remember { SnackbarHostState() }
-    val devtoolsEnabledMessage = stringResource(Res.string.devtools_enabled)
-    val devmodeAlreadyActiveMessage = stringResource(Res.string.devmode_already_active)
     val uriHandler = LocalUriHandler.current
-
-    fun handleLogoClick() {
-        if (devtoolsUnlocked) {
-            coroutineScope.launch { snackbarHostState.showSnackbar(devmodeAlreadyActiveMessage) }
-        } else if (++logoClickCount >= 3) {
-            logoClickCount = 0
-            devtoolsUnlocked = true
-            Settings.shared.devtoolsUnlocked = true
-            onDevtoolsUnlocked()
-            coroutineScope.launch { snackbarHostState.showSnackbar(devtoolsEnabledMessage) }
-        }
-    }
 
     Scaffold(
         modifier =
@@ -181,12 +160,6 @@ fun AboutScreen(
                 )
             }
         },
-        snackbarHost = {
-            SnackbarHost(
-                hostState = snackbarHostState,
-                modifier = Modifier.padding(bottom = bottomInset),
-            )
-        },
     ) { paddingValues ->
         Column(
             modifier =
@@ -207,7 +180,6 @@ fun AboutScreen(
                 architecture = architecture,
                 isDebug = isDebug,
                 colorScheme = colorScheme,
-                onLogoClick = ::handleLogoClick,
             )
 
             if (nexusContent != null) {
@@ -279,7 +251,6 @@ private fun AppHeaderCard(
     architecture: String,
     isDebug: Boolean,
     colorScheme: ColorScheme,
-    onLogoClick: () -> Unit,
 ) {
     Card(
         shape = ahuRounded(28.dp),
@@ -294,7 +265,6 @@ private fun AppHeaderCard(
                     .padding(horizontal = 24.dp, vertical = 28.dp),
         ) {
             Surface(
-                onClick = onLogoClick,
                 shape = ahuRounded(28.dp),
                 color = if (logoColor != null) Color.Transparent else colorScheme.primaryContainer,
                 modifier = Modifier.size(112.dp),

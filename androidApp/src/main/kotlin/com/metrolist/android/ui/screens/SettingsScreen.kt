@@ -396,14 +396,7 @@ fun SettingsScreen(
                                 }
 
                                 SettingsPageId.ABOUT -> {
-                                    var openDevtools by remember { mutableStateOf(false) }
-                                    LaunchedEffect(openDevtools) {
-                                        if (openDevtools) {
-                                            onNavigate(SettingsPageId.DEVTOOLS)
-                                            openDevtools = false
-                                        }
-                                    }
-                                    AndroidAboutScreen(onBack, onDevtoolsUnlocked = { openDevtools = true })
+                                    AndroidAboutScreen(onBack)
                                 }
 
                                 SettingsPageId.DEVTOOLS -> {
