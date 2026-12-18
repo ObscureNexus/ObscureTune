@@ -2483,19 +2483,32 @@ class YouTubeRepository(
 
     /** Likes or unlikes a comment with the [VideoComment.likeAction] or [VideoComment.unlikeAction] it was loaded with. */
     suspend fun performCommentAction(action: String): Boolean =
-        runSongVote("Comment action") { session -> innerTube.performCommentAction(YouTubeClient.WEB, action, session) }
+        commentWrite("Comment action") { session -> innerTube.performCommentAction(YouTubeClient.WEB, action, session) }
 
-    /** Posts a top-level comment with the [CommentsPage.createParams] of the loaded page. */
+    /** Posts a top-level comment on a video; InnerTubeX derives the comment parameters from the video ID. */
     suspend fun createComment(
-        createParams: String,
+        videoId: String,
         text: String,
-    ): Boolean = runSongVote("Comment") { session -> innerTube.createComment(YouTubeClient.WEB, createParams, text, session) }
+    ): Boolean = commentWrite("Comment") { session -> innerTube.createComment(YouTubeClient.WEB, videoId, text, session) }
 
     /** Posts a reply with the [VideoComment.replyParams] of the comment it answers. */
     suspend fun createCommentReply(
         replyParams: String,
         text: String,
-    ): Boolean = runSongVote("Comment reply") { session -> innerTube.createCommentReply(YouTubeClient.WEB, replyParams, text, session) }
+    ): Boolean = commentWrite("Comment reply") { session -> innerTube.createCommentReply(YouTubeClient.WEB, replyParams, text, session) }
+
+    private suspend fun commentWrite(
+        label: String,
+        request: suspend (InnerTube.SessionSnapshot) -> HttpResponse,
+    ): Boolean =
+        try {
+            runSongVote(label, request).also { if (!it) YtLogger.w(TAG, "$label not sent: no signed-in session or it expired") }
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Exception) {
+            YtLogger.w(TAG, "$label failed type=${error::class.simpleName} ${(error as? IllegalStateException)?.message.orEmpty()}")
+            throw error
+        }
 
     private suspend fun commentsResponse(
         videoId: String? = null,

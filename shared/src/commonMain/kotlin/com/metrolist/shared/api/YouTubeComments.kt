@@ -33,13 +33,13 @@ data class VideoComment(
 )
 
 /**
- * A page of comments; [continuation] loads the next one and is null on the last page. [createParams] posts a new
- * top-level comment and is only sent with the first page of a signed-in session.
+ * A page of comments; [continuation] loads the next one and is null on the last page. [canPost] is true when the header
+ * of the first page carries a comment box, which YouTube only sends to a signed-in session.
  */
 data class CommentsPage(
     val comments: List<VideoComment>,
     val continuation: String?,
-    val createParams: String? = null,
+    val canPost: Boolean = false,
 )
 
 private const val COMMENTS_PANEL = "engagement-panel-comments-section"
@@ -103,12 +103,12 @@ internal fun parseCommentsPage(body: JsonObject): CommentsPage {
             .obj()
             ?.path("continuationItemRenderer", "continuationEndpoint", "continuationCommand", "token")
             .str()
-    val createParams =
+    val canPost =
         items
             .firstNotNullOfOrNull { it.obj()?.get("commentsHeaderRenderer") }
             ?.collect("createCommentParams")
-            ?.firstNotNullOfOrNull { it.str() }
-    return CommentsPage(comments, next, createParams)
+            ?.isNotEmpty() == true
+    return CommentsPage(comments, next, canPost)
 }
 
 /** Reads the replies of one comment and the token of the next page from a replies continuation response. */

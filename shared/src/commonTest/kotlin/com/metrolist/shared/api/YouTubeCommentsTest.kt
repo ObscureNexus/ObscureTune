@@ -126,7 +126,7 @@ class YouTubeCommentsTest {
                  ]}}}""",
             )
         val page = parseCommentsPage(body)
-        assertEquals("create", page.createParams)
+        assertEquals(true, page.canPost)
         val comment = page.comments.single()
         assertEquals("like", comment.likeAction)
         assertEquals("unlike", comment.unlikeAction)
@@ -146,7 +146,7 @@ class YouTubeCommentsTest {
                  ]}}}""",
             )
         val page = parseCommentsPage(body)
-        assertNull(page.createParams)
+        assertEquals(false, page.canPost)
         assertNull(page.comments.single().likeAction)
     }
 }

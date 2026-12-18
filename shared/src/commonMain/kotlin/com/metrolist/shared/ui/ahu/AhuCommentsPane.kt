@@ -81,7 +81,7 @@ fun AhuCommentsPane(
 ) {
     var state by remember(videoId) { mutableStateOf(CommentsState()) }
     val scope = rememberCoroutineScope()
-    var createParams by remember(videoId) { mutableStateOf<String?>(null) }
+    var canPost by remember(videoId) { mutableStateOf(false) }
     var composeFor by remember(videoId) { mutableStateOf<String?>(null) }
     var sending by remember(videoId) { mutableStateOf(false) }
     var notice by remember(videoId) { mutableStateOf<StringResource?>(null) }
@@ -129,7 +129,7 @@ fun AhuCommentsPane(
             } catch (_: Exception) {
                 CommentsPage(emptyList(), null)
             }
-        page.createParams?.let { createParams = it }
+        if (page.canPost) canPost = true
         val merged = (previous.comments + page.comments).distinctBy { it.id }
         state = CommentsState(merged, page.continuation, loading = false)
     }
@@ -178,8 +178,7 @@ fun AhuCommentsPane(
                     contentPadding = PaddingValues(bottom = AhuSpacing.M),
                     modifier = Modifier.fillMaxSize().ahuScrollbar(list),
                 ) {
-                    val newCommentParams = createParams?.takeIf { writing }
-                    if (newCommentParams != null) {
+                    if (writing && canPost) {
                         item {
                             Column(Modifier.fillMaxWidth().padding(horizontal = AhuSpacing.M, vertical = AhuSpacing.S)) {
                                 if (composeFor == NEW_COMMENT) {
@@ -187,7 +186,7 @@ fun AhuCommentsPane(
                                         label = stringResource(Res.string.ahu_comments_write),
                                         sending = sending,
                                         onSubmit = { text ->
-                                            submit { GlobalYouTubeRepository.instance.createComment(newCommentParams, text) }
+                                            submit { GlobalYouTubeRepository.instance.createComment(videoId, text) }
                                         },
                                         onCancel = { composeFor = null },
                                     )

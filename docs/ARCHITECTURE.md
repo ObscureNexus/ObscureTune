@@ -274,7 +274,7 @@ Initial confirmed examples:
 - `jvmSharedMain` is used by Android; desktop-specific names and comments inside active common code are not sufficient evidence for deletion.
 - Statistics queries and history statistics remain active in `PlayHistoryRepository` and database extensions, even though the old Statistics screen was removed.
 - `showComments` keeps the stored key `legacyComments` so earlier choices survive. It is read by `AhuPlayerPane`, set under Display → Player, and on by default.
-- `commentWriting` (default off, confirmation dialog on enabling) gates Like, Reply and posting in `AhuCommentsPane`. The action tokens come from the signed-in comments response (`YouTubeComments.kt`) and are sent through InnerTubeX `performCommentAction`, `createComment` and `createCommentReply`; there is no delete or retry.
+- `commentWriting` (default off, confirmation dialog on enabling) gates Like, Reply and posting in `AhuCommentsPane`. The like and reply tokens come from the signed-in comments response (`YouTubeComments.kt`); a comment box in the first page's header (`CommentsPage.canPost`) marks a signed-in session. They go through InnerTubeX `performCommentAction`, `createCommentReply` and `createComment` (which takes the video ID); there is no delete or retry.
 - `selectedThemeColor` remains in theme selection and `CommonTheme`, and has legacy type conversion in `LegacySettingsMigration`; retain the migration path unless data compatibility is separately resolved.
 - The Wrapped UI is absent from this checkout. The unreferenced statistics wrapper and unused import were removed; the historical key and resource remain until backup/upgrade compatibility is resolved. Upstream history confirms the old Home card used both.
 
