@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -37,6 +38,10 @@ import com.metrolist.shared.generated.resources.ahu_net_wifi
 import com.metrolist.shared.generated.resources.ahu_tech_boost
 import com.metrolist.shared.generated.resources.ahu_tech_buffer
 import com.metrolist.shared.generated.resources.ahu_tech_download_rate
+import com.metrolist.shared.generated.resources.ahu_tech_group_connection
+import com.metrolist.shared.generated.resources.ahu_tech_group_playback
+import com.metrolist.shared.generated.resources.ahu_tech_group_stream
+import com.metrolist.shared.generated.resources.ahu_tech_loudness
 import com.metrolist.shared.generated.resources.ahu_tech_network
 import com.metrolist.shared.generated.resources.bitrate
 import com.metrolist.shared.generated.resources.bitrate_value
@@ -44,7 +49,6 @@ import com.metrolist.shared.generated.resources.client
 import com.metrolist.shared.generated.resources.codecs
 import com.metrolist.shared.generated.resources.file_size
 import com.metrolist.shared.generated.resources.itag
-import com.metrolist.shared.generated.resources.loudness
 import com.metrolist.shared.generated.resources.loudness_value
 import com.metrolist.shared.generated.resources.mime_type
 import com.metrolist.shared.generated.resources.sample_rate
@@ -62,6 +66,13 @@ private const val BITS_PER_MBIT = 1_000_000.0
 private const val RATE_REFRESH_MS = 1_000L
 private const val MILLIS_PER_SECOND = 1000L
 private const val SECONDS_PER_MINUTE = 60
+private const val LOW_BUFFER_MS = 5_000L
+
+private class TechRow(
+    val label: String,
+    val value: String,
+    val warn: Boolean = false,
+)
 
 private fun clock(milliseconds: Long): String {
     val total = milliseconds / MILLIS_PER_SECOND
@@ -89,32 +100,28 @@ fun AhuTechPanel(
             delay(RATE_REFRESH_MS)
         }
     }
-    val rows =
+    val bufferAhead = (buffered - position).coerceAtLeast(0)
+    val streamRows =
         buildList {
-            current?.codecs?.takeIf { it.isNotBlank() }?.let { add(stringResource(Res.string.codecs) to it) }
-            current?.mimeType?.takeIf { it.isNotBlank() }?.let { add(stringResource(Res.string.mime_type) to it) }
+            current?.codecs?.takeIf { it.isNotBlank() }?.let { add(TechRow(stringResource(Res.string.codecs), it)) }
+            current?.mimeType?.takeIf { it.isNotBlank() }?.let { add(TechRow(stringResource(Res.string.mime_type), it)) }
             current?.bitrate?.takeIf { it > 0 }?.let {
-                add(stringResource(Res.string.bitrate) to stringResource(Res.string.bitrate_value, it / 1000))
+                add(TechRow(stringResource(Res.string.bitrate), stringResource(Res.string.bitrate_value, it / 1000)))
             }
             current?.sampleRate?.takeIf { it > 0 }?.let {
-                add(stringResource(Res.string.sample_rate) to stringResource(Res.string.sample_rate_value, it))
+                add(TechRow(stringResource(Res.string.sample_rate), stringResource(Res.string.sample_rate_value, it)))
             }
-            current?.itag?.let { add(stringResource(Res.string.itag) to it.toString()) }
-            current?.clientName?.takeIf { it.isNotBlank() && it != "unknown" }?.let { add(stringResource(Res.string.client) to it) }
+            current?.itag?.let { add(TechRow(stringResource(Res.string.itag), it.toString())) }
+        }
+    val connectionRows =
+        buildList {
+            current?.clientName?.takeIf { it.isNotBlank() && it != "unknown" }?.let { add(TechRow(stringResource(Res.string.client), it)) }
             current?.contentLengthBytes?.takeIf { it > 0 }?.let {
-                add(stringResource(Res.string.file_size) to "%.1f MB".format(it / BYTES_PER_MB))
+                add(TechRow(stringResource(Res.string.file_size), "%.1f MB".format(it / BYTES_PER_MB)))
             }
-            current?.loudnessDb?.let {
-                add(stringResource(Res.string.loudness) to stringResource(Res.string.loudness_value, formatLoudness(it)))
-            }
-            add(stringResource(Res.string.ahu_tech_buffer) to clock((buffered - position).coerceAtLeast(0)))
             add(
-                stringResource(Res.string.ahu_tech_download_rate) to
-                    (downloadRate?.let { "%.1f Mbit/s".format(it / BITS_PER_MBIT) } ?: "–"),
-            )
-            add(stringResource(Res.string.ahu_tech_boost) to "+${boost.toInt()} dB")
-            add(
-                stringResource(Res.string.ahu_tech_network) to
+                TechRow(
+                    stringResource(Res.string.ahu_tech_network),
                     stringResource(
                         when {
                             !network.connected -> Res.string.ahu_net_offline
@@ -122,8 +129,37 @@ fun AhuTechPanel(
                             else -> Res.string.ahu_net_wifi
                         },
                     ),
+                    warn = !network.connected,
+                ),
+            )
+            add(
+                TechRow(
+                    stringResource(Res.string.ahu_tech_download_rate),
+                    downloadRate?.let { "%.1f Mbit/s".format(it / BITS_PER_MBIT) } ?: "–",
+                ),
             )
         }
+    val playbackRows =
+        buildList {
+            current?.loudnessDb?.let {
+                add(TechRow(stringResource(Res.string.ahu_tech_loudness), stringResource(Res.string.loudness_value, formatLoudness(it))))
+            }
+            add(
+                TechRow(
+                    stringResource(Res.string.ahu_tech_buffer),
+                    clock(bufferAhead),
+                    warn =
+                        bufferAhead < LOW_BUFFER_MS && current != null,
+                ),
+            )
+            add(TechRow(stringResource(Res.string.ahu_tech_boost), "+${boost.toInt()} dB"))
+        }
+    val groups =
+        listOf(
+            stringResource(Res.string.ahu_tech_group_stream) to streamRows,
+            stringResource(Res.string.ahu_tech_group_connection) to connectionRows,
+            stringResource(Res.string.ahu_tech_group_playback) to playbackRows,
+        ).filter { it.second.isNotEmpty() }
     val scroll = rememberScrollState()
     Column(
         modifier =
@@ -135,24 +171,33 @@ fun AhuTechPanel(
                 .padding(AhuSpacing.M),
         verticalArrangement = Arrangement.spacedBy(AhuSpacing.S),
     ) {
-        rows.forEach { (label, value) ->
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    text = label,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    modifier = Modifier.padding(end = AhuSpacing.M),
-                )
-                Text(
-                    text = value,
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    textAlign = TextAlign.End,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f),
-                )
+        groups.forEach { (title, rows) ->
+            Text(
+                text = title,
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = AhuSpacing.S),
+            )
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            rows.forEach { row ->
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        text = row.label,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        modifier = Modifier.padding(end = AhuSpacing.M),
+                    )
+                    Text(
+                        text = row.value,
+                        style = MaterialTheme.typography.titleMedium.copy(fontFeatureSettings = "tnum"),
+                        color = if (row.warn) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface,
+                        textAlign = TextAlign.End,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f),
+                    )
+                }
             }
         }
     }

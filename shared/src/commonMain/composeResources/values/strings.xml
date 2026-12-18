@@ -577,6 +577,10 @@
     <string name="ahu_related_empty">No related songs found.</string>
     <string name="ahu_tech_buffer">Buffer ahead</string>
     <string name="ahu_tech_boost">Boost</string>
+    <string name="ahu_tech_group_stream">Audio stream</string>
+    <string name="ahu_tech_group_connection">Connection</string>
+    <string name="ahu_tech_group_playback">Playback</string>
+    <string name="ahu_tech_loudness">Loudness vs. reference</string>
     <string name="ahu_tech_network">Network</string>
     <string name="ahu_tech_download_rate">Download rate</string>
     <string name="ahu_offline_mode">Offline mode</string>
