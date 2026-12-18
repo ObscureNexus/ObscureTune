@@ -13,3 +13,4 @@ Leaving the music recognition screen with the back arrow stops the recognition s
 A denied Quick Settings tile refresh no longer breaks the recognition status.
 Backup imports that run at the same time no longer interfere with each other.
 The lyrics editor limits its undo history and prepares autosaves off the main thread.
+Discord presence stays visible while paused or browsing, shows a loading state, reconnects after the gateway drops and explains the activity-sharing setting.

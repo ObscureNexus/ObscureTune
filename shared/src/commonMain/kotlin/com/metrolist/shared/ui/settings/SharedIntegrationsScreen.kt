@@ -64,8 +64,8 @@ import com.metrolist.shared.discord.DiscordPlaybackUpdate
 import com.metrolist.shared.discord.DiscordRpcManager
 import com.metrolist.shared.discord.DiscordUser
 import com.metrolist.shared.discord.discordPlaybackTimestamps
-import com.metrolist.shared.discord.discordSettingsVisible
 import com.metrolist.shared.discord.resolveDiscordButtonLabel
+import com.metrolist.shared.discord.setDiscordSettingsVisible
 import com.metrolist.shared.generated.resources.*
 import com.metrolist.shared.listentogether.ListenTogetherManager
 import com.metrolist.shared.model.SongItem
@@ -118,6 +118,7 @@ data class IntegrationPlaybackState(
     val durationMs: Long = 0,
     val isPlaying: Boolean = false,
     val playbackSpeed: Float = 1f,
+    val isLoading: Boolean = false,
 )
 
 private enum class ScrobbleLoginProvider {
@@ -131,8 +132,8 @@ fun SharedIntegrationsScreen(
     modifier: Modifier = Modifier,
 ) {
     DisposableEffect(host.platform, Settings.shared.enableDiscordIntegration) {
-        discordSettingsVisible = Settings.shared.enableDiscordIntegration
-        onDispose { discordSettingsVisible = false }
+        setDiscordSettingsVisible(Settings.shared.enableDiscordIntegration)
+        onDispose { setDiscordSettingsVisible(false) }
     }
     val scope = rememberCoroutineScope()
     val accessToken by DiscordRpcManager.accessTokenFlow.collectAsState()
@@ -312,7 +313,12 @@ private fun buildIntegrationsRegistry(
                 notifyDiscordChanged()
             }
         }
-        group("discordAccount", stringResource(Res.string.account), enabled = settings.enableDiscordIntegration) {
+        group(
+            "discordAccount",
+            stringResource(Res.string.account),
+            enabled = settings.enableDiscordIntegration,
+            footer = if (discordSettingsEnabled) stringResource(Res.string.discord_activity_sharing_hint) else null,
+        ) {
             if (discordError != null) {
                 custom("discordError", stringResource(Res.string.error_title)) {
                     DiscordErrorPanel(discordError, host, enabled = settings.enableDiscordIntegration)
@@ -768,25 +774,24 @@ internal fun integrationStatus(
 
 internal fun buildMobileDiscordPlaybackUpdate(
     playback: IntegrationPlaybackState?,
-    foreground: Boolean,
     settings: Settings,
     unknownArtist: String,
     unknownAlbum: String,
     button1Default: String,
     button2Default: String,
     now: Long = MetrolistClock.nowMs(),
-    settingsVisible: Boolean = false,
 ): DiscordPlaybackUpdate =
     DiscordPlaybackUpdate(
-        keepConnected =
-            settings.enableDiscordIntegration && ((foreground && settingsVisible) || foreground || playback?.isPlaying == true),
+        keepConnected = settings.enableDiscordIntegration,
         songId = playback?.song?.id,
         activity =
-            if (settings.enableDiscordIntegration && playback?.isPlaying == true) {
+            if (settings.enableDiscordIntegration && playback != null) {
                 buildDiscordActivity(playback, settings, unknownArtist, unknownAlbum, button1Default, button2Default, now)
             } else {
                 null
             },
+        isPlaying = playback?.isPlaying == true,
+        isLoading = playback?.isLoading == true,
     )
 
 internal fun buildDiscordActivity(
@@ -801,7 +806,14 @@ internal fun buildDiscordActivity(
     val song = playback.song
     val artist = song.artists.joinToString { it.name }.ifBlank { unknownArtist }
     val duration = playback.durationMs.takeIf { it > 0 } ?: song.duration?.times(1000L).orEmptyDuration()
-    val timestamps = discordPlaybackTimestamps(now, playback.positionMs, duration, playback.playbackSpeed, playback.isPlaying)
+    val timestamps =
+        discordPlaybackTimestamps(
+            now,
+            playback.positionMs,
+            duration,
+            playback.playbackSpeed,
+            playback.isPlaying && !playback.isLoading,
+        )
     return DiscordActivityBuilder.build(
         song = song,
         artistName = artist,
@@ -865,7 +877,7 @@ private fun refreshDiscordPresence(
     val playback = host.playback?.copy(positionMs = host.currentPositionMs())
     val result =
         if (playback == null) {
-            DiscordRpcManager.RefreshResult.NotReady
+            DiscordRpcManager.refreshPresence()
         } else {
             DiscordRpcManager.refreshPresence(
                 buildDiscordActivity(
@@ -877,7 +889,8 @@ private fun refreshDiscordPresence(
                     button2Default = strings.button2Default,
                 ),
                 playback.song.id,
-                playback.isPlaying,
+                playback.isPlaying && !playback.isLoading,
+                isLoading = playback.isLoading,
             )
         }
     host.onMessage(

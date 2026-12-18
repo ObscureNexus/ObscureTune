@@ -1128,7 +1128,15 @@ class MusicService :
             }
         }
         serviceScope.launch {
-            combine(player.playbackSpeed, player.duration) { _, _ -> Unit }.collect { syncDiscordState() }
+            combine(
+                player.playbackSpeed,
+                player.duration,
+                player.wantsPlaybackState,
+                player.playbackStateFlow,
+                isPlaybackLoading,
+            ) { _, _, _, _, _ -> Unit }
+                .combine(castManager.state.map { it.isBuffering }.distinctUntilChanged()) { _, _ -> Unit }
+                .collect { syncDiscordState() }
         }
         serviceScope.launch {
             DiscordRpcManager.settingsRevision.collect { syncDiscordState() }
@@ -1138,16 +1146,17 @@ class MusicService :
                 snapshotFlow { Settings.shared.enableDiscordIntegration },
                 player.isPlaying,
                 listeningHistory.reportingEnabled,
-            ) { enabled, playing, reporting -> enabled && playing && reporting }
+                castManager.state,
+            ) { enabled, playing, reporting, cast -> Triple(enabled, if (cast.isConnected) cast.isPlaying else playing, reporting) }
                 .distinctUntilChanged()
-                .collectLatest { enabled ->
-                    if (!enabled) {
-                        DiscordRpcManager.clear()
+                .collectLatest { (enabled, playing, reporting) ->
+                    syncDiscordState()
+                    if (!enabled || !playing || !reporting) {
                         return@collectLatest
                     }
                     while (isActive) {
-                        syncDiscordState()
                         delay(30_000.milliseconds)
+                        syncDiscordState()
                     }
                 }
         }
@@ -3875,7 +3884,7 @@ class MusicService :
     }
 
     private fun syncDiscordState() {
-        if (!externalReportingEnabled || !Settings.shared.enableDiscordIntegration || !player.isPlaying.value) {
+        if (!externalReportingEnabled || !Settings.shared.enableDiscordIntegration) {
             DiscordRpcManager.clear()
             return
         }
@@ -3885,14 +3894,18 @@ class MusicService :
                 DiscordRpcManager.clear()
                 return
             }
-        val isPlaying = player.isPlaying.value
+        val cast = castManager.state.value.takeIf { it.isConnected }
+        val isLoading =
+            isPlaybackLoading.value ||
+                (cast?.isBuffering ?: (player.wantsPlaybackState.value && player.playbackStateFlow.value == Player.STATE_BUFFERING))
+        val isPlaying = !isLoading && (cast?.isPlaying ?: player.isPlaying.value)
 
         val timestamps =
             discordPlaybackTimestamps(
                 now = System.currentTimeMillis(),
-                positionMs = player.currentPosition.value,
-                durationMs = player.duration.value,
-                speed = player.playbackSpeed(),
+                positionMs = cast?.positionMs ?: player.currentPosition.value,
+                durationMs = cast?.durationMs ?: player.duration.value,
+                speed = if (cast != null) 1f else player.playbackSpeed(),
                 playing = isPlaying,
             )
 
@@ -3945,6 +3958,7 @@ class MusicService :
             songId = song.id,
             isPlaying = isPlaying,
             status = PresenceStatus.Online,
+            isLoading = isLoading,
         )
     }
 }
