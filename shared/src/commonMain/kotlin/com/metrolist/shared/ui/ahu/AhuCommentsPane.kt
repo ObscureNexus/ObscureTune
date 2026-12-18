@@ -8,6 +8,7 @@ package com.metrolist.shared.ui.ahu
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -16,6 +17,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -32,13 +34,24 @@ import com.metrolist.shared.api.CommentsPage
 import com.metrolist.shared.api.VideoComment
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.ahu_comments_empty
+import com.metrolist.shared.generated.resources.ahu_comments_failed
+import com.metrolist.shared.generated.resources.ahu_comments_like
+import com.metrolist.shared.generated.resources.ahu_comments_liked
 import com.metrolist.shared.generated.resources.ahu_comments_load_more
+import com.metrolist.shared.generated.resources.ahu_comments_post
 import com.metrolist.shared.generated.resources.ahu_comments_replies
+import com.metrolist.shared.generated.resources.ahu_comments_reply
+import com.metrolist.shared.generated.resources.ahu_comments_sent
+import com.metrolist.shared.generated.resources.ahu_comments_write
+import com.metrolist.shared.generated.resources.ahu_comments_write_reply
+import com.metrolist.shared.generated.resources.cancel
+import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.state.GlobalYouTubeRepository
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -55,7 +68,12 @@ private class RepliesState(
     val expanded: Boolean = true,
 )
 
-/** Reads the top comments of the playing video and, on request, their replies; "Load more" fetches the next page. Read only. */
+private const val NEW_COMMENT = ""
+
+/**
+ * Reads the top comments of the playing video and, on request, their replies; "Load more" fetches the next page.
+ * With [Settings.commentWriting] on and a signed-in session it also likes, replies and posts.
+ */
 @Composable
 fun AhuCommentsPane(
     videoId: String,
@@ -63,6 +81,42 @@ fun AhuCommentsPane(
 ) {
     var state by remember(videoId) { mutableStateOf(CommentsState()) }
     val scope = rememberCoroutineScope()
+    var createParams by remember(videoId) { mutableStateOf<String?>(null) }
+    var composeFor by remember(videoId) { mutableStateOf<String?>(null) }
+    var sending by remember(videoId) { mutableStateOf(false) }
+    var notice by remember(videoId) { mutableStateOf<StringResource?>(null) }
+    var likedOverrides by remember(videoId) { mutableStateOf<Map<String, Boolean>>(emptyMap()) }
+    val writing = Settings.shared.commentWriting
+
+    suspend fun send(request: suspend () -> Boolean): Boolean =
+        try {
+            withContext(Dispatchers.IO) { request() }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            false
+        }
+
+    fun submit(request: suspend () -> Boolean) {
+        scope.launch {
+            sending = true
+            val sent = send(request)
+            sending = false
+            notice = if (sent) Res.string.ahu_comments_sent else Res.string.ahu_comments_failed
+            if (sent) composeFor = null
+        }
+    }
+
+    fun toggleLike(comment: VideoComment) {
+        val action = (if (comment.liked) comment.unlikeAction else comment.likeAction) ?: return
+        scope.launch {
+            if (send { GlobalYouTubeRepository.instance.performCommentAction(action) }) {
+                likedOverrides = likedOverrides + (comment.id to !comment.liked)
+            } else {
+                notice = Res.string.ahu_comments_failed
+            }
+        }
+    }
 
     suspend fun load(continuation: String?) {
         val previous = state
@@ -75,6 +129,7 @@ fun AhuCommentsPane(
             } catch (_: Exception) {
                 CommentsPage(emptyList(), null)
             }
+        page.createParams?.let { createParams = it }
         val merged = (previous.comments + page.comments).distinctBy { it.id }
         state = CommentsState(merged, page.continuation, loading = false)
     }
@@ -123,10 +178,50 @@ fun AhuCommentsPane(
                     contentPadding = PaddingValues(bottom = AhuSpacing.M),
                     modifier = Modifier.fillMaxSize().ahuScrollbar(list),
                 ) {
-                    items(current.comments, key = { it.id }) { comment ->
+                    val newCommentParams = createParams?.takeIf { writing }
+                    if (newCommentParams != null) {
+                        item {
+                            Column(Modifier.fillMaxWidth().padding(horizontal = AhuSpacing.M, vertical = AhuSpacing.S)) {
+                                if (composeFor == NEW_COMMENT) {
+                                    CommentComposer(
+                                        label = stringResource(Res.string.ahu_comments_write),
+                                        sending = sending,
+                                        onSubmit = { text ->
+                                            submit { GlobalYouTubeRepository.instance.createComment(newCommentParams, text) }
+                                        },
+                                        onCancel = { composeFor = null },
+                                    )
+                                } else {
+                                    TextButton(onClick = { composeFor = NEW_COMMENT }, shapes = ahuButtonShapes()) {
+                                        Text(stringResource(Res.string.ahu_comments_write))
+                                    }
+                                }
+                                notice?.let {
+                                    Text(
+                                        text = stringResource(it),
+                                        style = MaterialTheme.typography.labelMedium,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                }
+                            }
+                        }
+                    }
+                    items(current.comments, key = { it.id }) { topComment ->
+                        val comment = topComment.copy(liked = likedOverrides[topComment.id] ?: topComment.liked)
                         val repliesState = replyStates[comment.id]
                         CommentRow(
                             comment = comment,
+                            writing = writing,
+                            composing = composeFor == comment.id,
+                            sending = sending,
+                            onLike = { toggleLike(comment) },
+                            onReply = { composeFor = comment.id },
+                            onSubmitReply = { text ->
+                                comment.replyParams?.let { params ->
+                                    submit { GlobalYouTubeRepository.instance.createCommentReply(params, text) }
+                                }
+                            },
+                            onCancelReply = { composeFor = null },
                             onToggleReplies =
                                 comment.repliesToken?.let { token ->
                                     {
@@ -153,8 +248,23 @@ fun AhuCommentsPane(
                                 },
                         )
                         if (repliesState != null && repliesState.expanded) {
-                            repliesState.replies.forEach { reply ->
-                                CommentRow(reply, modifier = Modifier.padding(start = AhuSpacing.L))
+                            repliesState.replies.forEach { loaded ->
+                                val reply = loaded.copy(liked = likedOverrides[loaded.id] ?: loaded.liked)
+                                CommentRow(
+                                    comment = reply,
+                                    writing = writing,
+                                    composing = composeFor == reply.id,
+                                    sending = sending,
+                                    onLike = { toggleLike(reply) },
+                                    onReply = { composeFor = reply.id },
+                                    onSubmitReply = { text ->
+                                        reply.replyParams?.let { params ->
+                                            submit { GlobalYouTubeRepository.instance.createCommentReply(params, text) }
+                                        }
+                                    },
+                                    onCancelReply = { composeFor = null },
+                                    modifier = Modifier.padding(start = AhuSpacing.L),
+                                )
                             }
                             repliesState.continuation?.let { next ->
                                 TextButton(
@@ -186,6 +296,13 @@ fun AhuCommentsPane(
 @Composable
 private fun CommentRow(
     comment: VideoComment,
+    writing: Boolean,
+    composing: Boolean,
+    sending: Boolean,
+    onLike: () -> Unit,
+    onReply: () -> Unit,
+    onSubmitReply: (String) -> Unit,
+    onCancelReply: () -> Unit,
     modifier: Modifier = Modifier,
     onToggleReplies: (() -> Unit)? = null,
 ) {
@@ -206,8 +323,52 @@ private fun CommentRow(
                 color = if (comment.liked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        if (onToggleReplies != null && replies != null) {
-            TextButton(onClick = onToggleReplies, shapes = ahuButtonShapes()) { Text(replies) }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            if (onToggleReplies != null && replies != null) {
+                TextButton(onClick = onToggleReplies, shapes = ahuButtonShapes()) { Text(replies) }
+            }
+            if (writing && comment.likeAction != null) {
+                TextButton(onClick = onLike, shapes = ahuButtonShapes()) {
+                    Text(stringResource(if (comment.liked) Res.string.ahu_comments_liked else Res.string.ahu_comments_like))
+                }
+            }
+            if (writing && comment.replyParams != null && !composing) {
+                TextButton(onClick = onReply, shapes = ahuButtonShapes()) { Text(stringResource(Res.string.ahu_comments_reply)) }
+            }
+        }
+        if (composing) {
+            CommentComposer(
+                label = stringResource(Res.string.ahu_comments_write_reply),
+                sending = sending,
+                onSubmit = onSubmitReply,
+                onCancel = onCancelReply,
+            )
+        }
+    }
+}
+
+@Composable
+private fun CommentComposer(
+    label: String,
+    sending: Boolean,
+    onSubmit: (String) -> Unit,
+    onCancel: () -> Unit,
+) {
+    var text by remember { mutableStateOf("") }
+    Column(Modifier.fillMaxWidth()) {
+        OutlinedTextField(
+            value = text,
+            onValueChange = { text = it },
+            label = { Text(label) },
+            modifier = Modifier.fillMaxWidth(),
+        )
+        Row {
+            TextButton(onClick = { onSubmit(text.trim()) }, enabled = !sending && text.isNotBlank(), shapes = ahuButtonShapes()) {
+                Text(stringResource(Res.string.ahu_comments_post))
+            }
+            TextButton(onClick = onCancel, enabled = !sending, shapes = ahuButtonShapes()) {
+                Text(stringResource(Res.string.cancel))
+            }
         }
     }
 }

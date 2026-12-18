@@ -631,6 +631,9 @@
     <string name="legacy_lyrics_desc">Lyrics view, button, settings and loading of lyrics</string>
     <string name="legacy_comments">Comments</string>
     <string name="legacy_comments_desc">Comments tab in the player; loads the YouTube comments of the playing video</string>
+    <string name="comment_writing">Write comments</string>
+    <string name="comment_writing_desc">Like and reply to comments and post your own while signed in</string>
+    <string name="comment_writing_warning">Likes, replies and comments are sent to YouTube from your signed-in account and are public. This uses YouTube's unofficial web interface, so it may lead to restrictions on the account. Use it at your own risk.</string>
     <string name="ahu_comments">Comments</string>
     <string name="theme_colors">Edit theme colours</string>
     <string name="theme_colors_desc">Change single colours of the chosen theme. The changes belong to this theme only and can be reset.</string>
@@ -665,6 +668,14 @@
     <string name="ahu_updates_auto_check_desc">On by default. The app asks GitHub once an hour whether a newer ObscureTune release exists; nothing else is sent.</string>
     <string name="ahu_comments_empty">No comments for this track</string>
     <string name="ahu_comments_load_more">Load more</string>
+    <string name="ahu_comments_write">Write a comment</string>
+    <string name="ahu_comments_write_reply">Write a reply</string>
+    <string name="ahu_comments_post">Post</string>
+    <string name="ahu_comments_reply">Reply</string>
+    <string name="ahu_comments_like">Like</string>
+    <string name="ahu_comments_liked">Liked</string>
+    <string name="ahu_comments_sent">Sent. It may take a moment to appear.</string>
+    <string name="ahu_comments_failed">Could not send. Check that you are signed in and try again.</string>
     <plurals name="ahu_comments_replies">
         <item quantity="one">%1$d reply</item>
         <item quantity="other">%1$d replies</item>

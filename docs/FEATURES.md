@@ -112,7 +112,9 @@ Settings → Car → *Keys* lets you bind keyboard keys to actions. Tap an actio
 
 ## Comments
 
-A tab in the player reads the top YouTube comments of the playing video and, on request, their replies; it marks the creator's heart and your own like. It is read only, and not every track has comments. It is on by default; switch it under Settings → *Display* → Player.
+A tab in the player reads the top YouTube comments of the playing video and, on request, their replies; it marks the creator's heart and your own like. Not every track has comments. It is on by default; switch it under Settings → *Display* → Player.
+
+A second switch, *Write comments* (off by default), adds Like, Reply and a field for your own comment while you are signed in. Turning it on shows a warning first: the actions are public and use YouTube's unofficial web interface, so they may lead to restrictions on the account. The actions are single taps with no automation, and the app cannot delete a comment; do that in YouTube.
 
 ## Optional features
 

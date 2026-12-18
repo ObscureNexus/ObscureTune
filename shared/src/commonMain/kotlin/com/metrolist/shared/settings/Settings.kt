@@ -391,6 +391,7 @@ class Settings(
 
     // The stored key stays "legacyComments" from when the switch lived under Legacy features, so earlier choices survive.
     var showComments by preference("legacyComments", true)
+    var commentWriting by preference(false)
     var savedQueuesJson by preference("")
 
     /** Colours the user changed in a flat theme, as JSON: theme name to (colour name to ARGB). Empty keeps the themes as they are. */

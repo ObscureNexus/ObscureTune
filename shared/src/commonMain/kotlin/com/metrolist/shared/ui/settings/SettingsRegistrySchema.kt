@@ -288,6 +288,7 @@ class SettingsGroupRegistryBuilder internal constructor(
         checked: Boolean,
         enabled: Boolean = true,
         annotatedDescription: AnnotatedString? = null,
+        confirmationMessage: String? = null,
         onCheckedChange: (Boolean) -> Unit,
     ) {
         items +=
@@ -299,6 +300,7 @@ class SettingsGroupRegistryBuilder internal constructor(
                 enabled = enabled,
                 checked = checked,
                 annotatedDescription = annotatedDescription,
+                confirmationMessage = confirmationMessage,
                 onCheckedChange = onCheckedChange,
             )
     }

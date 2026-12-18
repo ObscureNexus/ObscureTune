@@ -781,8 +781,12 @@ private fun SettingsPageList(
                                 onClick = {
                                     when (item.control) {
                                         SettingsControl.SWITCH, SettingsControl.MAIN_SWITCH -> {
-                                            item.onCheckedChange?.invoke(item.checked != true)
-                                            onSettingValueChanged()
+                                            if (item.confirmationMessage != null && item.checked != true) {
+                                                dialogItem = item
+                                            } else {
+                                                item.onCheckedChange?.invoke(item.checked != true)
+                                                onSettingValueChanged()
+                                            }
                                         }
 
                                         SettingsControl.SLIDER, SettingsControl.TEXT -> {
@@ -910,6 +914,19 @@ private fun SettingsPageList(
                     item,
                     onDismiss = { dialogItem = null },
                     onSettingValueChanged = onSettingValueChanged,
+                )
+            }
+
+            SettingsControl.SWITCH -> {
+                SettingsConfirmDialog(
+                    title = item.title,
+                    message = item.confirmationMessage,
+                    confirmLabel = stringResource(Res.string.continue_action),
+                    onConfirm = {
+                        item.onCheckedChange?.invoke(true)
+                        onSettingValueChanged()
+                    },
+                    onDismiss = { dialogItem = null },
                 )
             }
 
@@ -1208,9 +1225,13 @@ private fun SettingsItemRow(
                                 interactionSource = interactionSource,
                                 indication = ripple(),
                                 onValueChange = {
-                                    haptics.toggle(it)
-                                    item.onCheckedChange?.invoke(it)
-                                    onSettingValueChanged()
+                                    if (it && item.confirmationMessage != null) {
+                                        onClick()
+                                    } else {
+                                        haptics.toggle(it)
+                                        item.onCheckedChange?.invoke(it)
+                                        onSettingValueChanged()
+                                    }
                                 },
                             )
                         } else {

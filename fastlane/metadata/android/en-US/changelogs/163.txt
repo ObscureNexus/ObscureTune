@@ -17,3 +17,4 @@ Discord presence stays visible while paused or browsing, shows a loading state, 
 The token provider stays available for six minutes after playback stops, so playback resumes faster after a pause.
 The Comments tab can show the replies to a comment, and marks comments hearted by the creator and comments you liked.
 The Comments switch moved from Legacy features to Display, Player; it stays on by default and keeps your earlier choice.
+A new Write comments switch under Display, Player adds Like, Reply and posting your own comment while signed in; it is off by default and asks for confirmation first.
