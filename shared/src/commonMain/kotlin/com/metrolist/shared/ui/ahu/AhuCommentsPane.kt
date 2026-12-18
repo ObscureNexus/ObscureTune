@@ -423,8 +423,9 @@ private fun CommentRow(
                 val likeLabel = stringResource(if (comment.liked) Res.string.ahu_comments_liked else Res.string.ahu_comments_like)
                 if (writing && comment.likeAction != null) {
                     TextAction(
-                        text = "▲ ${likes.orEmpty()}".trim(),
+                        text = "${if (comment.liked) "▲" else "△"} ${likes.orEmpty()}".trim(),
                         active = comment.liked,
+                        toggle = true,
                         modifier = Modifier.semantics { contentDescription = "$likeLabel ${likes.orEmpty()}".trim() },
                         onClick = onLike,
                     )
@@ -463,12 +464,14 @@ private fun TextAction(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     active: Boolean = false,
+    toggle: Boolean = false,
     onClick: () -> Unit,
 ) {
+    val highlighted = if (toggle) active else enabled
     Text(
         text = text,
-        style = MaterialTheme.typography.labelMedium,
-        color = if (active || enabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+        style = MaterialTheme.typography.labelMedium.copy(fontWeight = if (toggle && active) FontWeight.Bold else null),
+        color = if (highlighted) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
         modifier =
             modifier.clickable(enabled = enabled, onClick = onClick).padding(
                 horizontal = AhuSpacing.S,
