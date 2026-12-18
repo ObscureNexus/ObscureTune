@@ -96,7 +96,7 @@ fun PlayerMenuActionGroup(
                     modifier =
                         Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 20.dp, vertical = if (Ahu.carbon) 12.dp else 16.dp),
+                            .padding(horizontal = 20.dp, vertical = if (Ahu.carbon) 8.dp else 16.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     PlayerMenuActionIcon(action, Modifier.size(24.dp))
@@ -153,7 +153,7 @@ fun PlayerMenuPrimaryActions(
                 modifier =
                     Modifier
                         .weight(1f)
-                        .height(86.dp)
+                        .height(if (Ahu.carbon) 72.dp else 86.dp)
                         .semantics { role = Role.Button }
                         .tvFocusHighlight(shape)
                         .navigationPopupSource(shape)

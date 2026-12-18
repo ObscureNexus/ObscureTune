@@ -38,6 +38,7 @@ import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.explicit
 import com.metrolist.shared.generated.resources.show_less
 import com.metrolist.shared.generated.resources.show_more
+import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.ahuOrdered
 import com.metrolist.shared.ui.ahu.ahuRounded
@@ -99,7 +100,7 @@ fun MediaMenuSheetContent(model: MediaMenuModel) {
     model.actionGroups.ahuOrdered().filter { it.isNotEmpty() }.forEach { actions ->
         PlayerMenuActionGroup(
             actions = actions,
-            modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
+            modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = if (Ahu.carbon) 8.dp else 12.dp),
         )
     }
 }

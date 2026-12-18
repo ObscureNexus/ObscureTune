@@ -29,6 +29,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
+import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.haptics.HapticEvent
 import com.metrolist.shared.ui.haptics.rememberMetrolistHaptics
@@ -134,7 +135,7 @@ private fun Material3CardItemRow(item: Material3CardItem) {
                         hapticManager.perform(HapticEvent.PRESS)
                         item.onClick?.invoke()
                     },
-                ).padding(horizontal = 20.dp, vertical = 16.dp),
+                ).padding(horizontal = 20.dp, vertical = if (Ahu.carbon) 10.dp else 16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         item.icon?.let { icon ->
