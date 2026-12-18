@@ -25,9 +25,6 @@ ObscureTune is an independent fork of [Metrolist](https://github.com/MetrolistGr
 - **Built for weak connections:** large buffer, song cache, offline mode and downloads to private storage, a folder or an SD card.
 - **Backup:** library and settings synchronised through a shared folder such as Syncthing.
 - **Optional integrations:** lyrics providers, Listen Together, Device Connect, casting, Discord presence, Last.fm and ListenBrainz scrobbling, playlist import, music recognition and SponsorBlock, all off until you switch them on.
-- **Private session:** one button pauses listening history, history sync and scrobbling.
-- **Your layout and colours:** fifteen themes with editable palettes, collapsible and mirrored panes, adjustable density, touch size and text size.
-- **No analytics or crash reports.**
 
 **[Download the latest APK](https://github.com/ObscureNexus/ObscureTune/releases/latest)** · [Installation guide](docs/install/README.md) · [Screenshots and demo](docs/GALLERY.md) · [Report a problem](https://github.com/ObscureNexus/ObscureTune/issues)
 
