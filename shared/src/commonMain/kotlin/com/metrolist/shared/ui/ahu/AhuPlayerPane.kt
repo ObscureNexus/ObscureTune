@@ -168,7 +168,7 @@ fun AhuPlayerPane(
             (it != PlayerPaneTab.VIDEO || videoTabAvailable) &&
                 (it != PlayerPaneTab.QUEUE || compact) &&
                 (it != PlayerPaneTab.LYRICS || Legacy.lyrics) &&
-                (it != PlayerPaneTab.COMMENTS || Legacy.comments)
+                (it != PlayerPaneTab.COMMENTS || Settings.shared.showComments)
         }
     val tab =
         if (videoSelected && videoTabAvailable) {

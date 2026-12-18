@@ -110,12 +110,15 @@ Settings → Car → *Keys* lets you bind keyboard keys to actions. Tap an actio
 - Notification and Android Auto symbols in the same Carbon style, and the launcher icon, TV banner and start screen with a loading bar.
 - Bindable keyboard and steering wheel keys with visible focus rings for keyboard and D-pad.
 
+## Comments
+
+A tab in the player reads the top YouTube comments of the playing video and, on request, their replies; it marks the creator's heart and your own like. It is read only, and not every track has comments. It is on by default; switch it under Settings → *Display* → Player.
+
 ## Optional features
 
-These come from Metrolist, except Comments, which this fork added. All are switched off by default apart from Comments. Enable or disable them under Settings → *Legacy features*:
+These come from Metrolist. They are switched off by default. Enable or disable them under Settings → *Legacy features*:
 
 - Lyrics (synced lyrics from several providers, translation)
-- Comments (a tab in the player that reads the top YouTube comments of the playing video, read only; not every track has comments).
 - Listen Together
 - Device Connect
 - Discord Rich Presence

@@ -388,7 +388,9 @@ class Settings(
     var legacyRecognition by preference(false)
     var legacySponsorBlock by preference(false)
     var legacyLyrics by preference(false)
-    var legacyComments by preference(true)
+
+    // The stored key stays "legacyComments" from when the switch lived under Legacy features, so earlier choices survive.
+    var showComments by preference("legacyComments", true)
     var savedQueuesJson by preference("")
 
     /** Colours the user changed in a flat theme, as JSON: theme name to (colour name to ARGB). Empty keeps the themes as they are. */

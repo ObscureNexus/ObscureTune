@@ -232,7 +232,7 @@ After removing the unreferenced `wrappedStatisticsSnapshot` wrapper, its now-unu
 | Desktop-named settings/helpers and device enums | References remain in common code, including desktop download/render settings and Device Connect peer types. | Needs caller/serialization/migration tracing before any removal; some may be inert compatibility state. |
 | Statistics | UI history/statistics queries and repository operations still have callers; old full Statistics screen is a separate question. | Backend statistics are active; screen-specific remnants require a registration/resource/caller audit. |
 | Wrapped | The unused `wrappedStatisticsSnapshot` helper and its private-only aggregation mode are removed in this working change. `WrappedCardDismissedYearKey` remains only as a historical key declaration; `wrapped` remains as a base string. Upstream history shows the key and Wrapped UI were used by the former Home card. | Keep the historical preference key and string until backup/upgrade compatibility is resolved. Locale catalogs remain managed through Weblate. |
-| Comments | `legacyComments` defaults true; `Legacy.comments` and `LegacySettingsRegistration` use it; UI behavior is in the current product. | Active feature, not stale code. |
+| Comments | `Settings.showComments` (stored under the old key `legacyComments`, default true) is read by `AhuPlayerPane` and set on the Display page; it is no longer part of Legacy features. | Active feature, not stale code. |
 | Former selected accent color | `selectedThemeColor` is read by `CommonTheme`, exposed by appearance settings and converted by `LegacySettingsMigration`. | Active compatibility/data path; do not delete as cleanup. |
 | Old catalog strings | Some base strings are explicitly marked retained for translator compatibility or not currently referenced. | Do not remove locale/base resource keys without following Weblate and resource policy. |
 
@@ -273,7 +273,7 @@ Initial confirmed examples:
 - Android-only Gradle projects are `androidApp`, `shared`, `listenTogetherProto` and `opusDecoder`; desktop/iOS app projects are absent.
 - `jvmSharedMain` is used by Android; desktop-specific names and comments inside active common code are not sufficient evidence for deletion.
 - Statistics queries and history statistics remain active in `PlayHistoryRepository` and database extensions, even though the old Statistics screen was removed.
-- `legacyComments` is a live setting and is read by `Legacy.comments` and the settings registration; comments are enabled by default in the current source.
+- `showComments` keeps the stored key `legacyComments` so earlier choices survive. It is read by `AhuPlayerPane`, set under Display → Player, and on by default.
 - `selectedThemeColor` remains in theme selection and `CommonTheme`, and has legacy type conversion in `LegacySettingsMigration`; retain the migration path unless data compatibility is separately resolved.
 - The Wrapped UI is absent from this checkout. The unreferenced statistics wrapper and unused import were removed; the historical key and resource remain until backup/upgrade compatibility is resolved. Upstream history confirms the old Home card used both.
 

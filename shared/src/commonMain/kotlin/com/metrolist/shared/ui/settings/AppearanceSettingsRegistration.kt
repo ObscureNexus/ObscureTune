@@ -556,6 +556,12 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     )
                 }
                 switch(
+                    id = "showComments",
+                    title = stringResource(Res.string.legacy_comments),
+                    description = stringResource(Res.string.legacy_comments_desc),
+                    checked = settings.showComments,
+                ) { settings.showComments = it }
+                switch(
                     id = "playVideosInMiniPlayer",
                     title = stringResource(Res.string.appearance_play_videos_in_mini_player),
                     description =
