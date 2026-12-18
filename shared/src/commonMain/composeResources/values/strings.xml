@@ -541,6 +541,7 @@
     <string name="bold_list_titles">Bold titles in lists</string>
     <string name="bold_list_titles_desc">Song and playlist titles in semi-bold. Off: regular weight, as in IBM Carbon</string>
     <string name="ahu_switch_on">On</string>
+    <string name="ahu_settings_help">Show help</string>
     <string name="ahu_switch_off">Off</string>
     <string name="show_list_artwork_desc">Start page, queue, library and search. Off: rows show text only</string>
     <string name="ahu_tab_queue">Queue</string>

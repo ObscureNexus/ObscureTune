@@ -25,3 +25,4 @@ In the Carbon theme the current track in the queue has an accent edge, and selec
 In the Carbon theme the track and context menus are more compact, so all actions including Remove fit on tablet screens without scrolling.
 In the Carbon theme the context menus list removals first, rarely used entries (Details, Refetch, Share) last, and separate the groups with thin lines.
 In the Carbon theme the settings lists are flat: rows sit directly on the page and are separated by thin lines instead of separate tiles.
+In the Carbon theme the help texts in Settings are hidden; an info button next to the title shows or hides them.

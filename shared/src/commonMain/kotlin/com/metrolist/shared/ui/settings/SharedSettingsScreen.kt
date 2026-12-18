@@ -1211,6 +1211,7 @@ private fun SettingsItemRow(
     }
     val interactive = item.enabled && item.control != SettingsControl.CUSTOM
     var choiceMenuExpanded by remember(item.id) { mutableStateOf(false) }
+    var helpOpen by remember(item.id) { mutableStateOf(false) }
     var choiceMenuOffset by remember(item.id) { mutableStateOf(IntOffset.Zero) }
     Box(modifier = Modifier.fillMaxWidth().trackPressPosition { choiceMenuOffset = it.round() }) {
         Row(
@@ -1258,6 +1259,9 @@ private fun SettingsItemRow(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                val description = item.annotatedDescription ?: item.description?.let(::AnnotatedString)
+                // Carbon hides the help text behind an info button so the list stays compact.
+                val hideHelp = Ahu.carbon && description != null
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         item.title,
@@ -1268,10 +1272,20 @@ private fun SettingsItemRow(
                             } else {
                                 titleColor.copy(alpha = 0.38f)
                             },
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.weight(1f, fill = !hideHelp),
                     )
+                    if (hideHelp) {
+                        IconButton(onClick = { helpOpen = !helpOpen }, modifier = Modifier.size(Ahu.MIN_TOUCH_DP.dp)) {
+                            Icon(
+                                MetrolistIcons.Outlined.Info,
+                                contentDescription = stringResource(Res.string.ahu_settings_help),
+                                tint = if (helpOpen) valueColor else descriptionColor,
+                                modifier = Modifier.size(20.dp),
+                            )
+                        }
+                    }
                 }
-                (item.annotatedDescription ?: item.description?.let(::AnnotatedString))?.let {
+                description?.takeUnless { hideHelp && !helpOpen }?.let {
                     Text(
                         it,
                         style = MaterialTheme.typography.bodyMedium,
