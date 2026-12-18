@@ -3887,7 +3887,7 @@ private fun buildAudioMediaSource(
         }
     return buildStreamingMediaSource(
         factory,
-        if (resource.isSabr) "$SABR_URI_SCHEME://sabr/${resource.videoId}" else resource.url,
+        if (resource.isSabr) "metrolist://sabr/${resource.videoId}" else resource.url,
         resource.mimeType,
         keepBufferDuringNetworkRecovery = true,
         tag = resource,

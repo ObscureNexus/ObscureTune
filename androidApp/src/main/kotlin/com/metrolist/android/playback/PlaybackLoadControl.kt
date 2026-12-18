@@ -12,8 +12,6 @@ import androidx.media3.exoplayer.upstream.DefaultAllocator
 import com.metrolist.shared.settings.BufferAhead
 import com.metrolist.shared.settings.Settings
 
-internal const val SABR_URI_SCHEME = "metrolist"
-
 private fun largeBuffer(): Boolean = Settings.shared.bufferAhead == BufferAhead.LARGE
 
 internal fun playbackTargetBufferBytes(hasVideo: Boolean): Int =
@@ -68,7 +66,7 @@ private class PlaybackLoadControl(
                 ?.uri
                 ?.scheme
         usesAudioBursts =
-            scheme in listOf("http", "https", SABR_URI_SCHEME) &&
+            scheme in listOf("http", "https") &&
             trackSelections.any { it?.trackGroup?.type == C.TRACK_TYPE_AUDIO } &&
             trackSelections.none { it?.trackGroup?.type == C.TRACK_TYPE_VIDEO }
         loadingAudioBurst = false
