@@ -3,6 +3,8 @@
  * Licensed under GPL-3.0 | See git history for contributors
  */
 
+@file:OptIn(ExperimentalMaterial3ExpressiveApi::class)
+
 package com.metrolist.shared.ui.ahu
 
 import androidx.compose.foundation.background
@@ -16,9 +18,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.FilledTonalIconToggleButton
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -37,12 +43,15 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.ahu_comments
+import com.metrolist.shared.generated.resources.ahu_maximize
+import com.metrolist.shared.generated.resources.ahu_restore_size
 import com.metrolist.shared.generated.resources.ahu_tab_codecs
 import com.metrolist.shared.generated.resources.ahu_tab_cover
 import com.metrolist.shared.generated.resources.ahu_tab_queue
 import com.metrolist.shared.generated.resources.ahu_tab_related
 import com.metrolist.shared.generated.resources.ahu_tab_video
 import com.metrolist.shared.generated.resources.lyrics
+import com.metrolist.shared.ui.icons.MetrolistIcons
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.abs
 
@@ -57,6 +66,8 @@ fun AhuPaneTabs(
     modifier: Modifier = Modifier,
     tabs: List<PlayerPaneTab> = PlayerPaneTab.entries,
     swipeProgress: () -> Float = { 0f },
+    maximized: Boolean = false,
+    onToggleMaximize: (() -> Unit)? = null,
     leading: (@Composable () -> Unit)? = null,
     trailing: (@Composable () -> Unit)? = null,
 ) {
@@ -138,6 +149,23 @@ fun AhuPaneTabs(
                             )
                         }
                     }
+                }
+            }
+        }
+        if (onToggleMaximize != null) {
+            EdgeDivider()
+            Box(Modifier.fillMaxHeight().padding(horizontal = 4.dp), contentAlignment = Alignment.Center) {
+                FilledTonalIconToggleButton(
+                    checked = maximized,
+                    onCheckedChange = { onToggleMaximize() },
+                    modifier = Modifier.size(48.dp),
+                    shapes = ahuToggleableShapes(),
+                ) {
+                    Icon(
+                        imageVector = if (maximized) MetrolistIcons.Outlined.FullscreenExit else MetrolistIcons.Outlined.Fullscreen,
+                        contentDescription = stringResource(if (maximized) Res.string.ahu_restore_size else Res.string.ahu_maximize),
+                        modifier = Modifier.size(22.dp),
+                    )
                 }
             }
         }

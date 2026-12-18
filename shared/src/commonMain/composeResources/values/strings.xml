@@ -502,6 +502,8 @@
     <string name="buffer_ahead_normal">Normal</string>
     <string name="buffer_ahead_large">Large</string>
     <string name="ahu_group_network">Network</string>
+    <string name="ahu_maximize">Maximise the content</string>
+    <string name="ahu_restore_size">Show title and controls</string>
     <string name="ahu_group_lists">Lists</string>
     <string name="ui_profile_group">Large screens and cars</string>
     <string name="ui_profile">Layout profile</string>

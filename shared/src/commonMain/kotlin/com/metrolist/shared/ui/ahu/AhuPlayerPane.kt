@@ -222,6 +222,20 @@ fun AhuPlayerPane(
             }
         // No bottom padding: like the queue, the pane runs down to the system bar.
         val reducedMotion = rememberReducedMotion()
+        // The maximize button of the tab bar slides the title and the player buttons away, so the tab content takes their room.
+        var maximized by remember { mutableStateOf(false) }
+        val slideIn =
+            if (reducedMotion) {
+                EnterTransition.None
+            } else {
+                expandVertically(tween(AhuMotion.SLIDE_PANE, easing = AhuMotion.Emphasized)) + fadeIn(tween(AhuMotion.SLIDE_PANE))
+            }
+        val slideOut =
+            if (reducedMotion) {
+                ExitTransition.None
+            } else {
+                shrinkVertically(tween(AhuMotion.SLIDE_PANE, easing = AhuMotion.Emphasized)) + fadeOut(tween(AhuMotion.SLIDE_PANE))
+            }
         var swipeOffset by remember { mutableFloatStateOf(0f) }
         var swipeCommit by remember { mutableStateOf(false) }
         // How far the header marks the next tab: -1 to 1, 0 at rest. It only follows the finger, not the second half of a swipe.
@@ -251,6 +265,8 @@ fun AhuPlayerPane(
                     onSelect = selectTab,
                     tabs = tabs,
                     swipeProgress = { tabProgress },
+                    maximized = maximized,
+                    onToggleMaximize = { maximized = !maximized },
                     leading =
                         if (compact &&
                             onCollapse != null
@@ -414,8 +430,7 @@ fun AhuPlayerPane(
                                         contentDescription = null,
                                         modifier =
                                             Modifier
-                                                .fillMaxHeight()
-                                                .aspectRatio(1f, matchHeightConstraintsFirst = true)
+                                                .aspectRatio(1f)
                                                 .clip(ahuRounded(if (Ahu.carbon) 0.dp else 8.dp))
                                                 .then(
                                                     // The cover opens the album, unless the gesture mode uses a tap for play and pause.
@@ -434,121 +449,137 @@ fun AhuPlayerPane(
                         }
                     }
                 }
-                // On a small display the queue tab needs the room; the running song is highlighted in the list anyway.
-                if (!(compact && tab == PlayerPaneTab.QUEUE) && tight) {
-                    val muted = SpanStyle(color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Text(
-                        text =
-                            buildAnnotatedString {
-                                append(song.title)
-                                withStyle(muted) { append("  ·  ") }
-                                song.artists.forEachIndexed { index, artist ->
-                                    if (index > 0) withStyle(muted) { append(", ") }
-                                    val id = artist.id
-                                    if (id != null && onNavigateToArtist != null) {
-                                        withLink(LinkAnnotation.Clickable("artist", TextLinkStyles(muted)) { onNavigateToArtist(id) }) {
-                                            append(artist.name)
-                                        }
-                                    } else {
-                                        withStyle(muted) { append(artist.name) }
-                                    }
-                                }
-                            },
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier =
-                            Modifier
-                                .fillMaxWidth()
-                                .ahuEdges(MaterialTheme.colorScheme.outline, top = true)
-                                .padding(horizontal = AhuSpacing.M, vertical = AhuSpacing.S),
-                    )
-                } else if (!(compact && tab == PlayerPaneTab.QUEUE)) {
-                    // A line above the title frame separates it from the cover, like the lines around the seek bar.
-                    Column(
-                        Modifier
-                            .fillMaxWidth()
-                            .ahuEdges(MaterialTheme.colorScheme.outline, top = true)
-                            .padding(horizontal = AhuSpacing.M, vertical = AhuSpacing.S),
-                    ) {
-                        Text(
-                            text = song.title,
-                            style = MaterialTheme.typography.headlineSmall,
-                            color = MaterialTheme.colorScheme.onSurface,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                        if (onNavigateToArtist != null) {
-                            // Each artist is a link to its page; a long list scrolls like the artist line of the upstream player.
-                            PlayerArtistLine(
-                                artists = song.artists,
-                                onNavigateToArtist = onNavigateToArtist,
-                                style = MaterialTheme.typography.bodyLarge,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        } else {
+                AnimatedVisibility(visible = !maximized, enter = slideIn, exit = slideOut) {
+                    Column {
+                        // On a small display the queue tab needs the room; the running song is highlighted in the list anyway.
+                        if (!(compact && tab == PlayerPaneTab.QUEUE) && tight) {
+                            val muted = SpanStyle(color = MaterialTheme.colorScheme.onSurfaceVariant)
                             Text(
-                                text = song.artists.joinToString(", ") { it.name },
-                                style = MaterialTheme.typography.bodyLarge,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                text =
+                                    buildAnnotatedString {
+                                        append(song.title)
+                                        withStyle(muted) { append("  ·  ") }
+                                        song.artists.forEachIndexed { index, artist ->
+                                            if (index > 0) withStyle(muted) { append(", ") }
+                                            val id = artist.id
+                                            if (id != null && onNavigateToArtist != null) {
+                                                withLink(
+                                                    LinkAnnotation.Clickable(
+                                                        "artist",
+                                                        TextLinkStyles(muted),
+                                                    ) { onNavigateToArtist(id) },
+                                                ) {
+                                                    append(artist.name)
+                                                }
+                                            } else {
+                                                withStyle(muted) { append(artist.name) }
+                                            }
+                                        }
+                                    },
+                                style = MaterialTheme.typography.titleMedium,
+                                color = MaterialTheme.colorScheme.onSurface,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
+                                modifier =
+                                    Modifier
+                                        .fillMaxWidth()
+                                        .ahuEdges(MaterialTheme.colorScheme.outline, top = true)
+                                        .padding(horizontal = AhuSpacing.M, vertical = AhuSpacing.S),
                             )
+                        } else if (!(compact && tab == PlayerPaneTab.QUEUE)) {
+                            // A line above the title frame separates it from the cover, like the lines around the seek bar.
+                            Column(
+                                Modifier
+                                    .fillMaxWidth()
+                                    .ahuEdges(MaterialTheme.colorScheme.outline, top = true)
+                                    .padding(horizontal = AhuSpacing.M, vertical = AhuSpacing.S),
+                            ) {
+                                Text(
+                                    text = song.title,
+                                    style = MaterialTheme.typography.headlineSmall,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                                if (onNavigateToArtist != null) {
+                                    // Each artist is a link to its page; a long list scrolls like the artist line of the upstream player.
+                                    PlayerArtistLine(
+                                        artists = song.artists,
+                                        onNavigateToArtist = onNavigateToArtist,
+                                        style = MaterialTheme.typography.bodyLarge,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                } else {
+                                    Text(
+                                        text = song.artists.joinToString(", ") { it.name },
+                                        style = MaterialTheme.typography.bodyLarge,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
+                                }
+                            }
                         }
                     }
                 }
                 AhuStatusBanners(viewModel)
-                Column {
-                    AhuSeekFrame(
-                        viewModel = viewModel,
-                        duration = uiState.duration,
-                        songId = song.id,
-                        isLive = uiState.isResourceLive,
-                        height = cellHeight,
-                    )
-                    val cells = AhuPlayerCells.current()
-                    val cellContext =
-                        PlayerCellContext(
+                AnimatedVisibility(visible = !maximized, enter = slideIn, exit = slideOut) {
+                    Column {
+                        AhuSeekFrame(
                             viewModel = viewModel,
-                            uiState = uiState,
-                            song = song,
-                            isLoading = isLoading,
-                            seekSeconds = seekSeconds,
-                            onSongActions = { showSongActions = true },
-                            onAudio = { showAudio = true },
-                            onSleepTimer = { showSleepTimer = true },
+                            duration = uiState.duration,
+                            songId = song.id,
+                            isLive = uiState.isResourceLive,
+                            height = cellHeight,
                         )
-                    // Transport block: left grid, centre at twice the height of the lower buttons, right grid. Every slot is configurable.
-                    Row(
-                        modifier = Modifier.fillMaxWidth().height(cellHeight * 2),
-                        horizontalArrangement = Arrangement.spacedBy(AHU_GAP),
-                    ) {
-                        Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(AHU_GAP)) {
-                            PlayerCellView(cells[0], cellContext, Modifier.weight(1f).fillMaxWidth())
-                            PlayerCellView(cells[1], cellContext, Modifier.weight(1f).fillMaxWidth())
-                        }
-                        PlayerCellView(cells[AhuPlayerCells.CENTER_SLOT], cellContext, Modifier.weight(1.6f).fillMaxHeight(), center = true)
-                        Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(AHU_GAP)) {
-                            PlayerCellView(cells[3], cellContext, Modifier.weight(1f).fillMaxWidth(), endEdge = false)
-                            PlayerCellView(cells[4], cellContext, Modifier.weight(1f).fillMaxWidth(), endEdge = false)
-                        }
-                    }
-                    // The buttons keep equal widths even on a narrow pane instead of growing to their minimum size.
-                    CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides 0.dp) {
+                        val cells = AhuPlayerCells.current()
+                        val cellContext =
+                            PlayerCellContext(
+                                viewModel = viewModel,
+                                uiState = uiState,
+                                song = song,
+                                isLoading = isLoading,
+                                seekSeconds = seekSeconds,
+                                onSongActions = { showSongActions = true },
+                                onAudio = { showAudio = true },
+                                onSleepTimer = { showSleepTimer = true },
+                            )
+                        // Transport block: left grid, centre at twice the height of the lower buttons, right grid. Every slot is configurable.
                         Row(
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier.fillMaxWidth().height(cellHeight * 2),
                             horizontalArrangement = Arrangement.spacedBy(AHU_GAP),
-                            verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            for (slot in AhuPlayerCells.TRANSPORT_SLOTS until AhuPlayerCells.SLOTS) {
-                                PlayerCellView(
-                                    cells[slot],
-                                    cellContext,
-                                    Modifier.weight(1f).height(cellHeight),
-                                    endEdge =
-                                        slot != AhuPlayerCells.SLOTS - 1,
-                                )
+                            Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(AHU_GAP)) {
+                                PlayerCellView(cells[0], cellContext, Modifier.weight(1f).fillMaxWidth())
+                                PlayerCellView(cells[1], cellContext, Modifier.weight(1f).fillMaxWidth())
+                            }
+                            PlayerCellView(
+                                cells[AhuPlayerCells.CENTER_SLOT],
+                                cellContext,
+                                Modifier.weight(1.6f).fillMaxHeight(),
+                                center = true,
+                            )
+                            Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(AHU_GAP)) {
+                                PlayerCellView(cells[3], cellContext, Modifier.weight(1f).fillMaxWidth(), endEdge = false)
+                                PlayerCellView(cells[4], cellContext, Modifier.weight(1f).fillMaxWidth(), endEdge = false)
+                            }
+                        }
+                        // The buttons keep equal widths even on a narrow pane instead of growing to their minimum size.
+                        CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides 0.dp) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(AHU_GAP),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                for (slot in AhuPlayerCells.TRANSPORT_SLOTS until AhuPlayerCells.SLOTS) {
+                                    PlayerCellView(
+                                        cells[slot],
+                                        cellContext,
+                                        Modifier.weight(1f).height(cellHeight),
+                                        endEdge =
+                                            slot != AhuPlayerCells.SLOTS - 1,
+                                    )
+                                }
                             }
                         }
                     }
