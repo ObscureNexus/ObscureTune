@@ -818,3 +818,61 @@ Finaler lokaler 1.0.6-Build (9. Dezember 2026): `:shared:ktlintCheck`, `:android
 - Carbon polish: a contrast test for every flat theme (secondary text and text on the accent of FakeDonald's, GameBoy, Gruvbox light, Tokyo Night light and Pink Bow were adjusted to reach 4.5:1); the seek bar is an adjustable control for screen readers; the queue search shows the number of results and an empty state; list titles are regular weight (Settings → Display → Bold titles in lists restores semi-bold); settings headings are neutral in the flat themes; switches show On/Off; Restore defaults uses the flat button shape.
 
 - 1.0.7, from Metrolist 14.1.0 (cherry-picked, 16 commits): focus loss and app-op check (`c99842d29`, `7a40f7e98`), resume on Bluetooth connect (`4d9adbe9a`), paused notification keeps queue (`d9fecc255`), offload watchdog (`0d4380646`), muted buffered playback (`ba1e8e681`), Previous offline (`c707f17ed`), library playlists loader (`f00d67b9a`), keep playback when removing another entry (`221b68997`), SABR retry limits (`1399b8370`), watch controls (`eb54dd7b5`), sleep timer (`041e35cfe`), wake locks while casting (`4d95bafd9`), full storage (`520291691`, `3c1792fea`), download timeout error (`63f8940e4`), saved cached songs as downloads (`6d645c477`) and "Cache whole song while playing" (`b55dba3a2`, without the slider part; off by default). Not taken: system equalizer across track changes (`c6c844753`, conflicts with the HyperOS audio session handling), persisted queue on transient empty state (`db10fc94c`) and highlight of duplicate rows (`c908fba2e`), both in conflict with changes of this fork; `a7b51c7c8` is already contained.
+
+- 1.1.0, full change list (the store changelog `163.txt` keeps the 500-character short form):
+
+```
+Comments
+• Replies; creator hearts and your likes are marked.
+• Write comments switch (Display, Player): like, reply and post while signed in. Off by default.
+• A liked comment shows a filled, bold arrow.
+• Compact tab with profile pictures, thread lines, sort order (top or newest) and comment box.
+• Comments switch moved from Legacy features to Display, Player.
+
+Player
+• Maximize button on every pane tab hides title and buttons.
+• Codecs panel grouped; low buffer or no network in red.
+
+Playback
+• Waits for the connection after a long outage.
+• Keeps trying other stream profiles instead of stopping.
+• Token provider stays ready six minutes after playback stops.
+• A refused stream link is retried once over IPv4; a network where that helps stays on IPv4.
+• Several selected songs: add to or remove from the library in one step.
+
+Themes
+• Ten new: Dark Magic Light, Remedy Bright, Amethyst Light, Snazzy Light, Tokyo Night Light Frameless, Midnight Synth, Vue High Contrast, JellyFish, Night Owl, Ayu Dark.
+• Picker starts with Mutagen Ooze, Carbon, Midnight Synth, Amethyst Light, Dark Magic Light, JellyFish, Vue High Contrast, MS-DOS, Pink Bow, GameBoy, E-Ink.
+• Colour chooser (field and hue bar) for theme colours.
+
+Carbon theme
+• Queue: accent edge on the current track, different fill for selected tracks.
+• Compact menus; all actions fit on tablets.
+• One flat look and header for all song and playlist menus; play button in the queue menu.
+• Removals first, rare entries (Details, Refetch, Share) last, thin lines between groups.
+• Dislike with library actions, Download in its own group, Block artist at the end.
+• Flat settings lists that follow the list density.
+• Help texts and main list subtitles behind an info button; On/Off labels gone.
+
+Settings
+• Legacy features is now Optional features.
+• Download, Wi-Fi and network options moved to Data.
+• Display layout options split into Layout, Lists and Home.
+• Devtools always below About; logo tap and Developer tools switch gone.
+• About: square GitHub and website icon buttons in the logo card; text no longer claims there is no update check.
+
+App icon
+• New app, store and info logo and TV banner: a violet octagon with a mint play symbol.
+
+Listen Together, casting, integrations
+• Listen Together: hosts publish the room first, no idle connection, guests see mute state.
+• Device Connect ignores stale transfer-back sessions.
+• DLNA gets artist, album and artwork; casting checks byte ranges.
+• Discord presence stays visible, reconnects, explains its setting; text cut by UTF-8 bytes.
+
+Fixes and internals
+• Leaving music recognition stops the service; a denied tile refresh no longer breaks it.
+• Parallel backup imports no longer interfere.
+• Lyrics editor limits undo history and autosaves off the main thread.
+• Build cleanups: Lyprio and debug flag per variant, Navigation3 patch check.
+```
