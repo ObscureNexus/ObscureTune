@@ -860,6 +860,7 @@ Settings
 • Display layout options split into Layout, Lists and Home.
 • Devtools always below About; logo tap and Developer tools switch gone.
 • About: square GitHub and website icon buttons in the logo card; text no longer claims there is no update check.
+• First-run setup: new Theme page to pick the theme and its light variant.
 
 App icon
 • New app, store and info logo and TV banner: a violet octagon with a mint play symbol.

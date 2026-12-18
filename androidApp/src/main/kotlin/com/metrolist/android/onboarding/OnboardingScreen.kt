@@ -54,6 +54,8 @@ import com.metrolist.shared.generated.resources.onboarding_notifications_title
 import com.metrolist.shared.generated.resources.onboarding_playback_description
 import com.metrolist.shared.generated.resources.onboarding_start_description
 import com.metrolist.shared.generated.resources.onboarding_start_title
+import com.metrolist.shared.generated.resources.onboarding_theme_description
+import com.metrolist.shared.generated.resources.onboarding_theme_title
 import com.metrolist.shared.generated.resources.onboarding_welcome_description
 import com.metrolist.shared.generated.resources.onboarding_welcome_title
 import com.metrolist.shared.generated.resources.settings_localization
@@ -99,6 +101,7 @@ internal fun OnboardingScreen(
                     add(OnboardingPage.LANGUAGE_LYRICS)
                 }
                 add(OnboardingPage.START_PAGE)
+                add(OnboardingPage.THEME)
                 add(OnboardingPage.LOOK)
                 add(OnboardingPage.FINISH)
             }
@@ -188,6 +191,7 @@ internal fun OnboardingScreen(
                     OnboardingPage.LANGUAGE_LYRICS -> MetrolistIcons.Outlined.Language
                     OnboardingPage.PLAYBACK -> MetrolistIcons.Outlined.PlayArrow
                     OnboardingPage.START_PAGE -> MetrolistIcons.Outlined.LibraryMusic
+                    OnboardingPage.THEME -> MetrolistIcons.Outlined.Palette
                     OnboardingPage.LOOK -> MetrolistIcons.Outlined.Tune
                     OnboardingPage.FINISH -> MetrolistIcons.Filled.Check
                 },
@@ -215,7 +219,12 @@ internal fun OnboardingScreen(
                         stringResource(Res.string.yes)
                     }
 
-                    OnboardingPage.LANGUAGE_LYRICS, OnboardingPage.PLAYBACK, OnboardingPage.START_PAGE, OnboardingPage.LOOK -> {
+                    OnboardingPage.LANGUAGE_LYRICS,
+                    OnboardingPage.PLAYBACK,
+                    OnboardingPage.START_PAGE,
+                    OnboardingPage.THEME,
+                    OnboardingPage.LOOK,
+                    -> {
                         stringResource(Res.string.continue_action)
                     }
 
@@ -245,7 +254,12 @@ internal fun OnboardingScreen(
                         stringResource(Res.string.no)
                     }
 
-                    OnboardingPage.LANGUAGE_LYRICS, OnboardingPage.PLAYBACK, OnboardingPage.START_PAGE, OnboardingPage.LOOK -> {
+                    OnboardingPage.LANGUAGE_LYRICS,
+                    OnboardingPage.PLAYBACK,
+                    OnboardingPage.START_PAGE,
+                    OnboardingPage.THEME,
+                    OnboardingPage.LOOK,
+                    -> {
                         null
                     }
 
@@ -284,7 +298,12 @@ internal fun OnboardingScreen(
                         }
                     }
 
-                    OnboardingPage.LANGUAGE_LYRICS, OnboardingPage.PLAYBACK, OnboardingPage.START_PAGE, OnboardingPage.LOOK -> {
+                    OnboardingPage.LANGUAGE_LYRICS,
+                    OnboardingPage.PLAYBACK,
+                    OnboardingPage.START_PAGE,
+                    OnboardingPage.THEME,
+                    OnboardingPage.LOOK,
+                    -> {
                         nextPage()
                     }
 
@@ -334,7 +353,12 @@ internal fun OnboardingScreen(
                         )
                     }
 
-                    OnboardingPage.LANGUAGE_LYRICS, OnboardingPage.PLAYBACK, OnboardingPage.START_PAGE, OnboardingPage.LOOK -> {
+                    OnboardingPage.LANGUAGE_LYRICS,
+                    OnboardingPage.PLAYBACK,
+                    OnboardingPage.START_PAGE,
+                    OnboardingPage.THEME,
+                    OnboardingPage.LOOK,
+                    -> {
                         null
                     }
 
@@ -403,6 +427,7 @@ private fun OnboardingPage.title(): String =
             OnboardingPage.LANGUAGE_LYRICS -> Res.string.settings_localization
             OnboardingPage.PLAYBACK -> Res.string.settings_playback
             OnboardingPage.START_PAGE -> Res.string.onboarding_start_title
+            OnboardingPage.THEME -> Res.string.onboarding_theme_title
             OnboardingPage.LOOK -> Res.string.onboarding_look_title
             OnboardingPage.FINISH -> Res.string.onboarding_finish_title
         },
@@ -420,6 +445,7 @@ private fun OnboardingPage.description(): String =
             OnboardingPage.LANGUAGE_LYRICS -> Res.string.onboarding_language_lyrics_description
             OnboardingPage.PLAYBACK -> Res.string.onboarding_playback_description
             OnboardingPage.START_PAGE -> Res.string.onboarding_start_description
+            OnboardingPage.THEME -> Res.string.onboarding_theme_description
             OnboardingPage.LOOK -> Res.string.onboarding_look_description
             OnboardingPage.FINISH -> Res.string.onboarding_finish_description
         },

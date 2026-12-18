@@ -105,6 +105,7 @@ enum class OnboardingPage {
     LANGUAGE_LYRICS,
     PLAYBACK,
     START_PAGE,
+    THEME,
     LOOK,
     FINISH,
 }

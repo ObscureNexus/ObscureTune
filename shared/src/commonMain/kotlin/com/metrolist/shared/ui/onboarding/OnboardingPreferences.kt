@@ -45,6 +45,10 @@ fun OnboardingPreferences(
                 mapOf(SettingsPageId.PLAYER to setOf("musicVideoPlaybackEnabled"))
             }
 
+            OnboardingPage.THEME -> {
+                mapOf(SettingsPageId.APPEARANCE to setOf("themeMode", "themeLightVariant"))
+            }
+
             else -> {
                 emptyMap()
             }
