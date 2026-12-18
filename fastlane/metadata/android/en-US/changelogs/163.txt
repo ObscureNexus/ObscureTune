@@ -1,43 +1,43 @@
 Comments
-• The Comments tab shows the replies to a comment and marks comments hearted by the creator and comments you liked.
-• New Write comments switch under Display, Player: Like, Reply and posting your own comment while signed in. Off by default, asks for confirmation first.
-• A liked comment is shown with a filled, bold, coloured arrow; before, liking worked but nothing changed on screen.
-• The Comments tab is more compact, with profile pictures and thread lines for replies. A symbol over the list opens a bar with the sort order (top or newest) and the comment box.
-• The Comments switch moved from Legacy features to Display, Player; it stays on by default and keeps your earlier choice.
+• Replies to comments; creator hearts and your likes are marked.
+• Write comments switch (Display, Player): Like, Reply and posting while signed in. Off by default.
+• A liked comment shows a filled, bold arrow.
+• More compact tab with profile pictures, thread lines, sort order (top or newest) and comment box.
+• Comments switch moved from Legacy features to Display, Player.
 
 Player
-• Every tab of the player pane has a maximize button that slides the title and the player buttons away and back.
-• The Codecs panel is grouped into audio stream, connection and playback, uses aligned digits and marks a low buffer or no network in red.
+• Maximize button on every pane tab hides title and buttons.
+• Codecs panel grouped; low buffer or no network in red.
 
 Playback
-• Playback waits for the connection to return after a long outage instead of giving up after two minutes without network.
-• Playback recovery keeps trying other stream profiles when a refreshed stream has no playable response, instead of stopping.
-• The token provider stays available for six minutes after playback stops, so playback resumes faster after a pause.
+• Waits for the connection after a long outage.
+• Keeps trying other stream profiles instead of stopping.
+• Token provider stays ready six minutes after playback stops.
 
 Carbon theme
-• The current track in the queue has an accent edge; selected tracks use a different fill.
-• Track and context menus are more compact, so all actions including Remove fit on tablet screens without scrolling.
-• All song and playlist menus share one flat look with the same header (cover, like, play); the queue menu gained a play button.
-• Menus list removals first and rarely used entries (Details, Refetch, Share) last, with thin lines between the groups.
-• Song menus place Dislike with the other library actions, Download in its own group after the queue actions, and Block artist at the end of its group.
-• Settings lists are flat: rows sit on the page, separated by thin lines, and follow the list density like the queue rows.
-• Help texts and the subtitles of the main settings list are hidden behind an info button; the On and Off labels beside switches are gone.
-• Edit theme colours has a colour chooser (colour field and hue bar) besides the hex field.
+• Queue: accent edge on the current track, different fill for selected tracks.
+• Compact menus; all actions fit on tablets.
+• One flat look and header for all song and playlist menus; play button in the queue menu.
+• Removals first, rare entries (Details, Refetch, Share) last, thin lines between groups.
+• Dislike with library actions, Download in its own group, Block artist at the end.
+• Flat settings lists that follow the list density.
+• Help texts and main list subtitles behind an info button; On/Off labels gone.
+• Colour chooser (field and hue bar) for theme colours.
 
 Settings
-• Legacy features is now called Optional features.
-• Download, Wi-Fi and network options moved from Playback and Car to Data (Downloads and Network groups).
-• The Display layout options are split into Layout, Lists and Home.
-• Devtools is always listed below About, with the application event log; the logo tap and the Developer tools switch are gone.
+• Legacy features is now Optional features.
+• Download, Wi-Fi and network options moved to Data.
+• Display layout options split into Layout, Lists and Home.
+• Devtools always listed below About; logo tap and Developer tools switch gone.
 
-Listen Together, casting and integrations
-• Listen Together hosts finish publishing the room before changes are observed, no longer keep an idle server connection open, and guests see the current mute state on the volume icon.
+Listen Together, casting, integrations
+• Listen Together: hosts publish the room first, no idle connection, guests see mute state.
 • Device Connect ignores stale transfer-back sessions.
-• DLNA renderers receive artist, album and artwork; casting checks the requested byte range before it answers a receiver.
-• Discord presence stays visible while paused or browsing, shows a loading state, reconnects after the gateway drops and explains the activity-sharing setting; its text is shortened by UTF-8 byte length, the way Discord limits it.
+• DLNA gets artist, album and artwork; casting checks byte ranges.
+• Discord presence stays visible, reconnects, explains its setting; text cut by UTF-8 bytes.
 
 Fixes and internals
-• Leaving the music recognition screen with the back arrow stops the recognition service; a denied Quick Settings tile refresh no longer breaks the recognition status.
-• Backup imports that run at the same time no longer interfere with each other.
-• The lyrics editor limits its undo history and prepares autosaves off the main thread.
-• Internal cleanups: the build configures Lyprio and the debug flag per app variant and checks the Navigation3 patch against the library version.
+• Leaving music recognition stops the service; a denied tile refresh no longer breaks it.
+• Parallel backup imports no longer interfere.
+• Lyrics editor limits undo history and autosaves off the main thread.
+• Build cleanups: Lyprio and debug flag per variant, Navigation3 patch check.
