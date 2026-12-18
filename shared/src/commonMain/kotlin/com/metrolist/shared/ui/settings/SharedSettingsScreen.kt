@@ -1212,6 +1212,9 @@ private fun SettingsItemRow(
     val interactive = item.enabled && item.control != SettingsControl.CUSTOM
     var choiceMenuExpanded by remember(item.id) { mutableStateOf(false) }
     var helpOpen by remember(item.id) { mutableStateOf(false) }
+    val description = item.annotatedDescription ?: item.description?.let(::AnnotatedString)
+    // Carbon hides the help text behind an info button so the list stays compact.
+    val hideHelp = Ahu.carbon && description != null
     var choiceMenuOffset by remember(item.id) { mutableStateOf(IntOffset.Zero) }
     Box(modifier = Modifier.fillMaxWidth().trackPressPosition { choiceMenuOffset = it.round() }) {
         Row(
@@ -1219,7 +1222,7 @@ private fun SettingsItemRow(
                 Modifier
                     .bringIntoViewRequester(bringIntoViewRequester)
                     .fillMaxWidth()
-                    .heightIn(min = if (Ahu.carbon) (Ahu.listRowDp + 8).dp else 72.dp)
+                    .heightIn(min = if (Ahu.carbon) Ahu.listRowDp.dp else 72.dp)
                     .clip(shape)
                     .background(background)
                     .ahuRowDivider()
@@ -1255,13 +1258,10 @@ private fun SettingsItemRow(
                                     },
                             )
                         },
-                    ).padding(horizontal = 16.dp, vertical = 16.dp),
+                    ).padding(horizontal = 16.dp, vertical = if (Ahu.carbon) 4.dp else 16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                val description = item.annotatedDescription ?: item.description?.let(::AnnotatedString)
-                // Carbon hides the help text behind an info button so the list stays compact.
-                val hideHelp = Ahu.carbon && description != null
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(if (Ahu.carbon) 2.dp else 8.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         item.title,
@@ -1272,18 +1272,8 @@ private fun SettingsItemRow(
                             } else {
                                 titleColor.copy(alpha = 0.38f)
                             },
-                        modifier = Modifier.weight(1f, fill = !hideHelp),
+                        modifier = Modifier.weight(1f),
                     )
-                    if (hideHelp) {
-                        IconButton(onClick = { helpOpen = !helpOpen }, modifier = Modifier.size(Ahu.MIN_TOUCH_DP.dp)) {
-                            Icon(
-                                MetrolistIcons.Outlined.Info,
-                                contentDescription = stringResource(Res.string.ahu_settings_help),
-                                tint = if (helpOpen) valueColor else descriptionColor,
-                                modifier = Modifier.size(20.dp),
-                            )
-                        }
-                    }
                 }
                 description?.takeUnless { hideHelp && !helpOpen }?.let {
                     Text(
@@ -1293,7 +1283,17 @@ private fun SettingsItemRow(
                     )
                 }
             }
-            Spacer(Modifier.width(16.dp))
+            Spacer(Modifier.width(if (Ahu.carbon) 8.dp else 16.dp))
+            if (hideHelp) {
+                IconButton(onClick = { helpOpen = !helpOpen }, modifier = Modifier.size(Ahu.MIN_TOUCH_DP.dp)) {
+                    Icon(
+                        MetrolistIcons.Outlined.Info,
+                        contentDescription = stringResource(Res.string.ahu_settings_help),
+                        tint = if (helpOpen) valueColor else descriptionColor,
+                        modifier = Modifier.size(20.dp),
+                    )
+                }
+            }
             when (item.control) {
                 SettingsControl.SWITCH, SettingsControl.MAIN_SWITCH -> {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
