@@ -442,6 +442,7 @@ Getestet auf dem Emulator (Android 16): Auswahlmenü mit allen 16 Funktionen, Sl
 - Die Ebenen des adaptiven Symbols liegen je Dichte vor (`drawable-mdpi` bis `-xxxhdpi`, 108 bis 432 px), nicht mehr als ein großes `nodpi`-Bild: Launcher mussten es sonst stark verkleinern und zeigten gezackte Kanten.
 - Das Hintergrundmuster hinter dem Logo der Info-Seite ist entfernt (`logoStripes`).
 - Symbol überarbeitet (`AppIcons (1).zip`): ohne grünen Rahmen. Der Vordergrund ist nur das Motiv (der violette Grund des Entwurfs ist transparent, der Hintergrund der adaptiven Ebene liefert `#290048`), auf 48 % der Breite vergrößert (mehr passt nicht in die runde Sicherheitszone); Monochrom-Fassung, Store-Symbol (`playstore.png`), Info-Logo (farbig auf abgerundetem Quadrat, einfarbige Fassung für Platzhalter) und TV-Banner sind daraus abgeleitet.
+- Neues Logo (1.0.8): violettes Oktagon aus zwei Klammern mit mintgrünem Play-Dreieck auf fast schwarzem Grund. Adaptiver Vordergrund und Monochrom-Fassung sind wieder Vektoren (`ic_launcher_foreground.xml`, `ic_launcher_monochrome.xml`, Motiv 48 dp hoch in der Sicherheitszone), `ic_launcher_background` ist `#0E0516`. Store-Symbol, Info-Logo (farbig und einfarbig), TV-Banner und `assets/ic_launcher-playstore.png` sind aus denselben Formen gerendert; die Quellen liegen in `assets/app-icons/default/` (`full.svg` 512 px, `foreground.svg`).
 
 ## Schwellen für Head Units (Dezember)
 

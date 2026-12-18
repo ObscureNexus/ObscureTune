@@ -30,6 +30,9 @@ Settings
 • Display layout options split into Layout, Lists and Home.
 • Devtools always listed below About; logo tap and Developer tools switch gone.
 
+App icon
+• New app icon, store icon, info logo and TV banner: a violet octagon with a mint play symbol.
+
 Listen Together, casting, integrations
 • Listen Together: hosts publish the room first, no idle connection, guests see mute state.
 • Device Connect ignores stale transfer-back sessions.
