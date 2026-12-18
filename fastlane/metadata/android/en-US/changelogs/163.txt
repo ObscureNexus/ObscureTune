@@ -1,3 +1,4 @@
+Playback recovery keeps trying other stream profiles when a refreshed stream has no playable response, instead of stopping.
 The playback buffer setting now also applies to streams that use SABR: they buffer further ahead, so short connection drops are less likely to pause playback.
 Devtools is always listed in Settings below About, with the application event log; the logo tap and the Developer tools switch are gone.
 Internal cleanups: the build configures Lyprio and the debug flag per app variant and checks the Navigation3 patch against the library version.
