@@ -105,12 +105,6 @@ internal fun SettingsUiRegistryBuilder.registerLegacySettings() {
                 checked = settings.legacyLyrics,
             ) { settings.legacyLyrics = it }
             switch(
-                id = "showAdvancedFeatures",
-                title = stringResource(Res.string.show_advanced_features),
-                description = stringResource(Res.string.show_advanced_features_description),
-                checked = settings.showAdvancedFeatures,
-            ) { settings.showAdvancedFeatures = it }
-            switch(
                 id = "legacySponsorBlock",
                 title = stringResource(Res.string.legacy_sponsorblock),
                 description = stringResource(Res.string.legacy_sponsorblock_desc),
@@ -119,6 +113,12 @@ internal fun SettingsUiRegistryBuilder.registerLegacySettings() {
                 settings.legacySponsorBlock = it
                 Legacy.sync()
             }
+            switch(
+                id = "showAdvancedFeatures",
+                title = stringResource(Res.string.show_advanced_features),
+                description = stringResource(Res.string.show_advanced_features_description),
+                checked = settings.showAdvancedFeatures,
+            ) { settings.showAdvancedFeatures = it }
         }
     }
 }

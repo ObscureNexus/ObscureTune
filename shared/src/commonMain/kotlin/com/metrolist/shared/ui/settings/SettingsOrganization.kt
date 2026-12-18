@@ -2,8 +2,10 @@ package com.metrolist.shared.ui.settings
 
 import androidx.compose.runtime.Composable
 import com.metrolist.shared.generated.resources.Res
+import com.metrolist.shared.generated.resources.ahu_group_network
 import com.metrolist.shared.generated.resources.ahu_keys_title
 import com.metrolist.shared.generated.resources.ahu_player_buttons
+import com.metrolist.shared.generated.resources.downloads
 import com.metrolist.shared.generated.resources.driving_group
 import com.metrolist.shared.generated.resources.privacy_statement_title
 import com.metrolist.shared.generated.resources.settings_data_description
@@ -51,10 +53,13 @@ private val DRIVING_ITEM_IDS =
         "resumeOnBluetoothConnect",
         "keepScreenOnMode",
         "bufferAhead",
-        "prefetchPlaylists",
-        "downloadWifiOnly",
-        "preferIpv4",
     )
+
+/** Download and sync options of the playback page; the data page shows them as one group. */
+private val DOWNLOAD_ITEM_IDS = listOf("downloadWifiOnly", "autoDownloadOnLike", "autoDownloadSavedCollections", "prefetchPlaylists")
+
+/** Network options of the playback page; the data page shows them as one group. */
+private val NETWORK_ITEM_IDS = listOf("preferIpv4")
 
 /**
  * Reduces the settings to a short list of pages without section headings and to two levels, page and group:
@@ -77,11 +82,15 @@ internal fun organizeSettingsRegistry(registry: SettingsUiRegistry): SettingsUiR
     val dataTitle = stringResource(Res.string.settings_data_title)
     val dataSubtitle = stringResource(Res.string.settings_data_description)
     val privacyStatementTitle = stringResource(Res.string.privacy_statement_title)
+    val downloadsTitle = stringResource(Res.string.downloads)
+    val networkTitle = stringResource(Res.string.ahu_group_network)
 
     val pages = registry.pages.associateBy { it.id }.toMutableMap()
 
     // Car page: the driving options of the playback page and the night and screen group of the appearance page.
     val takenItems = mutableListOf<SettingsItemRegistration>()
+    val downloadItems = mutableListOf<SettingsItemRegistration>()
+    val networkItems = mutableListOf<SettingsItemRegistration>()
     listOf(SettingsPageId.PLAYER).forEach { id ->
         val page = pages[id] ?: return@forEach
         pages[id] =
@@ -89,8 +98,12 @@ internal fun organizeSettingsRegistry(registry: SettingsUiRegistry): SettingsUiR
                 groups =
                     page.groups.mapNotNull { group ->
                         val (taken, kept) = group.items.partition { it.id in DRIVING_ITEM_IDS }
+                        val (downloads, rest) = kept.partition { it.id in DOWNLOAD_ITEM_IDS }
+                        val (network, left) = rest.partition { it.id in NETWORK_ITEM_IDS }
                         takenItems += taken
-                        group.takeIf { kept.isNotEmpty() }?.copy(items = kept)
+                        downloadItems += downloads.sortedBy { DOWNLOAD_ITEM_IDS.indexOf(it.id) }
+                        networkItems += network
+                        group.takeIf { left.isNotEmpty() }?.copy(items = left)
                     },
             )
     }
@@ -166,7 +179,15 @@ internal fun organizeSettingsRegistry(registry: SettingsUiRegistry): SettingsUiR
                         ),
                     ),
             )
-        pages[page.id] = page.copy(title = dataTitle, subtitle = dataSubtitle, groups = listOfNotNull(storage) + page.groups + statement)
+        val downloads = SettingsGroupRegistration("downloads", downloadsTitle, items = downloadItems).takeIf { downloadItems.isNotEmpty() }
+        val network = SettingsGroupRegistration("network", networkTitle, items = networkItems).takeIf { networkItems.isNotEmpty() }
+        pages[page.id] =
+            page.copy(
+                title = dataTitle,
+                subtitle = dataSubtitle,
+                groups =
+                    listOfNotNull(storage, downloads, network) + page.groups + statement,
+            )
     }
 
     pages[SettingsPageId.APPEARANCE]?.let {

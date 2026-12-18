@@ -221,7 +221,7 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     SettingsChoice(UiProfile.STANDARD.name, stringResource(Res.string.ui_profile_standard)),
                     SettingsChoice(UiProfile.DRIVE.name, stringResource(Res.string.ui_profile_drive)),
                 )
-            group("uiProfile", stringResource(Res.string.ui_profile_group)) {
+            group("uiProfile", stringResource(Res.string.layout)) {
                 choice(
                     id = "uiProfile",
                     title = stringResource(Res.string.ui_profile),
@@ -247,17 +247,11 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     selectedChoiceId = settings.textScalePercent.toString(),
                 ) { settings.textScalePercent = it.toInt() }
                 switch(
-                    id = "showListArtwork",
-                    title = stringResource(Res.string.show_list_artwork),
-                    description = stringResource(Res.string.show_list_artwork_desc),
-                    checked = settings.showListArtwork,
-                ) { settings.showListArtwork = it }
-                switch(
-                    id = "boldListTitles",
-                    title = stringResource(Res.string.bold_list_titles),
-                    description = stringResource(Res.string.bold_list_titles_desc),
-                    checked = settings.boldListTitles,
-                ) { settings.boldListTitles = it }
+                    id = "ahuMirrorPanes",
+                    title = stringResource(Res.string.ahu_mirror_panes),
+                    description = stringResource(Res.string.ahu_mirror_panes_desc),
+                    checked = settings.ahuMirrorPanes,
+                ) { settings.ahuMirrorPanes = it }
                 switch(
                     id = "ahuVideoTab",
                     title = stringResource(Res.string.ahu_video_tab),
@@ -276,12 +270,20 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     description = stringResource(Res.string.show_status_icons_desc),
                     checked = settings.showStatusIcons,
                 ) { settings.showStatusIcons = it }
+            }
+            group("lists", stringResource(Res.string.ahu_group_lists)) {
                 switch(
-                    id = "ahuMirrorPanes",
-                    title = stringResource(Res.string.ahu_mirror_panes),
-                    description = stringResource(Res.string.ahu_mirror_panes_desc),
-                    checked = settings.ahuMirrorPanes,
-                ) { settings.ahuMirrorPanes = it }
+                    id = "showListArtwork",
+                    title = stringResource(Res.string.show_list_artwork),
+                    description = stringResource(Res.string.show_list_artwork_desc),
+                    checked = settings.showListArtwork,
+                ) { settings.showListArtwork = it }
+                switch(
+                    id = "boldListTitles",
+                    title = stringResource(Res.string.bold_list_titles),
+                    description = stringResource(Res.string.bold_list_titles_desc),
+                    checked = settings.boldListTitles,
+                ) { settings.boldListTitles = it }
                 choice(
                     id = "listDensity",
                     title = stringResource(Res.string.list_density),
@@ -290,6 +292,8 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     selectedChoiceId = settings.listDensity.name,
                     description = stringResource(Res.string.list_density_description),
                 ) { settings.listDensity = ListDensity.valueOf(it) }
+            }
+            group("home", stringResource(Res.string.home)) {
                 choice(
                     id = "homeShelfItems",
                     title = stringResource(Res.string.home_shelf_items),
