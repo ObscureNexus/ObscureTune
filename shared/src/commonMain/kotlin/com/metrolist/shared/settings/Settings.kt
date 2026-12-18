@@ -1461,6 +1461,7 @@ class Settings(
             ThemeMode.LIGHT, ThemeMode.CARBON_LIGHT, ThemeMode.GAMEBOY_LIGHT, ThemeMode.E_INK,
             ThemeMode.GITHUB_LIGHT, ThemeMode.GRUVBOX_LIGHT, ThemeMode.TOKYO_NIGHT_LIGHT, ThemeMode.KAWAII_LIGHT, ThemeMode.PINK_BOW,
             ThemeMode.DARK_MAGIC_LIGHT, ThemeMode.REMEDY_BRIGHT, ThemeMode.AMETHYST_LIGHT, ThemeMode.SNAZZY_LIGHT,
+            ThemeMode.TOKYO_NIGHT_LIGHT_FRAMELESS,
             -> false
 
             ThemeMode.DARK, ThemeMode.PURE_BLACK, ThemeMode.MUTAGEN_OOZE, ThemeMode.CARBON, ThemeMode.MS_DOS,

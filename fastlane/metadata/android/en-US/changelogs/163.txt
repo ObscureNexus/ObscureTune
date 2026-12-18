@@ -23,14 +23,15 @@ Carbon theme
 • Flat settings lists that follow the list density.
 • Help texts and main list subtitles behind an info button; On/Off labels gone.
 • Colour chooser (field and hue bar) for theme colours.
-• Nine new themes: Dark Magic Light, Remedy Bright, Amethyst Light, Snazzy Light, Midnight Synth, Vue High Contrast, JellyFish, Night Owl, Ayu Dark.
+• Ten new themes: Dark Magic Light, Remedy Bright, Amethyst Light, Snazzy Light, Tokyo Night Light Frameless, Midnight Synth, Vue High Contrast, JellyFish, Night Owl, Ayu Dark.
+• Theme picker starts with Mutagen Ooze, Carbon, Midnight Synth, Amethyst Light, Dark Magic Light, JellyFish, Vue High Contrast, MS-DOS, Pink Bow, GameBoy, E-Ink.
 
 Settings
 • Legacy features is now Optional features.
 • Download, Wi-Fi and network options moved to Data.
 • Display layout options split into Layout, Lists and Home.
 • Devtools always listed below About; logo tap and Developer tools switch gone.
-• About has GitHub and website icon buttons in the logo card; its text no longer claims there is no update check.
+• About has square GitHub and website icon buttons in the logo card; its text no longer claims there is no update check.
 
 App icon
 • New app icon, store icon, info logo and TV banner: a violet octagon with a mint play symbol.

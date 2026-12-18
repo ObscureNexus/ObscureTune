@@ -41,6 +41,7 @@ enum class ThemeMode {
     JELLYFISH,
     NIGHT_OWL,
     AYU_DARK,
+    TOKYO_NIGHT_LIGHT_FRAMELESS,
 }
 
 /** How the app reacts to the system night mode: not at all, dimming the whole app, or switching to the night theme. */

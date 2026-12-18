@@ -83,6 +83,7 @@ private fun themeLabel(mode: ThemeMode) =
         ThemeMode.JELLYFISH -> Res.string.theme_mode_jellyfish
         ThemeMode.NIGHT_OWL -> Res.string.theme_mode_night_owl
         ThemeMode.AYU_DARK -> Res.string.theme_mode_ayu_dark
+        ThemeMode.TOKYO_NIGHT_LIGHT_FRAMELESS -> Res.string.theme_mode_tokyo_night_light_frameless
         else -> Res.string.theme_mode_carbon
     }
 

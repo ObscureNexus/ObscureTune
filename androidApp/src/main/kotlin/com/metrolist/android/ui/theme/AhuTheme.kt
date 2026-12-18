@@ -631,6 +631,23 @@ internal val AyuDark =
         error = Color(0xFFF06B73),
     )
 
+/** Tokyo Night Light Frameless (Magdalena Lipka, MIT): one flat grey-lavender canvas without frames, dark blue accent. The layers are own steps of the canvas, since the original uses a single colour. */
+internal val TokyoNightLightFrameless =
+    AhuTokens(
+        dark = false,
+        background = Color(0xFFD5D6DB),
+        layer01 = Color(0xFFC9CAD0),
+        layer02 = Color(0xFFBCBEC6),
+        layer03 = Color(0xFFAEB1BD),
+        borderStrong = Color(0xFF7B7F8C),
+        text = Color(0xFF343B59),
+        textSecondary = Color(0xFF4C505E),
+        accent = Color(0xFF34548A),
+        onAccent = Color(0xFFFFFFFF),
+        accentAlt = Color(0xFF5A4A78),
+        error = Color(0xFFBD4040),
+    )
+
 /** Tokens of any flat theme; Carbon for modes that are not one. */
 internal fun flatTokens(mode: ThemeMode): AhuTokens =
     when (mode) {
@@ -662,6 +679,7 @@ internal fun flatTokens(mode: ThemeMode): AhuTokens =
         ThemeMode.JELLYFISH -> Jellyfish
         ThemeMode.NIGHT_OWL -> NightOwl
         ThemeMode.AYU_DARK -> AyuDark
+        ThemeMode.TOKYO_NIGHT_LIGHT_FRAMELESS -> TokyoNightLightFrameless
         else -> CarbonGray100
     }
 

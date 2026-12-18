@@ -61,6 +61,7 @@ object AhuThemes {
             pairedSpec(ThemeMode.GRUVBOX_LIGHT, true, 0xFFFBF1C7, 0xFF6C782E, ThemeMode.GRUVBOX_DARK, listed = false),
             pairedSpec(ThemeMode.TOKYO_NIGHT, false, 0xFF1A1B26, 0xFF7AA2F7, ThemeMode.TOKYO_NIGHT_LIGHT),
             pairedSpec(ThemeMode.TOKYO_NIGHT_LIGHT, true, 0xFFE6E7ED, 0xFF2959AA, ThemeMode.TOKYO_NIGHT, listed = false),
+            pairedSpec(ThemeMode.TOKYO_NIGHT_LIGHT_FRAMELESS, true, 0xFFD5D6DB, 0xFF34548A, null),
             pairedSpec(ThemeMode.DRACULA, false, 0xFF282A36, 0xFFBD93F9, null),
             pairedSpec(ThemeMode.AMOLED_BLACK, false, 0xFF000000, 0xFF4589FF, null),
             pairedSpec(ThemeMode.FAIRYFLOSS, false, 0xFF464258, 0xFFFFB8D1, null),
