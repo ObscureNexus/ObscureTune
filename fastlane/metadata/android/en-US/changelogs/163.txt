@@ -27,3 +27,5 @@ In the Carbon theme the context menus list removals first, rarely used entries (
 In the Carbon theme the settings lists are flat: rows sit directly on the page and are separated by thin lines instead of separate tiles.
 In the Carbon theme the help texts in Settings are hidden; an info button next to the title shows or hides them.
 In the Carbon theme all song and playlist menus share one flat look with the same header (cover, like, play), and the queue menu gained a play button. Settings rows follow the list density like the queue rows.
+Edit theme colours has a colour picker (hue, saturation, brightness) for every colour besides the hex field.
+In the Carbon theme the On and Off labels beside the switches are gone, and the subtitles of the main settings list are behind the info button too.

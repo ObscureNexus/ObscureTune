@@ -1036,6 +1036,9 @@ internal fun SettingsNavigationRow(
     val interactionSource = remember { MutableInteractionSource() }
     val pressed by interactionSource.collectIsPressedAsState()
     val shape = segmentedGroupShape(first, last, pressed)
+    var helpOpen by remember { mutableStateOf(false) }
+    // Carbon hides the subtitle behind an info button so the list stays compact.
+    val hideSubtitle = Ahu.carbon && subtitle != null
     val containerColor by animateColorAsState(
         when {
             pressed -> MaterialTheme.colorScheme.surfaceContainerHighest
@@ -1076,11 +1079,22 @@ internal fun SettingsNavigationRow(
                 style = MaterialTheme.typography.bodyLarge,
                 fontSize = titleFontSize,
             )
-            subtitle?.let {
+            subtitle?.takeUnless { hideSubtitle && !helpOpen }?.let {
                 Text(
                     it,
                     style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.padding(bottom = if (hideSubtitle) 8.dp else 0.dp),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+        if (hideSubtitle) {
+            IconButton(onClick = { helpOpen = !helpOpen }, modifier = Modifier.size((Ahu.listRowDp - 8).dp)) {
+                Icon(
+                    MetrolistIcons.Outlined.Info,
+                    contentDescription = stringResource(Res.string.ahu_settings_help),
+                    tint = if (helpOpen) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(20.dp),
                 )
             }
         }
@@ -1279,6 +1293,7 @@ private fun SettingsItemRow(
                     Text(
                         it,
                         style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.padding(bottom = if (hideHelp) 8.dp else 0.dp),
                         color = descriptionColor.copy(alpha = if (item.enabled) 1f else 0.38f),
                     )
                 }
@@ -1297,14 +1312,6 @@ private fun SettingsItemRow(
             when (item.control) {
                 SettingsControl.SWITCH, SettingsControl.MAIN_SWITCH -> {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        if (Ahu.carbon) {
-                            // The state is also written out, as in Carbon's toggle, so it does not rest on colour alone.
-                            Text(
-                                text = stringResource(if (item.checked == true) Res.string.ahu_switch_on else Res.string.ahu_switch_off),
-                                style = MaterialTheme.typography.labelMedium,
-                                color = descriptionColor.copy(alpha = if (item.enabled) 1f else 0.38f),
-                            )
-                        }
                         ExpressiveSwitch(checked = item.checked == true, onCheckedChange = null, enabled = item.enabled)
                     }
                 }

@@ -640,6 +640,9 @@
     <string name="comment_writing_desc">Like and reply to comments and post your own while signed in</string>
     <string name="comment_writing_warning">Likes, replies and comments are sent to YouTube from your signed-in account and are public. This uses YouTube's unofficial web interface, so it may lead to restrictions on the account. Use it at your own risk.</string>
     <string name="ahu_comments">Comments</string>
+    <string name="theme_color_hue">Hue</string>
+    <string name="theme_color_saturation">Saturation</string>
+    <string name="theme_color_brightness">Brightness</string>
     <string name="theme_colors">Edit theme colours</string>
     <string name="theme_colors_desc">Change single colours of the chosen theme. The changes belong to this theme only and can be reset.</string>
     <string name="theme_colors_hide">Close the colour editor</string>
