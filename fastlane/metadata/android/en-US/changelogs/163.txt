@@ -9,3 +9,4 @@ Listen Together guests see the current mute state on the volume icon.
 Device Connect ignores stale transfer-back sessions.
 DLNA renderers receive artist, album and artwork.
 Casting checks the requested byte range before it answers a receiver.
+Leaving the music recognition screen with the back arrow stops the recognition service.
