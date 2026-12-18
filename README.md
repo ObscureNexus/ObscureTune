@@ -14,6 +14,10 @@
   <img src="https://img.shields.io/badge/Android-7.0%2B-24a148" alt="Android 7.0 and newer" />
 </p>
 
+<p align="center">
+  <b><a href="https://github.com/ObscureNexus/ObscureTune/releases/latest">Download the latest APK</a></b> · <a href="docs/install/README.md">Installation guide</a> · <a href="docs/GALLERY.md">Screenshots and demo</a> · <a href="https://github.com/ObscureNexus/ObscureTune/issues">Report a problem</a>
+</p>
+
 ObscureTune is an independent fork of [Metrolist](https://github.com/MetrolistGroup/Metrolist), designed for tablets, Android car head units and phones. It combines a flat Carbon-inspired interface with configurable controls, flexible layouts and playback options for unreliable connections.
 
 - **Three panes on wide screens:** library, queue and player side by side; one column with a player sheet on phones.
@@ -24,11 +28,9 @@ ObscureTune is an independent fork of [Metrolist](https://github.com/MetrolistGr
 - **Queue:** drag-and-drop, fuzzy search that ignores accents ("bljn" finds "Billie Jean") and up to twenty saved queues.
 - **Library and downloads:** library and playlists are cached on the device and open from the stored copy first (on a slow network a playlist falls back to it after 8 seconds); manual playlist order and local playlist folders; downloads to private storage, a folder or an SD card, a downloaded-only filter and Wi-Fi-only downloads.
 - **Android head units:** touch targets of 56, 64 or 72 dp, configurable keyboard and steering-wheel keys, night dimming, a screen saver, resume on start with a start volume, and a lite mode for older devices.
-- **Built for weak connections:** large buffer, song cache and offline mode.
+- **Designed for unreliable connections:** extended buffering, a song cache and an offline mode for downloaded and cached songs.
 - **Backup:** library and settings synchronised through a shared folder such as Syncthing.
 - **Optional integrations:** lyrics providers, Listen Together, Device Connect, casting, Discord presence, Last.fm and ListenBrainz scrobbling, playlist import, music recognition and SponsorBlock, all off until you switch them on.
-
-**[Download the latest APK](https://github.com/ObscureNexus/ObscureTune/releases/latest)** · [Installation guide](docs/install/README.md) · [Screenshots and demo](docs/GALLERY.md) · [Report a problem](https://github.com/ObscureNexus/ObscureTune/issues)
 
 ![Library, queue and player side by side on a tablet](docs/media/library-three-panes.webp)
 
@@ -76,7 +78,7 @@ The look is a Carbon-inspired design system: square corners, ruled lists, rows o
 - Queue with drag handles, swipe-to-remove with undo, search and a jump to the playing song. Up to twenty named saved queues keep the displayed order and playing track, shuffled playlists included.
 - Equalizer (MetroEQ, presets, AutoEQ), volume boost up to +12 dB, loudness normalisation, crossfade.
 - Large buffer option for dropouts such as tunnels. The song cache is on by default, so fully cached tracks keep playing without signal; it has a size limit, so download what you want to keep.
-- Player tabs: Cover, Queue (full screen), Lyrics (timing offset, lyrics menu), Codecs, Related, Comments and Video where available. Comments show replies and mark comments you liked or the creator hearted; the tab is on by default and can be switched off. Like, Reply and posting need the Write comments switch (off by default) and a signed-in account.
+- Player tabs: Cover, Queue (full screen), Lyrics (timing offset, lyrics menu), Codecs, Related, Comments and Video where available. Comments show replies and mark comments you have liked and comments with a creator heart; the tab is on by default and can be switched off. Like, Reply and posting need the Write comments switch (off by default) and a signed-in account.
 - Separate audio quality for mobile data and downloads (Settings → Playback).
 - Private session: one button or menu entry pauses local history, YouTube history sync and scrobbling until you switch it off. Playback still contacts YouTube Music, and nothing sent earlier is undone.
 
@@ -92,7 +94,7 @@ The look is a Carbon-inspired design system: square corners, ruled lists, rows o
 
 ### Interface
 
-- **Layout:** with the large-screen profile and a window of at least 640 dp, three panes show content, queue and player. A button next to the home tab folds the left column away so queue and player share the window; the choice is remembered, and empty panes stay in place when nothing plays. Mirroring puts the player on the left; context menus open as a side panel. Narrower windows (split screen, phone) get one column with bottom navigation and a player sheet, with the same lists, themes and controls, and a split-screen player. The profile follows the physical display (smallest side at least 540 dp, or a landscape-built display with a longest side of at least 640 dp); force it under Display → Layout profile, for example on a landscape phone.
+- **Layout:** with the large-screen profile and a window of at least 640 dp, three panes show content, queue and player. A button next to the home tab folds the left column away so queue and player share the window; the choice is remembered, and empty panes stay in place when nothing plays. Mirroring puts the player on the left; context menus open as a side panel. Narrower windows (split screen, phone) get one column with bottom navigation and a player sheet, with the same lists, themes and controls, and a split-screen player. The profile follows the physical display, not the window; force it under Display → Layout profile, for example on a landscape phone ([details](docs/FEATURES.md)).
 - Ten freely assignable player buttons, the play button included: previous, rewind, play/pause, next, forward, radio, like, song actions, shuffle, repeat, audio, share, sleep timer, video, download, speed or private session, with a preview in the settings. The Download button reflects the download state.
 - A maximise button on every player tab slides the title and player buttons away, so the cover, comments or a list use the whole pane; a second tap brings them back.
 - Adjustable list density, touch target size and text size. Settings lists are flat, with thin rules and help texts behind an info button.
@@ -102,7 +104,7 @@ The look is a Carbon-inspired design system: square corners, ruled lists, rows o
 - In the full-screen player the tab header hides while a list scrolls down and returns on scroll up; the queue search sits behind a floating symbol.
 - The playlist you added to last comes first in the picker, already ticked.
 - IBM Carbon icons instead of Material Symbols; brand logos and song status badges keep their own shape.
-- Lite mode (Display) for low-powered head units and older phones: no animated covers, screen transitions or loading shimmer, and fewer covers kept in memory, decoded in 16 bit (the image part applies after a restart). Other animations, such as sheets and the seek bar, stay.
+- Lite mode (Display) for low-powered head units and older phones: no animated covers, screen transitions or loading shimmer, and fewer covers kept in memory, decoded in a 16-bit pixel format (image changes need an app restart). Other animations, such as sheets and the seek bar, stay.
 - **Android head units and tablets:** touch targets of 56, 64 or 72 dp; keyboard and steering-wheel keys where the device exposes compatible key events; night dimming or separate day and night themes; a screen saver with cover, title and clock; resume on start with a start volume; pause for navigation prompts on Android 8.0 or newer; extended buffering, mobile-data audio quality, offline mode, Wi-Fi-only downloads and an optional IPv4 preference. Compatibility depends on the device and its Android implementation; these options aim at usability and resilience and do not guarantee uninterrupted streaming or safe interaction while driving.
 
 ### Settings
