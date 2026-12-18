@@ -7,3 +7,4 @@ Listen Together hosts finish publishing the room before changes are observed.
 Listen Together no longer keeps an idle server connection open.
 Listen Together guests see the current mute state on the volume icon.
 Device Connect ignores stale transfer-back sessions.
+DLNA renderers receive artist, album and artwork.
