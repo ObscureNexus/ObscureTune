@@ -86,6 +86,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.MotionDurationScale
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.focusRestorer
@@ -1577,15 +1578,24 @@ private fun TrackItem(
                 if (isSelected ||
                     isMoving
                 ) {
-                    MaterialTheme.colorScheme.primaryContainer
+                    if (Ahu.carbon) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.primaryContainer
                 } else if (Ahu.carbon) {
                     Color.Transparent
                 } else {
                     MaterialTheme.colorScheme.surfaceContainer
                 },
-            content = if (isSelected || isMoving) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface,
+            content =
+                if (isSelected || isMoving) {
+                    if (Ahu.carbon) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onPrimaryContainer
+                } else {
+                    MaterialTheme.colorScheme.onSurface
+                },
             subtitle =
-                if (isSelected || isMoving) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.secondary,
+                if (isSelected || isMoving) {
+                    if (Ahu.carbon) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onPrimaryContainer
+                } else {
+                    MaterialTheme.colorScheme.secondary
+                },
         )
     val backgroundColor = colors.container
     val contentColor = colors.content
@@ -1615,7 +1625,15 @@ private fun TrackItem(
                     selected = isSelected || isMoving
                 },
     ) {
-        BoxWithConstraints {
+        val accent = MaterialTheme.colorScheme.primary
+        BoxWithConstraints(
+            modifier =
+                if (Ahu.carbon && isActive) {
+                    Modifier.drawBehind { drawRect(accent, size = Size(3.dp.toPx(), size.height)) }
+                } else {
+                    Modifier
+                },
+        ) {
             // Wide Carbon rows read like a table: title, artist and time in their own columns.
             val table = Ahu.carbon && maxWidth >= AHU_TABLE_MIN_WIDTH
             Row(

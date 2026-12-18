@@ -20,3 +20,5 @@ The Comments switch moved from Legacy features to Display, Player; it stays on b
 A new Write comments switch under Display, Player adds Like, Reply and posting your own comment while signed in; it is off by default and asks for confirmation first.
 The Comments tab is more compact and shows profile pictures and thread lines for replies. A symbol over the list opens a bar with the sort order (top or newest) and the comment box.
 Settings: Legacy features is now called Optional features.
+The Codecs panel is grouped into audio stream, connection and playback, uses aligned digits and marks a low buffer or no network in red.
+In the Carbon theme the current track in the queue has an accent edge, and selected tracks use a different fill so the two no longer look alike.
