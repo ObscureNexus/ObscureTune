@@ -1,0 +1,2 @@
+The sleep timer can now stop after a number of tracks.
+The player pane of the multi-pane layout has an overflow menu next to the maximise button.
