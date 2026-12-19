@@ -879,3 +879,5 @@ Fixes and internals
 • Lyrics editor limits undo history and autosaves off the main thread.
 • Build cleanups: Lyprio and debug flag per variant, Navigation3 patch check.
 ```
+
+- 1.1.1: fixes a crash (`NetworkOnMainThreadException`) in the IPv4 retry of 1.1.0. After a refused stream link the failure handler, which runs on the main thread, closed the pooled connections, and closing a TLS socket writes to the network. The pool is now cleared on a background thread (`SharedHttp.kt`). Closing is slightly delayed, so an old connection could still be reused for a moment; a crash is no longer possible.

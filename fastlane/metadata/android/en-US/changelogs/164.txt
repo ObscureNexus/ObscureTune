@@ -1,0 +1,1 @@
+Fixed a crash after a refused stream link: the IPv4 retry closed network connections on the main thread.
