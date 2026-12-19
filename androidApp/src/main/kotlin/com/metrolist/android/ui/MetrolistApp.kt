@@ -1987,6 +1987,7 @@ fun MetrolistApp(
                                 onShowLeft = { Settings.shared.ahuLeftCollapsed = false },
                                 onNavigateToArtist = { artistId -> navigator.navigate(Screen.Artist(artistId)) },
                                 onNavigateToAlbum = { albumId -> navigator.navigate(Screen.Album(albumId)) },
+                                onNavigateToListenTogether = { navigator.navigate(Screen.ListenTogether) },
                                 modifier = Modifier.align(if (ahuMirrored) Alignment.TopStart else Alignment.TopEnd).width(ahuPanesWidth),
                             )
                         }

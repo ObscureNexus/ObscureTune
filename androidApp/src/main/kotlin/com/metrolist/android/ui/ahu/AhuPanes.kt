@@ -27,6 +27,9 @@ import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
@@ -41,6 +44,7 @@ import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.AhuPlayerPane
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.icons.MetrolistIcons
+import com.metrolist.shared.ui.player.LocalPlayerPlatform
 import com.metrolist.shared.ui.player.QueueScreen
 import com.metrolist.shared.viewmodels.PlayerViewModel
 import org.jetbrains.compose.resources.stringResource
@@ -74,7 +78,11 @@ internal fun AhuPanes(
     onShowLeft: () -> Unit = {},
     onNavigateToArtist: ((String) -> Unit)? = null,
     onNavigateToAlbum: ((String) -> Unit)? = null,
+    onNavigateToListenTogether: () -> Unit = {},
 ) {
+    val platform = LocalPlayerPlatform.current
+    var showPlayerMenu by remember { mutableStateOf(false) }
+    var showSongDetails by remember { mutableStateOf(false) }
     val edge = if (mirrored) WindowInsetsSides.Start else WindowInsetsSides.End
     val queuePane: @Composable RowScope.() -> Unit = {
         Box(Modifier.weight(QUEUE_PANE_WEIGHT).fillMaxHeight()) {
@@ -108,7 +116,12 @@ internal fun AhuPanes(
     }
     val playerPane: @Composable RowScope.() -> Unit = {
         Box(Modifier.weight(PLAYER_PANE_WEIGHT).fillMaxHeight()) {
-            AhuPlayerPane(viewModel = viewModel, onNavigateToArtist = onNavigateToArtist, onNavigateToAlbum = onNavigateToAlbum)
+            AhuPlayerPane(
+                viewModel = viewModel,
+                onMenu = { showPlayerMenu = true },
+                onNavigateToArtist = onNavigateToArtist,
+                onNavigateToAlbum = onNavigateToAlbum,
+            )
         }
     }
     // The keyboard is left out on purpose: it covers the lower part of these panes instead of squeezing them.
@@ -137,6 +150,21 @@ internal fun AhuPanes(
             playerPane()
         }
     }
+    if (showPlayerMenu) {
+        platform.PlayerMenu(
+            viewModel = viewModel,
+            onDismiss = { showPlayerMenu = false },
+            onNavigateToAlbum = { albumId -> onNavigateToAlbum?.invoke(albumId) },
+            onNavigateToArtist = { artistId -> onNavigateToArtist?.invoke(artistId) },
+            onNavigateToListenTogether = onNavigateToListenTogether,
+            onShowSongDetails = {
+                showPlayerMenu = false
+                showSongDetails = true
+            },
+            extraActions = emptyList(),
+        )
+    }
+    if (showSongDetails) platform.SongDetailsSheet(viewModel = viewModel, onDismiss = { showSongDetails = false })
 }
 
 /** Folds the content column of the three-pane view away or brings it back; it sits left of the tabs, or left of the queue name once folded. */

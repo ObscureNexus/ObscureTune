@@ -276,9 +276,7 @@ fun AhuPlayerPane(
                             null
                         },
                     trailing =
-                        if (compact &&
-                            onMenu != null
-                        ) {
+                        if (onMenu != null) {
                             { PaneEdgeButton(MetrolistIcons.Rounded.MoreVert, stringResource(Res.string.more_options), onMenu) }
                         } else {
                             null
