@@ -29,6 +29,7 @@ import kotlinx.coroutines.launch
 data class PlaylistAddCompletion(
     val playlistName: String,
     val count: Int,
+    val skipped: Int = 0,
 )
 
 internal class MobilePlaylistWorkflow(
@@ -37,6 +38,8 @@ internal class MobilePlaylistWorkflow(
     private val canCreateRemote: () -> Boolean = { false },
     private val addLocalBatch: (suspend (PlaylistEntity, List<SongItem>, Boolean) -> PlaylistAddBatchResult)? = null,
     private val add: suspend (PlaylistEntity, SongItem, Boolean) -> Result<Unit>,
+    // Merging many songs must not ask about every duplicate: songs already in the playlist are skipped and counted.
+    private val skipDuplicates: Boolean = false,
 ) {
     private var batch by mutableStateOf<List<SongItem>>(emptyList())
     private var nextIndex by mutableIntStateOf(0)
@@ -63,6 +66,7 @@ internal class MobilePlaylistWorkflow(
         private set
     private val progress = mutableMapOf<String, Int>()
     private val addedCounts = mutableMapOf<String, Int>()
+    private val skippedCounts = mutableMapOf<String, Int>()
 
     var completionIndex by mutableIntStateOf(0)
         private set
@@ -83,6 +87,7 @@ internal class MobilePlaylistWorkflow(
         failedIds = emptySet()
         progress.clear()
         addedCounts.clear()
+        skippedCounts.clear()
         failed = false
         duplicate = null
     }
@@ -217,8 +222,13 @@ internal class MobilePlaylistWorkflow(
                 null -> {}
 
                 is PlaylistSongAlreadyPresentException -> {
-                    duplicate = playlist
-                    return
+                    if (!skipDuplicates) {
+                        duplicate = playlist
+                        return
+                    }
+                    nextIndex += 1
+                    progress[playlist.id] = nextIndex
+                    skippedCounts[playlist.id] = (skippedCounts[playlist.id] ?: 0) + 1
                 }
 
                 else -> {
@@ -231,7 +241,8 @@ internal class MobilePlaylistWorkflow(
         completedIds = completedIds + playlist.id
         val added = addedCounts[playlist.id] ?: 0
         if (added > 0) Settings.shared.lastAddedPlaylistId = playlist.id
-        if (added > 0) completions = completions + PlaylistAddCompletion(playlist.name, added)
+        val skipped = skippedCounts[playlist.id] ?: 0
+        if (added > 0 || skipped > 0) completions = completions + PlaylistAddCompletion(playlist.name, added, skipped)
     }
 }
 
@@ -239,10 +250,12 @@ internal class MobilePlaylistWorkflow(
 internal fun rememberMobilePlaylistWorkflow(
     database: MusicDatabase,
     scope: CoroutineScope,
+    skipDuplicates: Boolean = false,
 ): MobilePlaylistWorkflow =
-    remember(database, scope) {
+    remember(database, scope, skipDuplicates) {
         MobilePlaylistWorkflow(
             scope = scope,
+            skipDuplicates = skipDuplicates,
             canCreateRemote = { GlobalYouTubeRepository.instance.canManagePlaylists() },
             create = { name, local ->
                 val repository = GlobalYouTubeRepository.instance
@@ -275,9 +288,10 @@ internal fun rememberMobilePlaylistWorkflow(
 @Composable
 fun rememberSongsPlaylistAdder(
     database: MusicDatabase,
+    skipDuplicates: Boolean = false,
     onAdded: (suspend (PlaylistAddCompletion) -> Unit)? = null,
 ): (List<SongItem>) -> Unit {
-    val workflow = rememberMobilePlaylistWorkflow(database, rememberCoroutineScope())
+    val workflow = rememberMobilePlaylistWorkflow(database, rememberCoroutineScope(), skipDuplicates)
     if (workflow.song != null || workflow.creating || workflow.duplicate != null) {
         MobilePlaylistActions(workflow, database)
     }

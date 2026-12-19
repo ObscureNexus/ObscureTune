@@ -21,3 +21,7 @@ val LocalListenTogetherManager: ProvidableCompositionLocal<ListenTogetherManager
 /** Requires the app-root provider; reading outside it fails. */
 val LocalPlaylistAdder: ProvidableCompositionLocal<(List<SongItem>) -> Unit> =
     compositionLocalOf { error("LocalPlaylistAdder was not provided") }
+
+/** Like [LocalPlaylistAdder], but songs already in the chosen playlist are skipped instead of asked about. */
+val LocalPlaylistMerger: ProvidableCompositionLocal<(List<SongItem>) -> Unit> =
+    compositionLocalOf { error("LocalPlaylistMerger was not provided") }

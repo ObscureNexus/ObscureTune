@@ -9,7 +9,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
-import com.metrolist.android.LocalPlaylistAdder
+import com.metrolist.android.LocalPlaylistMerger
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.home_load_item_failed
 import com.metrolist.shared.generated.resources.merge_into_playlist
@@ -50,7 +50,7 @@ fun PlaylistMenu(
 ) {
     val playlist = localizedBuiltinPlaylist(playlist)
     var loadingMergeSongs by remember(playlist.id) { mutableStateOf(false) }
-    val addToPlaylist = LocalPlaylistAdder.current
+    val mergePlaylists = LocalPlaylistMerger.current
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
     val mergeLabel = stringResource(Res.string.merge_into_playlist)
@@ -104,7 +104,7 @@ fun PlaylistMenu(
                                                 Toast.LENGTH_SHORT,
                                             ).show()
                                     } else {
-                                        addToPlaylist(songs)
+                                        mergePlaylists(songs)
                                         onDismiss()
                                     }
                                 } finally {

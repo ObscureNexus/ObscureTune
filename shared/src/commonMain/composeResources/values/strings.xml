@@ -186,6 +186,8 @@
     <!-- Translators: Imperative action label for add to playlist in the multiple app screens. -->
     <string name="add_to_playlist">Add to playlist</string>
     <string name="merge_into_playlist">Merge into playlist</string>
+    <!-- Translators: Snackbar after merging a playlist. %1$s is the target playlist name, %2$d the number of added songs, %3$d the number of songs that were already in it and skipped. -->
+    <string name="merge_result">Merged into %1$s: %2$d added, %3$d already there</string>
     <!-- Translators: Imperative action label for view artist in the multiple app screens. -->
     <string name="view_artist">View artist</string>
     <!-- Translators: Imperative action label for view album in the multiple app screens. -->
