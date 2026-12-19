@@ -1427,6 +1427,14 @@ class PlayerConnection(
         musicService?.sleepTimerController?.stopAfterCurrentSong(fadeOut)
     }
 
+    override fun stopAfterTracks(
+        count: Int,
+        fadeOut: Boolean,
+    ) {
+        if (deferUntilConnected { stopAfterTracks(count, fadeOut) }) return
+        musicService?.sleepTimerController?.stopAfterTracks(count, fadeOut)
+    }
+
     override fun cancelSleepTimer() {
         if (bindingRequested && deferUntilConnected { cancelSleepTimer() }) return
         musicService?.sleepTimerController?.cancel()

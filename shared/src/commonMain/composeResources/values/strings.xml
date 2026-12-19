@@ -3715,6 +3715,10 @@
     <!-- Desktop: player / sleep timer -->
     <!-- Translators: Label for end of song in the sleep timer. -->
     <string name="sleep_timer_end_of_song">End of song</string>
+    <string name="sleep_timer_after_tracks">Stop after tracks</string>
+    <string name="sleep_timer_tracks_field">Tracks</string>
+    <string name="sleep_timer_tracks_remaining">Remaining tracks: %1$d</string>
+    <string name="sleep_timer_tracks_description">Sleep timer: %1$d tracks remaining</string>
     <!-- Translators: Imperative action label for sign in in the add-to-playlist dialog. -->
     <string name="sign_in">Sign in</string>
     <!-- Translators: Label for offset ms in the player menu. %1$d is the lyrics timing offset in milliseconds. -->

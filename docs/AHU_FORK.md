@@ -881,3 +881,5 @@ Fixes and internals
 ```
 
 - 1.1.1: fixes a crash (`NetworkOnMainThreadException`) in the IPv4 retry of 1.1.0. After a refused stream link the failure handler, which runs on the main thread, closed the pooled connections, and closing a TLS socket writes to the network. The pool is now cleared on a background thread (`SharedHttp.kt`). Closing is slightly delayed, so an old connection could still be reused for a moment; a crash is no longer possible.
+
+- Unreleased: the sleep timer can stop after a number of tracks (dialog field "Tracks" and button "Stop after tracks"). The playing track counts, so 3 plays it and two more; every change of the playing song counts, skips included. At the last track the timer behaves like "End of current song", with the fade-out if selected. With "Repeat one" the song never changes, so the count does not go down. Checked on the emulator: 3, then 2 after a skip, then "End of current song"; the crossfade into the last track was not tested.

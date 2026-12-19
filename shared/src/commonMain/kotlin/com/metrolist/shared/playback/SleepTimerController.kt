@@ -19,6 +19,8 @@ data class SleepTimerState(
     val stopAfterCurrentSong: Boolean = false,
     val fadeOut: Boolean = false,
     val finishCurrentSong: Boolean = false,
+    // Tracks left before the timer pauses, the playing one included; 0 outside the track-count mode.
+    val tracksRemaining: Int = 0,
 )
 
 interface SleepTimerPlayer {
@@ -54,6 +56,7 @@ open class SleepTimerController(
     private var timerJob: Job? = null
     private var appliedGain = 1f
     private var fadeDurationMs: Long? = null
+    private var lastSongId: String? = null
     private val _state = MutableStateFlow(SleepTimerState())
     val state: StateFlow<SleepTimerState> = _state.asStateFlow()
 
@@ -96,6 +99,38 @@ open class SleepTimerController(
     fun stopAfterCurrentSong(fadeOut: Boolean) {
         cancel()
         player.cancelCrossfadeTransition()
+        armEndOfCurrentSong(fadeOut)
+    }
+
+    fun stopAfterTracks(
+        count: Int,
+        fadeOut: Boolean,
+    ) {
+        if (count <= 1) {
+            stopAfterCurrentSong(fadeOut)
+            return
+        }
+        cancel()
+        if (!player.isAvailable) return
+        _state.value = SleepTimerState(isActive = true, fadeOut = fadeOut, tracksRemaining = count)
+    }
+
+    /** Counts every change of the playing song, skips included; the last counted track ends like [stopAfterCurrentSong]. */
+    fun onCurrentSongChanged(songId: String?) {
+        val previous = lastSongId
+        lastSongId = songId
+        val remaining = _state.value.tracksRemaining
+        if (remaining <= 0 || songId == null || previous == null || songId == previous) return
+        if (remaining > 2) {
+            _state.value = _state.value.copy(tracksRemaining = remaining - 1)
+        } else {
+            val fadeOut = _state.value.fadeOut
+            cancel()
+            armEndOfCurrentSong(fadeOut)
+        }
+    }
+
+    private fun armEndOfCurrentSong(fadeOut: Boolean) {
         if (!player.isAvailable) return
         val remainingMs = currentTrackRemainingMs()
         fadeDurationMs = remainingMs?.coerceIn(1L, FADE_DURATION_MS)

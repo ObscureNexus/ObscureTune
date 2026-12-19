@@ -209,6 +209,11 @@ interface PlaybackController {
 
     fun stopSleepTimerAfterCurrentSong(fadeOut: Boolean) = Unit
 
+    fun stopSleepTimerAfterTracks(
+        count: Int,
+        fadeOut: Boolean,
+    ) = Unit
+
     fun cancelSleepTimer() = Unit
 
     fun toggleVideoMode() = Unit

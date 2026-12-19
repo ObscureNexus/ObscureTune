@@ -140,6 +140,11 @@ interface PlayerSession {
 
     fun stopAfterCurrentSong(fadeOut: Boolean)
 
+    fun stopAfterTracks(
+        count: Int,
+        fadeOut: Boolean,
+    )
+
     fun cancelSleepTimer()
 
     fun startCastDiscovery()

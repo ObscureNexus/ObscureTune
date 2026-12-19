@@ -602,6 +602,7 @@ fun AhuSleepTimerDialog(onDismiss: () -> Unit) {
         onDismiss = onDismiss,
         onStart = { durationMs, fadeOut, finishCurrentSong -> session.startSleepTimer(durationMs, fadeOut, finishCurrentSong) },
         onStopAfterCurrentSong = { fadeOut -> session.stopAfterCurrentSong(fadeOut) },
+        onStopAfterTracks = { count, fadeOut -> session.stopAfterTracks(count, fadeOut) },
         onCancelTimer = session::cancelSleepTimer,
     )
 }

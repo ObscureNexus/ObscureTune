@@ -280,6 +280,11 @@ class PlaybackControllerPlayerSession(
 
     override fun stopAfterCurrentSong(fadeOut: Boolean) = controller.stopSleepTimerAfterCurrentSong(fadeOut)
 
+    override fun stopAfterTracks(
+        count: Int,
+        fadeOut: Boolean,
+    ) = controller.stopSleepTimerAfterTracks(count, fadeOut)
+
     override fun cancelSleepTimer() = controller.cancelSleepTimer()
 
     override fun startCastDiscovery() = controller.startCastDiscovery()

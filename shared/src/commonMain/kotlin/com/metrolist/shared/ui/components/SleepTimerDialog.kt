@@ -107,6 +107,7 @@ import com.metrolist.shared.generated.resources.ok
 import com.metrolist.shared.generated.resources.reset
 import com.metrolist.shared.generated.resources.sleep_timer
 import com.metrolist.shared.generated.resources.sleep_timer_advanced_options
+import com.metrolist.shared.generated.resources.sleep_timer_after_tracks
 import com.metrolist.shared.generated.resources.sleep_timer_cancel
 import com.metrolist.shared.generated.resources.sleep_timer_end_current_song
 import com.metrolist.shared.generated.resources.sleep_timer_end_of_song
@@ -118,6 +119,8 @@ import com.metrolist.shared.generated.resources.sleep_timer_minute
 import com.metrolist.shared.generated.resources.sleep_timer_remaining
 import com.metrolist.shared.generated.resources.sleep_timer_separator
 import com.metrolist.shared.generated.resources.sleep_timer_set_default
+import com.metrolist.shared.generated.resources.sleep_timer_tracks_field
+import com.metrolist.shared.generated.resources.sleep_timer_tracks_remaining
 import com.metrolist.shared.playback.SleepTimerDefaults
 import com.metrolist.shared.playback.SleepTimerState
 import com.metrolist.shared.playback.sleepTimerDurationMs
@@ -145,6 +148,7 @@ fun SleepTimerDialog(
     onDismiss: () -> Unit,
     onStart: (durationMs: Long, fadeOut: Boolean, finishCurrentSong: Boolean) -> Unit,
     onStopAfterCurrentSong: (fadeOut: Boolean) -> Unit,
+    onStopAfterTracks: (count: Int, fadeOut: Boolean) -> Unit,
     onCancelTimer: () -> Unit,
     allowEndOfSong: Boolean = true,
 ) {
@@ -153,6 +157,7 @@ fun SleepTimerDialog(
     var minutes by rememberSaveable { mutableStateOf((defaults.durationMinutes % 60).toString().padStart(2, '0')) }
     var finishCurrentSong by rememberSaveable { mutableStateOf(defaults.finishCurrentSong) }
     var fadeOut by rememberSaveable { mutableStateOf(defaults.fadeOut) }
+    var trackCount by rememberSaveable { mutableStateOf("3") }
     var expanded by rememberSaveable { mutableStateOf(true) }
     var resetSignal by remember { mutableIntStateOf(0) }
     val durationMs = sleepTimerDurationMs(hours, minutes)
@@ -180,6 +185,8 @@ fun SleepTimerDialog(
                         Text(
                             if (state.stopAfterCurrentSong) {
                                 stringResource(Res.string.sleep_timer_end_current_song)
+                            } else if (state.tracksRemaining > 0) {
+                                stringResource(Res.string.sleep_timer_tracks_remaining, state.tracksRemaining)
                             } else {
                                 stringResource(Res.string.sleep_timer_remaining, formatSleepTimerRemaining(state.remainingMs))
                             },
@@ -225,6 +232,29 @@ fun SleepTimerDialog(
                                 modifier = Modifier.tvFocusHighlight(AhuCircle),
                                 shapes = ahuButtonShapes(),
                             ) { Text(stringResource(Res.string.sleep_timer_end_of_song)) }
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                OutlinedTextField(
+                                    value = trackCount,
+                                    onValueChange = { value -> if (value.length <= 2 && value.all(Char::isDigit)) trackCount = value },
+                                    modifier = Modifier.weight(1f).retainPlaybackKeyFocus(),
+                                    label = { Text(stringResource(Res.string.sleep_timer_tracks_field)) },
+                                    singleLine = true,
+                                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
+                                )
+                                FilledTonalButton(
+                                    onClick = {
+                                        onStopAfterTracks(trackCount.toInt(), fadeOut)
+                                        onDismiss()
+                                    },
+                                    enabled = (trackCount.toIntOrNull() ?: 0) > 0,
+                                    modifier = Modifier.tvFocusHighlight(AhuCircle),
+                                    shapes = ahuButtonShapes(),
+                                ) { Text(stringResource(Res.string.sleep_timer_after_tracks)) }
+                            }
                         }
                         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Surface(

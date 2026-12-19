@@ -1285,6 +1285,7 @@ class MusicService :
         serviceScope.launch {
             player.currentSong.collectLatest { song ->
                 videoMode.onSongChanged(song)
+                sleepTimerController.onCurrentSongChanged(song?.id)
                 if (Settings.shared.enableDiscordIntegration) syncDiscordState()
             }
         }
