@@ -28,6 +28,8 @@ import java.net.Inet4Address
 import java.net.InetAddress
 import java.net.NoRouteToHostException
 import java.net.SocketTimeoutException
+import java.util.concurrent.ExecutorService
+import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 
 actual val sharedHttpTransportHandlesFailures = true
@@ -81,9 +83,13 @@ val sharedOkHttpClient: OkHttpClient by lazy {
                 }
             }.build()
     // The API client derived from this one shares its pool, so one eviction covers both.
-    YouTubeAddressFamily.evictConnections = { client.connectionPool.evictAll() }
+    YouTubeAddressFamily.evictConnections = { connectionEviction.execute { client.connectionPool.evictAll() } }
     client
 }
+
+/** Closing a pooled TLS socket writes to the network, which the main thread must not do; the failure handler runs there. */
+private val connectionEviction: ExecutorService =
+    Executors.newSingleThreadExecutor { task -> Thread(task, "http-connection-eviction").apply { isDaemon = true } }
 
 /** Lists IPv4 addresses first when the user asked for it; read per lookup, so the switch works at once. */
 private object PreferIpv4Dns : Dns {
