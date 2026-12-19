@@ -30,7 +30,7 @@ ObscureTune is an independent fork of [Metrolist](https://github.com/MetrolistGr
 - **Android head units:** touch targets of 56, 64 or 72 dp, configurable keyboard and steering-wheel keys, night dimming, a screen saver, resume on start with a start volume, and a lite mode for older devices.
 - **Designed for unreliable connections:** extended buffering, a song cache and an offline mode for downloaded and cached songs.
 - **Backup:** library and settings synchronised through a shared folder such as Syncthing.
-- **Optional integrations:** lyrics providers, Listen Together, Device Connect, casting, Discord presence, Last.fm and ListenBrainz scrobbling, playlist import, music recognition and SponsorBlock, all off until you switch them on.
+- **Optional integrations:** lyrics providers, Listen Together, Device Connect, casting, Discord presence, Last.fm and ListenBrainz scrobbling, playlist import and music recognition, all off until you switch them on.
 
 ![Library, queue and player side by side on a tablet](docs/media/library-queue-player.webp)
 
@@ -117,7 +117,7 @@ The look is a Carbon-inspired design system: square corners, ruled lists, rows o
 
 Groups: Display, Car, Playback, YouTube Music, Data and Optional features. Car collects options for driving (night dimming, screen saver, resume on start, buffer, key bindings); Data holds storage, backup, downloads and network options.
 
-- **Optional integrations:** lyrics (synchronisation and translation), Listen Together, Device Connect, Discord Rich Presence (limited OAuth permission, no account token), Last.fm and ListenBrainz scrobbling, playlist import, music recognition and SponsorBlock are off by default and enabled under Settings → Optional features; casting has its own switch under Settings → Playback and is off by default. Disabled features hide their entry points and stop their background services. The Comments tab is controlled under Display → Player and is on by default.
+- **Optional integrations:** lyrics (synchronisation and translation), Listen Together, Device Connect, Discord Rich Presence (limited OAuth permission, no account token), Last.fm and ListenBrainz scrobbling, playlist import and music recognition are off by default and enabled under Settings → Optional features; casting has its own switch under Settings → Playback and is off by default. Disabled features hide their entry points and stop their background services. The Comments tab is controlled under Display → Player and is on by default.
 
 ## Playback reliability and engineering
 
