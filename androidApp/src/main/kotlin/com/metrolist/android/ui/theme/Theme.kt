@@ -62,7 +62,7 @@ fun MetrolistTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     pureBlack: Boolean = false,
     themeColor: Color = DefaultThemeColor,
-    artworkAccentSeed: Color? = null,
+    artworkSeed: Color? = null,
     dynamicColor: Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S,
     content: @Composable () -> Unit,
 ) {
@@ -123,13 +123,10 @@ fun MetrolistTheme(
 
     val mutagen = Ahu.mutagenTheme
     val carbon = Ahu.carbon
-    // The accent of a flat theme from the cover: the primary colour of a scheme generated from the cover keeps it legible on the theme's layers.
-    val artworkAccent =
-        remember(artworkAccentSeed, darkTheme, paletteStyle, contrast) {
-            artworkAccentSeed?.let {
-                themeColorScheme(it, darkTheme, paletteStyle, contrast.toDouble()).primary.toArgb().toLong() and
-                    0xFFFFFFFFL
-            }
+    // A flat theme takes all its colours from a scheme generated from the cover, which keeps text and accent legible on the layers.
+    val artworkColors =
+        remember(artworkSeed, darkTheme, paletteStyle, contrast) {
+            artworkSeed?.let { themeColorScheme(it, darkTheme, paletteStyle, contrast.toDouble()).asFlatColors() }
         }
     val colorScheme =
         remember(
@@ -138,13 +135,13 @@ fun MetrolistTheme(
             darkTheme,
             mutagen,
             carbon,
-            artworkAccent,
+            artworkColors,
             Settings.shared.themeMode,
             Settings.shared.themeColorOverrides,
         ) {
             AhuThemeColors.defaults = ::flatThemeColors
-            if (carbon || (mutagen && (artworkAccent != null || AhuThemeColors.overrides(Settings.shared.themeMode).isNotEmpty()))) {
-                flatColorScheme(Settings.shared.themeMode, artworkAccent)
+            if (carbon || (mutagen && (artworkColors != null || AhuThemeColors.overrides(Settings.shared.themeMode).isNotEmpty()))) {
+                flatColorScheme(Settings.shared.themeMode, artworkColors.orEmpty())
             } else if (mutagen) {
                 ahuColorScheme()
             } else if (darkTheme && pureBlack) {

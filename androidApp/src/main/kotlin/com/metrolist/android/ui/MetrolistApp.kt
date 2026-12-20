@@ -504,7 +504,7 @@ fun MetrolistApp(
                 selectedThemeColor = Settings.shared.selectedThemeColor,
                 artworkSeedColor = artworkSeedColor,
             ),
-        artworkAccentSeed =
+        artworkSeed =
             playbackViewModel.seedColor
                 .collectAsState()
                 .value

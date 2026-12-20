@@ -364,7 +364,7 @@ class Settings(
     /** Row titles of the flat themes in semi-bold; off is the Carbon default weight (400). */
     var boldListTitles by preference(false)
 
-    /** Flat themes take their accent colour from the cover of the playing track. */
+    /** Flat themes take their colours from the cover of the playing track. */
     var artworkTheme by preference(false)
     var playerPaneTab by preference("COVER")
     var playerPaneTabCompact by preference("QUEUE")

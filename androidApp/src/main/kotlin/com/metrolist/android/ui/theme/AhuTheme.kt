@@ -685,17 +685,22 @@ internal fun flatTokens(mode: ThemeMode): AhuTokens =
 
 internal fun flatColorScheme(
     mode: ThemeMode,
-    accent: Long? = null,
-): ColorScheme =
-    flatTokens(mode)
-        .withUserColors(
-            AhuThemeColors.overrides(mode) +
-                listOfNotNull(
-                    accent?.let {
-                        "accent" to it
-                    },
-                ),
-        ).toColorScheme()
+    artwork: Map<String, Long> = emptyMap(),
+): ColorScheme = flatTokens(mode).withUserColors(AhuThemeColors.overrides(mode) + artwork).toColorScheme()
+
+/** The colours of every part of a flat theme taken from a scheme generated from the cover; they replace the theme's own and the user's. */
+internal fun ColorScheme.asFlatColors(): Map<String, Long> =
+    mapOf(
+        "background" to surface.toLong(),
+        "layer01" to surfaceContainerLow.toLong(),
+        "layer02" to surfaceContainer.toLong(),
+        "layer03" to surfaceContainerHigh.toLong(),
+        "border" to outline.toLong(),
+        "text" to onSurface.toLong(),
+        "textSecondary" to onSurfaceVariant.toLong(),
+        "accent" to primary.toLong(),
+        "accentAlt" to tertiary.toLong(),
+    )
 
 /** The colours of a flat theme as the editor lists them (ARGB), or none for a mode that is not a flat theme. */
 internal fun flatThemeColors(mode: ThemeMode): Map<String, Long> =
