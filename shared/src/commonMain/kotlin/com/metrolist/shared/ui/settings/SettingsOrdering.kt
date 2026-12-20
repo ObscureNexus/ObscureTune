@@ -94,6 +94,7 @@ internal fun List<SettingsGroupRegistration>.prioritized(page: SettingsPageId): 
                         "playbackPitch",
                         "varispeed",
                         "audioTrackPlaybackParams",
+                        "playOverOtherAudio",
                     )
                 }
 

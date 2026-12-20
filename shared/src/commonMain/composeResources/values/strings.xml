@@ -4360,6 +4360,8 @@
     <!-- Translators: Supporting text beneath the varispeed option in the settings. -->
     <string name="varispeed_description">Link pitch to playback speed for tape-style speedup and slowdown</string>
     <!-- Translators: Option label for using Android AudioTrack hardware processing in the settings. -->
+    <string name="play_over_other_audio">Play over other audio</string>
+    <string name="play_over_other_audio_description">Do not pause or duck audio from other apps; both play at the same time. Calls and navigation prompts are still heard through the system.</string>
     <string name="audio_track_playback_params">Hardware audio processing</string>
     <!-- Translators: Supporting text beneath the hardware audio processing option in the settings. -->
     <string name="audio_track_playback_params_description">Use Android\u0027s AudioTrack for playback speed. For pitch changes, the app switches automatically to software processing. This setting requires an app restart.</string>

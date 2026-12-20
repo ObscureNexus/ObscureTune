@@ -208,6 +208,12 @@ internal fun SettingsUiRegistryBuilder.registerPlaybackSettings(host: SharedSett
                     description = stringResource(Res.string.audio_track_playback_params_description),
                     checked = settings.audioTrackPlaybackParams,
                 ) { settings.audioTrackPlaybackParams = it }
+                switch(
+                    id = "playOverOtherAudio",
+                    title = stringResource(Res.string.play_over_other_audio),
+                    description = stringResource(Res.string.play_over_other_audio_description),
+                    checked = settings.playOverOtherAudio,
+                ) { settings.playOverOtherAudio = it }
             }
             if (host.platform == SettingsPlatform.DESKTOP) {
                 val playbackSpeed = host.playbackSpeedOverride ?: settings.playbackSpeed

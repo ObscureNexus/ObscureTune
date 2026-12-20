@@ -118,6 +118,7 @@ import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.selects.select
@@ -307,10 +308,11 @@ internal enum class AndroidPlaybackPlayerRole(
 }
 
 // Users who deny the take-audio-focus app op to mix with other apps could play in v13. Media3 refuses to play
-// when the focus request fails, so skip its focus handling only when the configured op mode itself is denied
+// when the focus request fails, so skip its focus handling when the user plays over other audio or the configured op mode itself is denied
 // (using the raw check so MODE_FOREGROUND is not misread as MODE_IGNORED during background startup).
 internal fun appMayTakeAudioFocus(context: Context): Boolean =
     runCatching {
+        if (Settings.shared.playOverOtherAudio) return false
         val appOps = context.getSystemService(AppOpsManager::class.java) ?: return true
         val mode =
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
@@ -979,6 +981,11 @@ class ExoPlaybackPlayer(
                 )
             }.combine(AudioSpectrumMeter.hasConsumers) { _, _ -> Unit }
                 .collect { applyAudioPreferences() }
+        }
+        scope.launch {
+            snapshotFlow { Settings.shared.playOverOtherAudio }.drop(1).collect {
+                exo.setAudioAttributes(playbackAudioAttributes, appMayTakeAudioFocus(context))
+            }
         }
         attachPlayerListeners(exo)
         scope.launch {

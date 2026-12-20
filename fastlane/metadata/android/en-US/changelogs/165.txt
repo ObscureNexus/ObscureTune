@@ -1,6 +1,7 @@
-The sleep timer can now stop after a number of tracks.
-The multi-pane player has an overflow menu next to the maximise button.
-New playlist menu entry "Merge into playlist": adds all tracks to another playlist, skips tracks already there and reports how many.
-Player tabs can be reordered and hidden (Settings → Display).
-Flat themes can take their colours from the cover, also in light (Settings → Display, off by default).
-New loading animation and start screen: the flipping logo.
+Sleep timer: stop after a number of tracks.
+Multi-pane player: overflow menu next to the maximise button.
+Playlist menu: "Merge into playlist" skips tracks already there.
+Player tabs can be reordered and hidden (Display).
+Flat themes can take their colours from the cover, also in light (Display, off by default).
+New loading animation and start screen with the logo.
+New setting "Play over other audio" (Playback).
