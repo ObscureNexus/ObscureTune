@@ -366,6 +366,9 @@ class Settings(
 
     /** Flat themes take their colours from the cover of the playing track. */
     var artworkTheme by preference(false)
+
+    /** Light background for the colours from the cover, for flat themes that have no light variant of their own. */
+    var artworkThemeLight by preference(false)
     var playerPaneTab by preference("COVER")
     var playerPaneTabCompact by preference("QUEUE")
 

@@ -141,6 +141,15 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     description = stringResource(Res.string.artwork_theme_desc),
                     checked = settings.artworkTheme,
                 ) { settings.artworkTheme = it }
+                // A theme with its own light variant switches to it; the others get a light version of the cover colours.
+                if (settings.artworkTheme && AhuThemeColors.artworkLightAvailable(selectedThemeMode)) {
+                    switch(
+                        id = "artworkThemeLight",
+                        title = stringResource(Res.string.artwork_theme_light),
+                        description = stringResource(Res.string.artwork_theme_light_desc),
+                        checked = settings.artworkThemeLight,
+                    ) { settings.artworkThemeLight = it }
+                }
                 custom(
                     id = "themeColors",
                     title = stringResource(Res.string.theme_colors),

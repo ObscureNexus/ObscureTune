@@ -334,6 +334,7 @@ import com.metrolist.shared.ui.TokenLoginScreen
 import com.metrolist.shared.ui.YouTubeSyncSnackbar
 import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.AhuCircle
+import com.metrolist.shared.ui.ahu.AhuThemeColors
 import com.metrolist.shared.ui.ahu.Legacy
 import com.metrolist.shared.ui.ahu.LocalAhuHostAudio
 import com.metrolist.shared.ui.ahu.LocalAhuKeyHost
@@ -456,8 +457,6 @@ fun MetrolistApp(
     LaunchedEffect(Unit) {
         snapshotFlow { Legacy.state() }.collect { Legacy.sync() }
     }
-    val darkTheme = Settings.shared.getCurrentThemeIsDark()
-    val pureBlack = Settings.shared.isPureBlackTheme(darkTheme)
 
     val coroutineScope = rememberCoroutineScope()
     LaunchedEffect(authManager) {
@@ -494,6 +493,15 @@ fun MetrolistApp(
             .collectAsState()
             .value
             .takeIf { songArtworkColorsEnabled }
+    val coverSeedColor =
+        playbackViewModel.seedColor
+            .collectAsState()
+            .value
+            .takeIf { Settings.shared.artworkTheme }
+    val artworkLight =
+        Settings.shared.artworkThemeLight && coverSeedColor != null && AhuThemeColors.artworkLightAvailable(Settings.shared.themeMode)
+    val darkTheme = Settings.shared.getCurrentThemeIsDark() && !artworkLight
+    val pureBlack = Settings.shared.isPureBlackTheme(darkTheme)
     MetrolistTheme(
         darkTheme = darkTheme,
         dynamicColor = materialYouEnabled && hasDynamicColorSdk && artworkSeedColor == null,
@@ -504,11 +512,7 @@ fun MetrolistApp(
                 selectedThemeColor = Settings.shared.selectedThemeColor,
                 artworkSeedColor = artworkSeedColor,
             ),
-        artworkSeed =
-            playbackViewModel.seedColor
-                .collectAsState()
-                .value
-                .takeIf { Settings.shared.artworkTheme },
+        artworkSeed = coverSeedColor,
         pureBlack = pureBlack,
     ) {
         val appBackground = if (pureBlack) Color.Black else MaterialTheme.colorScheme.surface

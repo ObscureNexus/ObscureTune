@@ -82,6 +82,10 @@ object AhuThemeColors {
 
     fun editable(mode: ThemeMode): Boolean = defaults(mode).isNotEmpty()
 
+    /** A dark flat theme without a light variant of its own: only then the colours from the cover get a light version. */
+    fun artworkLightAvailable(mode: ThemeMode): Boolean =
+        mode == ThemeMode.MUTAGEN_OOZE || AhuThemes.of(mode)?.let { it.counterpart == null && !it.light } == true
+
     private fun all(): Map<String, Map<String, Long>> =
         runCatching { json.decodeFromString<Map<String, Map<String, Long>>>(Settings.shared.themeColorOverrides.ifBlank { "{}" }) }
             .getOrDefault(emptyMap())

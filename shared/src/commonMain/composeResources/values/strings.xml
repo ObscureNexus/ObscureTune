@@ -4922,6 +4922,8 @@
     <string name="ahu_player_buttons">Player buttons</string>
     <string name="artwork_theme">Colours from the cover</string>
     <string name="artwork_theme_desc">Takes the colours of the theme from the cover of the playing track. Without a track with a cover, the colours of the theme are used.</string>
+    <string name="artwork_theme_light">Light</string>
+    <string name="artwork_theme_light_desc">Uses a light background for the colours from the cover.</string>
     <string name="ahu_player_tabs">Player tabs</string>
     <string name="ahu_player_buttons_desc">Tap a button to choose what it does. All ten buttons of the player follow this choice, including the large centre button; a function sits on one button at most.</string>
     <string name="privacy_statement_title">Privacy statement</string>
