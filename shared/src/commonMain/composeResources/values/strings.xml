@@ -4920,6 +4920,8 @@
     <string name="discord_example_album_name" translatable="false">Whenever You Need Somebody</string>
     <string name="wrapped">ObscureTune Wrapped</string>
     <string name="ahu_player_buttons">Player buttons</string>
+    <string name="artwork_theme">Colours from the cover</string>
+    <string name="artwork_theme_desc">Takes the accent colour from the cover of the playing track. Without a track with a cover, the accent of the theme is used.</string>
     <string name="ahu_player_tabs">Player tabs</string>
     <string name="ahu_player_buttons_desc">Tap a button to choose what it does. All ten buttons of the player follow this choice, including the large centre button; a function sits on one button at most.</string>
     <string name="privacy_statement_title">Privacy statement</string>

@@ -67,7 +67,7 @@ The large-screen layout is chosen from the physical display, not from the curren
 
 ## Themes
 
-Every theme is a fixed palette; there are no colours generated from the album art.
+Every theme is a fixed palette. A switch below the theme choice ("Colours from the cover") replaces the accent colour with one taken from the cover of the playing track; it is off by default.
 
 ![Switching themes under Display: Carbon with its light variant, MS-DOS Editor, GameBoy Classic Light, Hacker Green, E-Ink, Mutagen Ooze](media/themes.webp)
 

@@ -135,6 +135,12 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                 settings.themeMode = if (wantsLight) AhuThemes.of(picked)?.counterpart ?: picked else picked
             }
             if (AhuThemeColors.editable(selectedThemeMode)) {
+                switch(
+                    id = "artworkTheme",
+                    title = stringResource(Res.string.artwork_theme),
+                    description = stringResource(Res.string.artwork_theme_desc),
+                    checked = settings.artworkTheme,
+                ) { settings.artworkTheme = it }
                 custom(
                     id = "themeColors",
                     title = stringResource(Res.string.theme_colors),

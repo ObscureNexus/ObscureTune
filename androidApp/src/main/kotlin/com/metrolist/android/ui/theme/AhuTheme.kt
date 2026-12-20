@@ -683,7 +683,19 @@ internal fun flatTokens(mode: ThemeMode): AhuTokens =
         else -> CarbonGray100
     }
 
-internal fun flatColorScheme(mode: ThemeMode): ColorScheme = flatTokens(mode).withUserColors(AhuThemeColors.overrides(mode)).toColorScheme()
+internal fun flatColorScheme(
+    mode: ThemeMode,
+    accent: Long? = null,
+): ColorScheme =
+    flatTokens(mode)
+        .withUserColors(
+            AhuThemeColors.overrides(mode) +
+                listOfNotNull(
+                    accent?.let {
+                        "accent" to it
+                    },
+                ),
+        ).toColorScheme()
 
 /** The colours of a flat theme as the editor lists them (ARGB), or none for a mode that is not a flat theme. */
 internal fun flatThemeColors(mode: ThemeMode): Map<String, Long> =

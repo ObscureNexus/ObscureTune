@@ -62,6 +62,7 @@ fun MetrolistTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     pureBlack: Boolean = false,
     themeColor: Color = DefaultThemeColor,
+    artworkAccentSeed: Color? = null,
     dynamicColor: Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S,
     content: @Composable () -> Unit,
 ) {
@@ -122,11 +123,28 @@ fun MetrolistTheme(
 
     val mutagen = Ahu.mutagenTheme
     val carbon = Ahu.carbon
+    // The accent of a flat theme from the cover: the primary colour of a scheme generated from the cover keeps it legible on the theme's layers.
+    val artworkAccent =
+        remember(artworkAccentSeed, darkTheme, paletteStyle, contrast) {
+            artworkAccentSeed?.let {
+                themeColorScheme(it, darkTheme, paletteStyle, contrast.toDouble()).primary.toArgb().toLong() and
+                    0xFFFFFFFFL
+            }
+        }
     val colorScheme =
-        remember(baseColorScheme, pureBlack, darkTheme, mutagen, carbon, Settings.shared.themeMode, Settings.shared.themeColorOverrides) {
+        remember(
+            baseColorScheme,
+            pureBlack,
+            darkTheme,
+            mutagen,
+            carbon,
+            artworkAccent,
+            Settings.shared.themeMode,
+            Settings.shared.themeColorOverrides,
+        ) {
             AhuThemeColors.defaults = ::flatThemeColors
-            if (carbon || (mutagen && AhuThemeColors.overrides(Settings.shared.themeMode).isNotEmpty())) {
-                flatColorScheme(Settings.shared.themeMode)
+            if (carbon || (mutagen && (artworkAccent != null || AhuThemeColors.overrides(Settings.shared.themeMode).isNotEmpty()))) {
+                flatColorScheme(Settings.shared.themeMode, artworkAccent)
             } else if (mutagen) {
                 ahuColorScheme()
             } else if (darkTheme && pureBlack) {

@@ -504,6 +504,11 @@ fun MetrolistApp(
                 selectedThemeColor = Settings.shared.selectedThemeColor,
                 artworkSeedColor = artworkSeedColor,
             ),
+        artworkAccentSeed =
+            playbackViewModel.seedColor
+                .collectAsState()
+                .value
+                .takeIf { Settings.shared.artworkTheme },
         pureBlack = pureBlack,
     ) {
         val appBackground = if (pureBlack) Color.Black else MaterialTheme.colorScheme.surface
