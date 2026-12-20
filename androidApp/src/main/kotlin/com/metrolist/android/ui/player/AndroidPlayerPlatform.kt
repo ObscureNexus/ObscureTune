@@ -44,6 +44,7 @@ import com.metrolist.android.deviceconnect.AndroidDeviceConnect
 import com.metrolist.android.listentogether.AndroidListenTogetherManager
 import com.metrolist.android.playback.PlayerConnection
 import com.metrolist.android.playback.SongDownloadManager
+import com.metrolist.android.ui.applyConfiguredSystemBars
 import com.metrolist.android.ui.component.AdaptiveModalBottomSheet
 import com.metrolist.android.ui.download.rememberDownloadPermissionGate
 import com.metrolist.android.ui.menu.rememberRemoveFromSourcePlaylist
@@ -209,10 +210,10 @@ class AndroidPlayerPlatform(
                 insetsController.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
                 insetsController.hide(WindowInsetsCompat.Type.systemBars())
             } else {
-                insetsController.show(WindowInsetsCompat.Type.systemBars())
+                insetsController.applyConfiguredSystemBars()
             }
             onDispose {
-                if (hideSystemBars) insetsController.show(WindowInsetsCompat.Type.systemBars())
+                if (hideSystemBars) insetsController.applyConfiguredSystemBars()
             }
         }
     }

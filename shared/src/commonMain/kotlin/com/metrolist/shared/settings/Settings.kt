@@ -358,6 +358,10 @@ class Settings(
     var queueSearchBar by preference(true)
     var ahuVideoTab by preference(true)
 
+    /** Android: keep the status bar or the navigation bar hidden; both hidden is full-screen. A swipe from the edge shows them briefly. */
+    var hideStatusBar by preference(false)
+    var hideNavigationBar by preference(false)
+
     /** The cover of the player turns into a gesture surface: tap plays or pauses, swipes skip and change the volume. */
     var ahuGestureMode by preference(false)
     var showListArtwork by preference(true)

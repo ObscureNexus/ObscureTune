@@ -2,6 +2,7 @@
 
 package com.metrolist.android.ui
 
+import android.app.Activity
 import android.app.SearchManager
 import android.content.Context
 import android.content.Intent
@@ -139,6 +140,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.offset
 import androidx.compose.ui.zIndex
 import androidx.core.net.toUri
+import androidx.core.view.WindowCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -502,6 +504,13 @@ fun MetrolistApp(
         Settings.shared.artworkThemeLight && coverSeedColor != null && AhuThemeColors.artworkLightAvailable(Settings.shared.themeMode)
     val darkTheme = Settings.shared.getCurrentThemeIsDark() && !artworkLight
     val pureBlack = Settings.shared.isPureBlackTheme(darkTheme)
+    val systemBarsView = LocalView.current
+    val hideStatusBar = Settings.shared.hideStatusBar
+    val hideNavigationBar = Settings.shared.hideNavigationBar
+    LaunchedEffect(systemBarsView, hideStatusBar, hideNavigationBar) {
+        val window = (systemBarsView.context as? Activity)?.window ?: return@LaunchedEffect
+        WindowCompat.getInsetsController(window, systemBarsView).applyConfiguredSystemBars()
+    }
     MetrolistTheme(
         darkTheme = darkTheme,
         dynamicColor = materialYouEnabled && hasDynamicColorSdk && artworkSeedColor == null,

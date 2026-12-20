@@ -287,6 +287,18 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     checked = settings.ahuVideoTab,
                 ) { settings.ahuVideoTab = it }
                 switch(
+                    id = "hideStatusBar",
+                    title = stringResource(Res.string.hide_status_bar),
+                    description = stringResource(Res.string.hide_status_bar_desc),
+                    checked = settings.hideStatusBar,
+                ) { settings.hideStatusBar = it }
+                switch(
+                    id = "hideNavigationBar",
+                    title = stringResource(Res.string.hide_navigation_bar),
+                    description = stringResource(Res.string.hide_navigation_bar_desc),
+                    checked = settings.hideNavigationBar,
+                ) { settings.hideNavigationBar = it }
+                switch(
                     id = "queueSearchBar",
                     title = stringResource(Res.string.queue_search_bar),
                     description = stringResource(Res.string.queue_search_bar_desc),

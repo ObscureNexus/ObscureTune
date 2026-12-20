@@ -55,6 +55,7 @@ import androidx.compose.ui.window.DialogWindowProvider
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import com.metrolist.android.ui.applyConfiguredSystemBars
 import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.LocalPlayerImmersiveMode
 import com.metrolist.shared.ui.ahu.ahuRounded
@@ -82,7 +83,7 @@ private fun ApplyPlayerImmersiveMode() {
                         systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
                         hide(WindowInsetsCompat.Type.systemBars())
                     } else {
-                        show(WindowInsetsCompat.Type.systemBars())
+                        applyConfiguredSystemBars()
                     }
                 }
             }

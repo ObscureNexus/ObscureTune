@@ -35,6 +35,7 @@ Everything ObscureTune does, in one place. The [README](../README.md) names the 
 - Animated switching between the player tabs (cover, lyrics, codecs and so on): a short slide, off in lite mode and with reduced motion. The cover opens the album when you tap it (not in the cover gesture mode).
 - A gesture mode for the player cover (Settings → Car): tap to play or pause, swipe sideways for the next or previous song, swipe up or down for the volume.
 - In the full-screen player the tab header hides while a list scrolls down and returns when you scroll up; the queue search sits behind a floating search symbol.
+- Display › Layout can hide the status bar and the navigation bar; with both hidden the app is full-screen, and a swipe from the edge shows the bars briefly. Video full-screen restores the chosen state afterwards.
 - The playlist you added to last comes first in the playlist picker and is already ticked.
 - IBM Carbon icons instead of Material Symbols (brand logos and song status badges keep their own shape).
 - A lite mode (Display) for weak head units and older phones: no animated covers, no screen transitions, no loading shimmer, and fewer covers kept in memory, decoded in 16 bit (the image part applies after a restart). Other animations, such as sheets and the seek bar, stay.
