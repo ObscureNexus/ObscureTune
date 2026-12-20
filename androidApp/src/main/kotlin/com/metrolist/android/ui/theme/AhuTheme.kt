@@ -691,26 +691,50 @@ internal fun flatColorScheme(
 
 /**
  * The colours of every part of a flat theme taken from the cover: background and layers are the cover colour mixed with black (dark) or white (light)
- * in growing strength, text and accents come from a scheme generated from the cover so they stay legible on them. They replace the theme's own and the user's.
+ * in growing strength, the accent is the cover colour itself moved just far enough toward white (dark) or black (light) to be readable on them,
+ * text and border come from a scheme generated from the cover. They replace the theme's own and the user's.
  */
 internal fun ColorScheme.asFlatColors(
     seed: Color,
     dark: Boolean,
 ): Map<String, Long> {
     val ground = if (dark) Color.Black else Color.White
-    val layers = if (dark) listOf(0.2f, 0.26f, 0.32f, 0.4f) else listOf(0.08f, 0.12f, 0.16f, 0.22f)
-    val (background, layer01, layer02, layer03) = layers.map { lerp(ground, seed, it).toLong() }
+    val layers = (if (dark) listOf(0.2f, 0.26f, 0.32f, 0.4f) else listOf(0.08f, 0.12f, 0.16f, 0.22f)).map { lerp(ground, seed, it) }
+    val accent = seed.readableOn(listOf(layers.first(), layers.last()), toward = if (dark) Color.White else Color.Black)
     return mapOf(
-        "background" to background,
-        "layer01" to layer01,
-        "layer02" to layer02,
-        "layer03" to layer03,
+        "background" to layers[0].toLong(),
+        "layer01" to layers[1].toLong(),
+        "layer02" to layers[2].toLong(),
+        "layer03" to layers[3].toLong(),
         "border" to outline.toLong(),
         "text" to onSurface.toLong(),
         "textSecondary" to onSurfaceVariant.toLong(),
-        "accent" to primary.toLong(),
+        "accent" to accent.toLong(),
         "accentAlt" to tertiary.toLong(),
     )
+}
+
+private const val ACCENT_CONTRAST = 4.5f
+private const val ACCENT_STEPS = 20
+
+/** This colour moved in small steps toward [toward] until its contrast against every colour in [backgrounds] reaches [ACCENT_CONTRAST]. */
+private fun Color.readableOn(
+    backgrounds: List<Color>,
+    toward: Color,
+): Color {
+    for (step in 0..ACCENT_STEPS) {
+        val candidate = lerp(this, toward, step / ACCENT_STEPS.toFloat())
+        if (backgrounds.all { contrastRatio(candidate, it) >= ACCENT_CONTRAST }) return candidate
+    }
+    return toward
+}
+
+private fun contrastRatio(
+    first: Color,
+    second: Color,
+): Float {
+    val (lighter, darker) = maxOf(first.luminance(), second.luminance()) to minOf(first.luminance(), second.luminance())
+    return (lighter + 0.05f) / (darker + 0.05f)
 }
 
 /** The colours of a flat theme as the editor lists them (ARGB), or none for a mode that is not a flat theme. */
