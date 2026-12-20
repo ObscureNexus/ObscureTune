@@ -365,6 +365,9 @@ class Settings(
     var boldListTitles by preference(false)
     var playerPaneTab by preference("COVER")
     var playerPaneTabCompact by preference("QUEUE")
+
+    /** Order of the tabs above the player cover as comma-separated names; empty keeps the default order. */
+    var playerPaneTabOrder by preference("")
     var uiProfile by preference(UiProfile.AUTO)
     var bufferAhead by preference(BufferAhead.LARGE)
     var preferIpv4 by preference(false)

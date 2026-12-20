@@ -164,7 +164,7 @@ fun AhuPlayerPane(
     val savedTab = runCatching { PlayerPaneTab.valueOf(savedName) }.getOrDefault(if (compact) PlayerPaneTab.QUEUE else PlayerPaneTab.COVER)
     // The queue tab exists only when the pane stands alone (small displays); next to the queue pane it would repeat it.
     val tabs =
-        PlayerPaneTab.entries.filter {
+        PlayerPaneTab.ordered(Settings.shared.playerPaneTabOrder).filter {
             (it != PlayerPaneTab.VIDEO || videoTabAvailable) &&
                 (it != PlayerPaneTab.QUEUE || compact) &&
                 (it != PlayerPaneTab.LYRICS || Legacy.lyrics) &&
@@ -354,7 +354,7 @@ fun AhuPlayerPane(
                         },
                     contentAlignment = Alignment.Center,
                 ) {
-                    val order = PlayerPaneTab.entries
+                    val order = PlayerPaneTab.ordered(Settings.shared.playerPaneTabOrder)
                     AnimatedContent(
                         targetState = tab,
                         transitionSpec = {

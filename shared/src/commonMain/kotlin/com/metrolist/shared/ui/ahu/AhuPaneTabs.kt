@@ -51,12 +51,42 @@ import com.metrolist.shared.generated.resources.ahu_tab_queue
 import com.metrolist.shared.generated.resources.ahu_tab_related
 import com.metrolist.shared.generated.resources.ahu_tab_video
 import com.metrolist.shared.generated.resources.lyrics
+import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.abs
 
 /** What the cover area of the player pane shows. */
-enum class PlayerPaneTab { COVER, QUEUE, COMMENTS, LYRICS, RELATED, VIDEO, CODECS }
+enum class PlayerPaneTab {
+    COVER,
+    QUEUE,
+    COMMENTS,
+    LYRICS,
+    RELATED,
+    VIDEO,
+    CODECS,
+    ;
+
+    companion object {
+        /** The tabs in the order the user chose; unknown and repeated names are dropped, tabs not in the list keep their default place at the end. */
+        fun ordered(saved: String = Settings.shared.playerPaneTabOrder): List<PlayerPaneTab> {
+            val chosen = saved.split(',').mapNotNull { name -> entries.firstOrNull { it.name == name.trim() } }.distinct()
+            return chosen + entries.filter { it !in chosen }
+        }
+    }
+}
+
+@Composable
+internal fun PlayerPaneTab.label(): String =
+    when (this) {
+        PlayerPaneTab.COVER -> stringResource(Res.string.ahu_tab_cover)
+        PlayerPaneTab.QUEUE -> stringResource(Res.string.ahu_tab_queue)
+        PlayerPaneTab.LYRICS -> stringResource(Res.string.lyrics)
+        PlayerPaneTab.CODECS -> stringResource(Res.string.ahu_tab_codecs)
+        PlayerPaneTab.RELATED -> stringResource(Res.string.ahu_tab_related)
+        PlayerPaneTab.VIDEO -> stringResource(Res.string.ahu_tab_video)
+        PlayerPaneTab.COMMENTS -> stringResource(Res.string.ahu_comments)
+    }
 
 /** Cover, queue, lyrics (when switched on), codecs, related songs and (when the song has one) the music video as flat tabs above the cover area; the active tab carries a line in the accent colour. */
 @Composable
@@ -64,23 +94,14 @@ fun AhuPaneTabs(
     selected: PlayerPaneTab,
     onSelect: (PlayerPaneTab) -> Unit,
     modifier: Modifier = Modifier,
-    tabs: List<PlayerPaneTab> = PlayerPaneTab.entries,
+    tabs: List<PlayerPaneTab> = PlayerPaneTab.ordered(),
     swipeProgress: () -> Float = { 0f },
     maximized: Boolean = false,
     onToggleMaximize: (() -> Unit)? = null,
     leading: (@Composable () -> Unit)? = null,
     trailing: (@Composable () -> Unit)? = null,
 ) {
-    val labels =
-        mapOf(
-            PlayerPaneTab.COVER to stringResource(Res.string.ahu_tab_cover),
-            PlayerPaneTab.QUEUE to stringResource(Res.string.ahu_tab_queue),
-            PlayerPaneTab.LYRICS to stringResource(Res.string.lyrics),
-            PlayerPaneTab.CODECS to stringResource(Res.string.ahu_tab_codecs),
-            PlayerPaneTab.RELATED to stringResource(Res.string.ahu_tab_related),
-            PlayerPaneTab.VIDEO to stringResource(Res.string.ahu_tab_video),
-            PlayerPaneTab.COMMENTS to stringResource(Res.string.ahu_comments),
-        )
+    val labels = PlayerPaneTab.entries.associateWith { it.label() }
     // The bar has the colour of the headers of the start page, library and search, full screen and next to the queue.
     val ground = Modifier.background(MaterialTheme.colorScheme.surfaceContainer)
     Row(

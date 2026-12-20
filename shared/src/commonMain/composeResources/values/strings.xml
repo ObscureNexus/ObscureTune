@@ -4920,6 +4920,7 @@
     <string name="discord_example_album_name" translatable="false">Whenever You Need Somebody</string>
     <string name="wrapped">ObscureTune Wrapped</string>
     <string name="ahu_player_buttons">Player buttons</string>
+    <string name="ahu_player_tabs">Player tabs</string>
     <string name="ahu_player_buttons_desc">Tap a button to choose what it does. All ten buttons of the player follow this choice, including the large centre button; a function sits on one button at most.</string>
     <string name="privacy_statement_title">Privacy statement</string>
     <string name="privacy_statement_intro">ObscureTune has no app account, tracking or analytics, and sends no crash reports. Automatic update checks are on by default and can be switched off under Settings → Updates. Local settings and library data stay in app storage unless you create or share a backup; backup ZIPs do not include audio files.</string>

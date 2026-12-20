@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -51,6 +52,10 @@ import com.metrolist.shared.generated.resources.ahu_keys_press
 import com.metrolist.shared.generated.resources.ahu_keys_reset
 import com.metrolist.shared.generated.resources.ahu_player_buttons_desc
 import com.metrolist.shared.generated.resources.cancel
+import com.metrolist.shared.generated.resources.move_down
+import com.metrolist.shared.generated.resources.move_up
+import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.ui.icons.MetrolistIcons
 import org.jetbrains.compose.resources.stringResource
 
 /** Settings editor for the bottom row of the player: the five buttons as in the player, tap one to choose its function. */
@@ -90,6 +95,37 @@ internal fun AhuPlayerButtonsEditor() =
                     AhuPlayerCells.reset()
                     cells = AhuPlayerCells.current()
                 },
+                shapes = ahuButtonShapes(),
+            ) { Text(stringResource(Res.string.ahu_keys_reset)) }
+        }
+    }
+
+/** Settings editor for the order of the tabs above the player cover: one row per tab with buttons to move it. */
+@Composable
+internal fun AhuPlayerTabsEditor() =
+    SettingsContentColor {
+        var order by remember { mutableStateOf(PlayerPaneTab.ordered()) }
+        val save: (List<PlayerPaneTab>) -> Unit = {
+            order = it
+            Settings.shared.playerPaneTabOrder = it.joinToString(",") { tab -> tab.name }
+        }
+        Column(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
+            order.forEachIndexed { index, tab ->
+                Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(tab.label(), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+                    IconButton(
+                        onClick = { save(order.toMutableList().apply { add(index - 1, removeAt(index)) }) },
+                        enabled = index > 0,
+                    ) { Icon(MetrolistIcons.Outlined.KeyboardArrowUp, stringResource(Res.string.move_up)) }
+                    IconButton(
+                        onClick = { save(order.toMutableList().apply { add(index + 1, removeAt(index)) }) },
+                        enabled = index < order.lastIndex,
+                    ) { Icon(MetrolistIcons.Outlined.KeyboardArrowDown, stringResource(Res.string.move_down)) }
+                }
+            }
+            TextButton(
+                onClick = { save(PlayerPaneTab.entries) },
+                modifier = Modifier.padding(horizontal = 8.dp),
                 shapes = ahuButtonShapes(),
             ) { Text(stringResource(Res.string.ahu_keys_reset)) }
         }

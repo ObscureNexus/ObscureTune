@@ -5,6 +5,7 @@ import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.ahu_group_network
 import com.metrolist.shared.generated.resources.ahu_keys_title
 import com.metrolist.shared.generated.resources.ahu_player_buttons
+import com.metrolist.shared.generated.resources.ahu_player_tabs
 import com.metrolist.shared.generated.resources.downloads
 import com.metrolist.shared.generated.resources.driving_group
 import com.metrolist.shared.generated.resources.privacy_statement_title
@@ -20,6 +21,7 @@ import com.metrolist.shared.generated.resources.settings_ytm_description
 import com.metrolist.shared.generated.resources.youtube_music
 import com.metrolist.shared.ui.ahu.AhuKeyBindingsEditor
 import com.metrolist.shared.ui.ahu.AhuPlayerButtonsEditor
+import com.metrolist.shared.ui.ahu.AhuPlayerTabsEditor
 import com.metrolist.shared.ui.ahu.AhuPrivacyStatement
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import org.jetbrains.compose.resources.stringResource
@@ -74,6 +76,7 @@ internal fun organizeSettingsRegistry(registry: SettingsUiRegistry): SettingsUiR
     val drivingTitle = stringResource(Res.string.settings_driving_title)
     val keysTitle = stringResource(Res.string.ahu_keys_title)
     val playerButtonsTitle = stringResource(Res.string.ahu_player_buttons)
+    val playerTabsTitle = stringResource(Res.string.ahu_player_tabs)
     val drivingSubtitle = stringResource(Res.string.settings_driving_description)
     val playbackTitle = stringResource(Res.string.settings_playback)
     val playbackSubtitle = stringResource(Res.string.settings_playback_description)
@@ -205,9 +208,23 @@ internal fun organizeSettingsRegistry(registry: SettingsUiRegistry): SettingsUiR
                         ),
                     ),
             )
+        val tabs =
+            SettingsGroupRegistration(
+                "playerTabs",
+                playerTabsTitle,
+                items =
+                    listOf(
+                        SettingsItemRegistration(
+                            id = "playerTabs",
+                            title = playerTabsTitle,
+                            control = SettingsControl.CUSTOM,
+                            customContent = { AhuPlayerTabsEditor() },
+                        ),
+                    ),
+            )
         // The buttons come right before the navigation tabs, not at the very end of the page.
         val tabsAt = it.groups.indexOfFirst { group -> group.id == "tabs" }
-        val groups = if (tabsAt >= 0) it.groups.take(tabsAt) + buttons + it.groups.drop(tabsAt) else it.groups + buttons
+        val groups = if (tabsAt >= 0) it.groups.take(tabsAt) + buttons + tabs + it.groups.drop(tabsAt) else it.groups + buttons + tabs
         pages[it.id] = it.copy(title = displayTitle, subtitle = displaySubtitle, groups = groups)
     }
     pages[SettingsPageId.PLAYER]?.let { pages[it.id] = it.copy(title = playbackTitle, subtitle = playbackSubtitle) }
