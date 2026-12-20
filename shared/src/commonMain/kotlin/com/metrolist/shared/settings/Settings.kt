@@ -537,6 +537,7 @@ class Settings(
     var pendingContinuePlayback by preference(PendingContinuePlaybackKey, false)
     var persistentShuffleAcrossQueues by preference(false)
     var useLegacyShuffle by preference(UseLegacyShuffleKey, true)
+    var spreadShuffle by preference(false)
     var rememberShuffleAndRepeat by preference(true)
     var shuffleEnabled by preference(false)
     var androidAutoTargetPlaylist by preference(AndroidAutoTargetPlaylistKey, "")

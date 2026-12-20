@@ -1,5 +1,5 @@
 Sleep timer: stop after a number of tracks.
-Multi-pane player: overflow menu next to the maximise button.
+Multi-pane player: overflow menu by the maximise button.
 Playlist menu: "Merge into playlist" skips tracks already there.
 Player tabs can be reordered and hidden (Display).
 Flat themes can take colours from the cover (Display).
@@ -7,3 +7,4 @@ New loading animation and start screen logo.
 New setting "Play over other audio" (Playback).
 Library: starred playlists are pinned to the top.
 Hide status and navigation bar (Display).
+Shuffle can keep artists apart (Playback).

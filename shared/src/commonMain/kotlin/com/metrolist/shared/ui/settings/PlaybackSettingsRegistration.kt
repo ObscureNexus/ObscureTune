@@ -416,6 +416,12 @@ internal fun SettingsUiRegistryBuilder.registerPlaybackSettings(host: SharedSett
                 checked = settings.useLegacyShuffle,
             ) { settings.useLegacyShuffle = it }
             switch(
+                id = "spreadShuffle",
+                title = stringResource(Res.string.spread_shuffle),
+                description = stringResource(Res.string.spread_shuffle_description),
+                checked = settings.spreadShuffle,
+            ) { settings.spreadShuffle = it }
+            switch(
                 id = "persistentQueue",
                 title = stringResource(Res.string.persistent_queue),
                 description = stringResource(Res.string.persistent_queue_desc),

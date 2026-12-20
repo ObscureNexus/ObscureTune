@@ -31,6 +31,9 @@ class MusicQueue {
         }
     }
 
+    /** Asked on every shuffle: keeps tracks of the same artist apart instead of leaving them to chance. */
+    var spreadArtists: () -> Boolean = { false }
+
     var recommendationsSongsOnly: Boolean = false
         private set
 
@@ -437,7 +440,8 @@ class MusicQueue {
             prefix +
             if (isShuffled) {
                 val (recommendations, explicit) = upcoming.partition { it.song.queueSourceTitle.isRecommendationGeneratedQueueSource() }
-                explicit.shuffled() + recommendations
+                val random = explicit.shuffled()
+                (if (spreadArtists()) random.spreadBy { it.song.artistKey() } else random) + recommendations
             } else {
                 upcoming
             }
@@ -472,6 +476,26 @@ class MusicQueue {
                 it.displayedEntryKeys = displayedEntries.map { entry -> entry.key }
             }
     }
+}
+
+private fun SongItem.artistKey(): String? = artists.firstOrNull()?.let { it.id ?: it.name }
+
+/**
+ * Reorders a random list so that an item does not follow one with the same key within [window] positions,
+ * as far as the remaining items allow. The random order is kept otherwise.
+ */
+private fun <T> List<T>.spreadBy(
+    window: Int = 3,
+    key: (T) -> String?,
+): List<T> {
+    val remaining = ArrayDeque(this)
+    val result = ArrayList<T>(size)
+    while (remaining.isNotEmpty()) {
+        val recent = result.takeLast(window).mapNotNull(key).toSet()
+        val index = remaining.indexOfFirst { key(it) == null || key(it) !in recent }.takeIf { it >= 0 } ?: 0
+        result += remaining.removeAt(index)
+    }
+    return result
 }
 
 private fun <T> List<T>.hasSameOccurrencesAs(other: List<T>): Boolean =

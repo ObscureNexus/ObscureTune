@@ -417,6 +417,7 @@ internal class AndroidQueueCoordinator(
             }
             val preparedQueue =
                 MusicQueue().apply {
+                    spreadArtists = { Settings.shared.spreadShuffle }
                     setQueue(preparedSongs, adjustedStartIndex)
                     if (shuffleEnabled) toggleShuffle(legacyShuffle = Settings.shared.useLegacyShuffle)
                 }
@@ -509,7 +510,11 @@ internal class AndroidQueueCoordinator(
         val preserveCurrent = current != null && player.isReady && !player.playbackTransitionPending.value
         if (preserveCurrent) {
             replaceQueueSession(listOf(requireNotNull(current)), 0, title, finite = false, radioQueue = true) {
-                val queue = MusicQueue().apply { setQueue(listOf(current)) }
+                val queue =
+                    MusicQueue().apply {
+                        spreadArtists = { Settings.shared.spreadShuffle }
+                        setQueue(listOf(current))
+                    }
                 if (Settings.shared.persistentShuffleAcrossQueues &&
                     player.isShuffleEnabled
                 ) {
