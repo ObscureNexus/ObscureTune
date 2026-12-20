@@ -10,6 +10,7 @@ import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.text.TextStyle
@@ -688,19 +689,29 @@ internal fun flatColorScheme(
     artwork: Map<String, Long> = emptyMap(),
 ): ColorScheme = flatTokens(mode).withUserColors(AhuThemeColors.overrides(mode) + artwork).toColorScheme()
 
-/** The colours of every part of a flat theme taken from a scheme generated from the cover; they replace the theme's own and the user's. */
-internal fun ColorScheme.asFlatColors(): Map<String, Long> =
-    mapOf(
-        "background" to surface.toLong(),
-        "layer01" to surfaceContainerLow.toLong(),
-        "layer02" to surfaceContainer.toLong(),
-        "layer03" to surfaceContainerHigh.toLong(),
+/**
+ * The colours of every part of a flat theme taken from the cover: background and layers are the cover colour mixed with black (dark) or white (light)
+ * in growing strength, text and accents come from a scheme generated from the cover so they stay legible on them. They replace the theme's own and the user's.
+ */
+internal fun ColorScheme.asFlatColors(
+    seed: Color,
+    dark: Boolean,
+): Map<String, Long> {
+    val ground = if (dark) Color.Black else Color.White
+    val layers = if (dark) listOf(0.2f, 0.26f, 0.32f, 0.4f) else listOf(0.08f, 0.12f, 0.16f, 0.22f)
+    val (background, layer01, layer02, layer03) = layers.map { lerp(ground, seed, it).toLong() }
+    return mapOf(
+        "background" to background,
+        "layer01" to layer01,
+        "layer02" to layer02,
+        "layer03" to layer03,
         "border" to outline.toLong(),
         "text" to onSurface.toLong(),
         "textSecondary" to onSurfaceVariant.toLong(),
         "accent" to primary.toLong(),
         "accentAlt" to tertiary.toLong(),
     )
+}
 
 /** The colours of a flat theme as the editor lists them (ARGB), or none for a mode that is not a flat theme. */
 internal fun flatThemeColors(mode: ThemeMode): Map<String, Long> =

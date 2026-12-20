@@ -126,7 +126,7 @@ fun MetrolistTheme(
     // A flat theme takes all its colours from a scheme generated from the cover, which keeps text and accent legible on the layers.
     val artworkColors =
         remember(artworkSeed, darkTheme, paletteStyle, contrast) {
-            artworkSeed?.let { themeColorScheme(it, darkTheme, paletteStyle, contrast.toDouble()).asFlatColors() }
+            artworkSeed?.let { themeColorScheme(it, darkTheme, paletteStyle, contrast.toDouble()).asFlatColors(it, darkTheme) }
         }
     val colorScheme =
         remember(
