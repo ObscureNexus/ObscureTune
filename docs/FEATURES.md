@@ -106,7 +106,7 @@ Settings → Car → *Keys* lets you bind keyboard keys to actions. Tap an actio
 ## Car and head unit
 
 - Offline mode, "download only on Wi-Fi", resume on start with a start volume, pause for navigation prompts (Android 8.0 or newer), night dimming or a day and night theme, a screen saver with cover, title and clock, a large buffer by default and an optional preference for IPv4.
-- Notification and Android Auto symbols in the same Carbon style, and the launcher icon, TV banner and start screen with a loading bar.
+- Notification and Android Auto symbols in the same Carbon style, and the launcher icon, TV banner and start screen with the flipping logo.
 - Bindable keyboard and steering wheel keys with visible focus rings for keyboard and D-pad.
 
 ## Comments

@@ -178,7 +178,7 @@ class MainActivity : ComponentActivity() {
             Trace.beginAsyncSection("Metrolist.startup.firstFrame", hashCode())
             startupTraceOpen = true
         }
-        // The system splash only bridges to the start overlay below, which shows the loading bar until the first screen is ready.
+        // The system splash only bridges to the start overlay below, which shows the flipping logo until the first screen is ready.
         var overlayDrawn = false
         try {
             installSplashScreen().setKeepOnScreenCondition { !overlayDrawn && !recovery.isRecovering && !app.restoringBackup }
