@@ -28,6 +28,7 @@ import com.metrolist.shared.generated.resources.liked_songs
 import com.metrolist.shared.generated.resources.liked_songs_empty
 import com.metrolist.shared.generated.resources.recently_played
 import com.metrolist.shared.generated.resources.search
+import com.metrolist.shared.generated.resources.suggestions
 import com.metrolist.shared.model.PlaylistSongSort
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.SortDirection
@@ -45,6 +46,7 @@ private enum class AddSongSource(
     SEARCH(Res.string.search),
     RECENT(Res.string.recently_played),
     LIKED(Res.string.liked_songs),
+    SUGGESTED(Res.string.suggestions),
 }
 
 @Composable
@@ -53,11 +55,12 @@ fun AddSongSources(
     isLocalPlaylist: Boolean,
     searchResults: List<SongItem>,
     searchContent: @Composable () -> Unit,
+    suggestions: List<SongItem> = emptyList(),
     songList: @Composable (List<SongItem>) -> Unit,
 ) {
     var source by remember { mutableStateOf(AddSongSource.SEARCH) }
     ChipShelf(
-        options = AddSongSource.entries,
+        options = AddSongSource.entries.filter { it != AddSongSource.SUGGESTED || suggestions.isNotEmpty() },
         selectedOption = source,
         onSelectionChange = { if (it != null) source = it },
         label = { stringResource(it.label) },
@@ -68,6 +71,8 @@ fun AddSongSources(
         if (source == AddSongSource.SEARCH) {
             searchContent()
             if (searchResults.isNotEmpty()) songList(searchResults)
+        } else if (source == AddSongSource.SUGGESTED) {
+            songList(suggestions)
         } else {
             val selectedSource = source
             val likedSongs by SongLikeState.likedSongsFlow.collectAsState()

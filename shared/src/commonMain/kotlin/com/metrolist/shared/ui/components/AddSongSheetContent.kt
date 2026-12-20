@@ -72,6 +72,7 @@ fun AddSongSheetContent(
     database: MusicDatabase,
     isLocalPlaylist: Boolean,
     existingSongIds: Set<String>,
+    suggestions: List<SongItem> = emptyList(),
     onDismiss: () -> Unit,
     onAddSong: (SongItem, Boolean) -> Unit,
     songContent: @Composable (SongItem, Boolean, () -> Unit) -> Unit = { song, added, onClick ->
@@ -214,7 +215,7 @@ fun AddSongSheetContent(
                 }
             }
         }
-        AddSongSources(database, isLocalPlaylist, if (isSearching) emptyList() else results, searchContent) { songs ->
+        AddSongSources(database, isLocalPlaylist, if (isSearching) emptyList() else results, searchContent, suggestions) { songs ->
             LazyColumn(
                 modifier = Modifier.heightIn(max = 420.dp),
                 contentPadding = PaddingValues(bottom = 24.dp),

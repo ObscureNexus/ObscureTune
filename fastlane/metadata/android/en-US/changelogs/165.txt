@@ -9,4 +9,4 @@ Starred playlists are pinned to the top.
 Hide status and navigation bar (Display).
 Shuffle can keep artists apart (Playback).
 Search ignores diacritics.
-Adding songs to a playlist keeps the sheet open.
+Adding songs to a playlist keeps the sheet open, with preview play buttons and the suggestions as a source.

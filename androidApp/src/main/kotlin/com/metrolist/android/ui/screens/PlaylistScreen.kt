@@ -111,6 +111,7 @@ import com.metrolist.shared.generated.resources.logo
 import com.metrolist.shared.generated.resources.more
 import com.metrolist.shared.generated.resources.no_new_playlist_suggestions
 import com.metrolist.shared.generated.resources.ok
+import com.metrolist.shared.generated.resources.play
 import com.metrolist.shared.generated.resources.playlist_cover_update_failed
 import com.metrolist.shared.generated.resources.playlist_name
 import com.metrolist.shared.generated.resources.playlist_update_failed
@@ -1272,6 +1273,7 @@ fun PlaylistScreen(
             AddSongSheet(
                 isLocalPlaylist = isLocalPlaylist,
                 existingSongIds = songs.mapTo(mutableSetOf()) { it.id },
+                suggestions = displayedSuggestions,
                 onDismiss = { showAddSongSheet = false },
                 onAddSong = { song, allowDuplicate ->
                     viewModel.addSong(song, allowDuplicate)
@@ -1302,18 +1304,23 @@ fun PlaylistScreen(
 private fun AddSongSheet(
     isLocalPlaylist: Boolean,
     existingSongIds: Set<String>,
+    suggestions: List<SongItem>,
     onDismiss: () -> Unit,
     onAddSong: (SongItem, Boolean) -> Unit,
 ) {
     val database = koinInject<MusicDatabase>()
+    val playerConnection = LocalPlayerConnection.current
     AdaptiveModalBottomSheet(onDismissRequest = onDismiss) {
         AddSongSheetContent(
             database = database,
             isLocalPlaylist = isLocalPlaylist,
             existingSongIds = existingSongIds,
+            suggestions = suggestions,
             onDismiss = onDismiss,
             onAddSong = onAddSong,
-            songContent = { song, added, onClick -> AddSongResultRow(song, added, onClick) },
+            songContent = { song, added, onClick ->
+                AddSongResultRow(song, added, onPreview = { playerConnection?.playQueue(listOf(song), 0, null) }, onClick)
+            },
         )
     }
 }
@@ -1322,6 +1329,7 @@ private fun AddSongSheet(
 private fun AddSongResultRow(
     song: SongItem,
     added: Boolean,
+    onPreview: () -> Unit,
     onClick: () -> Unit,
 ) {
     Surface(
@@ -1350,6 +1358,9 @@ private fun AddSongResultRow(
             Column(Modifier.weight(1f)) {
                 Text(song.title, maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = FontWeight.SemiBold)
                 SongMetadataRow(song)
+            }
+            IconButton(onClick = onPreview, shapes = ahuIconButtonShapes()) {
+                Icon(MetrolistIcons.Default.PlayArrow, contentDescription = stringResource(Res.string.play))
             }
             if (added) AddedMark(song) else Icon(MetrolistIcons.Default.Add, contentDescription = stringResource(Res.string.add))
         }
