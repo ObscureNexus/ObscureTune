@@ -147,6 +147,7 @@ import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.AddSongSheetContent
+import com.metrolist.shared.ui.components.AddedMark
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.CollectionLoadingPlaceholder
 import com.metrolist.shared.ui.components.CollectionPreviews
@@ -1312,7 +1313,7 @@ private fun AddSongSheet(
             existingSongIds = existingSongIds,
             onDismiss = onDismiss,
             onAddSong = onAddSong,
-            songContent = { song, onClick -> AddSongResultRow(song, onClick) },
+            songContent = { song, added, onClick -> AddSongResultRow(song, added, onClick) },
         )
     }
 }
@@ -1320,6 +1321,7 @@ private fun AddSongSheet(
 @Composable
 private fun AddSongResultRow(
     song: SongItem,
+    added: Boolean,
     onClick: () -> Unit,
 ) {
     Surface(
@@ -1349,7 +1351,7 @@ private fun AddSongResultRow(
                 Text(song.title, maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = FontWeight.SemiBold)
                 SongMetadataRow(song)
             }
-            Icon(MetrolistIcons.Default.Add, contentDescription = stringResource(Res.string.add))
+            if (added) AddedMark(song) else Icon(MetrolistIcons.Default.Add, contentDescription = stringResource(Res.string.add))
         }
     }
 }

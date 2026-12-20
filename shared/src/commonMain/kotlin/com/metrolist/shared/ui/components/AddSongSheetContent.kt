@@ -46,6 +46,7 @@ import com.metrolist.shared.db.MusicDatabase
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.add_a_song
 import com.metrolist.shared.generated.resources.add_anyway
+import com.metrolist.shared.generated.resources.added_song
 import com.metrolist.shared.generated.resources.clear_search
 import com.metrolist.shared.generated.resources.duplicate_song
 import com.metrolist.shared.generated.resources.error
@@ -73,8 +74,14 @@ fun AddSongSheetContent(
     existingSongIds: Set<String>,
     onDismiss: () -> Unit,
     onAddSong: (SongItem, Boolean) -> Unit,
-    songContent: @Composable (SongItem, () -> Unit) -> Unit = { song, onClick ->
-        SongListItem(song = song, onClick = onClick, onShowMenu = onClick, showThumbnail = true)
+    songContent: @Composable (SongItem, Boolean, () -> Unit) -> Unit = { song, added, onClick ->
+        SongListItem(
+            song = song,
+            onClick = onClick,
+            onShowMenu = onClick,
+            showThumbnail = true,
+            trailingContent = if (added) ({ AddedMark(song) }) else null,
+        )
     },
 ) {
     var query by remember { mutableStateOf("") }
@@ -82,6 +89,9 @@ fun AddSongSheetContent(
     var results by remember { mutableStateOf<List<SongItem>>(emptyList()) }
     val scope = rememberCoroutineScope()
     var duplicateSong by remember { mutableStateOf<SongItem?>(null) }
+
+    // The sheet stays open after an addition so that several songs can be added in one go.
+    var addedSongIds by remember { mutableStateOf(emptySet<String>()) }
     var searchJob by remember { mutableStateOf<Job?>(null) }
     var failed by remember { mutableStateOf(false) }
 
@@ -210,12 +220,12 @@ fun AddSongSheetContent(
                 contentPadding = PaddingValues(bottom = 24.dp),
             ) {
                 itemsIndexed(songs, key = { index, song -> "add_${song.id}_$index" }) { _, song ->
-                    songContent(song) {
-                        if (song.id in existingSongIds) {
+                    songContent(song, song.id in addedSongIds) {
+                        if (song.id in existingSongIds || song.id in addedSongIds) {
                             duplicateSong = song
                         } else {
                             onAddSong(song, false)
-                            onDismiss()
+                            addedSongIds = addedSongIds + song.id
                         }
                     }
                 }
@@ -231,8 +241,8 @@ fun AddSongSheetContent(
                 TextButton(
                     onClick = {
                         onAddSong(song, true)
+                        addedSongIds = addedSongIds + song.id
                         duplicateSong = null
-                        onDismiss()
                     },
                     shapes = ahuButtonShapes(),
                 ) { Text(stringResource(Res.string.add_anyway)) }
@@ -242,4 +252,13 @@ fun AddSongSheetContent(
             },
         )
     }
+}
+
+@Composable
+fun AddedMark(song: SongItem) {
+    Icon(
+        MetrolistIcons.Default.Check,
+        contentDescription = stringResource(Res.string.added_song, song.title),
+        tint = MaterialTheme.colorScheme.primary,
+    )
 }
