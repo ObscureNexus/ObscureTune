@@ -325,6 +325,9 @@ fun LibraryContent(
         } else {
             emptyMap()
         }
+    // Starred playlists stay at the top of the list (only in the Carbon list, where the star is shown, and not while dragging a manual order).
+    val pinnedPlaylistIds =
+        if (Ahu.carbon && effectiveSortType != LibrarySortType.MANUAL) Settings.shared.favoritePlaylistIdSet() else emptySet()
     val presentationInput =
         remember(
             items,
@@ -337,6 +340,7 @@ fun LibraryContent(
             searchQuery,
             contentMatchedSongs,
             artistAliases,
+            pinnedPlaylistIds,
         ) {
             LibraryPresentationInput(
                 items,
@@ -349,6 +353,7 @@ fun LibraryContent(
                 searchQuery,
                 contentMatchedSongs,
                 artistAliases,
+                pinnedPlaylistIds,
             )
         }
     val cachedItems = remember(presentation, presentationInput) { presentation.cached(presentationInput) }
@@ -1285,6 +1290,15 @@ private fun LibraryItem(
                 )
             }
             if (Ahu.carbon && item is PlaylistItem) {
+                // The size of the playlist as a column of numbers down the list, with the star after it.
+                parseDisplayCount(item.songCount)?.let { count ->
+                    Text(
+                        text = count.toString(),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(horizontal = 8.dp),
+                    )
+                }
                 val favorite = Settings.shared.isPlaylistFavorite(item.id)
                 IconButton(onClick = { Settings.shared.setPlaylistFavorite(item.id, !favorite) }, modifier = Modifier.size(40.dp)) {
                     Icon(
@@ -1295,15 +1309,6 @@ private fun LibraryItem(
                             ),
                         tint = if (favorite) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(22.dp),
-                    )
-                }
-                // The size of the playlist at the right edge, as a column of numbers down the list.
-                parseDisplayCount(item.songCount)?.let { count ->
-                    Text(
-                        text = count.toString(),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(horizontal = 8.dp),
                     )
                 }
             }
@@ -1487,6 +1492,7 @@ internal fun prepareLibraryItems(
     query: String,
     contentMatchedSongs: List<SongItem>,
     artistAliases: Map<String, String> = emptyMap(),
+    pinnedPlaylistIds: Set<String> = emptySet(),
 ): List<YTItem> {
     val visibleItems =
         items
@@ -1498,7 +1504,10 @@ internal fun prepareLibraryItems(
         } else {
             visibleItems.filterForLibrarySearch(query) + contentMatchedSongs.filterForLibrary(filter, hiddenItemKeys)
         }
-    return sortLibraryItems(matches.distinctBy { it::class to it.id }, sort, manualOrder, direction, artistAliases)
+    val sorted = sortLibraryItems(matches.distinctBy { it::class to it.id }, sort, manualOrder, direction, artistAliases)
+    if (pinnedPlaylistIds.isEmpty()) return sorted
+    // A stable partition: starred playlists first, every group keeps its sort order.
+    return sorted.sortedBy { !(it is PlaylistItem && it.id.removePrefix("VL") in pinnedPlaylistIds) }
 }
 
 internal fun dispatchLibraryItemClick(
