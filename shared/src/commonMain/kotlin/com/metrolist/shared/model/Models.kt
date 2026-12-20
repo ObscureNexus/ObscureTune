@@ -3,6 +3,7 @@ package com.metrolist.shared.model
 import com.metrolist.shared.api.PlaylistPage
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.state.SongMetadataState
+import com.metrolist.shared.utils.containsIgnoringDiacritics
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
 
@@ -64,11 +65,11 @@ val SongItem.artworkExplicitness: Boolean?
 
 fun SongItem.matchesSongQuery(term: String): Boolean {
     val displayed = SongMetadataState.apply(this)
-    return displayed.title.contains(term, ignoreCase = true) ||
-        displayed.artists.any { it.name.contains(term, ignoreCase = true) } ||
-        displayed.canonicalTitle?.contains(term, ignoreCase = true) == true ||
-        displayed.canonicalArtists?.any { it.name.contains(term, ignoreCase = true) } == true ||
-        album?.name?.contains(term, ignoreCase = true) == true
+    return displayed.title.containsIgnoringDiacritics(term) ||
+        displayed.artists.any { it.name.containsIgnoringDiacritics(term) } ||
+        displayed.canonicalTitle?.containsIgnoringDiacritics(term) == true ||
+        displayed.canonicalArtists?.any { it.name.containsIgnoringDiacritics(term) } == true ||
+        album?.name?.containsIgnoringDiacritics(term) == true
 }
 
 @Serializable

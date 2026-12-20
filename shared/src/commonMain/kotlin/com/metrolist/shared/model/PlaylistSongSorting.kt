@@ -1,5 +1,7 @@
 package com.metrolist.shared.model
 
+import com.metrolist.shared.utils.containsIgnoringDiacritics
+
 enum class PlaylistSongSort {
     DATE_ADDED,
     TITLE,
@@ -175,7 +177,7 @@ fun YTItem.searchableText(): String =
 fun List<YTItem>.filterForLibrarySearch(query: String): List<YTItem> {
     val term = query.trim()
     if (term.isEmpty()) return this
-    return filter { it.searchableText().contains(term, ignoreCase = true) }
+    return filter { it.searchableText().containsIgnoringDiacritics(term) }
 }
 
 fun albumLibraryKey(id: String): String = "album:$id"
