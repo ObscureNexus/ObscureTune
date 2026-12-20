@@ -150,12 +150,15 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                         checked = settings.artworkThemeLight,
                     ) { settings.artworkThemeLight = it }
                 }
-                custom(
-                    id = "themeColors",
-                    title = stringResource(Res.string.theme_colors),
-                    description = stringResource(Res.string.theme_colors_desc),
-                ) {
-                    AhuThemeColorsEditor(selectedThemeMode)
+                // The colours from the cover replace the editable ones while they are on, so the editor would change nothing.
+                if (!settings.artworkTheme) {
+                    custom(
+                        id = "themeColors",
+                        title = stringResource(Res.string.theme_colors),
+                        description = stringResource(Res.string.theme_colors_desc),
+                    ) {
+                        AhuThemeColorsEditor(selectedThemeMode)
+                    }
                 }
             }
             val themeSpec = AhuThemes.of(selectedThemeMode)
