@@ -717,7 +717,7 @@ internal fun ColorScheme.asFlatColors(
 }
 
 private const val COVER_TINT_DARK = 0.25f
-private const val COVER_TINT_LIGHT = 0.1f
+private const val COVER_TINT_LIGHT = 0.16f
 private const val LAYER_COUNT = 4
 private const val LAYER_STEP = 0.07f
 private const val ACCENT_CONTRAST = 4.5f
