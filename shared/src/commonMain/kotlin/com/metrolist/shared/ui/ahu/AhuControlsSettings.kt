@@ -24,6 +24,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -109,10 +110,21 @@ internal fun AhuPlayerTabsEditor() =
             order = it
             Settings.shared.playerPaneTabOrder = it.joinToString(",") { tab -> tab.name }
         }
+        var hidden by remember { mutableStateOf(PlayerPaneTab.hidden()) }
+        val saveHidden: (Set<PlayerPaneTab>) -> Unit = {
+            hidden = it
+            Settings.shared.playerPaneTabsHidden = it.joinToString(",") { tab -> tab.name }
+        }
         Column(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
             order.forEachIndexed { index, tab ->
                 Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(tab.label(), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+                    if (tab != PlayerPaneTab.COVER) {
+                        Switch(
+                            checked = tab !in hidden,
+                            onCheckedChange = { shown -> saveHidden(if (shown) hidden - tab else hidden + tab) },
+                        )
+                    }
                     IconButton(
                         onClick = { save(order.toMutableList().apply { add(index - 1, removeAt(index)) }) },
                         enabled = index > 0,
@@ -124,7 +136,10 @@ internal fun AhuPlayerTabsEditor() =
                 }
             }
             TextButton(
-                onClick = { save(PlayerPaneTab.entries) },
+                onClick = {
+                    save(PlayerPaneTab.entries)
+                    saveHidden(emptySet())
+                },
                 modifier = Modifier.padding(horizontal = 8.dp),
                 shapes = ahuButtonShapes(),
             ) { Text(stringResource(Res.string.ahu_keys_reset)) }

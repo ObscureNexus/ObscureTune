@@ -1,5 +1,5 @@
 The sleep timer can now stop after a number of tracks.
 The player pane of the multi-pane layout has an overflow menu next to the maximise button.
 New playlist menu entry "Merge into playlist": adds all tracks to another playlist, skips tracks already there and reports how many.
-The order of the player tabs can be changed in Settings → Display.
+The player tabs can be reordered and hidden in Settings → Display.
 Flat themes can take their accent colour from the cover of the playing track (Settings → Display, off by default).

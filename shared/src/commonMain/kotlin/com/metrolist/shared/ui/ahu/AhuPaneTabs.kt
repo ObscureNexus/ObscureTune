@@ -73,6 +73,10 @@ enum class PlayerPaneTab {
             val chosen = saved.split(',').mapNotNull { name -> entries.firstOrNull { it.name == name.trim() } }.distinct()
             return chosen + entries.filter { it !in chosen }
         }
+
+        /** The tabs the user switched off; the cover tab cannot be hidden so that one tab always remains. */
+        fun hidden(saved: String = Settings.shared.playerPaneTabsHidden): Set<PlayerPaneTab> =
+            saved.split(',').mapNotNull { name -> entries.firstOrNull { it.name == name.trim() } }.toSet() - COVER
     }
 }
 

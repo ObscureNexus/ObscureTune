@@ -371,6 +371,9 @@ class Settings(
 
     /** Order of the tabs above the player cover as comma-separated names; empty keeps the default order. */
     var playerPaneTabOrder by preference("")
+
+    /** Tabs the user switched off, as comma-separated names. */
+    var playerPaneTabsHidden by preference("")
     var uiProfile by preference(UiProfile.AUTO)
     var bufferAhead by preference(BufferAhead.LARGE)
     var preferIpv4 by preference(false)

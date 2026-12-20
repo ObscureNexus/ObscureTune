@@ -162,10 +162,12 @@ fun AhuPlayerPane(
     // The stand-alone (full-screen) pane opens on the queue; next to the queue pane the default is the cover.
     val savedName = if (compact) Settings.shared.playerPaneTabCompact else Settings.shared.playerPaneTab
     val savedTab = runCatching { PlayerPaneTab.valueOf(savedName) }.getOrDefault(if (compact) PlayerPaneTab.QUEUE else PlayerPaneTab.COVER)
+    val hiddenTabs = PlayerPaneTab.hidden(Settings.shared.playerPaneTabsHidden)
     // The queue tab exists only when the pane stands alone (small displays); next to the queue pane it would repeat it.
     val tabs =
         PlayerPaneTab.ordered(Settings.shared.playerPaneTabOrder).filter {
-            (it != PlayerPaneTab.VIDEO || videoTabAvailable) &&
+            it !in hiddenTabs &&
+                (it != PlayerPaneTab.VIDEO || videoTabAvailable) &&
                 (it != PlayerPaneTab.QUEUE || compact) &&
                 (it != PlayerPaneTab.LYRICS || Legacy.lyrics) &&
                 (it != PlayerPaneTab.COMMENTS || Settings.shared.showComments)
