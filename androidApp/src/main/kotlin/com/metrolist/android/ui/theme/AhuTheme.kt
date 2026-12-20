@@ -690,8 +690,8 @@ internal fun flatColorScheme(
 ): ColorScheme = flatTokens(mode).withUserColors(AhuThemeColors.overrides(mode) + artwork).toColorScheme()
 
 /**
- * The colours of every part of a flat theme taken from the cover: background and layers are the cover colour mixed with black (dark) or white (light)
- * in growing strength, the accent is the cover colour itself moved just far enough toward white (dark) or black (light) to be readable on them,
+ * The colours of every part of a flat theme taken from the cover: the background is the cover colour mixed with black (dark) or white (light),
+ * the layers move from it toward white (dark) or black (light) in equal steps, the accent is the cover colour itself moved just far enough toward white (dark) or black (light) to be readable on them,
  * text and border come from a scheme generated from the cover. They replace the theme's own and the user's.
  */
 internal fun ColorScheme.asFlatColors(
@@ -699,7 +699,9 @@ internal fun ColorScheme.asFlatColors(
     dark: Boolean,
 ): Map<String, Long> {
     val ground = if (dark) Color.Black else Color.White
-    val layers = (if (dark) listOf(0.2f, 0.26f, 0.32f, 0.4f) else listOf(0.08f, 0.12f, 0.16f, 0.22f)).map { lerp(ground, seed, it) }
+    val tinted = lerp(ground, seed, if (dark) COVER_TINT_DARK else COVER_TINT_LIGHT)
+    // The layers step away from the background by a fixed share, so dividers and tiles stay visible whatever the cover looks like.
+    val layers = List(LAYER_COUNT) { lerp(tinted, if (dark) Color.White else Color.Black, it * LAYER_STEP) }
     val accent = seed.readableOn(listOf(layers.first(), layers.last()), toward = if (dark) Color.White else Color.Black)
     return mapOf(
         "background" to layers[0].toLong(),
@@ -714,6 +716,10 @@ internal fun ColorScheme.asFlatColors(
     )
 }
 
+private const val COVER_TINT_DARK = 0.25f
+private const val COVER_TINT_LIGHT = 0.1f
+private const val LAYER_COUNT = 4
+private const val LAYER_STEP = 0.07f
 private const val ACCENT_CONTRAST = 4.5f
 private const val ACCENT_STEPS = 20
 
