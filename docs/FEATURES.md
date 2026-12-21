@@ -9,6 +9,7 @@ Everything ObscureTune does, in one place. The [README](../README.md) names the 
 - Queue with drag handles, swipe-to-remove with undo, and a search field for the queue.
 - Saved queues: keep up to 20 queues under a name and load one later, for example to continue a shuffled playlist without adding the tracks you already heard again. A queue is saved with the tracks in the order shown (suggestions that follow the queue are left out) and starts at the track that was playing.
 - Music effects (player menu, a player button of its own and Playback settings): a compressor (light, medium, strong) that evens out loud and quiet passages, a reverb (room, hall, plate) with a mix control, and a peak limiter behind them that keeps the output from clipping. With an effect on, the audio is no longer handed to the hardware offload.
+- First setup: the theme step also offers the switches for colours from the cover and the light variant, and a step of its own lets you choose what the player buttons do.
 - Playback › Queue can spread artists when shuffling: a shuffled queue then avoids placing tracks of the same artist within three positions of each other, as far as the queue allows.
 - Equalizer (MetroEQ, with presets and AutoEQ), volume boost of up to +12 dB, loudness normalisation and crossfade.
 - Large buffer option for dropouts such as tunnels. The song cache is on by default, so fully cached tracks keep playing when the signal is lost; the cache has a size limit, so download the tracks you want to keep.

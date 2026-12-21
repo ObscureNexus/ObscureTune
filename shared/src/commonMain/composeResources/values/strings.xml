@@ -4442,6 +4442,7 @@
     <string name="onboarding_start_description">Choose which automatic playlists and start page sections you see. You can change this later under Content.</string>
     <string name="onboarding_theme_title">Theme</string>
     <string name="onboarding_theme_description">Choose the colours of the app. You can change them later under Display, and edit single colours there.</string>
+    <string name="onboarding_player_buttons_description">Choose what the buttons of the player do. You can change them later under Display.</string>
     <string name="onboarding_look_title">List look</string>
     <string name="onboarding_look_description">Choose how tall the rows are and whether they show cover images. The examples below show what a row looks like.</string>
     <string name="onboarding_look_example_title">Song title</string>

@@ -64,7 +64,14 @@ import com.metrolist.shared.BuildConfig as SharedBuildConfig
 import com.metrolist.shared.ui.onboarding.OnboardingContent as SharedOnboardingContent
 
 private val PREFERENCE_PAGES =
-    setOf(OnboardingPage.LANGUAGE_LYRICS, OnboardingPage.PLAYBACK, OnboardingPage.START_PAGE, OnboardingPage.THEME, OnboardingPage.LOOK)
+    setOf(
+        OnboardingPage.LANGUAGE_LYRICS,
+        OnboardingPage.PLAYBACK,
+        OnboardingPage.START_PAGE,
+        OnboardingPage.THEME,
+        OnboardingPage.PLAYER_BUTTONS,
+        OnboardingPage.LOOK,
+    )
 
 @Composable
 internal fun OnboardingContent(
@@ -137,6 +144,7 @@ private fun EditorialFeature(
         OnboardingPage.PLAYBACK,
         OnboardingPage.START_PAGE,
         OnboardingPage.THEME,
+        OnboardingPage.PLAYER_BUTTONS,
         OnboardingPage.LOOK,
         OnboardingPage.WELCOME,
         OnboardingPage.CRASH_REPORTS,

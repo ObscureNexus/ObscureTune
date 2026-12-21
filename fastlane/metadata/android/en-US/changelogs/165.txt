@@ -11,3 +11,4 @@ Shuffle can keep artists apart (Playback).
 Search ignores diacritics.
 Adding songs to a playlist keeps the sheet open, with preview play buttons and the suggestions as a source.
 Music effects: compressor, reverb and a limiter (player menu, player button, Playback).
+First setup: the theme step offers colours from the cover and the light variant, and a new step sets the player buttons.

@@ -11,6 +11,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.metrolist.shared.ui.ahu.AhuPlayerButtonsEditor
 import com.metrolist.shared.ui.settings.SettingsItemGroup
 import com.metrolist.shared.ui.settings.SettingsPageId
 import com.metrolist.shared.ui.settings.SharedSettingsHost
@@ -23,6 +24,10 @@ fun OnboardingPreferences(
 ) {
     if (page == OnboardingPage.START_PAGE) {
         OnboardingStartPageChoices()
+        return
+    }
+    if (page == OnboardingPage.PLAYER_BUTTONS) {
+        AhuPlayerButtonsEditor()
         return
     }
     if (page == OnboardingPage.LOOK) {
@@ -46,7 +51,7 @@ fun OnboardingPreferences(
             }
 
             OnboardingPage.THEME -> {
-                mapOf(SettingsPageId.APPEARANCE to setOf("themeMode", "themeLightVariant"))
+                mapOf(SettingsPageId.APPEARANCE to setOf("themeMode", "themeLightVariant", "artworkTheme", "artworkThemeLight"))
             }
 
             else -> {

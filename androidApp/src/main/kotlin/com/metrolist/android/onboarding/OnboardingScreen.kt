@@ -23,6 +23,7 @@ import com.metrolist.android.extensions.findActivity
 import com.metrolist.android.locale.AppLocale
 import com.metrolist.android.locale.rememberAppLanguageChoices
 import com.metrolist.shared.generated.resources.Res
+import com.metrolist.shared.generated.resources.ahu_player_buttons
 import com.metrolist.shared.generated.resources.back
 import com.metrolist.shared.generated.resources.brand_discord
 import com.metrolist.shared.generated.resources.brand_google
@@ -52,6 +53,7 @@ import com.metrolist.shared.generated.resources.onboarding_notifications_denied
 import com.metrolist.shared.generated.resources.onboarding_notifications_description
 import com.metrolist.shared.generated.resources.onboarding_notifications_title
 import com.metrolist.shared.generated.resources.onboarding_playback_description
+import com.metrolist.shared.generated.resources.onboarding_player_buttons_description
 import com.metrolist.shared.generated.resources.onboarding_start_description
 import com.metrolist.shared.generated.resources.onboarding_start_title
 import com.metrolist.shared.generated.resources.onboarding_theme_description
@@ -102,6 +104,7 @@ internal fun OnboardingScreen(
                 }
                 add(OnboardingPage.START_PAGE)
                 add(OnboardingPage.THEME)
+                add(OnboardingPage.PLAYER_BUTTONS)
                 add(OnboardingPage.LOOK)
                 add(OnboardingPage.FINISH)
             }
@@ -192,6 +195,7 @@ internal fun OnboardingScreen(
                     OnboardingPage.PLAYBACK -> MetrolistIcons.Outlined.PlayArrow
                     OnboardingPage.START_PAGE -> MetrolistIcons.Outlined.LibraryMusic
                     OnboardingPage.THEME -> MetrolistIcons.Outlined.Palette
+                    OnboardingPage.PLAYER_BUTTONS -> MetrolistIcons.Outlined.GridView
                     OnboardingPage.LOOK -> MetrolistIcons.Outlined.Tune
                     OnboardingPage.FINISH -> MetrolistIcons.Filled.Check
                 },
@@ -223,6 +227,7 @@ internal fun OnboardingScreen(
                     OnboardingPage.PLAYBACK,
                     OnboardingPage.START_PAGE,
                     OnboardingPage.THEME,
+                    OnboardingPage.PLAYER_BUTTONS,
                     OnboardingPage.LOOK,
                     -> {
                         stringResource(Res.string.continue_action)
@@ -258,6 +263,7 @@ internal fun OnboardingScreen(
                     OnboardingPage.PLAYBACK,
                     OnboardingPage.START_PAGE,
                     OnboardingPage.THEME,
+                    OnboardingPage.PLAYER_BUTTONS,
                     OnboardingPage.LOOK,
                     -> {
                         null
@@ -302,6 +308,7 @@ internal fun OnboardingScreen(
                     OnboardingPage.PLAYBACK,
                     OnboardingPage.START_PAGE,
                     OnboardingPage.THEME,
+                    OnboardingPage.PLAYER_BUTTONS,
                     OnboardingPage.LOOK,
                     -> {
                         nextPage()
@@ -357,6 +364,7 @@ internal fun OnboardingScreen(
                     OnboardingPage.PLAYBACK,
                     OnboardingPage.START_PAGE,
                     OnboardingPage.THEME,
+                    OnboardingPage.PLAYER_BUTTONS,
                     OnboardingPage.LOOK,
                     -> {
                         null
@@ -428,6 +436,7 @@ private fun OnboardingPage.title(): String =
             OnboardingPage.PLAYBACK -> Res.string.settings_playback
             OnboardingPage.START_PAGE -> Res.string.onboarding_start_title
             OnboardingPage.THEME -> Res.string.onboarding_theme_title
+            OnboardingPage.PLAYER_BUTTONS -> Res.string.ahu_player_buttons
             OnboardingPage.LOOK -> Res.string.onboarding_look_title
             OnboardingPage.FINISH -> Res.string.onboarding_finish_title
         },
@@ -446,6 +455,7 @@ private fun OnboardingPage.description(): String =
             OnboardingPage.PLAYBACK -> Res.string.onboarding_playback_description
             OnboardingPage.START_PAGE -> Res.string.onboarding_start_description
             OnboardingPage.THEME -> Res.string.onboarding_theme_description
+            OnboardingPage.PLAYER_BUTTONS -> Res.string.onboarding_player_buttons_description
             OnboardingPage.LOOK -> Res.string.onboarding_look_description
             OnboardingPage.FINISH -> Res.string.onboarding_finish_description
         },

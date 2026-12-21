@@ -106,6 +106,7 @@ enum class OnboardingPage {
     PLAYBACK,
     START_PAGE,
     THEME,
+    PLAYER_BUTTONS,
     LOOK,
     FINISH,
 }
