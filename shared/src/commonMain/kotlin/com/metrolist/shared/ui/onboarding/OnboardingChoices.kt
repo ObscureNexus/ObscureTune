@@ -32,6 +32,10 @@ import com.metrolist.shared.generated.resources.appearance_show_downloaded_playl
 import com.metrolist.shared.generated.resources.appearance_show_liked_playlist
 import com.metrolist.shared.generated.resources.appearance_show_top_playlist
 import com.metrolist.shared.generated.resources.appearance_show_uploaded_playlist
+import com.metrolist.shared.generated.resources.comment_writing
+import com.metrolist.shared.generated.resources.comment_writing_desc
+import com.metrolist.shared.generated.resources.comment_writing_warning
+import com.metrolist.shared.generated.resources.continue_action
 import com.metrolist.shared.generated.resources.list_density
 import com.metrolist.shared.generated.resources.list_density_compact
 import com.metrolist.shared.generated.resources.list_density_roomy
@@ -44,7 +48,9 @@ import com.metrolist.shared.generated.resources.show_list_artwork
 import com.metrolist.shared.settings.ListDensity
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.components.ExpressiveSwitch
+import com.metrolist.shared.ui.components.SwitchRowWithHelp
 import com.metrolist.shared.ui.screens.homeContentText
+import com.metrolist.shared.ui.settings.SettingsConfirmDialog
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -90,6 +96,39 @@ fun OnboardingStartPageChoices() {
         ).forEach { (key, title) ->
             StoredSwitch(title, settings.shouldShowHomeSection(key, title)) { settings.toggleHomeSectionVisibility(key, it) }
         }
+    }
+}
+
+/** First-run choice of writing comments, offered next to the sign-in; turning it on shows the same warning as the setting. */
+@Composable
+fun OnboardingCommentWritingChoice() {
+    val settings = Settings.shared
+    var enabled by remember { mutableStateOf(settings.commentWriting) }
+    var confirming by remember { mutableStateOf(false) }
+    SwitchRowWithHelp(
+        title = stringResource(Res.string.comment_writing),
+        checked = enabled,
+        onCheckedChange = {
+            if (it) {
+                confirming = true
+            } else {
+                enabled = false
+                settings.commentWriting = false
+            }
+        },
+        help = stringResource(Res.string.comment_writing_desc),
+    )
+    if (confirming) {
+        SettingsConfirmDialog(
+            title = stringResource(Res.string.comment_writing),
+            message = stringResource(Res.string.comment_writing_warning),
+            confirmLabel = stringResource(Res.string.continue_action),
+            onConfirm = {
+                enabled = true
+                settings.commentWriting = true
+            },
+            onDismiss = { confirming = false },
+        )
     }
 }
 

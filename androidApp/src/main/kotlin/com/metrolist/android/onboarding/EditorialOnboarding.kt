@@ -57,6 +57,7 @@ import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
 import com.metrolist.shared.ui.icons.MetrolistIcons
+import com.metrolist.shared.ui.onboarding.OnboardingCommentWritingChoice
 import com.metrolist.shared.ui.onboarding.OnboardingPage
 import com.metrolist.shared.ui.onboarding.OnboardingPageContent
 import org.jetbrains.compose.resources.stringResource
@@ -179,6 +180,7 @@ private fun FinishActions(
             Icon(MetrolistIcons.Outlined.SettingsBackupRestore, contentDescription = null)
             Text(stringResource(Res.string.onboarding_restore_backup), modifier = Modifier.padding(start = 10.dp))
         }
+        OnboardingCommentWritingChoice()
         Text(
             stringResource(Res.string.onboarding_settings_hint),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
