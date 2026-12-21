@@ -113,6 +113,7 @@ import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.ahu.ahuRowDivider
 import com.metrolist.shared.ui.components.ExpressiveSwitch
+import com.metrolist.shared.ui.components.HelpIconButton
 import com.metrolist.shared.ui.components.RefreshIndicator
 import com.metrolist.shared.ui.components.SwipeBackLayout
 import com.metrolist.shared.ui.components.focusOutline
@@ -1120,14 +1121,20 @@ internal fun SettingsItemGroup(
                 modifier = Modifier.padding(start = horizontalPadding, end = horizontalPadding * 2, bottom = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                Text(
-                    text = group.title,
-                    style = MaterialTheme.typography.titleSmall,
-                    color = settingsHeadingColor(),
-                    fontWeight = FontWeight.Medium,
-                    modifier = Modifier.semantics { heading() },
-                )
-                group.description?.let {
+                // The flat themes keep the group description behind an info icon in the heading row.
+                val hideHelp = Ahu.carbon && group.description != null
+                var helpOpen by remember(group.id) { mutableStateOf(false) }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        text = group.title,
+                        style = MaterialTheme.typography.titleSmall,
+                        color = settingsHeadingColor(),
+                        fontWeight = FontWeight.Medium,
+                        modifier = Modifier.weight(1f).semantics { heading() },
+                    )
+                    if (hideHelp) HelpIconButton(helpOpen, { helpOpen = !helpOpen })
+                }
+                group.description?.takeUnless { hideHelp && !helpOpen }?.let {
                     Text(
                         it,
                         style = MaterialTheme.typography.bodySmall,

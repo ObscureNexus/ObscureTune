@@ -46,12 +46,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.ahu_keys_clear
-import com.metrolist.shared.generated.resources.ahu_keys_desc
 import com.metrolist.shared.generated.resources.ahu_keys_none
 import com.metrolist.shared.generated.resources.ahu_keys_press
 import com.metrolist.shared.generated.resources.ahu_keys_reset
 import com.metrolist.shared.generated.resources.ahu_player_bottom_row
-import com.metrolist.shared.generated.resources.ahu_player_buttons_desc
 import com.metrolist.shared.generated.resources.ahu_player_second_row
 import com.metrolist.shared.generated.resources.ahu_player_second_row_desc
 import com.metrolist.shared.generated.resources.cancel
@@ -59,7 +57,6 @@ import com.metrolist.shared.generated.resources.move_down
 import com.metrolist.shared.generated.resources.move_up
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.components.ExpressiveSwitch
-import com.metrolist.shared.ui.components.InfoHelp
 import com.metrolist.shared.ui.components.SwitchRowWithHelp
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import org.jetbrains.compose.resources.stringResource
@@ -70,7 +67,6 @@ internal fun AhuPlayerButtonsEditor() =
     SettingsContentColor {
         var cells by remember { mutableStateOf(AhuPlayerCells.current()) }
         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            InfoHelp(stringResource(Res.string.ahu_player_buttons_desc))
             val pick: (Int, AhuCell) -> Unit = { slot, option ->
                 AhuPlayerCells.assign(slot, option)
                 cells = AhuPlayerCells.current()
@@ -231,7 +227,6 @@ private fun KeyBindingsContent(host: AhuKeyHost) {
     var capturing by remember { mutableStateOf<AhuAction?>(null) }
     val bindings = remember(version) { AhuKeyBindings.bindings() }
     Column(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
-        InfoHelp(stringResource(Res.string.ahu_keys_desc), Modifier.padding(horizontal = 16.dp))
         AhuAction.entries.forEach { action ->
             val code = bindings.entries.firstOrNull { it.value == action }?.key
             Row(

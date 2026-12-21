@@ -40,25 +40,3 @@ fun HelpIconButton(
         )
     }
 }
-
-/** A help text that stays behind an info icon until it is tapped, for editors that have no row of their own to put it in. */
-@Composable
-fun InfoHelp(
-    text: String,
-    modifier: Modifier = Modifier,
-) {
-    var open by remember { mutableStateOf(false) }
-    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.End) {
-            HelpIconButton(open, { open = !open })
-        }
-        if (open) {
-            Text(
-                text,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(bottom = 8.dp),
-            )
-        }
-    }
-}

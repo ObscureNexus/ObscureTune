@@ -3,8 +3,10 @@ package com.metrolist.shared.ui.settings
 import androidx.compose.runtime.Composable
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.ahu_group_network
+import com.metrolist.shared.generated.resources.ahu_keys_desc
 import com.metrolist.shared.generated.resources.ahu_keys_title
 import com.metrolist.shared.generated.resources.ahu_player_buttons
+import com.metrolist.shared.generated.resources.ahu_player_buttons_desc
 import com.metrolist.shared.generated.resources.ahu_player_tabs
 import com.metrolist.shared.generated.resources.audio_quality
 import com.metrolist.shared.generated.resources.crossfade
@@ -120,7 +122,9 @@ internal fun organizeSettingsRegistry(registry: SettingsUiRegistry): SettingsUiR
     val displaySubtitle = stringResource(Res.string.settings_display_description)
     val drivingTitle = stringResource(Res.string.settings_driving_title)
     val keysTitle = stringResource(Res.string.ahu_keys_title)
+    val keysDescription = stringResource(Res.string.ahu_keys_desc)
     val playerButtonsTitle = stringResource(Res.string.ahu_player_buttons)
+    val playerButtonsDescription = stringResource(Res.string.ahu_player_buttons_desc)
     val playerTabsTitle = stringResource(Res.string.ahu_player_tabs)
     val drivingSubtitle = stringResource(Res.string.settings_driving_description)
     val playbackTitle = stringResource(Res.string.settings_playback)
@@ -189,6 +193,7 @@ internal fun organizeSettingsRegistry(registry: SettingsUiRegistry): SettingsUiR
                         SettingsGroupRegistration(
                             "keys",
                             keysTitle,
+                            description = keysDescription,
                             items =
                                 listOf(
                                     SettingsItemRegistration(
@@ -255,6 +260,7 @@ internal fun organizeSettingsRegistry(registry: SettingsUiRegistry): SettingsUiR
             SettingsGroupRegistration(
                 "playerButtons",
                 playerButtonsTitle,
+                description = playerButtonsDescription,
                 items =
                     listOf(
                         SettingsItemRegistration(
