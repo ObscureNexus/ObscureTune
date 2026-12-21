@@ -14,7 +14,6 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -44,6 +43,7 @@ import com.metrolist.shared.generated.resources.settings_home_sections
 import com.metrolist.shared.generated.resources.show_list_artwork
 import com.metrolist.shared.settings.ListDensity
 import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.ui.components.ExpressiveSwitch
 import com.metrolist.shared.ui.screens.homeContentText
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -216,6 +216,6 @@ private fun SwitchRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(title, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
-        Box { Switch(checked = checked, onCheckedChange = null) }
+        Box { ExpressiveSwitch(checked = checked, onCheckedChange = null) }
     }
 }

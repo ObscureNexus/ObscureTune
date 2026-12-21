@@ -19,7 +19,6 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -67,6 +66,7 @@ import com.metrolist.shared.generated.resources.restore_failed
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.components.AlertDialog
+import com.metrolist.shared.ui.components.ExpressiveSwitch
 import com.metrolist.shared.ui.components.PopupVisibility
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
@@ -127,7 +127,7 @@ fun BackupRestorePage(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(stringResource(Res.string.automatic_backup_description), modifier = Modifier.weight(1f))
-            Switch(checked = settings.autoBackupEnabled, onCheckedChange = null)
+            ExpressiveSwitch(checked = settings.autoBackupEnabled, onCheckedChange = null)
         }
         if (settings.autoBackupEnabled) {
             Text(stringResource(Res.string.automatic_backup_frequency), style = MaterialTheme.typography.titleSmall)

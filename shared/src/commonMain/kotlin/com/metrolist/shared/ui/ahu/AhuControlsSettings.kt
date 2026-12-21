@@ -24,7 +24,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -59,6 +58,8 @@ import com.metrolist.shared.generated.resources.cancel
 import com.metrolist.shared.generated.resources.move_down
 import com.metrolist.shared.generated.resources.move_up
 import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.ui.components.ExpressiveSwitch
+import com.metrolist.shared.ui.components.SwitchRowWithHelp
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import org.jetbrains.compose.resources.stringResource
 
@@ -105,14 +106,14 @@ internal fun AhuPlayerButtonsEditor() =
                     }
                 }
             }
-            RowSwitch(stringResource(Res.string.ahu_player_bottom_row), null, bottomRow) {
+            SwitchRowWithHelp(stringResource(Res.string.ahu_player_bottom_row), bottomRow, {
                 bottomRow = it
                 Settings.shared.ahuPlayerBottomRow = it
-            }
-            RowSwitch(stringResource(Res.string.ahu_player_second_row), stringResource(Res.string.ahu_player_second_row_desc), secondRow) {
+            })
+            SwitchRowWithHelp(stringResource(Res.string.ahu_player_second_row), secondRow, {
                 secondRow = it
                 Settings.shared.ahuPlayerSecondRow = it
-            }
+            }, help = stringResource(Res.string.ahu_player_second_row_desc))
             TextButton(
                 onClick = {
                     AhuPlayerCells.reset()
@@ -126,24 +127,6 @@ internal fun AhuPlayerButtonsEditor() =
             ) { Text(stringResource(Res.string.ahu_keys_reset)) }
         }
     }
-
-@Composable
-private fun RowSwitch(
-    title: String,
-    description: String?,
-    checked: Boolean,
-    onChange: (Boolean) -> Unit,
-) {
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Column(Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.bodyLarge)
-            if (description != null) {
-                Text(description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-        }
-        Switch(checked = checked, onCheckedChange = onChange)
-    }
-}
 
 /** Settings editor for the order of the tabs above the player cover: one row per tab with buttons to move it. */
 @Composable
@@ -164,7 +147,7 @@ internal fun AhuPlayerTabsEditor() =
                 Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(tab.label(), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
                     if (tab != PlayerPaneTab.COVER) {
-                        Switch(
+                        ExpressiveSwitch(
                             checked = tab !in hidden,
                             onCheckedChange = { shown -> saveHidden(if (shown) hidden - tab else hidden + tab) },
                         )

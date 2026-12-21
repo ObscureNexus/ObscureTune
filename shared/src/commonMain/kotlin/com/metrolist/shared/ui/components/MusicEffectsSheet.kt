@@ -10,7 +10,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -106,13 +105,13 @@ fun MusicEffectsSheet(onDismiss: () -> Unit) {
                 selectionRequired = true,
                 contentPadding = PaddingValues(horizontal = 16.dp),
             )
-            Row(Modifier.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    Text(stringResource(Res.string.lofi), style = MaterialTheme.typography.titleMedium)
-                    Text(stringResource(Res.string.lofi_description), style = MaterialTheme.typography.bodyMedium)
-                }
-                Switch(checked = settings.lofiEffect, onCheckedChange = { settings.lofiEffect = it })
-            }
+            SwitchRowWithHelp(
+                title = stringResource(Res.string.lofi),
+                checked = settings.lofiEffect,
+                onCheckedChange = { settings.lofiEffect = it },
+                modifier = Modifier.padding(horizontal = 16.dp),
+                help = stringResource(Res.string.lofi_description),
+            )
             Text(
                 stringResource(Res.string.reverb),
                 style = MaterialTheme.typography.titleMedium,
