@@ -59,6 +59,7 @@ import com.metrolist.shared.generated.resources.move_down
 import com.metrolist.shared.generated.resources.move_up
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.components.ExpressiveSwitch
+import com.metrolist.shared.ui.components.InfoHelp
 import com.metrolist.shared.ui.components.SwitchRowWithHelp
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import org.jetbrains.compose.resources.stringResource
@@ -69,11 +70,7 @@ internal fun AhuPlayerButtonsEditor() =
     SettingsContentColor {
         var cells by remember { mutableStateOf(AhuPlayerCells.current()) }
         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(
-                stringResource(Res.string.ahu_player_buttons_desc),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            InfoHelp(stringResource(Res.string.ahu_player_buttons_desc))
             val pick: (Int, AhuCell) -> Unit = { slot, option ->
                 AhuPlayerCells.assign(slot, option)
                 cells = AhuPlayerCells.current()
@@ -229,13 +226,7 @@ private fun KeyBindingsContent(host: AhuKeyHost) {
     var capturing by remember { mutableStateOf<AhuAction?>(null) }
     val bindings = remember(version) { AhuKeyBindings.bindings() }
     Column(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
-        Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(
-                stringResource(Res.string.ahu_keys_desc),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
+        InfoHelp(stringResource(Res.string.ahu_keys_desc), Modifier.padding(horizontal = 16.dp))
         AhuAction.entries.forEach { action ->
             val code = bindings.entries.firstOrNull { it.value == action }?.key
             Row(

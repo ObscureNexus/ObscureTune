@@ -16,3 +16,4 @@ The last player button defaults to music effects instead of volume boost; saved 
 Player buttons: the bottom row can be hidden, and a second row of five buttons can be switched on.
 Auto playlists (liked, downloaded, top, uploaded, cached) are off by default; ones you never switched stay hidden after the update.
 "Lite mode" is now "Performance mode".
+Settings: help texts sit behind an info icon, sliders stay closed until you tap the row, and seconds read "s".

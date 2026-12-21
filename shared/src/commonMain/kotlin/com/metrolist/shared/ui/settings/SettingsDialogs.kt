@@ -46,6 +46,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.*
+import com.metrolist.shared.ui.ahu.Ahu
+import com.metrolist.shared.ui.ahu.AhuSlider
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.components.BasicAlertDialog
@@ -94,18 +96,22 @@ internal fun SettingsSliderDialog(
             val sliderState = rememberSliderState(value = value, steps = item.sliderSteps, trackRange = range)
             sliderState.value = value
             item.sliderPreview?.invoke(value)
-            Slider(
-                state = sliderState,
-                onValueChange = { value = it },
-                modifier = Modifier.retainPlaybackKeyFocus().fillMaxWidth(),
-                track = { state ->
-                    SliderDefaults.Track(
-                        sliderState = state,
-                        drawTick = { _, _ -> },
-                        drawStopIndicator = null,
-                    )
-                },
-            )
+            if (Ahu.carbon) {
+                AhuSlider(value, { value = it }, range, Modifier.retainPlaybackKeyFocus().fillMaxWidth(), item.sliderSteps)
+            } else {
+                Slider(
+                    state = sliderState,
+                    onValueChange = { value = it },
+                    modifier = Modifier.retainPlaybackKeyFocus().fillMaxWidth(),
+                    track = { state ->
+                        SliderDefaults.Track(
+                            sliderState = state,
+                            drawTick = { _, _ -> },
+                            drawStopIndicator = null,
+                        )
+                    },
+                )
+            }
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                 TextButton(onClick = onDismiss, shapes = ahuButtonShapes()) { Text(stringResource(Res.string.cancel)) }
                 TextButton(

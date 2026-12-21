@@ -64,6 +64,7 @@ import com.metrolist.shared.generated.resources.theme_colors_hide
 import com.metrolist.shared.generated.resources.theme_colors_reset
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.ThemeMode
+import com.metrolist.shared.ui.components.HelpIconButton
 import kotlinx.serialization.json.Json
 import org.jetbrains.compose.resources.stringResource
 
@@ -145,12 +146,17 @@ fun AhuThemeColorsEditor(mode: ThemeMode) {
             "error" to stringResource(Res.string.theme_color_error),
         )
     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(
-            stringResource(Res.string.theme_colors),
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurface,
-        )
-        if (!open) {
+        var helpOpen by remember { mutableStateOf(false) }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                stringResource(Res.string.theme_colors),
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.weight(1f),
+            )
+            HelpIconButton(helpOpen, { helpOpen = !helpOpen })
+        }
+        if (helpOpen) {
             Text(
                 stringResource(Res.string.theme_colors_desc),
                 style = MaterialTheme.typography.bodySmall,

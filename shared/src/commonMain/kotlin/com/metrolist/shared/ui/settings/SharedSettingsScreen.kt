@@ -1272,7 +1272,7 @@ private fun SettingsItemRow(
                                     },
                             )
                         },
-                    ).padding(horizontal = 16.dp, vertical = if (Ahu.carbon) 4.dp else 16.dp),
+                    ).padding(horizontal = 16.dp, vertical = if (Ahu.carbon) 8.dp else 16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(if (Ahu.carbon) 2.dp else 8.dp)) {

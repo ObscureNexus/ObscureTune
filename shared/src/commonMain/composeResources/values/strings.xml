@@ -511,7 +511,7 @@
     <string name="ui_profile_group">Large screens and cars</string>
     <string name="ui_profile">Layout profile</string>
     <string name="ui_profile_description">Lists, header tabs, larger touch targets and a two- or three-pane view while playing</string>
-    <string name="ui_profile_auto">Automatic (by screen size)</string>
+    <string name="ui_profile_auto">Automatic</string>
     <string name="ui_profile_standard">Standard</string>
     <string name="ui_profile_drive">Large screen / car</string>
     <string name="theme_mode_mutagen_ooze">Mutagen Ooze</string>
@@ -3694,6 +3694,7 @@
     <string name="settings_artist_banner_source">Artist banner source</string>
     <!-- Translators: Option or section label for seconds value in the settings. %1$d is the second count. -->
     <string name="settings_seconds_value">%1$d seconds</string>
+    <string name="settings_seconds_short">%1$d s</string>
     <!-- Translators: Option or section label for diagnostic logging in the settings. -->
     <string name="settings_diagnostic_logging">Diagnostic logging</string>
     <!-- Translators: Supporting text beneath the diagnostic logging option in the settings. -->

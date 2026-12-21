@@ -185,7 +185,7 @@ internal fun SettingsUiRegistryBuilder.registerPlaybackSettings(host: SharedSett
                             SettingsPlatform.IOS -> Res.string.seek_duration_description_skip_controls
                         },
                     ),
-                valueLabel = stringResource(Res.string.settings_seconds_value, settings.seekDurationSeconds),
+                valueLabel = stringResource(Res.string.settings_seconds_short, settings.seekDurationSeconds),
                 value = settings.seekDurationSeconds.toFloat(),
                 defaultValue = settings.defaultValue(settings::seekDurationSeconds).toFloat(),
                 range = 5f..30f,
@@ -340,12 +340,7 @@ internal fun SettingsUiRegistryBuilder.registerPlaybackSettings(host: SharedSett
             inlineSlider(
                 id = "crossfadeDuration",
                 title = stringResource(Res.string.crossfade_duration),
-                valueLabel =
-                    pluralStringResource(
-                        Res.plurals.seconds,
-                        settings.crossfadeDuration.roundToInt(),
-                        settings.crossfadeDuration.roundToInt(),
-                    ),
+                valueLabel = stringResource(Res.string.settings_seconds_short, settings.crossfadeDuration.roundToInt()),
                 value = settings.crossfadeDuration,
                 defaultValue = settings.defaultValue(settings::crossfadeDuration),
                 range = 1f..15f,

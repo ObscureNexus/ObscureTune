@@ -90,7 +90,7 @@ internal fun SettingsUiRegistryBuilder.registerPrivacySettings(host: SharedSetti
                     id = "historyDuration",
                     title = stringResource(Res.string.history_duration),
                     description = stringResource(Res.string.history_duration_desc),
-                    valueLabel = stringResource(Res.string.settings_seconds_value, settings.historyDuration.roundToInt()),
+                    valueLabel = stringResource(Res.string.settings_seconds_short, settings.historyDuration.roundToInt()),
                     value = settings.historyDuration,
                     defaultValue = settings.defaultValue(settings::historyDuration),
                     range = 5f..60f,

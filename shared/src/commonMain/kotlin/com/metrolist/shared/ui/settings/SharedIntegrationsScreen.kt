@@ -66,6 +66,7 @@ import com.metrolist.shared.discord.discordPlaybackTimestamps
 import com.metrolist.shared.discord.resolveDiscordButtonLabel
 import com.metrolist.shared.discord.setDiscordSettingsVisible
 import com.metrolist.shared.generated.resources.*
+import com.metrolist.shared.generated.resources.settings_seconds_short
 import com.metrolist.shared.listentogether.ListenTogetherManager
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.scrobble.ScrobbleProvider
@@ -648,23 +649,23 @@ private fun buildIntegrationsRegistry(
                 id = "lastFmMinDuration",
                 title = stringResource(Res.string.minimum_song_duration),
                 description = stringResource(Res.string.scrobble_min_duration_description),
-                valueLabel = pluralStringResource(Res.plurals.seconds, settings.lastFmMinDuration, settings.lastFmMinDuration),
+                valueLabel = stringResource(Res.string.settings_seconds_short, settings.lastFmMinDuration),
                 value = settings.lastFmMinDuration.toFloat(),
                 range = 10f..600f,
                 steps = 589,
                 enabled = settings.lastFmEnabled && lastFmAccount != null,
-                valueFormatter = { pluralStringResource(Res.plurals.seconds, it.toInt(), it.toInt()) },
+                valueFormatter = { stringResource(Res.string.settings_seconds_short, it.toInt()) },
             ) { settings.lastFmMinDuration = it.toInt() }
             slider(
                 id = "lastFmMaxDelay",
                 title = stringResource(Res.string.scrobble_max_delay),
                 description = stringResource(Res.string.scrobble_max_delay_description),
-                valueLabel = pluralStringResource(Res.plurals.seconds, settings.lastFmMaxDelay, settings.lastFmMaxDelay),
+                valueLabel = stringResource(Res.string.settings_seconds_short, settings.lastFmMaxDelay),
                 value = settings.lastFmMaxDelay.toFloat(),
                 range = 30f..600f,
                 steps = 569,
                 enabled = settings.lastFmEnabled && lastFmAccount != null,
-                valueFormatter = { pluralStringResource(Res.plurals.seconds, it.toInt(), it.toInt()) },
+                valueFormatter = { stringResource(Res.string.settings_seconds_short, it.toInt()) },
             ) { settings.lastFmMaxDelay = it.toInt() }
         }
     }

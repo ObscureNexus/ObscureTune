@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -37,18 +38,16 @@ fun SwitchRowWithHelp(
         Column(Modifier.weight(1f)) {
             Text(title, style = MaterialTheme.typography.bodyLarge)
             if (help != null && helpOpen) {
-                Text(help, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(
+                    help,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(bottom = 8.dp),
+                )
             }
         }
         if (help != null) {
-            IconButton(onClick = { helpOpen = !helpOpen }, modifier = Modifier.size((Ahu.listRowDp - 8).dp)) {
-                Icon(
-                    MetrolistIcons.Outlined.Info,
-                    contentDescription = stringResource(Res.string.ahu_settings_help),
-                    tint = if (helpOpen) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.size(20.dp),
-                )
-            }
+            HelpIconButton(helpOpen, { helpOpen = !helpOpen })
         }
         ExpressiveSwitch(checked = checked, onCheckedChange = onCheckedChange)
     }
