@@ -27,7 +27,7 @@ ObscureTune is an independent fork of [Metrolist](https://github.com/MetrolistGr
 - **Sound:** equalizer with presets and AutoEQ, volume boost up to +12 dB, loudness normalisation, crossfade and gapless playback.
 - **Queue:** drag-and-drop, fuzzy search that ignores accents ("bljn" finds "Billie Jean") and up to twenty saved queues.
 - **Library and downloads:** library and playlists are cached on the device and open from the stored copy first (on a slow network a playlist falls back to it after 8 seconds); manual playlist order and local playlist folders; downloads to private storage, a folder or an SD card, a downloaded-only filter and Wi-Fi-only downloads.
-- **Android head units:** touch targets of 56, 64 or 72 dp, configurable keyboard and steering-wheel keys, night dimming, a screen saver, resume on start with a start volume, and a lite mode for older devices.
+- **Android head units:** touch targets of 56, 64 or 72 dp, configurable keyboard and steering-wheel keys, night dimming, a screen saver, resume on start with a start volume, and a performance mode for older devices.
 - **Better handling of unreliable connections:** extended buffering, a song cache and an offline mode for downloaded and cached songs.
 - **Backup:** library and settings synchronised through a shared folder such as Syncthing.
 - **Optional integrations:** lyrics providers, Listen Together, Device Connect, casting, Discord presence, Last.fm and ListenBrainz scrobbling, playlist import and music recognition, all off until you switch them on.
@@ -110,7 +110,7 @@ The look is a Carbon-inspired design system: square corners, ruled lists, rows o
 - In the full-screen player the tab header hides while a list scrolls down and returns on scroll up; the queue search sits behind a floating symbol.
 - The playlist you added to last comes first in the picker, already ticked.
 - IBM Carbon icons instead of Material Symbols; brand logos and song status badges keep their own shape.
-- Lite mode (Display) for low-powered head units and older phones: no animated covers, screen transitions or loading shimmer, and fewer covers kept in memory, decoded in a 16-bit pixel format (image changes need an app restart). Other animations, such as sheets and the seek bar, stay.
+- Performance mode (Display) for low-powered head units and older phones: no animated covers, screen transitions or loading shimmer, and fewer covers kept in memory, decoded in a 16-bit pixel format (image changes need an app restart). Other animations, such as sheets and the seek bar, stay.
 - **Android head units and tablets:** touch targets of 56, 64 or 72 dp; keyboard and steering-wheel keys where the device exposes compatible key events; night dimming or separate day and night themes; a screen saver with cover, title and clock; resume on start with a start volume; pause for navigation prompts on Android 8.0 or newer; extended buffering, mobile-data audio quality, offline mode, Wi-Fi-only downloads and an optional IPv4 preference. Compatibility depends on the device and its Android implementation; these options aim at usability and resilience and do not guarantee uninterrupted streaming or safe interaction while driving.
 
 ### Settings

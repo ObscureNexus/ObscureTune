@@ -36,13 +36,13 @@ Everything ObscureTune does, in one place. The [README](../README.md) names the 
 - Ten freely assignable player buttons, the play button included: choose which of previous, rewind, play/pause, next, forward, radio, like, song actions, shuffle, repeat, audio, share, sleep timer, video, download, speed and private session sits on which button, with a preview in the settings.
 - Adjustable list density, touch target size and text size.
 - Editable theme colours (Settings → Display → *Edit theme colours*): a row of swatches shows the colours of the chosen flat theme; open it to change background, the three layers, lines, text, secondary text, accent, second accent and error by their hex value, with a live preview. The changes belong to that theme only and can be reset.
-- Animated switching between the player tabs (cover, lyrics, codecs and so on): a short slide, off in lite mode and with reduced motion. The cover opens the album when you tap it (not in the cover gesture mode).
+- Animated switching between the player tabs (cover, lyrics, codecs and so on): a short slide, off in performance mode and with reduced motion. The cover opens the album when you tap it (not in the cover gesture mode).
 - A gesture mode for the player cover (Settings → Car): tap to play or pause, swipe sideways for the next or previous song, swipe up or down for the volume.
 - In the full-screen player the tab header hides while a list scrolls down and returns when you scroll up; the queue search sits behind a floating search symbol.
 - Display › Layout can hide the status bar and the navigation bar; with both hidden the app is full-screen, and a swipe from the edge shows the bars briefly. Video full-screen restores the chosen state afterwards.
 - The playlist you added to last comes first in the playlist picker and is already ticked.
 - IBM Carbon icons instead of Material Symbols (brand logos and song status badges keep their own shape).
-- A lite mode (Display) for weak head units and older phones: no animated covers, no screen transitions, no loading shimmer, and fewer covers kept in memory, decoded in 16 bit (the image part applies after a restart). Other animations, such as sheets and the seek bar, stay.
+- A performance mode (Display) for weak head units and older phones: no animated covers, no screen transitions, no loading shimmer, and fewer covers kept in memory, decoded in 16 bit (the image part applies after a restart). Other animations, such as sheets and the seek bar, stay.
 - Auto playlists (liked, downloaded, top, uploaded, cached) are off by default.
 - A split-screen player for narrow windows.
 
