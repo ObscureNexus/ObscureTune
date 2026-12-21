@@ -51,7 +51,10 @@ import com.metrolist.shared.generated.resources.ahu_keys_desc
 import com.metrolist.shared.generated.resources.ahu_keys_none
 import com.metrolist.shared.generated.resources.ahu_keys_press
 import com.metrolist.shared.generated.resources.ahu_keys_reset
+import com.metrolist.shared.generated.resources.ahu_player_bottom_row
 import com.metrolist.shared.generated.resources.ahu_player_buttons_desc
+import com.metrolist.shared.generated.resources.ahu_player_second_row
+import com.metrolist.shared.generated.resources.ahu_player_second_row_desc
 import com.metrolist.shared.generated.resources.cancel
 import com.metrolist.shared.generated.resources.move_down
 import com.metrolist.shared.generated.resources.move_up
@@ -86,20 +89,61 @@ internal fun AhuPlayerButtonsEditor() =
                     PlayerButtonSlot(4, cells[4], pick, Modifier.weight(1f).fillMaxWidth())
                 }
             }
-            Row(Modifier.fillMaxWidth().height(56.dp)) {
-                for (slot in AhuPlayerCells.TRANSPORT_SLOTS until AhuPlayerCells.SLOTS) {
-                    PlayerButtonSlot(slot, cells[slot], pick, Modifier.weight(1f).fillMaxHeight())
+            var bottomRow by remember { mutableStateOf(Settings.shared.ahuPlayerBottomRow) }
+            var secondRow by remember { mutableStateOf(Settings.shared.ahuPlayerSecondRow) }
+            if (bottomRow) {
+                Row(Modifier.fillMaxWidth().height(56.dp)) {
+                    for (slot in AhuPlayerCells.TRANSPORT_SLOTS until AhuPlayerCells.SLOTS) {
+                        PlayerButtonSlot(slot, cells[slot], pick, Modifier.weight(1f).fillMaxHeight())
+                    }
                 }
+            }
+            if (secondRow) {
+                Row(Modifier.fillMaxWidth().height(56.dp)) {
+                    for (slot in AhuPlayerCells.SLOTS until AhuPlayerCells.TOTAL_SLOTS) {
+                        PlayerButtonSlot(slot, cells[slot], pick, Modifier.weight(1f).fillMaxHeight())
+                    }
+                }
+            }
+            RowSwitch(stringResource(Res.string.ahu_player_bottom_row), null, bottomRow) {
+                bottomRow = it
+                Settings.shared.ahuPlayerBottomRow = it
+            }
+            RowSwitch(stringResource(Res.string.ahu_player_second_row), stringResource(Res.string.ahu_player_second_row_desc), secondRow) {
+                secondRow = it
+                Settings.shared.ahuPlayerSecondRow = it
             }
             TextButton(
                 onClick = {
                     AhuPlayerCells.reset()
+                    Settings.shared.ahuPlayerBottomRow = true
+                    Settings.shared.ahuPlayerSecondRow = false
+                    bottomRow = true
+                    secondRow = false
                     cells = AhuPlayerCells.current()
                 },
                 shapes = ahuButtonShapes(),
             ) { Text(stringResource(Res.string.ahu_keys_reset)) }
         }
     }
+
+@Composable
+private fun RowSwitch(
+    title: String,
+    description: String?,
+    checked: Boolean,
+    onChange: (Boolean) -> Unit,
+) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f)) {
+            Text(title, style = MaterialTheme.typography.bodyLarge)
+            if (description != null) {
+                Text(description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+        Switch(checked = checked, onCheckedChange = onChange)
+    }
+}
 
 /** Settings editor for the order of the tabs above the player cover: one row per tab with buttons to move it. */
 @Composable

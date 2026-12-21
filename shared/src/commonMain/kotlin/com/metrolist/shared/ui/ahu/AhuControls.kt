@@ -94,16 +94,22 @@ enum class AhuCell(
 }
 
 /**
- * The user's choice for the ten buttons of the player: slots 0 to 4 are the transport block (top left, bottom left, the large
- * centre button, top right, bottom right) and slots 5 to 9 the bottom row. Every button is used at most once.
+ * The user's choice for the buttons of the player: slots 0 to 4 are the transport block (top left, bottom left, the large
+ * centre button, top right, bottom right), slots 5 to 9 the bottom row and slots 10 to 14 the second row, which is hidden
+ * unless switched on. Every button is used at most once.
  */
 object AhuPlayerCells {
     const val TRANSPORT_SLOTS = 5
     const val SLOTS = 10
+    const val SECOND_ROW_SLOTS = 5
+    const val TOTAL_SLOTS = SLOTS + SECOND_ROW_SLOTS
     const val CENTER_SLOT = 2
     private val defaultTransport = listOf(AhuCell.PREVIOUS, AhuCell.REWIND, AhuCell.PLAY_PAUSE, AhuCell.NEXT, AhuCell.FORWARD)
     private val defaultRow = listOf(AhuCell.RADIO, AhuCell.SONG_ACTIONS, AhuCell.SHUFFLE, AhuCell.REPEAT, AhuCell.EFFECTS)
-    private val defaults = defaultTransport + defaultRow
+    private val defaults = withSecondRow(defaultTransport + defaultRow)
+
+    /** The second row takes the first buttons, in the order of [AhuCell], that the main layout does not use. */
+    private fun withSecondRow(main: List<AhuCell>): List<AhuCell> = main + AhuCell.entries.filter { it !in main }.take(SECOND_ROW_SLOTS)
 
     fun current(): List<AhuCell> {
         val parsed =
@@ -113,10 +119,13 @@ object AhuPlayerCells {
         return when {
             parsed.distinct().size != parsed.size -> defaults
 
-            parsed.size == SLOTS -> parsed
+            parsed.size == TOTAL_SLOTS -> parsed
+
+            // A value saved before the second row existed.
+            parsed.size == SLOTS -> withSecondRow(parsed)
 
             // A value saved when only the bottom row could be changed.
-            parsed.size == defaultRow.size && parsed.none { it in defaultTransport } -> defaultTransport + parsed
+            parsed.size == defaultRow.size && parsed.none { it in defaultTransport } -> withSecondRow(defaultTransport + parsed)
 
             else -> defaults
         }

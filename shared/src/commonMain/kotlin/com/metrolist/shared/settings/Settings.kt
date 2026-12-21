@@ -395,6 +395,8 @@ class Settings(
 
     /** The five buttons of the player's bottom row as `CELL,CELL,…`; empty means the defaults. */
     var ahuPlayerCells by preference("")
+    var ahuPlayerBottomRow by preference(true)
+    var ahuPlayerSecondRow by preference(false)
     var offlineMode by preference(false)
     var playNextInOrder by preference(false)
     var listDensity by preference(ListDensity.STANDARD)

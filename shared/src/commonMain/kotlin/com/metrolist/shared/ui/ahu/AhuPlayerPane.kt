@@ -80,6 +80,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
@@ -569,20 +570,11 @@ fun AhuPlayerPane(
                         }
                         // The buttons keep equal widths even on a narrow pane instead of growing to their minimum size.
                         CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides 0.dp) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(AHU_GAP),
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                for (slot in AhuPlayerCells.TRANSPORT_SLOTS until AhuPlayerCells.SLOTS) {
-                                    PlayerCellView(
-                                        cells[slot],
-                                        cellContext,
-                                        Modifier.weight(1f).height(cellHeight),
-                                        endEdge =
-                                            slot != AhuPlayerCells.SLOTS - 1,
-                                    )
-                                }
+                            if (Settings.shared.ahuPlayerBottomRow) {
+                                PlayerButtonRow(AhuPlayerCells.TRANSPORT_SLOTS until AhuPlayerCells.SLOTS, cells, cellContext, cellHeight)
+                            }
+                            if (Settings.shared.ahuPlayerSecondRow) {
+                                PlayerButtonRow(AhuPlayerCells.SLOTS until AhuPlayerCells.TOTAL_SLOTS, cells, cellContext, cellHeight)
                             }
                         }
                     }
@@ -594,6 +586,24 @@ fun AhuPlayerPane(
     if (showEffects) MusicEffectsSheet(onDismiss = { showEffects = false })
     if (showAudio) AhuAudioSheet(viewModel = viewModel, onDismiss = { showAudio = false })
     if (showSleepTimer) AhuSleepTimerDialog(onDismiss = { showSleepTimer = false })
+}
+
+@Composable
+private fun PlayerButtonRow(
+    slots: IntRange,
+    cells: List<AhuCell>,
+    context: PlayerCellContext,
+    cellHeight: Dp,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(AHU_GAP),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        for (slot in slots) {
+            PlayerCellView(cells[slot], context, Modifier.weight(1f).height(cellHeight), endEdge = slot != slots.last)
+        }
+    }
 }
 
 /** The sleep timer dialog, wired to the session the same way the full player does it. */
