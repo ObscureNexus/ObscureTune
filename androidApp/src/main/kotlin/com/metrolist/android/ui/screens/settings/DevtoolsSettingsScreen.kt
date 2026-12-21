@@ -14,7 +14,6 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -55,6 +54,7 @@ import com.metrolist.shared.generated.resources.settings_crash_reports_summary
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.ahu.ahuRounded
+import com.metrolist.shared.ui.components.ExpressiveRadioButton
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.settings.CapabilityStatusKey
 import com.metrolist.shared.ui.settings.ClientAccessKey
@@ -280,7 +280,7 @@ private fun ClientOptionRow(
             Text(option.description, style = MaterialTheme.typography.labelMedium, color = muted)
             option.manifest?.let { ClientCapabilityChips(it) }
         }
-        RadioButton(selected = selected, enabled = option.enabled, onClick = null)
+        ExpressiveRadioButton(selected = selected, enabled = option.enabled)
     }
 }
 

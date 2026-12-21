@@ -43,6 +43,7 @@ import com.metrolist.shared.generated.resources.devtools_playback_log_title
 import com.metrolist.shared.generated.resources.share
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.ahu.ahuRounded
+import com.metrolist.shared.ui.ahu.ahuSplitShapes
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.utils.DragScrollableColumn
 import com.metrolist.shared.youtube.playback.PlaybackEventLog
@@ -102,7 +103,11 @@ fun PlaybackEventLogSection(
             if (onExport != null) {
                 SplitButtonLayout(
                     leadingButton = {
-                        SplitButtonDefaults.TonalLeadingButton(onClick = onExport, enabled = events.isNotEmpty()) {
+                        SplitButtonDefaults.TonalLeadingButton(
+                            onClick = onExport,
+                            enabled = events.isNotEmpty(),
+                            shapes = ahuSplitShapes(SplitButtonDefaults.leadingButtonShapesFor(SplitButtonDefaults.MediumContainerHeight)),
+                        ) {
                             Icon(MetrolistIcons.Default.Share, null, Modifier.size(20.dp))
                             Spacer(Modifier.width(8.dp))
                             Text(stringResource(Res.string.share))
@@ -112,14 +117,18 @@ fun PlaybackEventLogSection(
                         SplitButtonDefaults.TrailingButton(
                             onClick = onCopy,
                             enabled = events.isNotEmpty(),
-                            shapes = SplitButtonDefaults.trailingButtonShapesFor(SplitButtonDefaults.MediumContainerHeight),
+                            shapes = ahuSplitShapes(SplitButtonDefaults.trailingButtonShapesFor(SplitButtonDefaults.MediumContainerHeight)),
                         ) {
                             Icon(MetrolistIcons.Default.ContentCopy, null, Modifier.size(20.dp))
                         }
                     },
                 )
             } else {
-                SplitButtonDefaults.TonalLeadingButton(onClick = onCopy, enabled = events.isNotEmpty()) {
+                SplitButtonDefaults.TonalLeadingButton(
+                    onClick = onCopy,
+                    enabled = events.isNotEmpty(),
+                    shapes = ahuSplitShapes(SplitButtonDefaults.leadingButtonShapesFor(SplitButtonDefaults.MediumContainerHeight)),
+                ) {
                     Icon(MetrolistIcons.Default.ContentCopy, null, Modifier.size(20.dp))
                     Spacer(Modifier.width(8.dp))
                     Text(stringResource(Res.string.copy))
