@@ -205,6 +205,7 @@ import com.metrolist.shared.constants.YouTubeCanvasQualityKey
 import com.metrolist.shared.equalizer.CompressorLevel
 import com.metrolist.shared.equalizer.MusicEffectsConfiguration
 import com.metrolist.shared.equalizer.ReverbPreset
+import com.metrolist.shared.equalizer.WarmthLevel
 import com.metrolist.shared.model.CollectionSort
 import com.metrolist.shared.model.LyricsProvider
 import com.metrolist.shared.model.PlaylistPickerSort
@@ -491,6 +492,8 @@ class Settings(
     var compressorLevel by preference(0)
     var reverbPreset by preference(0)
     var reverbMixPercent by preference(MusicEffectsConfiguration.DEFAULT_REVERB_MIX_PERCENT)
+    var warmthLevel by preference(0)
+    var lofiEffect by preference(false)
 
     val musicEffects: MusicEffectsConfiguration
         get() =
@@ -498,6 +501,8 @@ class Settings(
                 CompressorLevel.fromOrdinal(compressorLevel),
                 ReverbPreset.fromOrdinal(reverbPreset),
                 reverbMixPercent,
+                WarmthLevel.fromOrdinal(warmthLevel),
+                lofiEffect,
             )
     var equalizerProfilesJson by preference(EqualizerProfilesJsonKey, "")
     var equalizerCurrentProfileJson by preference(EqualizerCurrentProfileJsonKey, "")

@@ -3075,7 +3075,7 @@
     <string name="spread_shuffle">Spread artists when shuffling</string>
     <string name="spread_shuffle_description">Keeps tracks of the same artist apart in a shuffled queue instead of leaving it to chance</string>
     <string name="music_effects">Music effects</string>
-    <string name="music_effects_description">Compressor and reverb for the music you play, with a limiter that keeps the sound from clipping</string>
+    <string name="music_effects_description">Compressor, warmth, lo-fi and reverb for the music you play, with a limiter that keeps the sound from clipping</string>
     <string name="effect_off">Off</string>
     <string name="compressor">Compressor</string>
     <string name="compressor_light">Light</string>
@@ -3085,6 +3085,9 @@
     <string name="reverb_room">Room</string>
     <string name="reverb_hall">Hall</string>
     <string name="reverb_plate">Plate</string>
+    <string name="warmth">Warmth</string>
+    <string name="lofi">Lo-fi</string>
+    <string name="lofi_description">Muffled highs and a coarse, low-resolution sound</string>
     <!-- Translators: Heading for persistent shuffle in the settings. -->
     <string name="persistent_shuffle_title">Persistent shuffle</string>
     <!-- Translators: Supporting text beneath the persistent shuffle option in the settings. -->

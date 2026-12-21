@@ -10,6 +10,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -19,12 +20,15 @@ import androidx.compose.ui.unit.dp
 import com.metrolist.shared.equalizer.CompressorLevel
 import com.metrolist.shared.equalizer.MusicEffectsConfiguration
 import com.metrolist.shared.equalizer.ReverbPreset
+import com.metrolist.shared.equalizer.WarmthLevel
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.compressor
 import com.metrolist.shared.generated.resources.compressor_light
 import com.metrolist.shared.generated.resources.compressor_medium
 import com.metrolist.shared.generated.resources.compressor_strong
 import com.metrolist.shared.generated.resources.effect_off
+import com.metrolist.shared.generated.resources.lofi
+import com.metrolist.shared.generated.resources.lofi_description
 import com.metrolist.shared.generated.resources.mix
 import com.metrolist.shared.generated.resources.music_effects
 import com.metrolist.shared.generated.resources.music_effects_description
@@ -33,18 +37,20 @@ import com.metrolist.shared.generated.resources.reverb
 import com.metrolist.shared.generated.resources.reverb_hall
 import com.metrolist.shared.generated.resources.reverb_plate
 import com.metrolist.shared.generated.resources.reverb_room
+import com.metrolist.shared.generated.resources.warmth
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.ahu.AhuSlider
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 
-/** Compressor and reverb of the player; the player follows every change at once. */
+/** Compressor, warmth, lo-fi and reverb of the player; the player follows every change at once. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MusicEffectsSheet(onDismiss: () -> Unit) {
     val settings = Settings.shared
     val compressor = CompressorLevel.fromOrdinal(settings.compressorLevel)
     val reverb = ReverbPreset.fromOrdinal(settings.reverbPreset)
+    val warmth = WarmthLevel.fromOrdinal(settings.warmthLevel)
     ModalBottomSheet(onDismissRequest = onDismiss) {
         Column(
             modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(vertical = 8.dp),
@@ -63,6 +69,8 @@ fun MusicEffectsSheet(onDismiss: () -> Unit) {
                     onClick = {
                         settings.compressorLevel = 0
                         settings.reverbPreset = 0
+                        settings.warmthLevel = 0
+                        settings.lofiEffect = false
                         settings.reverbMixPercent = MusicEffectsConfiguration.DEFAULT_REVERB_MIX_PERCENT
                     },
                 ) { Text(stringResource(Res.string.reset)) }
@@ -85,6 +93,26 @@ fun MusicEffectsSheet(onDismiss: () -> Unit) {
                 selectionRequired = true,
                 contentPadding = PaddingValues(horizontal = 16.dp),
             )
+            Text(
+                stringResource(Res.string.warmth),
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.padding(horizontal = 16.dp),
+            )
+            ChipShelf(
+                options = WarmthLevel.entries,
+                selectedOption = warmth,
+                onSelectionChange = { if (it != null) settings.warmthLevel = it.ordinal },
+                label = { stringResource(it.labelRes()) },
+                selectionRequired = true,
+                contentPadding = PaddingValues(horizontal = 16.dp),
+            )
+            Row(Modifier.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(stringResource(Res.string.lofi), style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(Res.string.lofi_description), style = MaterialTheme.typography.bodyMedium)
+                }
+                Switch(checked = settings.lofiEffect, onCheckedChange = { settings.lofiEffect = it })
+            }
             Text(
                 stringResource(Res.string.reverb),
                 style = MaterialTheme.typography.titleMedium,
@@ -122,6 +150,14 @@ internal fun CompressorLevel.labelRes() =
         CompressorLevel.LIGHT -> Res.string.compressor_light
         CompressorLevel.MEDIUM -> Res.string.compressor_medium
         CompressorLevel.STRONG -> Res.string.compressor_strong
+    }
+
+internal fun WarmthLevel.labelRes() =
+    when (this) {
+        WarmthLevel.OFF -> Res.string.effect_off
+        WarmthLevel.LIGHT -> Res.string.compressor_light
+        WarmthLevel.MEDIUM -> Res.string.compressor_medium
+        WarmthLevel.STRONG -> Res.string.compressor_strong
     }
 
 internal fun ReverbPreset.labelRes() =

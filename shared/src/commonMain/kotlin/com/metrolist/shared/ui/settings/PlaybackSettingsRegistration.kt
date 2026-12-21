@@ -16,10 +16,14 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.runtime.Composable
 import com.metrolist.shared.equalizer.CompressorLevel
 import com.metrolist.shared.equalizer.ReverbPreset
+import com.metrolist.shared.equalizer.WarmthLevel
 import com.metrolist.shared.generated.resources.*
 import com.metrolist.shared.generated.resources.compressor
+import com.metrolist.shared.generated.resources.lofi
+import com.metrolist.shared.generated.resources.lofi_description
 import com.metrolist.shared.generated.resources.music_effects_description
 import com.metrolist.shared.generated.resources.reverb
+import com.metrolist.shared.generated.resources.warmth
 import com.metrolist.shared.settings.BufferAhead
 import com.metrolist.shared.settings.KeepScreenOnMode
 import com.metrolist.shared.settings.LoudnessLevel
@@ -230,6 +234,21 @@ internal fun SettingsUiRegistryBuilder.registerPlaybackSettings(host: SharedSett
                     choices = compressorChoices,
                     selectedChoiceId = settings.compressorLevel.toString(),
                 ) { settings.compressorLevel = it.toInt() }
+                val warmthChoices =
+                    WarmthLevel.entries.map { SettingsChoice(it.ordinal.toString(), stringResource(it.labelRes())) }
+                choice(
+                    id = "warmthLevel",
+                    title = stringResource(Res.string.warmth),
+                    valueLabel = warmthChoices.first { it.id == settings.warmthLevel.toString() }.label,
+                    choices = warmthChoices,
+                    selectedChoiceId = settings.warmthLevel.toString(),
+                ) { settings.warmthLevel = it.toInt() }
+                switch(
+                    id = "lofiEffect",
+                    title = stringResource(Res.string.lofi),
+                    description = stringResource(Res.string.lofi_description),
+                    checked = settings.lofiEffect,
+                ) { settings.lofiEffect = it }
                 val reverbChoices =
                     ReverbPreset.entries.map { SettingsChoice(it.ordinal.toString(), stringResource(it.labelRes())) }
                 choice(

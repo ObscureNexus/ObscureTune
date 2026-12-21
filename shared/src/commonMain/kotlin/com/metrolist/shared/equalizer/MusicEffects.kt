@@ -1,9 +1,12 @@
 package com.metrolist.shared.equalizer
 
+import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.exp
 import kotlin.math.log10
 import kotlin.math.pow
+import kotlin.math.roundToInt
+import kotlin.math.tanh
 
 /** How strongly the compressor evens out loud and quiet passages. */
 enum class CompressorLevel(
@@ -38,12 +41,30 @@ enum class ReverbPreset(
     }
 }
 
+/** How hard the soft saturation rounds off the peaks; it adds harmonics and keeps the level of a normal passage. */
+enum class WarmthLevel(
+    val drive: Float,
+) {
+    OFF(0f),
+    LIGHT(1.5f),
+    MEDIUM(2.5f),
+    STRONG(4f),
+    ;
+
+    companion object {
+        fun fromOrdinal(value: Int): WarmthLevel = entries.getOrElse(value) { OFF }
+    }
+}
+
 data class MusicEffectsConfiguration(
     val compressor: CompressorLevel = CompressorLevel.OFF,
     val reverb: ReverbPreset = ReverbPreset.OFF,
     val reverbMixPercent: Int = DEFAULT_REVERB_MIX_PERCENT,
+    val warmth: WarmthLevel = WarmthLevel.OFF,
+    val lofi: Boolean = false,
 ) {
-    val isIdentity: Boolean get() = compressor == CompressorLevel.OFF && reverb == ReverbPreset.OFF
+    val isIdentity: Boolean
+        get() = compressor == CompressorLevel.OFF && reverb == ReverbPreset.OFF && warmth == WarmthLevel.OFF && !lofi
 
     companion object {
         const val DEFAULT_REVERB_MIX_PERCENT = 25
@@ -51,7 +72,7 @@ data class MusicEffectsConfiguration(
 }
 
 /**
- * Compressor, reverb and a closing peak limiter on interleaved 16-bit PCM. The limiter only works while an effect is on, so
+ * Compressor, warmth, lo-fi, reverb and a closing peak limiter on interleaved 16-bit PCM. The limiter only works while an effect is on, so
  * unprocessed playback stays bit-exact.
  */
 class MusicEffects(
@@ -60,14 +81,23 @@ class MusicEffects(
 ) {
     private val reverbLines = Array(channelCount) { ReverbLine(sampleRate, it) }
     private val frameBuffer = FloatArray(channelCount.coerceAtLeast(1))
+    private val lowPassFirst = FloatArray(channelCount.coerceAtLeast(1))
+    private val lowPassSecond = FloatArray(channelCount.coerceAtLeast(1))
+    private val heldSample = FloatArray(channelCount.coerceAtLeast(1))
+    private var holdPosition = 0
     private var compressorEnvelopeDb = 0f
     private var limiterGain = 1f
+    private val lowPassCoefficient = 1f - exp(-2f * PI.toFloat() * LOFI_CUTOFF_HZ / sampleRate)
     private val attackCoefficient = smoothing(COMPRESSOR_ATTACK_SECONDS)
     private val releaseCoefficient = smoothing(COMPRESSOR_RELEASE_SECONDS)
     private val limiterReleaseCoefficient = smoothing(LIMITER_RELEASE_SECONDS)
 
     fun reset() {
         reverbLines.forEach { it.clear() }
+        lowPassFirst.fill(0f)
+        lowPassSecond.fill(0f)
+        heldSample.fill(0f)
+        holdPosition = 0
         compressorEnvelopeDb = 0f
         limiterGain = 1f
     }
@@ -81,6 +111,9 @@ class MusicEffects(
         val compressor = configuration.compressor
         val wet = if (configuration.reverb == ReverbPreset.OFF) 0f else configuration.reverbMixPercent.coerceIn(0, 100) / 100f
         val makeup = 10f.pow(compressor.makeupDb / 20f)
+        val drive = configuration.warmth.drive
+        val warmthMakeup = if (drive > 0f) WARMTH_REFERENCE / saturate(WARMTH_REFERENCE, drive) else 1f
+        val lofi = configuration.lofi
         var frame = 0
         while (frame + channelCount <= count) {
             var peak = 0f
@@ -91,7 +124,9 @@ class MusicEffects(
             }
             var framePeak = 0f
             for (channel in 0 until channelCount) {
-                val dry = samples[frame + channel] / PCM16_SCALE * gain
+                var dry = samples[frame + channel] / PCM16_SCALE * gain
+                if (drive > 0f) dry = saturate(dry, drive) * warmthMakeup
+                if (lofi) dry = crush(dry, channel)
                 var mixed = dry
                 if (wet >
                     0f
@@ -111,8 +146,27 @@ class MusicEffects(
                         ).toInt()
                         .toShort()
             }
+            if (lofi) holdPosition = (holdPosition + 1) % LOFI_HOLD_FRAMES
             frame += channelCount
         }
+    }
+
+    private fun saturate(
+        value: Float,
+        drive: Float,
+    ): Float = tanh(drive * value) / drive
+
+    /** Two low-pass stages, then a sample-and-hold at a lower rate and a coarse quantiser. */
+    private fun crush(
+        value: Float,
+        channel: Int,
+    ): Float {
+        lowPassFirst[channel] += (value - lowPassFirst[channel]) * lowPassCoefficient
+        lowPassSecond[channel] += (lowPassFirst[channel] - lowPassSecond[channel]) * lowPassCoefficient
+        if (holdPosition == 0) {
+            heldSample[channel] = (lowPassSecond[channel] * LOFI_LEVELS).roundToInt() / LOFI_LEVELS
+        }
+        return heldSample[channel]
     }
 
     private fun compressorGain(
@@ -145,6 +199,10 @@ class MusicEffects(
         const val SILENCE_DB = -100f
         const val DRY_DUCKING = 0.5f
         const val WET_GAIN = 0.35f
+        const val WARMTH_REFERENCE = 0.25f
+        const val LOFI_CUTOFF_HZ = 4500f
+        const val LOFI_HOLD_FRAMES = 4
+        const val LOFI_LEVELS = 512f
     }
 }
 

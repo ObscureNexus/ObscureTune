@@ -96,6 +96,8 @@ internal fun List<SettingsGroupRegistration>.prioritized(page: SettingsPageId): 
                         "audioTrackPlaybackParams",
                         "playOverOtherAudio",
                         "compressorLevel",
+                        "warmthLevel",
+                        "lofiEffect",
                         "reverbPreset",
                     )
                 }
