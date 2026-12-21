@@ -700,11 +700,11 @@ class Settings(
     var speedDialArtworkRefreshTimes by blobPreference(SpeedDialArtworkRefreshTimesKey)
     var speedDialSurprisePinned by preference(SpeedDialSurprisePinnedKey, false)
 
-    var showLikedPlaylist by preference(true)
-    var showDownloadedPlaylist by preference(true)
-    var showTopPlaylist by preference(true)
-    var showUploadedPlaylist by preference(true)
-    var showCachedPlaylist by preference(true)
+    var showLikedPlaylist by preference(false)
+    var showDownloadedPlaylist by preference(false)
+    var showTopPlaylist by preference(false)
+    var showUploadedPlaylist by preference(false)
+    var showCachedPlaylist by preference(false)
 
     var songCacheEnabled by preference(true)
     var maxSongCacheSize by preference(1024)
