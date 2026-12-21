@@ -46,6 +46,7 @@ Everything ObscureTune does, in one place. The [README](../README.md) names the 
 - Auto playlists (liked, downloaded, top, uploaded, cached) are off by default.
 - Settings keep help texts behind an info icon in the flat themes. Sliders open when you tap the row, with the reset button beside the slider, and durations read in seconds ("s").
 - Steering-wheel and keyboard keys can be assigned to volume up, volume down and mute (Settings → Car).
+- One switch for the Comments tab instead of two.
 - A split-screen player for narrow windows.
 
 ![Choosing the function of every player button under Display, on a phone](media/phone-display.webp)

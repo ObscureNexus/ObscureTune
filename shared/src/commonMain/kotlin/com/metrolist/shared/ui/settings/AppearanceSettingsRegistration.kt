@@ -600,12 +600,6 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     )
                 }
                 switch(
-                    id = "showComments",
-                    title = stringResource(Res.string.legacy_comments),
-                    description = stringResource(Res.string.legacy_comments_desc),
-                    checked = settings.showComments,
-                ) { settings.showComments = it }
-                switch(
                     id = "commentWriting",
                     title = stringResource(Res.string.comment_writing),
                     description = stringResource(Res.string.comment_writing_desc),

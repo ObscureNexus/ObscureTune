@@ -144,9 +144,14 @@ internal fun AhuPlayerTabsEditor() =
                 Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(tab.label(), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
                     if (tab != PlayerPaneTab.COVER) {
+                        // The Comments tab also has to be on in the settings of the comments themselves, so one switch sets both.
+                        val comments = tab == PlayerPaneTab.COMMENTS
                         ExpressiveSwitch(
-                            checked = tab !in hidden,
-                            onCheckedChange = { shown -> saveHidden(if (shown) hidden - tab else hidden + tab) },
+                            checked = tab !in hidden && (!comments || Settings.shared.showComments),
+                            onCheckedChange = { shown ->
+                                if (comments) Settings.shared.showComments = shown
+                                saveHidden(if (shown) hidden - tab else hidden + tab)
+                            },
                         )
                     }
                     IconButton(
