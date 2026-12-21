@@ -95,6 +95,8 @@ internal fun List<SettingsGroupRegistration>.prioritized(page: SettingsPageId): 
                         "varispeed",
                         "audioTrackPlaybackParams",
                         "playOverOtherAudio",
+                        "compressorLevel",
+                        "reverbPreset",
                     )
                 }
 

@@ -977,7 +977,7 @@ class ExoPlaybackPlayer(
                 Triple(
                     EqualizerProfiles.configuration,
                     Settings.shared.skipSilence to Settings.shared.crossfadeEnabled,
-                    Settings.shared.audioNormalization to Settings.shared.loudnessLevel,
+                    Settings.shared.audioNormalization to Settings.shared.loudnessLevel to Settings.shared.musicEffects,
                 )
             }.combine(AudioSpectrumMeter.hasConsumers) { _, _ -> Unit }
                 .collect { applyAudioPreferences() }
@@ -2058,6 +2058,7 @@ class ExoPlaybackPlayer(
                 AudioOffloadEligibility(
                     equalizer = EqualizerProfiles.configuration,
                     normalizationGain = normalizationGain,
+                    effects = Settings.shared.musicEffects,
                     skipSilence = Settings.shared.skipSilence,
                     speed = parameters.speed,
                     pitch = parameters.pitch,

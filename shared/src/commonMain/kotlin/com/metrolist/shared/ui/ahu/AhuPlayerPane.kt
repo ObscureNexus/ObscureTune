@@ -108,6 +108,7 @@ import com.metrolist.shared.playback.SleepTimerState
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
+import com.metrolist.shared.ui.components.MusicEffectsSheet
 import com.metrolist.shared.ui.components.PlayerPrimaryControls
 import com.metrolist.shared.ui.components.SleepTimerDialog
 import com.metrolist.shared.ui.components.TempoPitchControls
@@ -156,6 +157,7 @@ fun AhuPlayerPane(
             return
         }
     var showAudio by remember { mutableStateOf(false) }
+    var showEffects by remember { mutableStateOf(false) }
     var showSleepTimer by remember { mutableStateOf(false) }
     val videoTabAvailable = Settings.shared.ahuVideoTab && uiState.isVideoAvailable
     var videoSelected by remember(song.id) { mutableStateOf(false) }
@@ -542,6 +544,7 @@ fun AhuPlayerPane(
                                 seekSeconds = seekSeconds,
                                 onSongActions = { showSongActions = true },
                                 onAudio = { showAudio = true },
+                                onEffects = { showEffects = true },
                                 onSleepTimer = { showSleepTimer = true },
                             )
                         // Transport block: left grid, centre at twice the height of the lower buttons, right grid. Every slot is configurable.
@@ -588,6 +591,7 @@ fun AhuPlayerPane(
         }
     }
     if (showSongActions) AhuSongActionsSheet(viewModel = viewModel, onDismiss = { showSongActions = false })
+    if (showEffects) MusicEffectsSheet(onDismiss = { showEffects = false })
     if (showAudio) AhuAudioSheet(viewModel = viewModel, onDismiss = { showAudio = false })
     if (showSleepTimer) AhuSleepTimerDialog(onDismiss = { showSleepTimer = false })
 }
@@ -616,6 +620,7 @@ private class PlayerCellContext(
     val seekSeconds: Int,
     val onSongActions: () -> Unit,
     val onAudio: () -> Unit,
+    val onEffects: () -> Unit,
     val onSleepTimer: () -> Unit,
 )
 
@@ -668,6 +673,7 @@ private fun PlayerCellView(
             AhuCell.SHUFFLE -> viewModel::toggleShuffle
             AhuCell.REPEAT -> viewModel::toggleRepeat
             AhuCell.AUDIO -> context.onAudio
+            AhuCell.EFFECTS -> context.onEffects
             AhuCell.SHARE -> viewModel::shareSong
             AhuCell.SLEEP_TIMER -> context.onSleepTimer
             AhuCell.VIDEO -> viewModel::toggleVideoMode
@@ -681,6 +687,7 @@ private fun PlayerCellView(
             AhuCell.SHUFFLE -> uiState.isShuffleOn
             AhuCell.REPEAT -> uiState.repeatMode != REPEAT_OFF
             AhuCell.AUDIO -> Settings.shared.audioBoostDb > 0f
+            AhuCell.EFFECTS -> !Settings.shared.musicEffects.isIdentity
             AhuCell.SLEEP_TIMER -> sleepState.isActive
             AhuCell.VIDEO -> uiState.isVideoModeActive
             AhuCell.DOWNLOAD -> downloaded

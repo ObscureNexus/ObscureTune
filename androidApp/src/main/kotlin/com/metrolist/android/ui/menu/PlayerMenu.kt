@@ -75,6 +75,7 @@ import com.metrolist.shared.generated.resources.disliked_song
 import com.metrolist.shared.generated.resources.download_not_found
 import com.metrolist.shared.generated.resources.equalizer
 import com.metrolist.shared.generated.resources.listen_together
+import com.metrolist.shared.generated.resources.music_effects
 import com.metrolist.shared.generated.resources.music_video_quality_auto
 import com.metrolist.shared.generated.resources.music_video_quality_resolution
 import com.metrolist.shared.generated.resources.music_video_resolution
@@ -113,6 +114,7 @@ import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.AhuSleepTimerDialog
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.ahu.ahuRounded
+import com.metrolist.shared.ui.components.MusicEffectsSheet
 import com.metrolist.shared.ui.components.PlayerMenuAction
 import com.metrolist.shared.ui.components.PlayerMenuActionGroup
 import com.metrolist.shared.ui.components.PlayerMenuPrimaryActions
@@ -249,6 +251,11 @@ fun PlayerMenu(
                     }
                 },
         )
+        if (!isTv) return
+    }
+    var showEffects by remember { mutableStateOf(false) }
+    if (showEffects) {
+        MusicEffectsSheet(onDismiss = { if (isTv) showEffects = false else onDismiss() })
         if (!isTv) return
     }
     if (showSleepTimer) {
@@ -646,6 +653,18 @@ fun PlayerMenu(
                                                 }
                                             }),
                                             tempoPitchMenuAction(Settings.shared.varispeed) { showPlaybackSpeed = true },
+                                            PlayerMenuAction(
+                                                icon = MetrolistIcons.Outlined.AutoAwesome,
+                                                title = stringResource(Res.string.music_effects),
+                                                selected = !Settings.shared.musicEffects.isIdentity,
+                                                onClick = {
+                                                    if (isTv) {
+                                                        showEffects = true
+                                                    } else {
+                                                        coroutineScope.launch { if (menuSheetState.hide()) showEffects = true }
+                                                    }
+                                                },
+                                            ),
                                             PlayerMenuAction(
                                                 icon = MetrolistIcons.Outlined.Bedtime,
                                                 title = stringResource(Res.string.sleep_timer),

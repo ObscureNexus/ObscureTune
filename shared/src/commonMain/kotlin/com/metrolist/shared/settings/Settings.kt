@@ -202,6 +202,9 @@ import com.metrolist.shared.constants.VideoViewerVisibleKey
 import com.metrolist.shared.constants.VoiceSearchEnabledKey
 import com.metrolist.shared.constants.YouTubeCanvasModeKey
 import com.metrolist.shared.constants.YouTubeCanvasQualityKey
+import com.metrolist.shared.equalizer.CompressorLevel
+import com.metrolist.shared.equalizer.MusicEffectsConfiguration
+import com.metrolist.shared.equalizer.ReverbPreset
 import com.metrolist.shared.model.CollectionSort
 import com.metrolist.shared.model.LyricsProvider
 import com.metrolist.shared.model.PlaylistPickerSort
@@ -485,6 +488,17 @@ class Settings(
 
     /** Play without taking audio focus, so music from other apps keeps playing and mixes with ours. */
     var playOverOtherAudio by preference(PlayOverOtherAudioKey, false)
+    var compressorLevel by preference(0)
+    var reverbPreset by preference(0)
+    var reverbMixPercent by preference(MusicEffectsConfiguration.DEFAULT_REVERB_MIX_PERCENT)
+
+    val musicEffects: MusicEffectsConfiguration
+        get() =
+            MusicEffectsConfiguration(
+                CompressorLevel.fromOrdinal(compressorLevel),
+                ReverbPreset.fromOrdinal(reverbPreset),
+                reverbMixPercent,
+            )
     var equalizerProfilesJson by preference(EqualizerProfilesJsonKey, "")
     var equalizerCurrentProfileJson by preference(EqualizerCurrentProfileJsonKey, "")
     var equalizerActiveProfileId by preference(EqualizerActiveProfileIdKey, "")

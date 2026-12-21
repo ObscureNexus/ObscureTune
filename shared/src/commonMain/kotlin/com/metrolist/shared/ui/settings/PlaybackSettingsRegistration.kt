@@ -14,12 +14,18 @@ package com.metrolist.shared.ui.settings
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.runtime.Composable
+import com.metrolist.shared.equalizer.CompressorLevel
+import com.metrolist.shared.equalizer.ReverbPreset
 import com.metrolist.shared.generated.resources.*
+import com.metrolist.shared.generated.resources.compressor
+import com.metrolist.shared.generated.resources.music_effects_description
+import com.metrolist.shared.generated.resources.reverb
 import com.metrolist.shared.settings.BufferAhead
 import com.metrolist.shared.settings.KeepScreenOnMode
 import com.metrolist.shared.settings.LoudnessLevel
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.ahu.Legacy
+import com.metrolist.shared.ui.components.labelRes
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.utils.formatPlaybackPitch
 import com.metrolist.shared.utils.formatPlaybackSpeed
@@ -214,6 +220,25 @@ internal fun SettingsUiRegistryBuilder.registerPlaybackSettings(host: SharedSett
                     description = stringResource(Res.string.play_over_other_audio_description),
                     checked = settings.playOverOtherAudio,
                 ) { settings.playOverOtherAudio = it }
+                val compressorChoices =
+                    CompressorLevel.entries.map { SettingsChoice(it.ordinal.toString(), stringResource(it.labelRes())) }
+                choice(
+                    id = "compressorLevel",
+                    title = stringResource(Res.string.compressor),
+                    description = stringResource(Res.string.music_effects_description),
+                    valueLabel = compressorChoices.first { it.id == settings.compressorLevel.toString() }.label,
+                    choices = compressorChoices,
+                    selectedChoiceId = settings.compressorLevel.toString(),
+                ) { settings.compressorLevel = it.toInt() }
+                val reverbChoices =
+                    ReverbPreset.entries.map { SettingsChoice(it.ordinal.toString(), stringResource(it.labelRes())) }
+                choice(
+                    id = "reverbPreset",
+                    title = stringResource(Res.string.reverb),
+                    valueLabel = reverbChoices.first { it.id == settings.reverbPreset.toString() }.label,
+                    choices = reverbChoices,
+                    selectedChoiceId = settings.reverbPreset.toString(),
+                ) { settings.reverbPreset = it.toInt() }
             }
             if (host.platform == SettingsPlatform.DESKTOP) {
                 val playbackSpeed = host.playbackSpeedOverride ?: settings.playbackSpeed
