@@ -12,3 +12,4 @@ Search ignores diacritics.
 Adding songs to a playlist keeps the sheet open, with preview play buttons and the suggestions as a source.
 Music effects: compressor, warmth, lo-fi, reverb and a limiter (player menu, player button, Playback).
 First setup: the theme step offers colours from the cover and the light variant, and a new step sets the player buttons.
+The last player button defaults to music effects instead of volume boost; saved choices stay as they are.

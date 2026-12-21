@@ -102,7 +102,7 @@ object AhuPlayerCells {
     const val SLOTS = 10
     const val CENTER_SLOT = 2
     private val defaultTransport = listOf(AhuCell.PREVIOUS, AhuCell.REWIND, AhuCell.PLAY_PAUSE, AhuCell.NEXT, AhuCell.FORWARD)
-    private val defaultRow = listOf(AhuCell.RADIO, AhuCell.SONG_ACTIONS, AhuCell.SHUFFLE, AhuCell.REPEAT, AhuCell.AUDIO)
+    private val defaultRow = listOf(AhuCell.RADIO, AhuCell.SONG_ACTIONS, AhuCell.SHUFFLE, AhuCell.REPEAT, AhuCell.EFFECTS)
     private val defaults = defaultTransport + defaultRow
 
     fun current(): List<AhuCell> {
