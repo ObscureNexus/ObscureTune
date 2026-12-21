@@ -80,44 +80,6 @@ internal fun List<SettingsGroupRegistration>.prioritized(page: SettingsPageId): 
                     )
                 }
 
-                SettingsPageId.PLAYER to "audio" -> {
-                    listOf(
-                        "audioQuality",
-                        "audioQualityMobile",
-                        "seekDuration",
-                        "playbackSpeed",
-                        "sponsorBlockEnabled",
-                        "skipSilence",
-                        "skipSilenceInstant",
-                        "autoSkipOnError",
-                        "keepPausedOnSongChange",
-                        "playbackPitch",
-                        "varispeed",
-                        "audioTrackPlaybackParams",
-                        "playOverOtherAudio",
-                        "compressorLevel",
-                        "warmthLevel",
-                        "lofiEffect",
-                        "reverbPreset",
-                    )
-                }
-
-                SettingsPageId.PLAYER to "queue" -> {
-                    listOf(
-                        "autoLoadMore",
-                        "classicRecommendations",
-                        "autoDownloadOnLike",
-                        "autoDownloadSavedCollections",
-                        "downloadWifiOnly",
-                        "persistentQueue",
-                        "promptContinuePlayback",
-                        "rememberShuffleRepeat",
-                        "persistentShuffle",
-                        "legacyShuffle",
-                        "preventDuplicates",
-                    )
-                }
-
                 SettingsPageId.CONTENT to "localization" -> {
                     listOf("appLanguage", "contentLanguage", "contentCountry")
                 }

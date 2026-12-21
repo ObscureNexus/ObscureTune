@@ -20,3 +20,4 @@ Settings: help texts sit behind an info icon, sliders stay closed until you tap 
 Car: steering-wheel and keyboard keys can be assigned to volume up, volume down and mute.
 The Comments tab has one switch instead of two.
 First setup offers "Write comments".
+Playback settings are grouped by topic.

@@ -48,6 +48,7 @@ Everything ObscureTune does, in one place. The [README](../README.md) names the 
 - Steering-wheel and keyboard keys can be assigned to volume up, volume down and mute (Settings → Car).
 - One switch for the Comments tab instead of two.
 - First setup can switch on comment writing.
+- Playback settings are grouped into audio quality, behaviour, speed and pitch, sound, effects, crossfade, queue and cast.
 - A split-screen player for narrow windows.
 
 ![Choosing the function of every player button under Display, on a phone](media/phone-display.webp)

@@ -6,9 +6,17 @@ import com.metrolist.shared.generated.resources.ahu_group_network
 import com.metrolist.shared.generated.resources.ahu_keys_title
 import com.metrolist.shared.generated.resources.ahu_player_buttons
 import com.metrolist.shared.generated.resources.ahu_player_tabs
+import com.metrolist.shared.generated.resources.audio_quality
+import com.metrolist.shared.generated.resources.crossfade
 import com.metrolist.shared.generated.resources.downloads
 import com.metrolist.shared.generated.resources.driving_group
+import com.metrolist.shared.generated.resources.general
+import com.metrolist.shared.generated.resources.music_effects
+import com.metrolist.shared.generated.resources.playback_group_behaviour
+import com.metrolist.shared.generated.resources.playback_group_speed
 import com.metrolist.shared.generated.resources.privacy_statement_title
+import com.metrolist.shared.generated.resources.queue
+import com.metrolist.shared.generated.resources.settings_cast_title
 import com.metrolist.shared.generated.resources.settings_data_description
 import com.metrolist.shared.generated.resources.settings_data_title
 import com.metrolist.shared.generated.resources.settings_display_description
@@ -17,6 +25,7 @@ import com.metrolist.shared.generated.resources.settings_driving_description
 import com.metrolist.shared.generated.resources.settings_driving_title
 import com.metrolist.shared.generated.resources.settings_playback
 import com.metrolist.shared.generated.resources.settings_playback_description
+import com.metrolist.shared.generated.resources.settings_sound
 import com.metrolist.shared.generated.resources.settings_ytm_description
 import com.metrolist.shared.generated.resources.youtube_music
 import com.metrolist.shared.ui.ahu.AhuKeyBindingsEditor
@@ -57,6 +66,42 @@ private val DRIVING_ITEM_IDS =
         "bufferAhead",
     )
 
+/** The groups of the playback page, in order, with the options each one holds; options not listed here stay in a general group at the end. */
+private val PLAYBACK_GROUPS =
+    listOf(
+        "quality" to listOf("audioQuality", "audioQualityMobile", "downloadAudioQuality"),
+        "behaviour" to
+            listOf(
+                "seekDuration",
+                "seekExtraSeconds",
+                "skipSilence",
+                "skipSilenceInstant",
+                "autoSkipOnError",
+                "keepPausedOnSongChange",
+                "playOverOtherAudio",
+                "stopOnTaskClear",
+                "sponsorBlockEnabled",
+            ),
+        "speed" to listOf("playbackSpeed", "playbackPitch", "varispeed", "audioTrackPlaybackParams"),
+        "sound" to listOf("audioNormalization", "loudnessLevel", "equalizer"),
+        "effects" to listOf("compressorLevel", "warmthLevel", "lofiEffect", "reverbPreset"),
+        "crossfade" to listOf("crossfadeEnabled", "crossfadeDuration", "crossfadeGapless"),
+        "queue" to
+            listOf(
+                "playNextInOrder",
+                "legacyShuffle",
+                "spreadShuffle",
+                "persistentShuffle",
+                "rememberShuffleRepeat",
+                "persistentQueue",
+                "promptContinuePlayback",
+                "preventDuplicates",
+                "autoLoadMore",
+                "classicRecommendations",
+            ),
+        "cast" to listOf("castEnabled", "castVolumeStep"),
+    )
+
 /** Download and sync options of the playback page; the data page shows them as one group. */
 private val DOWNLOAD_ITEM_IDS = listOf("downloadWifiOnly", "autoDownloadOnLike", "autoDownloadSavedCollections", "prefetchPlaylists")
 
@@ -87,6 +132,18 @@ internal fun organizeSettingsRegistry(registry: SettingsUiRegistry): SettingsUiR
     val privacyStatementTitle = stringResource(Res.string.privacy_statement_title)
     val downloadsTitle = stringResource(Res.string.downloads)
     val networkTitle = stringResource(Res.string.ahu_group_network)
+    val playbackGroupTitles =
+        mapOf(
+            "quality" to stringResource(Res.string.audio_quality),
+            "behaviour" to stringResource(Res.string.playback_group_behaviour),
+            "speed" to stringResource(Res.string.playback_group_speed),
+            "sound" to stringResource(Res.string.settings_sound),
+            "effects" to stringResource(Res.string.music_effects),
+            "crossfade" to stringResource(Res.string.crossfade),
+            "queue" to stringResource(Res.string.queue),
+            "cast" to stringResource(Res.string.settings_cast_title),
+        )
+    val generalTitle = stringResource(Res.string.general)
 
     val pages = registry.pages.associateBy { it.id }.toMutableMap()
 
@@ -227,7 +284,19 @@ internal fun organizeSettingsRegistry(registry: SettingsUiRegistry): SettingsUiR
         val groups = if (tabsAt >= 0) it.groups.take(tabsAt) + buttons + tabs + it.groups.drop(tabsAt) else it.groups + buttons + tabs
         pages[it.id] = it.copy(title = displayTitle, subtitle = displaySubtitle, groups = groups)
     }
-    pages[SettingsPageId.PLAYER]?.let { pages[it.id] = it.copy(title = playbackTitle, subtitle = playbackSubtitle) }
+    pages[SettingsPageId.PLAYER]?.let { page ->
+        val items = page.groups.flatMap { it.items }
+        val grouped =
+            PLAYBACK_GROUPS.mapNotNull { (id, ids) ->
+                val members = ids.mapNotNull { itemId -> items.firstOrNull { it.id == itemId } }
+                SettingsGroupRegistration(id, playbackGroupTitles.getValue(id), items = members).takeIf { members.isNotEmpty() }
+            }
+        val placed = PLAYBACK_GROUPS.flatMap { it.second }.toSet()
+        val others = items.filter { it.id !in placed }
+        val groups =
+            grouped + listOfNotNull(SettingsGroupRegistration("general", generalTitle, items = others).takeIf { others.isNotEmpty() })
+        pages[page.id] = page.copy(title = playbackTitle, subtitle = playbackSubtitle, groups = groups)
+    }
 
     // Storage and backup are reached through the data page; they no longer stand on the start page.
     val rootPages = ROOT_ORDER.filter { it in pages }
