@@ -3086,6 +3086,8 @@
     <string name="reverb_hall">Hall</string>
     <string name="reverb_plate">Plate</string>
     <string name="warmth">Warmth</string>
+    <string name="playback_group_behaviour">Behaviour</string>
+    <string name="playback_group_speed">Speed and pitch</string>
     <string name="lofi">Lo-fi</string>
     <string name="lofi_description">Muffled highs and a coarse, low-resolution sound</string>
     <!-- Translators: Heading for persistent shuffle in the settings. -->
