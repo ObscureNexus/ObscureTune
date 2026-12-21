@@ -36,6 +36,8 @@ import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
@@ -47,7 +49,7 @@ import org.jetbrains.compose.resources.stringResource
  * Seek bar as one framed block: the frame slowly fills with the accent as the track plays, and the elapsed and
  * remaining times sit inside it. The text is drawn twice, each copy clipped to its own side of the fill edge, in the
  * content colour on the empty part and in the accent's own content colour on the filled part, so both stay readable. Its height equals a regular button.
- * A tap or a drag seeks.
+ * A tap or a drag seeks. A [title] is drawn between the two times.
  */
 @Composable
 fun AhuSeekFrame(
@@ -57,6 +59,7 @@ fun AhuSeekFrame(
     isLive: Boolean,
     modifier: Modifier = Modifier,
     height: Dp = Ahu.MIN_TOUCH_DP.dp,
+    title: String? = null,
 ) {
     val position by viewModel.currentPosition.collectAsState()
     var dragFraction by remember(songId) { mutableStateOf<Float?>(null) }
@@ -109,6 +112,7 @@ fun AhuSeekFrame(
         SeekTimes(
             elapsed,
             remaining,
+            title,
             onEmpty,
             Modifier.fillMaxSize().drawWithContent {
                 clipRect(left = size.width * fraction, top = 0f, right = size.width, bottom = size.height) {
@@ -119,6 +123,7 @@ fun AhuSeekFrame(
         SeekTimes(
             elapsed,
             remaining,
+            title,
             onFill,
             Modifier.fillMaxSize().drawWithContent {
                 clipRect(left = 0f, top = 0f, right = size.width * fraction, bottom = size.height) {
@@ -133,12 +138,25 @@ fun AhuSeekFrame(
 private fun SeekTimes(
     elapsed: String,
     remaining: String,
+    title: String?,
     color: Color,
     modifier: Modifier,
 ) {
     Row(modifier.padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(elapsed, color = color, style = MaterialTheme.typography.titleMedium)
-        Box(Modifier.weight(1f))
+        if (title != null) {
+            Text(
+                title,
+                color = color,
+                style = MaterialTheme.typography.bodyLarge,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.weight(1f).padding(horizontal = 12.dp),
+            )
+        } else {
+            Box(Modifier.weight(1f))
+        }
         Text(remaining, color = color, style = MaterialTheme.typography.titleMedium)
     }
 }

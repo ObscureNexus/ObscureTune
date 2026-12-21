@@ -18,6 +18,8 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.metrolist.shared.generated.resources.*
+import com.metrolist.shared.generated.resources.ahu_title_in_seek_bar
+import com.metrolist.shared.generated.resources.ahu_title_in_seek_bar_desc
 import com.metrolist.shared.generated.resources.lite_mode
 import com.metrolist.shared.generated.resources.lite_mode_desc
 import com.metrolist.shared.settings.AnimatedCoverResolution
@@ -599,6 +601,12 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                         description = stringResource(Res.string.settings_mini_player_overview),
                     )
                 }
+                switch(
+                    id = "ahuTitleInSeekBar",
+                    title = stringResource(Res.string.ahu_title_in_seek_bar),
+                    description = stringResource(Res.string.ahu_title_in_seek_bar_desc),
+                    checked = settings.ahuTitleInSeekBar,
+                ) { settings.ahuTitleInSeekBar = it }
                 switch(
                     id = "commentWriting",
                     title = stringResource(Res.string.comment_writing),

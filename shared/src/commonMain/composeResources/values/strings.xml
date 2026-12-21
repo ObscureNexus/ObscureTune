@@ -722,6 +722,8 @@
     <string name="legacy_sponsorblock">SponsorBlock</string>
     <string name="legacy_sponsorblock_desc">Skip sponsor segments in podcasts</string>
     <string name="ahu_seek_bar">Playback position</string>
+    <string name="ahu_title_in_seek_bar">Title in the seek bar</string>
+    <string name="ahu_title_in_seek_bar_desc">Shows title and artist inside the seek bar instead of in a frame of their own. The artist link is not available then</string>
     <string name="ahu_audio">Sound</string>
     <string name="volume_boost">Volume boost</string>
     <string name="ahu_player_empty">Nothing is playing.</string>

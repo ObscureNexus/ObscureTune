@@ -49,6 +49,7 @@ Everything ObscureTune does, in one place. The [README](../README.md) names the 
 - One switch for the Comments tab instead of two.
 - First setup can switch on comment writing.
 - Playback settings are grouped into audio quality, behaviour, speed and pitch, sound, effects, crossfade, queue and cast.
+- Title and artist can be drawn inside the seek bar between the elapsed and remaining time instead of in a frame of their own (Display → Player); the artist link is not available then.
 - A split-screen player for narrow windows.
 
 ![Choosing the function of every player button under Display, on a phone](media/phone-display.webp)

@@ -21,3 +21,4 @@ Car: steering-wheel and keyboard keys can be assigned to volume up, volume down 
 The Comments tab has one switch instead of two.
 First setup offers "Write comments".
 Playback settings are grouped by topic.
+Player: title and artist can sit inside the seek bar instead of a frame of their own (Display).

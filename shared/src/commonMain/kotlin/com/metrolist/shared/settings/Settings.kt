@@ -397,6 +397,9 @@ class Settings(
     var ahuPlayerCells by preference("")
     var ahuPlayerBottomRow by preference(true)
     var ahuPlayerSecondRow by preference(false)
+
+    /** Title and artist inside the seek bar instead of a frame of their own. */
+    var ahuTitleInSeekBar by preference(false)
     var offlineMode by preference(false)
     var playNextInOrder by preference(false)
     var listDensity by preference(ListDensity.STANDARD)

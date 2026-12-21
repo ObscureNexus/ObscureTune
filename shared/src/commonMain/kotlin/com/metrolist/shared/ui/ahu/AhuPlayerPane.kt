@@ -455,7 +455,9 @@ fun AhuPlayerPane(
                 AnimatedVisibility(visible = !maximized, enter = slideIn, exit = slideOut) {
                     Column {
                         // On a small display the queue tab needs the room; the running song is highlighted in the list anyway.
-                        if (!(compact && tab == PlayerPaneTab.QUEUE) && tight) {
+                        val titleInSeekBar = Settings.shared.ahuTitleInSeekBar
+                        val showTitleFrame = !titleInSeekBar && !(compact && tab == PlayerPaneTab.QUEUE)
+                        if (showTitleFrame && tight) {
                             val muted = SpanStyle(color = MaterialTheme.colorScheme.onSurfaceVariant)
                             Text(
                                 text =
@@ -489,7 +491,7 @@ fun AhuPlayerPane(
                                         .ahuEdges(MaterialTheme.colorScheme.outline, top = true)
                                         .padding(horizontal = AhuSpacing.M, vertical = AhuSpacing.S),
                             )
-                        } else if (!(compact && tab == PlayerPaneTab.QUEUE)) {
+                        } else if (showTitleFrame) {
                             // A line above the title frame separates it from the cover, like the lines around the seek bar.
                             Column(
                                 Modifier
@@ -534,6 +536,13 @@ fun AhuPlayerPane(
                             songId = song.id,
                             isLive = uiState.isResourceLive,
                             height = cellHeight,
+                            title =
+                                if (Settings.shared.ahuTitleInSeekBar) {
+                                    listOfNotNull(song.title, song.artists.joinToString(", ") { it.name }.takeIf { it.isNotBlank() })
+                                        .joinToString("  ·  ")
+                                } else {
+                                    null
+                                },
                         )
                         val cells = AhuPlayerCells.current()
                         val cellContext =
