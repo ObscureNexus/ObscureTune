@@ -19,9 +19,12 @@ import com.metrolist.shared.generated.resources.ahu_nav_left
 import com.metrolist.shared.generated.resources.ahu_nav_right
 import com.metrolist.shared.generated.resources.ahu_nav_select
 import com.metrolist.shared.generated.resources.ahu_nav_up
+import com.metrolist.shared.generated.resources.ahu_volume_down
+import com.metrolist.shared.generated.resources.ahu_volume_up
 import com.metrolist.shared.generated.resources.menu_seek_backward
 import com.metrolist.shared.generated.resources.menu_seek_forward
 import com.metrolist.shared.generated.resources.music_effects
+import com.metrolist.shared.generated.resources.mute
 import com.metrolist.shared.generated.resources.next
 import com.metrolist.shared.generated.resources.play
 import com.metrolist.shared.generated.resources.playback_speed
@@ -167,9 +170,15 @@ enum class AhuAction(
     RADIO(Res.string.start_radio),
     SHUFFLE(Res.string.shuffle),
     REPEAT(Res.string.repeat),
+    VOLUME_UP(Res.string.ahu_volume_up),
+    VOLUME_DOWN(Res.string.ahu_volume_down),
+    MUTE(Res.string.mute),
     ;
 
     val isNavigation: Boolean get() = name.startsWith("NAV_")
+
+    /** Whether holding the key keeps repeating the action. */
+    val repeats: Boolean get() = this == VOLUME_UP || this == VOLUME_DOWN
 }
 
 /** Key codes are Android's: W, A, S, D, E and Q by default. Bindings are stored as `keyCode:ACTION;…`. */

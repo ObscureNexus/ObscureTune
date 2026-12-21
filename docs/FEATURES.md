@@ -45,6 +45,7 @@ Everything ObscureTune does, in one place. The [README](../README.md) names the 
 - A performance mode (Display) for weak head units and older phones: no animated covers, no screen transitions, no loading shimmer, and fewer covers kept in memory, decoded in 16 bit (the image part applies after a restart). Other animations, such as sheets and the seek bar, stay.
 - Auto playlists (liked, downloaded, top, uploaded, cached) are off by default.
 - Settings keep help texts behind an info icon in the flat themes. Sliders open when you tap the row, with the reset button beside the slider, and durations read in seconds ("s").
+- Steering-wheel and keyboard keys can be assigned to volume up, volume down and mute (Settings → Car).
 - A split-screen player for narrow windows.
 
 ![Choosing the function of every player button under Display, on a phone](media/phone-display.webp)

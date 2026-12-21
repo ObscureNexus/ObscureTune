@@ -4977,6 +4977,8 @@
     <string name="ahu_nav_right">Move right</string>
     <string name="ahu_nav_select">Select</string>
     <string name="ahu_nav_back">Back</string>
+    <string name="ahu_volume_up">Volume up</string>
+    <string name="ahu_volume_down">Volume down</string>
     <string name="sd_card_audio_storage">SD card (app storage)</string>
     <string name="sd_card_audio_storage_desc">Store audio on removable storage. Downloads are moved when this is selected; existing cache stays until evicted. Android deletes these files when the app is uninstalled. Keep the card inserted for offline playback.</string>
     <string name="playlist_folders">Playlist folders</string>

@@ -24,7 +24,7 @@ internal object AhuKeyDispatch {
         val action = AhuKeyBindings.actionFor(event.keyCode) ?: return pass(event)
         if (event.isTextKey() && pass(event)) return true
         if (action.isNavigation) return pass(event.asNavigation(action))
-        if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) AhuActionBus.emit(action)
+        if (event.action == KeyEvent.ACTION_DOWN && (event.repeatCount == 0 || action.repeats)) AhuActionBus.emit(action)
         return true
     }
 

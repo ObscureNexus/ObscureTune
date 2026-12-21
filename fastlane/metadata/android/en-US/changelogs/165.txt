@@ -17,3 +17,4 @@ Player buttons: the bottom row can be hidden, and a second row of five buttons c
 Auto playlists (liked, downloaded, top, uploaded, cached) are off by default; ones you never switched stay hidden after the update.
 "Lite mode" is now "Performance mode".
 Settings: help texts sit behind an info icon, sliders stay closed until you tap the row, and seconds read "s".
+Car: steering-wheel and keyboard keys can be assigned to volume up, volume down and mute.
