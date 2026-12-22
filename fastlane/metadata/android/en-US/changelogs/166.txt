@@ -1,1 +1,2 @@
 Pull to refresh and the remaining spinners use the turning logo.
+The notification symbol and the welcome page show the current logo instead of the old one.
