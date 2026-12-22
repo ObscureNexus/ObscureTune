@@ -89,6 +89,7 @@ import com.metrolist.shared.repository.LyricsEditorAutosave
 import com.metrolist.shared.repository.LyricsRepository
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.BasicAlertDialog
+import com.metrolist.shared.ui.components.LoadingIndicator
 import com.metrolist.shared.ui.components.PopupVisibility
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.playback.LocalPlaybackController
@@ -339,7 +340,7 @@ fun LyricsEditorScreen(
         ) { padding ->
             Column(Modifier.fillMaxSize().padding(padding)) {
                 if (!ready) {
-                    CircularProgressIndicator()
+                    LoadingIndicator()
                 } else {
                     if (failed) {
                         Text(

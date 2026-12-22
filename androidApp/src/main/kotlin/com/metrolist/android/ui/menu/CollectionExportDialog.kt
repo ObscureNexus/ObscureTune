@@ -46,6 +46,7 @@ import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.BasicAlertDialog
+import com.metrolist.shared.ui.components.LoadingIndicator
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.utils.CollectionExportFormat
 import kotlinx.coroutines.Dispatchers
@@ -116,7 +117,7 @@ fun CollectionExportDialog(
                     horizontalArrangement = Arrangement.spacedBy(16.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    CircularWavyProgressIndicator()
+                    LoadingIndicator()
                     Text(stringResource(Res.string.exporting_collection, title), style = MaterialTheme.typography.titleLarge)
                 }
             }
