@@ -410,7 +410,7 @@ internal fun TabletPlayerContent(
                                             .artworkSwipe(
                                                 enabled = artworkSwipeEnabled,
                                                 sensitivity = artworkSwipeSensitivity,
-                                                onPrevious = viewModel::previous,
+                                                onPrevious = viewModel::previousFromSwipe,
                                                 onNext = viewModel::next,
                                             ).artworkSeekGestures(
                                                 seekEnabled = !isListenTogetherGuest,
@@ -1251,7 +1251,7 @@ internal fun LandscapePlayerContent(
                                                 .artworkSwipe(
                                                     enabled = artworkSwipeEnabled,
                                                     sensitivity = artworkSwipeSensitivity,
-                                                    onPrevious = viewModel::previous,
+                                                    onPrevious = viewModel::previousFromSwipe,
                                                     onNext = viewModel::next,
                                                 ).artworkSeekGestures(
                                                     seekEnabled = !isListenTogetherGuest,
@@ -1267,7 +1267,7 @@ internal fun LandscapePlayerContent(
                                                 .artworkSwipe(
                                                     enabled = artworkSwipeEnabled,
                                                     sensitivity = artworkSwipeSensitivity,
-                                                    onPrevious = viewModel::previous,
+                                                    onPrevious = viewModel::previousFromSwipe,
                                                     onNext = viewModel::next,
                                                 ).artworkSeekGestures(
                                                     seekEnabled = !isListenTogetherGuest,

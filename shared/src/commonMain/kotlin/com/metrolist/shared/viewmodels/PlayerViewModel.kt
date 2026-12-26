@@ -1120,6 +1120,13 @@ class PlayerViewModel(
         playerConnection.skipToPrevious()
     }
 
+    // previous() restarts the current song once playback is past the restart point; a swipe always goes back a track.
+    fun previousFromSwipe() {
+        val state = uiState.value
+        val entryKey = state.queueEntryKeys.getOrNull(state.currentQueueIndex - 1)
+        if (entryKey != null) playQueueEntry(entryKey) else previous()
+    }
+
     fun playQueueEntry(entryKey: Long) {
         playerConnection.skipToQueueEntry(entryKey)
     }

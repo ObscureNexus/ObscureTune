@@ -1800,7 +1800,7 @@ fun PlayerScreen(
                                                             .artworkSwipe(
                                                                 enabled = artworkSwipeEnabled,
                                                                 sensitivity = Settings.shared.swipeSensitivity,
-                                                                onPrevious = viewModel::previous,
+                                                                onPrevious = viewModel::previousFromSwipe,
                                                                 onNext = viewModel::next,
                                                             ).artworkSeekGestures(
                                                                 seekEnabled = !isListenTogetherGuest,

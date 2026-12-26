@@ -59,7 +59,7 @@ internal fun Modifier.ahuCoverGestures(viewModel: PlayerViewModel): Modifier {
                 },
                 onDragEnd = {
                     if (abs(dx) > abs(dy) && abs(dx) > skipDistance) {
-                        if (dx < 0) viewModel.next() else viewModel.previous()
+                        if (dx < 0) viewModel.next() else viewModel.previousFromSwipe()
                     }
                 },
             )
