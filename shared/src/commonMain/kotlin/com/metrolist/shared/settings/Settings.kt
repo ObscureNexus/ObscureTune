@@ -1566,6 +1566,8 @@ class Settings(
                     "syncDeclinedStamp",
                     "syncLastExport",
                     "lastUpdateCheckTime",
+                    UpdateInstallMethodKey,
+                    AutoInstallUpdatesKey,
                     DevtoolsPlaybackClientKey,
                     DevtoolsBenchmarkClientsKey,
                     DesktopRenderBackendKey,
