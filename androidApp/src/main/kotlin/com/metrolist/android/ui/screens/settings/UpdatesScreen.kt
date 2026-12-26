@@ -84,6 +84,7 @@ import com.metrolist.shared.generated.resources.crash_updates_checking
 import com.metrolist.shared.generated.resources.crash_updates_date
 import com.metrolist.shared.generated.resources.crash_updates_digest_failed
 import com.metrolist.shared.generated.resources.crash_updates_download_failed
+import com.metrolist.shared.generated.resources.crash_updates_downloading_title
 import com.metrolist.shared.generated.resources.crash_updates_error
 import com.metrolist.shared.generated.resources.crash_updates_force_install
 import com.metrolist.shared.generated.resources.crash_updates_install
@@ -112,6 +113,7 @@ import com.metrolist.shared.generated.resources.updates_checking
 import com.metrolist.shared.generated.resources.updates_date
 import com.metrolist.shared.generated.resources.updates_digest_failed
 import com.metrolist.shared.generated.resources.updates_download_failed
+import com.metrolist.shared.generated.resources.updates_downloading_title
 import com.metrolist.shared.generated.resources.updates_error
 import com.metrolist.shared.generated.resources.updates_force_install
 import com.metrolist.shared.generated.resources.updates_install
@@ -491,7 +493,8 @@ fun UpdateDetailsScreen(
 
     val current = state
     val release = current.release
-    val installing = current is AppUpdateState.Downloading || (current as? AppUpdateState.Downloaded)?.installing == true
+    val downloading = current is AppUpdateState.Downloading
+    val installing = (current as? AppUpdateState.Downloaded)?.installing == true
     val title =
         when {
             current is AppUpdateState.Error -> {
@@ -524,6 +527,10 @@ fun UpdateDetailsScreen(
                         stringResource(if (crashRecovery) Res.string.crash_updates_error else Res.string.updates_error)
                     }
                 }
+            }
+
+            downloading -> {
+                stringResource(if (crashRecovery) Res.string.crash_updates_downloading_title else Res.string.updates_downloading_title)
             }
 
             installing -> {
@@ -677,14 +684,14 @@ fun UpdateDetailsScreen(
             ) {
                 Text(title, style = MaterialTheme.typography.headlineLarge)
 
-                if (installing || current is AppUpdateState.Checking) {
+                if (downloading || installing || current is AppUpdateState.Checking) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         if (current is AppUpdateState.Downloading) {
                             LinearWavyProgressIndicator(progress = { current.progress / 100f }, modifier = Modifier.fillMaxWidth())
                         } else {
                             LinearWavyProgressIndicator(modifier = Modifier.fillMaxWidth())
                         }
-                        if (installing) {
+                        if (downloading || installing) {
                             Text(
                                 text =
                                     stringResource(
