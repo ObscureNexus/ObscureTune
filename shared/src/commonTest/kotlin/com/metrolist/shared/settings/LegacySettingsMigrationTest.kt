@@ -10,6 +10,7 @@ import com.metrolist.shared.model.SortDirection
 import com.russhwolf.settings.MapSettings
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import com.russhwolf.settings.Settings as KmpSettings
@@ -146,6 +147,33 @@ class LegacySettingsMigrationTest {
         settings.restoreBackupSettingsSnapshot(snapshot)
         assertEquals("SYSTEM_DEFAULT", settings.contentLanguage)
         assertEquals("null", settings.visitorData)
+    }
+
+    @Test
+    fun restoreSkipsSettingsThisVersionNoLongerReads() {
+        val backup =
+            PortableSettings(
+                entries =
+                    listOf(
+                        PortableSetting("uiEnhancements", SettingType.BOOLEAN, "true"),
+                        PortableSetting("hideExplicit", SettingType.STRING, "retyped"),
+                        PortableSetting("keepScreenOn", SettingType.BOOLEAN, "true"),
+                        PortableSetting("hideVideoSongs", SettingType.BOOLEAN, "true"),
+                    ),
+            )
+        val backing = MapSettings()
+        val settings = Settings(backing)
+        settings.importBackupSettings(backup)
+        assertTrue(settings.hideVideoSongs)
+        assertEquals(KeepScreenOnMode.PLAYER_AND_LYRICS, settings.keepScreenOnMode)
+        assertFalse(backing.hasKey("uiEnhancements"))
+        assertFalse(backing.hasKey("hideExplicit"))
+        assertFailsWith<IllegalArgumentException> {
+            settings.importBackupSettings(
+                PortableSettings(entries = listOf(PortableSetting("hideVideoSongs", SettingType.BOOLEAN, "damaged"))),
+            )
+        }
+        assertTrue(settings.hideVideoSongs)
     }
 
     @Test
