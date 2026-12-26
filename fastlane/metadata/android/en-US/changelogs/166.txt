@@ -1,2 +1,7 @@
 Pull to refresh and the remaining spinners use the turning logo.
 The notification symbol and the welcome page show the current logo instead of the old one.
+Queue: songs you queued stay in place when shuffle is turned off.
+Playlists reopen at the scroll position you left.
+Automatic backup has a switch.
+Updates show "Downloading the update" while the file loads.
+A restored backup can no longer redirect lyrics AI keys to another address or change the update installer.
