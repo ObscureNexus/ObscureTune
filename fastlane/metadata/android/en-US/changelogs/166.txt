@@ -5,3 +5,5 @@ Playlists reopen at the scroll position you left.
 Automatic backup has a switch.
 Updates show "Downloading the update" while the file loads.
 A restored backup can no longer redirect lyrics AI keys to another address or change the update installer.
+A backup from another version or from Metrolist now restores instead of failing on settings this version does not know.
+Swiping the cover to the right goes to the previous song even when the current one has played for a while.
