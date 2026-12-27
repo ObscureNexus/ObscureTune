@@ -1020,8 +1020,10 @@ fun MetrolistApp(
             }
         }
 
-        // Reserve navigation space while system bars return from immersive playback.
-        val navigationBarBottomPadding = WindowInsets.navigationBarsIgnoringVisibility.asPaddingValues().calculateBottomPadding()
+        // Reserve navigation space while system bars return from immersive playback, but none for a bar the user keeps hidden.
+        val navigationBarHidden = Settings.shared.hideNavigationBar
+        val navigationBarBottomPadding =
+            if (navigationBarHidden) 0.dp else WindowInsets.navigationBarsIgnoringVisibility.asPaddingValues().calculateBottomPadding()
         val density = LocalDensity.current
         var navigationBarContentInset by remember(navigationSuiteType, useFloatingNavBar) { mutableStateOf(0.dp) }
         var floatingNavBarHeight by remember(navigationSuiteType, useFloatingNavBar) { mutableStateOf(0.dp) }
@@ -1029,7 +1031,8 @@ fun MetrolistApp(
             maxOf(
                 navigationBarBottomPadding,
                 WindowInsets.safeDrawing.asPaddingValues().calculateBottomPadding(),
-                WindowInsets.mandatorySystemGestures.asPaddingValues().calculateBottomPadding(),
+                // The gesture area stays reported while the bar is hidden.
+                if (navigationBarHidden) 0.dp else WindowInsets.mandatorySystemGestures.asPaddingValues().calculateBottomPadding(),
             )
         val navigationVisibilityProgress =
             animateFloatAsState(
