@@ -30,40 +30,45 @@ ObscureTune plays YouTube Music on tablets, Android car head units and phones, w
 
 ## Features
 
-**Playback**
-- Background playback without ads
-- Queue with search, drag and drop and saved queues
-- Lyrics, comments, related songs and video in the player
-- Private session that pauses history and scrobbling
+### Interface
 
-**Sound**
-- Equalizer with presets and AutoEQ
-- Compressor, warmth, lo-fi and reverb effects
-- Volume boost, loudness normalisation, crossfade and gapless playback
-- Live codec, bitrate and buffer display
+- **Three panes:** library, queue and player side by side on wide screens. Fold the library away or mirror the layout.
+- **Flat Carbon look:** square corners, ruled lists, one accent colour, IBM Plex Sans.
+- **25 themes:** Carbon, Mutagen Ooze, Gruvbox, Tokyo Night, Dracula, AMOLED black, MS-DOS, GameBoy, E-Ink and more, all with editable colours.
+- **Your density:** list spacing, touch targets of 56, 64 or 72 dp and text size.
 
-**Library and offline**
-- Downloads to private storage, a folder or an SD card
-- Song cache, large buffer and offline mode for weak connections
-- Playlist folders and manual playlist order
-- Backup through a shared folder such as Syncthing
+### Player
 
-**Interface**
-- Library, queue and player side by side on wide screens
-- Assignable player buttons and cover gestures
-- Themes with editable colours
-- Adjustable density, touch targets and text size
+- **15 assignable buttons:** pick from 18 functions, including radio, sleep timer, download, speed and private session.
+- **Seven tabs:** cover, queue, lyrics, comments, related songs, video and codecs.
+- **Codecs tab:** live codec, bitrate, sample rate, buffer, download rate and network.
+- **Cover gestures:** tap to pause, swipe sideways to skip, swipe up or down for volume.
 
-**Car and head unit**
-- Steering-wheel, keyboard and D-pad control
-- Night dimming and a screen saver
-- Resume on start with a set volume
-- Performance mode for older devices
+### Sound
 
-**Optional, off by default**
-- Listen Together, Device Connect and casting
-- Last.fm and ListenBrainz scrobbling, Discord presence
-- Playlist import, music recognition and SponsorBlock
+- **Equalizer:** MetroEQ with presets and AutoEQ, plus up to +12 dB volume boost.
+- **Effects:** compressor, warmth, lo-fi and reverb.
+- **Smooth playback:** gapless albums, crossfade and loudness normalisation, in the background and without ads.
+
+### Library and offline
+
+- **Fast on slow networks:** library and playlists open from the copy on your device.
+- **Offline mode:** plays downloads and fully cached songs only.
+- **Downloads where you want them:** private storage, a folder or an SD card.
+- **Queues and playlists:** up to 20 saved queues, fuzzy queue search and local playlist folders.
+
+### Car and head unit
+
+- **Steering wheel, keyboard and D-pad:** bind keys to actions, with visible focus rings.
+- **Ready when you start:** resume on start with a set volume, pause for navigation prompts.
+- **Built for tunnels:** large buffer by default and a separate audio quality for mobile data.
+- **Night and older devices:** dimming, day and night themes, a screen saver and a performance mode.
+
+### Optional, off by default
+
+Synced lyrics and translation, Listen Together, Device Connect, casting, Discord presence, Last.fm and ListenBrainz scrobbling, playlist import, music recognition and SponsorBlock.
+
+[All features in detail](docs/FEATURES.md)
 
 ## Installation
 
