@@ -18,7 +18,9 @@
   <b><a href="https://github.com/ObscureNexus/ObscureTune/releases/latest">Download the latest APK</a></b> · <a href="docs/install/README.md">Installation guide</a> · <a href="docs/GALLERY.md">Screenshots and demo</a> · <a href="https://github.com/ObscureNexus/ObscureTune/issues">Report a problem</a>
 </p>
 
-ObscureTune plays YouTube Music on tablets, Android car head units and phones, with or without an account. It is an independent fork of [Metrolist](https://github.com/MetrolistGroup/Metrolist) with a flat, dense interface inspired by IBM Carbon.
+ObscureTune is a YouTube Music player that keeps library, queue and player in view at the same time. Dense lists, short menus and controls you assign yourself keep what you use most one tap away.
+
+**Why it exists:** I needed a YouTube Music app for the car that takes as little interaction as possible. The apps I tried bury everything in nested menus, which is distracting and dangerous while driving. It also runs on tablets and phones and is an independent fork of [Metrolist](https://github.com/MetrolistGroup/Metrolist).
 
 ![Library, queue and player side by side on a tablet](docs/media/library-queue-player.webp)
 
@@ -32,16 +34,17 @@ ObscureTune plays YouTube Music on tablets, Android car head units and phones, w
 
 ### Interface
 
-- **Three panes:** library, queue and player side by side on wide screens. Fold the library away or mirror the layout.
+- **Three panes:** library, queue and player stay side by side on wide screens. Pick in one, see the result in the next. Fold the library away or mirror the layout.
 - **Flat Carbon look:** square corners, ruled lists, one accent colour, IBM Plex Sans.
-- **25 themes:** Carbon, Mutagen Ooze, Gruvbox, Tokyo Night, Dracula, AMOLED black, MS-DOS, GameBoy, E-Ink and more, all with editable colours.
+- **25 themes:** VS Code classics such as Gruvbox, Tokyo Night and Dracula, plus Carbon, AMOLED black, MS-DOS, GameBoy and E-Ink. Edit every colour with a picker.
 - **Your density:** list spacing, touch targets of 56, 64 or 72 dp and text size.
 
 ### Player
 
-- **15 assignable buttons:** pick from 18 functions, including radio, sleep timer, download, speed and private session.
-- **Seven tabs:** cover, queue, lyrics, comments, related songs, video and codecs.
-- **Codecs tab:** live codec, bitrate, sample rate, buffer, download rate and network.
+- **15 assignable buttons:** every one can be changed, play included. Pick from 18 functions, including radio, sleep timer, download, speed and private session.
+- **Live stream details:** codec, bitrate, sample rate, buffer, download rate and network. A low buffer shows in red.
+- **Comments:** replies, your likes and creator hearts, sorted by top or newest.
+- **More tabs:** cover, queue, lyrics, related songs and video.
 - **Cover gestures:** tap to pause, swipe sideways to skip, swipe up or down for volume.
 
 ### Sound
@@ -53,9 +56,12 @@ ObscureTune plays YouTube Music on tablets, Android car head units and phones, w
 ### Library and offline
 
 - **Fast on slow networks:** library and playlists open from the copy on your device.
+- **Recovers from dropouts:** waits out network outages and tries other streams before giving up.
 - **Offline mode:** plays downloads and fully cached songs only.
 - **Downloads where you want them:** private storage, a folder or an SD card.
-- **Queues and playlists:** up to 20 saved queues, fuzzy queue search and local playlist folders.
+- **Queue:** drag to reorder, swipe to remove with undo, save up to 20 queues by name. Fuzzy search finds "Billie Jean" from "bljn".
+- **Playlists:** local folders and manual order.
+- **Backup:** library and settings sync through a shared folder such as Syncthing.
 
 ### Car and head unit
 
