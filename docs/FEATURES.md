@@ -6,7 +6,7 @@ Everything ObscureTune does, in one place. The [README](../README.md) names the 
 
 - Search YouTube Music and play songs, albums, playlists and artists, with background playback and no ads.
 - Sign in to see your library, playlists, liked songs and history; or use the app without an account.
-- Queue with drag handles, swipe-to-remove with undo, and a search field for the queue.
+- Queue with drag handles, swipe-to-remove with undo, and a fuzzy search that ignores accents ("bljn" finds "Billie Jean").
 - Saved queues: keep up to 20 queues under a name and load one later, for example to continue a shuffled playlist without adding the tracks you already heard again. A queue is saved with the tracks in the order shown (suggestions that follow the queue are left out) and starts at the track that was playing.
 - Music effects (player menu, a player button of its own and Playback settings): a compressor (light, medium, strong) that evens out loud and quiet passages, warmth (soft saturation in three strengths), a lo-fi switch (muffled highs, reduced sample rate and bit depth), a reverb (room, hall, plate) with a mix control, and a peak limiter behind them that keeps the output from clipping. With an effect on, the audio is no longer handed to the hardware offload.
 - First setup: the theme step also offers the switches for colours from the cover and the light variant, and a step of its own lets you choose what the player buttons do.
@@ -28,10 +28,14 @@ Everything ObscureTune does, in one place. The [README](../README.md) names the 
 - A switch in the library header shows only downloaded items.
 - Downloads can go to the app's private storage, the shared music folder or a folder you choose. The folder can be on an SD card, as long as the system file picker offers it.
 - Library sorting includes the listening time of each track.
+- Settings → Storage selects removable storage for downloads and the audio cache; existing downloads move. Android removes app-specific files on uninstall, so use a custom folder for downloads you keep. [Storage details](audio-cache.md#removable-storage-on-android).
+- Manual playlist sorting with draggable covers, and local [playlist folders](playlist-folders.md).
 
 ## Interface
 
 - Three panes on wide screens: content on the left, queue in the middle, player on the right. A button next to the home tab folds the left column away; queue and player then share the whole window as two panes, and the choice is remembered. The panes stay in place, empty, when nothing is playing.
+- A maximise button on every player tab slides the title and player buttons away; a second tap brings them back.
+- Mirroring puts the player on the left.
 - Context menus open as a side panel instead of a bottom sheet on wide screens.
 - Ten freely assignable player buttons, the play button included: choose which of previous, rewind, play/pause, next, forward, radio, like, song actions, shuffle, repeat, audio, share, sleep timer, video, download, speed and private session sits on which button, with a preview in the settings.
 - Adjustable list density, touch target size and text size.
@@ -59,6 +63,8 @@ Everything ObscureTune does, in one place. The [README](../README.md) names the 
 Settings are grouped into Display, Car, Playback, YouTube Music, Data and Optional features. The Car page collects the options for driving: night dimming, screen saver, resume on start, buffer and key bindings.
 
 ## Layout and design
+
+Six principles guide the design: information over decoration, persistent context over nested navigation, direct access over extra taps, configurable controls over fixed workflows, consistent colours over artwork-generated palettes, and optional integrations over background activity.
 
 The look follows a flat, IBM-Carbon-like design language: square corners, ruled lists, 56 dp rows, one accent colour used for the main action only, and IBM Plex Sans as the default typeface. Rows show title, artist and duration and nothing decorative; technical details such as codecs are one tab away in the player pane.
 
@@ -119,6 +125,8 @@ Settings → Car → *Keys* lets you bind keyboard keys to actions. Tap an actio
 
 - Offline mode, "download only on Wi-Fi", resume on start with a start volume, pause for navigation prompts (Android 8.0 or newer), night dimming or a day and night theme, a screen saver with cover, title and clock, a large buffer by default and an optional preference for IPv4.
 - Notification and Android Auto symbols in the same Carbon style, and the launcher icon, TV banner and start screen with the flipping logo.
+- Touch targets of 56, 64 or 72 dp.
+- These options do not guarantee uninterrupted streaming or safe interaction while driving; compatibility depends on the device.
 - Bindable keyboard and steering wheel keys with visible focus rings for keyboard and D-pad.
 
 ## Comments
@@ -143,3 +151,21 @@ These come from Metrolist. They are switched off by default. Enable or disable t
 - SponsorBlock
 
 With a feature off, its entry points disappear and its background service is stopped. The code is still part of the app.
+
+## Differences from Metrolist
+
+Metrolist supplies most of the playback engine, library functionality and YouTube Music connection; ObscureTune differs in interface, input methods, large-screen layouts and defaults.
+
+| Area | Changes in ObscureTune |
+| --- | --- |
+| Interface | Flat ruled lists, Carbon icons and IBM Plex Sans; collapsible and mirrored panes, side-panel menus on wide screens. |
+| Player | Configurable button positions, cover gestures, stream diagnostics, saved queues and keyboard bindings. |
+| Appearance | Preset and editable palettes replace Material themes and cover-generated colours; density and touch targets are adjustable. |
+| Library | Manual playlist ordering, local playlist folders, stored-copy-first behaviour and downloaded-only filtering. |
+| Storage | Removable storage for downloads and audio cache; shared backup folder with confirmed restore. |
+| Head units | Large buffer and cache by default, mobile-data quality, resume/start-volume controls and night settings. |
+| Defaults | Optional integrations and writing comments start off; the Comments tab and update checks start on. No analytics or crash reports. |
+| Updates | Release checks and optional automatic installation for this project's releases. |
+| Scope | Android only. Desktop/iOS targets, Wrapped, statistics screens, alternative app icons and the font-selection page are removed. |
+
+Additional interface refinements include icon-only navigation tabs with labels on long press, hover or focus; a settings shortcut in the header; history access in the library header; a single mini-player style with swipe-to-dismiss; and Carbon-style notification and Android Auto symbols. The full-screen player opens on Queue and supports swiping between tabs.

@@ -21,6 +21,8 @@ ObscureTune is free software under the [GNU General Public License, version 3](.
 
 It is based on Metrolist by the Metrolist contributors, whose copyright notices stay in the source files; their names are in [AUTHORS.md](../AUTHORS.md) and the full history is at [github.com/MetrolistGroup/Metrolist](https://github.com/MetrolistGroup/Metrolist). It uses InnerTubeX for the YouTube connection. Thanks to everyone who contributed to these projects.
 
+Related projects: [OuterTune](https://github.com/OuterTune/OuterTune), [AsterTune](https://github.com/yuuichi-s/AsterTune), [InterTune](https://github.com/ItzSkyeYT/InterTune) and [ArchiveTune](https://github.com/rukamori/ArchiveTune).
+
 Included components:
 
 - IBM Plex Sans, SIL Open Font License 1.1 ([docs/THIRD_PARTY_FONTS.md](THIRD_PARTY_FONTS.md))
