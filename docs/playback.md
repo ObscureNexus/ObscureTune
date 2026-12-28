@@ -10,9 +10,13 @@ Room guests and Device Connect followers do not change the host queue after a lo
 
 Android and desktop begin bounded SABR recovery when the producer fails, while buffered audio can still play. Replacements warm up muted and follow the current position before handoff. SABR can continue with pending attestation while media arrives within InnerTubeX's protection retry limits. A terminal attestation failure excludes that profile through the same recovery policy.
 
+On Android, when a stream that stalled plays again for 10 seconds and its load has not failed, recovery stops and drops the replacement it was preparing, so the two do not share a slow link. A later stall starts recovery again. A failure at least 30 seconds after the previous one, or 30 seconds of playback further on, gets a new recovery budget. Time during which the system suspended the app does not count towards the stall limits.
+
+A cached copy that ends well before both its container duration and the song duration is incomplete and is fetched again.
+
 Android video-mode switches use bounded recovery when replacement preparation fails. Stream recovery derives audio/video mode from the failed resource, so a failure before the video toggle finishes committing still requests video.
 
-On Android, an offload AudioTrack that stops advancing its playback head after entering offload sleep is switched to PCM after two seconds. The 12-second playback watchdog remains the fallback for other output stalls.
+On Android, an offload AudioTrack that stops advancing its playback head after entering offload sleep is switched to PCM after two seconds. Android also disables offload when Media3 resets a stalled offloaded track or reports that one never started. An offload failure is remembered for the current system build, so offload is tried again after a system update. The 12-second playback watchdog remains the fallback for other output stalls. It ignores a buffering player that has no audio ready, because that player is waiting for the network. The last two seconds of a song are the exception: if they do not arrive within 12 seconds, the song finishes and the queue moves on. When an output stalls after its load failed or while it has less than a second of audio, recovery handles the load failure.
 
 ## Android track transitions
 

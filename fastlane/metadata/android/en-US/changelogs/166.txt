@@ -8,3 +8,8 @@ A restored backup can no longer redirect lyrics AI keys to another address or ch
 A backup from another version or from Metrolist now restores instead of failing on settings this version does not know.
 Swiping the cover to the right goes to the previous song even when the current one has played for a while.
 The mini player sits at the bottom edge when the navigation bar is hidden.
+Fewer playback hangs on slow or lost connections, and a song whose last seconds never arrive now moves on.
+Songs that do not start because of audio offload recover, and offload is tried again after a system update.
+Half-stored cached songs are fetched again instead of ending early.
+Other apps and media controllers no longer stop or destabilise playback.
+Updated the stream extractor for wrong device clocks, refused connections and slow starts.
