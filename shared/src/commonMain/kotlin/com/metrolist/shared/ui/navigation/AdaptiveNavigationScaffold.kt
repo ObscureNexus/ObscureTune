@@ -297,10 +297,6 @@ fun <T> AdaptiveNavigationScaffold(
     onSelect: (T) -> Unit,
     modifier: Modifier = Modifier,
     navigationVisible: Boolean = true,
-    floatingNavigation: Boolean = false,
-    floatingSeparateKey: T? = null,
-    onFloatingNavigationHeightChanged: (Dp) -> Unit = {},
-    onFloatingNavigationOccupiedHeightChanged: (Dp) -> Unit = {},
     navigationSuiteType: NavigationSuiteType = layout.navigationSuiteType,
     navigationSuiteColors: NavigationSuiteColors = NavigationSuiteDefaults.colors(),
     containerColor: Color = Color.Transparent,
@@ -361,11 +357,9 @@ fun <T> AdaptiveNavigationScaffold(
                 navigationSuiteType == NavigationSuiteType.WideNavigationRailExpanded ||
                     navigationSuiteType == NavigationSuiteType.WideNavigationRailCollapsed
             )
-    val floatingBar = floatingNavigation && navigationSuiteType.isNavigationBar
     // The flat themes replace the Material bottom bar (pill indicator) by a flat one.
-    val slimBar = !floatingBar && (navigationSuiteType.isShortNavigationBar || (Ahu.carbon && navigationSuiteType.isNavigationBar))
-    val customNavigation = desktopRail || floatingBar || slimBar
-    val density = LocalDensity.current
+    val slimBar = navigationSuiteType.isShortNavigationBar || (Ahu.carbon && navigationSuiteType.isNavigationBar)
+    val customNavigation = desktopRail || slimBar
 
     // Keep the screen under one lookahead parent when navigation preferences or window size change.
     NavigationSuiteScaffold(
@@ -402,28 +396,9 @@ fun <T> AdaptiveNavigationScaffold(
                         .fillMaxWidth()
                         .then(if (desktopRail) Modifier.background(MaterialTheme.colorScheme.surfaceContainer) else Modifier),
                 ) {
-                    Box(Modifier.fillMaxSize().then(if (floatingBar || slimBar) Modifier.clipToBounds() else Modifier)) {
+                    Box(Modifier.fillMaxSize().then(if (slimBar) Modifier.clipToBounds() else Modifier)) {
                         // Custom navigation layouts use the same content color as a Material surface.
                         CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface, content = content)
-                    }
-                    if (floatingBar) {
-                        // Keep reporting zero height after the exit removes the animated bar.
-                        Box(
-                            modifier =
-                                Modifier.align(Alignment.BottomCenter).onSizeChanged { size ->
-                                    onFloatingNavigationOccupiedHeightChanged(with(density) { size.height.toDp() })
-                                },
-                        ) {
-                            FloatingNavigation(
-                                items = visibleItems,
-                                selectedKey = selectedKey,
-                                onSelect = onSelect,
-                                navigationVisible = navigationVisible,
-                                separateKey = floatingSeparateKey,
-                                itemModifier = itemModifier,
-                                onBarHeightChanged = onFloatingNavigationHeightChanged,
-                            )
-                        }
                     }
                 }
                 if (slimBar) {

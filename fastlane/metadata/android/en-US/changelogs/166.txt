@@ -20,3 +20,4 @@ Queue search opens from a symbol in the queue header instead of a bar at the bot
 Pane header buttons and section lines match, and list details are separated by a middle dot.
 The mark under the selected player tab shows again when the tabs scroll.
 One switch for the video tab: the "Music video tab" switch is gone, use Player tabs. The tab also hides when music videos are off.
+The floating navigation bar and the floating top bar are gone.

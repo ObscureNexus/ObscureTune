@@ -197,12 +197,9 @@ import com.metrolist.android.ui.ahu.LocalAhuHeaderNav
 import com.metrolist.android.ui.ahu.ahuPanesWidthDp
 import com.metrolist.android.ui.ahu.rememberAhuHostAudio
 import com.metrolist.android.ui.component.BottomSheetMenu
-import com.metrolist.android.ui.component.FloatingTopAppBar
 import com.metrolist.android.ui.component.LocalMenuState
 import com.metrolist.android.ui.component.MenuState
 import com.metrolist.android.ui.component.TabTopBarHeight
-import com.metrolist.android.ui.component.TopBarIconButton
-import com.metrolist.android.ui.component.floatingBarCircle
 import com.metrolist.android.ui.components.DesktopCaptionBar
 import com.metrolist.android.ui.components.DesktopMiniPlayerHeight
 import com.metrolist.android.ui.components.MiniPlayer
@@ -372,7 +369,6 @@ import com.metrolist.shared.ui.navigation.AlbumSeed
 import com.metrolist.shared.ui.navigation.DesktopContentMaxWidth
 import com.metrolist.shared.ui.navigation.LocalAlbumArtworkSource
 import com.metrolist.shared.ui.navigation.LocalContentObscured
-import com.metrolist.shared.ui.navigation.LocalFloatingNavBar
 import com.metrolist.shared.ui.navigation.LocalNavVisibilityScope
 import com.metrolist.shared.ui.navigation.LocalNavigationContainerState
 import com.metrolist.shared.ui.navigation.LocalNavigator
@@ -957,10 +953,6 @@ fun MetrolistApp(
         val ahuHeaderNav = Ahu.active && useNavigationRail && !useDesktopUi && !usesDirectionalNavigation
         // The header tabs stay while search results are shown; only the bottom bar of the upstream layout makes room there.
         val showAhuTabs = ahuHeaderNav && (useDesktopUi || currentRoute in topLevelRoutes)
-        // Hiding navigation must not move the retained lookahead tree between scaffolds.
-        val useFloatingNavBar =
-            Settings.shared.floatingNavBar && !useDesktopUi && !usesDirectionalNavigation &&
-                navigationSuiteType.isNavigationBar
         val isImeVisible = WindowInsets.ime.asPaddingValues().calculateBottomPadding() > 0.dp
         val shouldHideMiniPlayerForIme = isLandscape && isImeVisible
         // AHU: in wide, non-split windows the mini player and player sheet give way to a queue pane and a player pane,
@@ -994,7 +986,6 @@ fun MetrolistApp(
         val shouldShowTopBar =
             navigationState.topLevelRoute in topLevelScreens && currentRoute in topLevelScreens
 
-        val useFloatingTopBar = Settings.shared.floatingTopBar && !hasDesktopCaption
         val topAppBarScrollBehavior = appBarScrollBehavior()
         val selectedRailFocusRequester = remember { FocusRequester() }
         val contentFocusRequester = remember { FocusRequester() }
@@ -1025,8 +1016,7 @@ fun MetrolistApp(
         val navigationBarBottomPadding =
             if (navigationBarHidden) 0.dp else WindowInsets.navigationBarsIgnoringVisibility.asPaddingValues().calculateBottomPadding()
         val density = LocalDensity.current
-        var navigationBarContentInset by remember(navigationSuiteType, useFloatingNavBar) { mutableStateOf(0.dp) }
-        var floatingNavBarHeight by remember(navigationSuiteType, useFloatingNavBar) { mutableStateOf(0.dp) }
+        var navigationBarContentInset by remember(navigationSuiteType) { mutableStateOf(0.dp) }
         val safeBottomPadding =
             maxOf(
                 navigationBarBottomPadding,
@@ -1050,13 +1040,7 @@ fun MetrolistApp(
                 else -> 0.dp
             }
         val hiddenMiniPlayerBottomOffset = safeBottomPadding + miniPlayerBottomSpacing
-        val navigationBottomInset =
-            when {
-                !hasBottomNavigation -> 0.dp
-                useFloatingNavBar -> floatingNavBarHeight
-                else -> navigationBarContentInset
-            }
-        val navigationConsumesSpace = hasBottomNavigation && !useFloatingNavBar
+        val navigationBottomInset = if (hasBottomNavigation) navigationBarContentInset else 0.dp
         val miniPlayerHeight =
             if (useDesktopMiniPlayer) {
                 DesktopMiniPlayerHeight
@@ -1071,7 +1055,7 @@ fun MetrolistApp(
             calculateMiniPlayerInsets(
                 systemBottomInset = if (shouldRenderMiniPlayer) safeBottomPadding else navigationBarBottomPadding,
                 navigationBottomInset = navigationBottomInset,
-                navigationConsumesSpace = navigationConsumesSpace,
+                navigationConsumesSpace = hasBottomNavigation,
                 playerHeight = if (shouldRenderMiniPlayer) miniPlayerHeight else 0.dp,
                 playerBottomSpacing = if (shouldRenderMiniPlayer) miniPlayerBottomSpacing else 0.dp,
             )
@@ -1088,9 +1072,8 @@ fun MetrolistApp(
             } else {
                 navigationBarBottomPadding
             }
-        val floatingContentInset = if (useFloatingNavBar && shouldShowNavigationBar) floatingNavBarHeight else 0.dp
         val visibleMiniPlayerContentInset =
-            (if (shouldRenderMiniPlayer) miniPlayerHeight + miniPlayerBottomSpacing else 0.dp) + floatingContentInset
+            if (shouldRenderMiniPlayer) miniPlayerHeight + miniPlayerBottomSpacing else 0.dp
         val miniPlayerContentInset = {
             val animatedInset =
                 if (hasBottomNavigation) {
@@ -1103,7 +1086,7 @@ fun MetrolistApp(
         }
         val floatingActionsMinInset =
             maxOf(navigationBottomInset, hiddenMiniPlayerBottomOffset) -
-                if (navigationConsumesSpace) navigationBottomInset else 0.dp
+                if (hasBottomNavigation) navigationBottomInset else 0.dp
         val miniPlayerRailPadding = {
             if (
                 adaptiveFormFactor == AdaptiveFormFactor.TOUCH &&
@@ -1565,7 +1548,6 @@ fun MetrolistApp(
                             }
                         CompositionLocalProvider(
                             LocalContentObscured provides (isInPipMode || contentObscured),
-                            LocalFloatingNavBar provides useFloatingNavBar,
                             LocalAhuHeaderNav provides showAhuTabs,
                             LocalPlayerExpanded provides isPlayerExpanded,
                             LocalPlayerExpandedOrExpanding provides isPlayerExpandedOrExpanding,
@@ -1579,10 +1561,6 @@ fun MetrolistApp(
                                 navigationVisible = shouldShowNavigationBar && !ahuHeaderNav,
                                 containerColor = if (pureBlack) Color.Black else MaterialTheme.colorScheme.surface,
                                 onSearchLongClick = { if (Legacy.recognition) navigator.navigate(Screen.Recognition) },
-                                floatingNavigation = useFloatingNavBar,
-                                onFloatingNavigationOccupiedHeightChanged = {
-                                    floatingNavBarHeight = it
-                                },
                                 selectedItemFocusRequester = selectedRailFocusRequester,
                                 bottomExitFocusRequester =
                                     if (shouldRenderMiniPlayer) {
@@ -1635,7 +1613,7 @@ fun MetrolistApp(
                                     Modifier
                                         .fillMaxSize()
                                         .onSizeChanged { size ->
-                                            if (hasBottomNavigation && !useFloatingNavBar) {
+                                            if (hasBottomNavigation) {
                                                 navigationBarContentInset =
                                                     calculateNavigationContentInset(maxHeight, with(density) { size.height.toDp() })
                                             }
@@ -1721,8 +1699,7 @@ fun MetrolistApp(
                                                     if (navigationState.topLevelRoute == Screen.Home && Screen.History !in railScreens &&
                                                         !Ahu.carbon
                                                     ) {
-                                                        TopBarIconButton(
-                                                            floating = useFloatingTopBar,
+                                                        IconButton(
                                                             onClick = { navigator.navigate(Screen.History) },
                                                             modifier =
                                                                 Modifier.tvFocusHighlight(
@@ -1741,8 +1718,7 @@ fun MetrolistApp(
                                                     if (navigationState.topLevelRoute == Screen.Library &&
                                                         downloadRequests.any { it.state.isRunnable }
                                                     ) {
-                                                        TopBarIconButton(
-                                                            floating = useFloatingTopBar,
+                                                        IconButton(
                                                             onClick = { navigator.navigate(Screen.Downloads) },
                                                         ) {
                                                             Icon(
@@ -1754,8 +1730,7 @@ fun MetrolistApp(
                                                     if (Legacy.listenTogether && Settings.shared.listenTogetherEnabled &&
                                                         Screen.ListenTogether !in railScreens
                                                     ) {
-                                                        TopBarIconButton(
-                                                            floating = useFloatingTopBar,
+                                                        IconButton(
                                                             onClick = { navigator.navigate(Screen.ListenTogether) },
                                                             modifier =
                                                                 Modifier.tvFocusHighlight(
@@ -1772,44 +1747,36 @@ fun MetrolistApp(
                                                         }
                                                     }
                                                     if (!hasDesktopCaption) {
-                                                        appAccountButton(if (useFloatingTopBar) Modifier.floatingBarCircle() else Modifier)
+                                                        appAccountButton(Modifier)
                                                     }
                                                 }
-                                                if (useFloatingTopBar) {
-                                                    FloatingTopAppBar(
-                                                        title = topBarTitle,
-                                                        subtitle = topBarSubtitle,
-                                                        actions = topBarActions,
-                                                    )
-                                                } else {
-                                                    TopAppBar(
-                                                        expandedHeight = TabTopBarHeight,
-                                                        navigationIcon = {
-                                                        },
-                                                        title = topBarTitle,
-                                                        subtitle = topBarSubtitle,
-                                                        actions = topBarActions,
-                                                        scrollBehavior = topAppBarScrollBehavior,
-                                                        colors =
-                                                            TopAppBarDefaults.topAppBarColors(
-                                                                containerColor =
-                                                                    if (pureBlack) {
-                                                                        Color.Black
-                                                                    } else {
-                                                                        MaterialTheme.colorScheme.surfaceContainer
-                                                                    },
-                                                                scrolledContainerColor =
-                                                                    if (pureBlack) {
-                                                                        Color.Black
-                                                                    } else {
-                                                                        MaterialTheme.colorScheme.surfaceContainer
-                                                                    },
-                                                                titleContentColor = MaterialTheme.colorScheme.onSurface,
-                                                                actionIconContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                                navigationIconContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                            ),
-                                                    )
-                                                }
+                                                TopAppBar(
+                                                    expandedHeight = TabTopBarHeight,
+                                                    navigationIcon = {
+                                                    },
+                                                    title = topBarTitle,
+                                                    subtitle = topBarSubtitle,
+                                                    actions = topBarActions,
+                                                    scrollBehavior = topAppBarScrollBehavior,
+                                                    colors =
+                                                        TopAppBarDefaults.topAppBarColors(
+                                                            containerColor =
+                                                                if (pureBlack) {
+                                                                    Color.Black
+                                                                } else {
+                                                                    MaterialTheme.colorScheme.surfaceContainer
+                                                                },
+                                                            scrolledContainerColor =
+                                                                if (pureBlack) {
+                                                                    Color.Black
+                                                                } else {
+                                                                    MaterialTheme.colorScheme.surfaceContainer
+                                                                },
+                                                            titleContentColor = MaterialTheme.colorScheme.onSurface,
+                                                            actionIconContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                            navigationIconContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                        ),
+                                                )
                                             }
                                         },
                                         modifier =
@@ -2031,7 +1998,7 @@ fun MetrolistApp(
                                         .fillMaxSize()
                                         .drawWithContent {
                                             val bottomInset =
-                                                if (navigationConsumesSpace && playerBottomSheetState.progress <= 0f) {
+                                                if (hasBottomNavigation && playerBottomSheetState.progress <= 0f) {
                                                     navigationBottomInset.toPx()
                                                 } else {
                                                     0f

@@ -113,8 +113,6 @@ fun MetrolistNavigationScaffold(
     navigationVisible: Boolean,
     containerColor: Color,
     onSearchLongClick: () -> Unit = {},
-    floatingNavigation: Boolean = false,
-    onFloatingNavigationOccupiedHeightChanged: (Dp) -> Unit = {},
     modifier: Modifier = Modifier,
     selectedItemFocusRequester: FocusRequester = FocusRequester.Default,
     bottomExitFocusRequester: FocusRequester = FocusRequester.Default,
@@ -124,12 +122,9 @@ fun MetrolistNavigationScaffold(
 ) {
     val useDesktopUi = LocalUseDesktopUi.current
     val isTv = LocalIsTv.current
-    val useFloatingNavigation = floatingNavigation && !useDesktopUi && !isTv
     val screens =
         if (useDesktopUi) {
             (visibleSidebarScreens(Settings.shared.sidebarNavItems) + Screen.Search + Screen.Settings).distinct()
-        } else if (useFloatingNavigation) {
-            floatingNavigationItems()
         } else {
             visibleNavigationItems()
         }
@@ -202,9 +197,6 @@ fun MetrolistNavigationScaffold(
         },
         modifier = modifier.background(containerColor),
         navigationVisible = navigationVisible,
-        floatingNavigation = useFloatingNavigation,
-        onFloatingNavigationOccupiedHeightChanged = onFloatingNavigationOccupiedHeightChanged,
-        floatingSeparateKey = Screen.Search.takeIf { it in screens },
         navigationSuiteType = navigationSuiteType,
         navigationSuiteColors =
             NavigationSuiteDefaults.colors(
@@ -247,14 +239,6 @@ fun MetrolistNavigationScaffold(
         content = { content() },
     )
 }
-
-private fun floatingNavigationItems(): List<Screen> =
-    buildList {
-        if (Settings.shared.showBottomNavHome) add(Screen.Home)
-        if (Settings.shared.showBottomNavLibrary) add(Screen.Library)
-        if (Settings.shared.showBottomNavSearch) add(Screen.Search)
-        if (isEmpty()) add(Screen.EasterEgg)
-    }
 
 internal fun visibleNavigationItems(): List<Screen> =
     buildList {
