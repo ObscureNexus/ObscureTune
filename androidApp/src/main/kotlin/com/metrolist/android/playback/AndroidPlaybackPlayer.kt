@@ -50,6 +50,10 @@ interface AndroidPlaybackPlayer {
     val isShuffleEnabled: Boolean get() = shuffleEnabled.value
     val playbackInstanceId: StateFlow<Long>
     val currentPlaybackInstanceId: Long
+
+    /** Lets a stream that plays and loads again after [failure] carry on without a replacement. */
+    fun keepResumedStream(failure: PlaybackFailure): Boolean
+
     val loadError: StateFlow<String?>
     var videoEnabled: Boolean
     var videoFrameListener: ((Any) -> Unit)?
