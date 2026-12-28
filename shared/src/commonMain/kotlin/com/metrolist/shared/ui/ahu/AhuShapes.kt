@@ -11,15 +11,45 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ButtonShapes
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.IconButtonColors
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.IconButtonShapes
+import androidx.compose.material3.IconToggleButtonColors
 import androidx.compose.material3.IconToggleButtonShapes
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SplitButtonShapes
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+
+/** Buttons in a pane header have no box of their own in the flat themes; a box only shows that one is switched on. */
+@Composable
+fun ahuHeaderButtonColors(): IconButtonColors =
+    if (Ahu.carbon) {
+        IconButtonDefaults.filledTonalIconButtonColors(
+            containerColor = Color.Transparent,
+            contentColor = MaterialTheme.colorScheme.onSurface,
+            disabledContainerColor = Color.Transparent,
+        )
+    } else {
+        IconButtonDefaults.filledTonalIconButtonColors()
+    }
+
+@Composable
+fun ahuHeaderToggleColors(): IconToggleButtonColors =
+    if (Ahu.carbon) {
+        IconButtonDefaults.filledTonalIconToggleButtonColors(
+            containerColor = Color.Transparent,
+            contentColor = MaterialTheme.colorScheme.onSurface,
+            checkedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
+            checkedContentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+        )
+    } else {
+        IconButtonDefaults.filledTonalIconToggleButtonColors()
+    }
 
 /**
  * Material buttons set their own corner shapes and ignore the theme's [androidx.compose.material3.Shapes].

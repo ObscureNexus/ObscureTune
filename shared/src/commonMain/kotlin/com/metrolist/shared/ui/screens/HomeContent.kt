@@ -724,12 +724,13 @@ private fun HomeShelfHeader(
         thumbnailUrl = shelf.thumbnail,
         isArtistEndpoint = shelf.headerArtistId != null,
         artworkSeed = shelf.headerArtistId.orEmpty(),
+        contentInset = if (Ahu.carbon) 8.dp else 0.dp,
         modifier =
             Modifier
                 .padding(
                     horizontal =
                         if (Ahu.carbon) {
-                            8.dp
+                            0.dp
                         } else if (isWide) {
                             24.dp
                         } else {

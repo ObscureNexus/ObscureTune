@@ -62,6 +62,7 @@ internal fun AhuSavedQueuesButton(viewModel: PlayerViewModel) {
     FilledTonalIconButton(
         onClick = { open = true },
         shape = if (Ahu.carbon) RectangleShape else androidx.compose.material3.IconButtonDefaults.filledShape,
+        colors = ahuHeaderButtonColors(),
         modifier = Modifier.padding(end = 6.dp).size(48.dp),
     ) {
         Icon(MetrolistIcons.Outlined.LibraryMusic, contentDescription = label, modifier = Modifier.size(22.dp))

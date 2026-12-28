@@ -174,6 +174,8 @@ import com.metrolist.shared.ui.ahu.AhuSavedQueuesButton
 import com.metrolist.shared.ui.ahu.AhuSpacing
 import com.metrolist.shared.ui.ahu.LocalAhuHostAudio
 import com.metrolist.shared.ui.ahu.PlaylistSyncKey
+import com.metrolist.shared.ui.ahu.ahuHeaderToggleColors
+import com.metrolist.shared.ui.ahu.ahuHeading
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.ahu.ahuRowDivider
@@ -1081,11 +1083,13 @@ private fun QueueSectionHeading(text: String) {
     Text(
         text = text,
         style =
-            MaterialTheme.typography.titleLarge.copy(
-                fontSize = 22.sp,
-                fontWeight = FontWeight.Medium,
-                lineHeight = 28.sp,
-                letterSpacing = 0.sp,
+            ahuHeading(
+                MaterialTheme.typography.titleLarge.copy(
+                    fontSize = 22.sp,
+                    fontWeight = FontWeight.Medium,
+                    lineHeight = 28.sp,
+                    letterSpacing = 0.sp,
+                ),
             ),
         color = MaterialTheme.colorScheme.onSurface,
         modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
@@ -1297,7 +1301,7 @@ private fun PlaylistHeader(
                         modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                         style =
                             MaterialTheme.typography.headlineSmall.copy(
-                                fontSize = 24.sp,
+                                fontSize = if (Ahu.carbon) 20.sp else 24.sp,
                                 fontWeight = FontWeight.Medium,
                                 lineHeight = 28.sp,
                                 letterSpacing = 0.sp,
@@ -1371,6 +1375,7 @@ private fun PlaylistHeader(
                         onCheckedChange = onUnlockedChange,
                         modifier = Modifier.size(48.dp),
                         shapes = ahuToggleableShapes(),
+                        colors = ahuHeaderToggleColors(),
                     ) {
                         Icon(
                             imageVector =

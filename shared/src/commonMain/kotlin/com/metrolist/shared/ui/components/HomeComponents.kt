@@ -30,6 +30,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.see_all
@@ -87,6 +88,7 @@ fun SectionTitle(
     onPlayAllClick: (() -> Unit)? = null,
     onShuffleClick: (() -> Unit)? = null,
     isWide: Boolean = false,
+    contentInset: Dp = 0.dp,
 ) {
     val titleStyle =
         when {
@@ -119,7 +121,7 @@ fun SectionTitle(
                     } else {
                         Modifier
                     },
-                ),
+                ).padding(horizontal = contentInset),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (thumbnailUrl != null) {

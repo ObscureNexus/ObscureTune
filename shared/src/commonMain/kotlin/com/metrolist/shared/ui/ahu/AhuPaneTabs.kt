@@ -185,6 +185,7 @@ fun AhuPaneTabs(
                     onCheckedChange = { onToggleMaximize() },
                     modifier = Modifier.size(48.dp),
                     shapes = ahuToggleableShapes(),
+                    colors = ahuHeaderToggleColors(),
                 ) {
                     Icon(
                         imageVector = if (maximized) MetrolistIcons.Outlined.FullscreenExit else MetrolistIcons.Outlined.Fullscreen,

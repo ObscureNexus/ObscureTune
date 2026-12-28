@@ -122,6 +122,7 @@ internal fun AhuQueueSyncButton(
         },
         enabled = !busy && !fromCopy && playlist != null,
         shape = if (Ahu.carbon) RectangleShape else IconButtonDefaults.filledShape,
+        colors = ahuHeaderButtonColors(),
         modifier = modifier.padding(end = 6.dp).size(48.dp),
     ) {
         val spin = rememberInfiniteTransition(label = "sync")
