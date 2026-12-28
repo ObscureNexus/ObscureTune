@@ -18,6 +18,11 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.metrolist.shared.generated.resources.*
+import com.metrolist.shared.generated.resources.ahu_pane_widths
+import com.metrolist.shared.generated.resources.ahu_pane_widths_desc
+import com.metrolist.shared.generated.resources.ahu_pane_widths_player
+import com.metrolist.shared.generated.resources.ahu_pane_widths_queue
+import com.metrolist.shared.generated.resources.ahu_pane_widths_standard
 import com.metrolist.shared.generated.resources.ahu_title_in_seek_bar
 import com.metrolist.shared.generated.resources.ahu_title_in_seek_bar_desc
 import com.metrolist.shared.generated.resources.lite_mode
@@ -30,6 +35,7 @@ import com.metrolist.shared.settings.ListDensity
 import com.metrolist.shared.settings.MiniPlayerType
 import com.metrolist.shared.settings.MusicVideoQuality
 import com.metrolist.shared.settings.NightMode
+import com.metrolist.shared.settings.PaneWidths
 import com.metrolist.shared.settings.PlayerBackgroundStyle
 import com.metrolist.shared.settings.PlayerThumbnailStyle
 import com.metrolist.shared.settings.PlayerType
@@ -251,6 +257,12 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     SettingsChoice(UiProfile.STANDARD.name, stringResource(Res.string.ui_profile_standard)),
                     SettingsChoice(UiProfile.DRIVE.name, stringResource(Res.string.ui_profile_drive)),
                 )
+            val paneWidthChoices =
+                listOf(
+                    SettingsChoice(PaneWidths.STANDARD.name, stringResource(Res.string.ahu_pane_widths_standard)),
+                    SettingsChoice(PaneWidths.WIDE_QUEUE.name, stringResource(Res.string.ahu_pane_widths_queue)),
+                    SettingsChoice(PaneWidths.WIDE_PLAYER.name, stringResource(Res.string.ahu_pane_widths_player)),
+                )
             group("uiProfile", stringResource(Res.string.layout)) {
                 choice(
                     id = "uiProfile",
@@ -282,6 +294,14 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     description = stringResource(Res.string.ahu_mirror_panes_desc),
                     checked = settings.ahuMirrorPanes,
                 ) { settings.ahuMirrorPanes = it }
+                choice(
+                    id = "ahuPaneWidths",
+                    title = stringResource(Res.string.ahu_pane_widths),
+                    description = stringResource(Res.string.ahu_pane_widths_desc),
+                    valueLabel = paneWidthChoices.first { it.id == settings.ahuPaneWidths.name }.label,
+                    choices = paneWidthChoices,
+                    selectedChoiceId = settings.ahuPaneWidths.name,
+                ) { settings.ahuPaneWidths = PaneWidths.valueOf(it) }
                 switch(
                     id = "ahuVideoTab",
                     title = stringResource(Res.string.ahu_video_tab),

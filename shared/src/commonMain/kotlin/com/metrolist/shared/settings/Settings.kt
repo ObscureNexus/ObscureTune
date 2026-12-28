@@ -357,6 +357,8 @@ class Settings(
     var screensaverMinutes by preference(0)
     var ahuMirrorPanes by preference(false)
 
+    var ahuPaneWidths by preference(PaneWidths.STANDARD)
+
     /** The content column of the three-pane view is folded away, leaving queue and player. */
     var ahuLeftCollapsed by preference(false)
     var showStatusIcons by preference(true)

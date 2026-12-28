@@ -81,6 +81,17 @@ enum class BufferAhead {
 }
 
 /** How much the layout adapts to a large, touch-only screen such as a tablet or car head unit. */
+/** How a wide window is divided: the share of the tab content, then the queue to player ratio of the rest. */
+enum class PaneWidths(
+    val contentFraction: Float,
+    val queueWeight: Float,
+    val playerWeight: Float,
+) {
+    STANDARD(0.3f, 1f, 1f),
+    WIDE_QUEUE(0.25f, 3f, 2f),
+    WIDE_PLAYER(0.25f, 2f, 3f),
+}
+
 enum class UiProfile {
     AUTO,
     STANDARD,

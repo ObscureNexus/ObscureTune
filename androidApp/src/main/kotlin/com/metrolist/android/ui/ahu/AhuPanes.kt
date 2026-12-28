@@ -27,6 +27,7 @@ import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -34,12 +35,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.ahu_left_hide
 import com.metrolist.shared.generated.resources.ahu_left_show
 import com.metrolist.shared.generated.resources.ahu_queue_empty
+import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.AhuPlayerPane
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
@@ -55,18 +58,15 @@ internal const val AHU_THREE_PANE_MIN_WIDTH_DP = Ahu.EXPANDED_MIN_WIDTH_DP
 /** Widest the side menu gets when no player panes narrow the content column. */
 internal const val AHU_SIDE_MENU_MAX_WIDTH_DP = 480
 
-/** Share of the window width kept by the tab content; the queue and player panes share the rest. */
-private const val CONTENT_WIDTH_FRACTION = 0.3f
-
 /** The tab content never gets narrower than this, so the header icons and list rows still fit. */
 private const val CONTENT_MIN_WIDTH_DP = 280
 
 /** Width of the queue and player panes together for a window [windowWidthDp] wide. */
 internal fun ahuPanesWidthDp(windowWidthDp: Int): Float =
-    windowWidthDp - maxOf(windowWidthDp * CONTENT_WIDTH_FRACTION, CONTENT_MIN_WIDTH_DP.toFloat())
+    windowWidthDp - maxOf(windowWidthDp * Settings.shared.ahuPaneWidths.contentFraction, CONTENT_MIN_WIDTH_DP.toFloat())
 
-private const val QUEUE_PANE_WEIGHT = 1f
-private const val PLAYER_PANE_WEIGHT = 1f
+/** The player pane lines up five buttons in a row. */
+private const val PLAYER_BUTTONS_PER_ROW = 5
 
 /** Middle pane: the running queue. Right pane: the current track with transport controls. */
 @Composable
@@ -81,11 +81,19 @@ internal fun AhuPanes(
     onNavigateToListenTogether: () -> Unit = {},
 ) {
     val platform = LocalPlayerPlatform.current
+    val widths = Settings.shared.ahuPaneWidths
+    var panesWidthPx by remember { mutableIntStateOf(0) }
+    val panesWidth = with(LocalDensity.current) { panesWidthPx.toDp() }
+    val smallerShare = minOf(widths.queueWeight, widths.playerWeight) / (widths.queueWeight + widths.playerWeight)
+    // Uneven columns would squeeze the player buttons of a narrow window below their touch size.
+    val uneven = panesWidth * smallerShare >= (PLAYER_BUTTONS_PER_ROW * Ahu.MIN_TOUCH_DP).dp
+    val queueWeight = if (uneven) widths.queueWeight else 1f
+    val playerWeight = if (uneven) widths.playerWeight else 1f
     var showPlayerMenu by remember { mutableStateOf(false) }
     var showSongDetails by remember { mutableStateOf(false) }
     val edge = if (mirrored) WindowInsetsSides.Start else WindowInsetsSides.End
     val queuePane: @Composable RowScope.() -> Unit = {
-        Box(Modifier.weight(QUEUE_PANE_WEIGHT).fillMaxHeight()) {
+        Box(Modifier.weight(queueWeight).fillMaxHeight()) {
             val uiState by viewModel.uiState.collectAsState()
             if (uiState.queueItems.isEmpty()) {
                 if (leftCollapsed) {
@@ -115,7 +123,7 @@ internal fun AhuPanes(
         }
     }
     val playerPane: @Composable RowScope.() -> Unit = {
-        Box(Modifier.weight(PLAYER_PANE_WEIGHT).fillMaxHeight()) {
+        Box(Modifier.weight(playerWeight).fillMaxHeight()) {
             AhuPlayerPane(
                 viewModel = viewModel,
                 onMenu = { showPlayerMenu = true },
@@ -133,6 +141,7 @@ internal fun AhuPanes(
         modifier =
             modifier
                 .fillMaxHeight()
+                .onSizeChanged { panesWidthPx = it.width }
                 .background(MaterialTheme.colorScheme.background)
                 .drawBehind { drawRect(statusBarColor, size = Size(size.width, statusBarHeight)) }
                 .windowInsetsPadding(insets.only(WindowInsetsSides.Vertical + edge)),
