@@ -74,6 +74,8 @@ interface AndroidPlaybackPlayer {
 
     fun stop()
 
+    val playbackCompletedAtEof: Boolean
+
     fun seekTo(position: Long)
 
     fun seekTo(
