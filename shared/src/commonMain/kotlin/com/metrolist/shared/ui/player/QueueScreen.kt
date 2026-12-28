@@ -123,6 +123,7 @@ import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.action_download
 import com.metrolist.shared.generated.resources.action_like
 import com.metrolist.shared.generated.resources.add_to_playlist
+import com.metrolist.shared.generated.resources.ahu_queue_search_hint
 import com.metrolist.shared.generated.resources.clear_selection
 import com.metrolist.shared.generated.resources.collapse
 import com.metrolist.shared.generated.resources.delete
@@ -622,6 +623,25 @@ fun QueueScreen(
                             Settings.shared.isQueueLocked = !unlocked
                         },
                         actions = {
+                            // With a header that scrolls away, the search floats over the list instead.
+                            if (searchBarEnabled && !headerScrolls) {
+                                FilledTonalIconToggleButton(
+                                    checked = searchOpen,
+                                    onCheckedChange = { open ->
+                                        searchOpen = open
+                                        if (!open) searchQuery = ""
+                                    },
+                                    modifier = Modifier.padding(end = 6.dp).size(48.dp),
+                                    shapes = ahuToggleableShapes(),
+                                    colors = ahuHeaderToggleColors(),
+                                ) {
+                                    Icon(
+                                        MetrolistIcons.Outlined.Search,
+                                        contentDescription = stringResource(Res.string.ahu_queue_search_hint),
+                                        modifier = Modifier.size(22.dp),
+                                    )
+                                }
+                            }
                             headerActions()
                             if (isTv) {
                                 IconButton(
@@ -647,6 +667,19 @@ fun QueueScreen(
                     } else {
                         headerContent()
                     }
+                }
+
+                if (searchBarEnabled && !headerScrolls && searchOpen) {
+                    AhuQueueSearchBar(
+                        query = searchQuery,
+                        onQueryChange = { searchQuery = it },
+                        resultCount = searchResults.size.takeIf { searchQuery.isNotBlank() },
+                        atTop = true,
+                        onClose = {
+                            searchQuery = ""
+                            searchOpen = false
+                        },
+                    )
                 }
 
                 if (isTv && (tvMovement.enabled || tvSelecting)) {
@@ -1010,20 +1043,15 @@ fun QueueScreen(
                         }
                     }
                 }
-                if (searchBarEnabled && (!headerScrolls || searchOpen)) {
+                if (searchBarEnabled && headerScrolls && searchOpen) {
                     AhuQueueSearchBar(
                         query = searchQuery,
                         onQueryChange = { searchQuery = it },
                         resultCount = searchResults.size.takeIf { searchQuery.isNotBlank() },
-                        onClose =
-                            if (headerScrolls) {
-                                {
-                                    searchQuery = ""
-                                    searchOpen = false
-                                }
-                            } else {
-                                null
-                            },
+                        onClose = {
+                            searchQuery = ""
+                            searchOpen = false
+                        },
                     )
                 }
             }

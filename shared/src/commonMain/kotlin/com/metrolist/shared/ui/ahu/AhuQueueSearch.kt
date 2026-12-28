@@ -118,8 +118,8 @@ internal fun fuzzyRankTracks(
 }
 
 /**
- * Search line at the bottom of the queue: flat field with a clear button. With [onClose] the button always closes the
- * line (and clears the query), and the field takes the focus when the line appears.
+ * Search line of the queue: flat field with a clear button. With [onClose] the button always closes the line (and
+ * clears the query), and the field takes the focus when the line appears. [atTop] draws its rule below instead of above.
  */
 @Composable
 fun AhuQueueSearchBar(
@@ -128,6 +128,7 @@ fun AhuQueueSearchBar(
     modifier: Modifier = Modifier,
     resultCount: Int? = null,
     onClose: (() -> Unit)? = null,
+    atTop: Boolean = false,
 ) {
     val focusRequester = remember { FocusRequester() }
     LaunchedEffect(onClose != null) { if (onClose != null) focusRequester.requestFocus() }
@@ -137,7 +138,7 @@ fun AhuQueueSearchBar(
                 .fillMaxWidth()
                 .height(Ahu.MIN_TOUCH_DP.dp)
                 .background(MaterialTheme.colorScheme.surfaceContainer)
-                .ahuEdges(MaterialTheme.colorScheme.outlineVariant, top = true),
+                .ahuEdges(MaterialTheme.colorScheme.outlineVariant, top = !atTop, bottom = atTop),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
