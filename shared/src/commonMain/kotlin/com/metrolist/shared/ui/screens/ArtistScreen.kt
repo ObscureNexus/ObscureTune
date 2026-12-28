@@ -1385,7 +1385,7 @@ private fun ArtistSectionContent(
                     )
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                         if (release.isExplicit) ExplicitBadge()
-                        listOfNotNull(release.type, release.year).joinToString(" • ").takeIf(String::isNotBlank)?.let {
+                        listOfNotNull(release.type, release.year).joinToString(" · ").takeIf(String::isNotBlank)?.let {
                             Text(it, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                     }
@@ -1570,7 +1570,7 @@ private fun ArtistSectionContent(
                                         item.type.takeIf { showReleaseType },
                                         item.year,
                                         item.songCount?.takeIf { it > 1 }?.let { pluralStringResource(Res.plurals.song_count, it, it) },
-                                    ).joinToString(" • ")
+                                    ).joinToString(" · ")
                                 }
 
                                 is PlaylistItem -> {
@@ -1718,7 +1718,7 @@ private fun ArtistSongListItem(
                 listOfNotNull(
                     song.artists.joinToString { it.displayName },
                     song.duration?.let { formatDuration(it * 1000) },
-                ).joinToString(" • "),
+                ).joinToString(" · "),
             modifier = Modifier.weight(0.7f).padding(horizontal = 8.dp),
             style = MaterialTheme.typography.bodyMedium,
             color = subtitleColor,

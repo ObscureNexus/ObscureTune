@@ -120,7 +120,7 @@ fun QueueMenu(
         val playLabel = stringResource(Res.string.play)
         val carbonModel =
             model.copy(
-                subtitle = listOfNotNull(artistName, duration).joinToString(" \u2022 "),
+                subtitle = listOfNotNull(artistName, duration).joinToString(" \u00b7 "),
                 headerActions =
                     listOfNotNull(
                         onLike?.let {

@@ -656,9 +656,9 @@ private fun EpisodeRow(
 @Composable
 private fun episodeStats(episode: EpisodeItem): String =
     listOfNotNull(
-        episode.subtitle ?: listOfNotNull(episode.viewCountText, episode.publishDateText).joinToString(" • ").takeIf(String::isNotBlank),
+        episode.subtitle ?: listOfNotNull(episode.viewCountText, episode.publishDateText).joinToString(" · ").takeIf(String::isNotBlank),
         episode.durationText ?: episode.duration?.let { formatEpisodeDuration(it) },
-    ).joinToString(" • ")
+    ).joinToString(" · ")
 
 private fun cleanDescription(text: String): String =
     text

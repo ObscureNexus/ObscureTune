@@ -246,7 +246,7 @@ fun PlaylistContent(
         }
     // YouTube's own text is only a fallback until every song has loaded and the total is known.
     val durationText = duration?.let { totalDurationText(it) } ?: playlist?.durationText?.takeIf(String::isNotBlank)
-    val songCountLabel = listOfNotNull(playlist?.viewCount, songCountWithHidden, durationText).joinToString(" • ")
+    val songCountLabel = listOfNotNull(playlist?.viewCount, songCountWithHidden, durationText).joinToString(" · ")
 
     var internalSearchOpen by remember(playlist?.id) { mutableStateOf(searchQuery.isNotBlank()) }
     val isSearchOpen = searchOpen ?: internalSearchOpen

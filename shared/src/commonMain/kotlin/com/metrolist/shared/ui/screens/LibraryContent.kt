@@ -1221,7 +1221,7 @@ private fun LibraryItem(
                         item.songCount,
                     )?.takeUnless { Ahu.carbon }?.let { pluralStringResource(Res.plurals.song_count, it, it) },
                     item.author?.let { ArtistNameAliases.resolve(null, it) }?.takeIf(String::isNotBlank),
-                ).joinToString(" • ")
+                ).joinToString(" · ")
             }
 
             is PodcastItem -> {

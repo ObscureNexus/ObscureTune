@@ -138,7 +138,7 @@ private fun albumMetadataText(
         album.year,
         songsCountText,
         durationText,
-    ).joinToString(" • ")
+    ).joinToString(" · ")
 }
 
 @Composable

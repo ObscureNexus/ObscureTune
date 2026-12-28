@@ -594,7 +594,7 @@ private fun PodcastLibraryEpisodeRow(
                         song.song.duration
                             .takeIf { it > 0 }
                             ?.let { formatDuration(it * 1000L) },
-                    ).joinToString(" • "),
+                    ).joinToString(" · "),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,

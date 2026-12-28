@@ -1321,7 +1321,7 @@ private fun TopResultCard(
                                             mainItem.monthlyListeners?.let {
                                                 monthlyAudienceText(it, text.monthlyAudienceShort)
                                             } ?: mainItem.subscribers,
-                                        ).joinToString(" • "),
+                                        ).joinToString(" · "),
                                     style = MaterialTheme.typography.bodyLarge,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
@@ -1471,7 +1471,7 @@ private fun TopResultCard(
                                                 mainItem.monthlyListeners?.let {
                                                     monthlyAudienceText(it, text.monthlyAudienceShort)
                                                 } ?: mainItem.subscribers,
-                                            ).joinToString(" • "),
+                                            ).joinToString(" · "),
                                         style = MaterialTheme.typography.bodyLarge,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     )
@@ -1582,7 +1582,7 @@ private fun TopResultCard(
                                                     color = subtitleColor,
                                                 )
                                                 Text(
-                                                    text = " • ",
+                                                    text = " · ",
                                                     style = subtitleStyle,
                                                     color = subtitleColor,
                                                 )
@@ -1600,11 +1600,11 @@ private fun TopResultCard(
                                                     listOfNotNull(
                                                         mainItem.duration?.let { formatDuration(it * 1000) },
                                                         mainItem.playCountText,
-                                                    ).joinToString(" • ")
+                                                    ).joinToString(" · ")
                                                 if (suffix.isNotEmpty()) {
                                                     FittingText(
-                                                        text = " • $suffix",
-                                                        compactText = " • ${suffix.withoutPlaybackCountLabel()}",
+                                                        text = " · $suffix",
+                                                        compactText = " · ${suffix.withoutPlaybackCountLabel()}",
                                                         style = subtitleStyle,
                                                         color = subtitleColor,
                                                     )
@@ -1845,10 +1845,10 @@ private fun TopResultItem(
                         listOfNotNull(
                             item.duration?.let { formatDuration(it * 1000) },
                             item.playCountText,
-                        ).joinToString(" • ")
+                        ).joinToString(" · ")
 
                     if (metadata.isNotEmpty()) {
-                        val separator = if (artists.isEmpty()) "" else " • "
+                        val separator = if (artists.isEmpty()) "" else " · "
                         FittingText(
                             text = "$separator$metadata",
                             compactText = "$separator${metadata.withoutPlaybackCountLabel()}",

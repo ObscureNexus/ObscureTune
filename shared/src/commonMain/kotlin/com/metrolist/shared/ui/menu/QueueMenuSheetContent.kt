@@ -149,7 +149,7 @@ private fun QueueMenuHeader(
                 buildString {
                     append(artistName)
                     if (duration != null) {
-                        append(" \u2022 ")
+                        append(" \u00b7 ")
                         append(duration)
                     }
                 }

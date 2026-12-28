@@ -1229,15 +1229,15 @@ internal fun homeCardSubtitle(item: YTItem): String? =
         }
 
         is PodcastItem -> {
-            listOfNotNull(item.author, item.episodeCount).joinToString(" • ")
+            listOfNotNull(item.author, item.episodeCount).joinToString(" · ")
         }
 
         is EpisodeItem -> {
             listOfNotNull(
                 item.author?.displayName,
-                item.subtitle ?: listOfNotNull(item.publishDateText, item.viewCountText).joinToString(" • ").takeIf(String::isNotBlank),
+                item.subtitle ?: listOfNotNull(item.publishDateText, item.viewCountText).joinToString(" · ").takeIf(String::isNotBlank),
                 item.durationText ?: item.duration?.let { formatDuration(it * 1000) },
-            ).distinct().joinToString(" • ")
+            ).distinct().joinToString(" · ")
         }
 
         else -> {
