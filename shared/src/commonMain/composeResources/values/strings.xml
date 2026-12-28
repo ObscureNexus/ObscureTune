@@ -1271,10 +1271,6 @@
     <string name="background">Background</string>
     <!-- Translators: Option or section label for artwork sources in the settings. -->
     <string name="artwork_sources">Artwork sources</string>
-    <!-- Translators: Option or section label for immersive player in the settings. -->
-    <string name="immersive_player">Immersive player</string>
-    <!-- Translators: Supporting text beneath the immersive player option in the settings. -->
-    <string name="immersive_player_description">Hide system bars while the player is expanded</string>
     <!-- Translators: Label for navigation; retained for translation compatibility but not currently referenced by app code. -->
     <!-- Translators: Option or section label for song gestures in the settings. -->
     <string name="song_gestures">Song gestures</string>
@@ -4440,8 +4436,6 @@
     <string name="no_compatible_devices">No compatible Google Cast, FCast, DLNA, or ObscureTune device found.</string>
     <string name="playlist_order_original">Playlist order</string>
     <string name="album_order_original">Album order</string>
-    <string name="show_player_cast_button">Cast button</string>
-    <string name="show_player_video_button">Audio/video picker</string>
     <string name="onboarding_language_lyrics_description">Choose the app language and how lyrics appear.</string>
     <string name="onboarding_start_title">Start page</string>
     <string name="onboarding_start_description">Choose which automatic playlists and start page sections you see. You can change this later under Content.</string>
@@ -4856,7 +4850,6 @@
     <string name="settings_bottom_navigation_summary">Keep navigation at the bottom on wide screens</string>
     <string name="settings_app_layout_summary">Choose how content and the player share the window</string>
     <string name="settings_swipe_sensitivity_summary">Adjust how easily a swipe changes tracks</string>
-    <string name="settings_player_control_summary">Show this control in the expanded player</string>
     <string name="settings_mini_player_control_summary">Show this control in the mini player</string>
     <string name="settings_mini_player_progress_summary">Show playback progress around the mini player's artwork</string>
     <string name="settings_canvas_playback_summary">Play short clips or the full music video behind the player</string>

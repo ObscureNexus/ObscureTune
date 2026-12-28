@@ -850,32 +850,6 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
             tone = SettingsTone.ROSE,
         ) {
             group("layout", stringResource(Res.string.layout)) {
-                if (host.platform != SettingsPlatform.IOS) {
-                    switch(
-                        id = "showPlayerCastButton",
-                        title = stringResource(Res.string.show_player_cast_button),
-                        checked = settings.showPlayerCastButton,
-                        enabled = settings.castEnabled,
-                        description = stringResource(Res.string.settings_player_control_summary),
-                    ) { settings.showPlayerCastButton = it }
-                    videoPlaybackSettings(host)
-                    switch(
-                        id = "showPlayerVideoButton",
-                        title = stringResource(Res.string.show_player_video_button),
-                        checked = settings.showPlayerVideoButton,
-                        enabled = settings.musicVideoPlaybackEnabled,
-                        description = stringResource(Res.string.settings_player_control_summary),
-                    ) { settings.showPlayerVideoButton = it }
-                }
-
-                if (host.platform != SettingsPlatform.DESKTOP) {
-                    switch(
-                        id = "immersivePlayer",
-                        title = stringResource(Res.string.immersive_player),
-                        description = stringResource(Res.string.immersive_player_description),
-                        checked = settings.immersivePlayer,
-                    ) { settings.immersivePlayer = it }
-                }
                 if (host.platform == SettingsPlatform.DESKTOP) {
                     switch(
                         id = "cropAlbumArt",
@@ -1158,44 +1132,6 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     ) { settings.showMiniPlayerSubscribeButton = it }
                 }
             }
-        }
-    }
-}
-
-@Composable
-private fun SettingsGroupRegistryBuilder.videoPlaybackSettings(host: SharedSettingsHost) {
-    val settings = Settings.shared
-    val musicVideoQualityChoices =
-        MusicVideoQuality.entries.map { quality ->
-            SettingsChoice(
-                quality.name,
-                if (quality == MusicVideoQuality.AUTO) {
-                    stringResource(Res.string.music_video_quality_auto)
-                } else {
-                    stringResource(Res.string.music_video_quality_resolution, quality.name.drop(1))
-                },
-            )
-        }
-    switch(
-        id = "musicVideoPlaybackEnabled",
-        title = stringResource(Res.string.play_music_videos),
-        description = stringResource(Res.string.play_music_videos_description),
-        checked = settings.musicVideoPlaybackEnabled,
-    ) { enabled ->
-        settings.musicVideoPlaybackEnabled = enabled
-        host.onSettingChanged(SettingsChangeEffect.VIDEO_PLAYBACK, enabled)
-    }
-    choice(
-        id = "musicVideoQuality",
-        title = stringResource(Res.string.music_video_quality),
-        description = stringResource(Res.string.music_video_quality_desc),
-        valueLabel = musicVideoQualityChoices.firstOrNull { it.id == settings.musicVideoQuality.name }?.label,
-        choices = musicVideoQualityChoices,
-        selectedChoiceId = settings.musicVideoQuality.name,
-        enabled = settings.musicVideoPlaybackEnabled,
-    ) { choiceId ->
-        runCatching { MusicVideoQuality.valueOf(choiceId) }.getOrNull()?.let {
-            settings.musicVideoQuality = it
         }
     }
 }

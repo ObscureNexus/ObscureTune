@@ -2008,7 +2008,7 @@ fun MetrolistApp(
                                             }
                                         }.then(
                                             if (!isAndroidTv ||
-                                                (isLandscape && (Settings.shared.immersivePlayer || playerBottomSheetState.progress > 0f))
+                                                (isLandscape && playerBottomSheetState.progress > 0f)
                                             ) {
                                                 Modifier
                                             } else {

@@ -365,7 +365,7 @@ internal fun TabletPlayerContent(
                                 }
                                 if (compactWidth) Spacer(Modifier.weight(1f))
                                 if (!isTv && !isListenTogetherGuest && platform.supportsCasting &&
-                                    Settings.shared.isPlayerCastButtonVisible
+                                    Settings.shared.castEnabled
                                 ) {
                                     LandscapePlayerCastButton(
                                         isCasting = castState.isConnected,

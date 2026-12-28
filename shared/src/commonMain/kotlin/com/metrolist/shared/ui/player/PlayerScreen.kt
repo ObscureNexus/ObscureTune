@@ -490,15 +490,10 @@ fun PlayerScreen(
     val uiState by viewModel.uiState.collectWhilePlayerActive(isPlayerContentVisible && isScreenVisible)
     val windowSize = LocalWindowInfo.current.containerSize
     val isLandscape = windowSize.width > windowSize.height
-    val isImmersive = Settings.shared.immersivePlayer
-    val allowArtworkExpansion = !isImmersive || !isLandscape || uiState.isVideoModeActive
-    val isFullscreen = uiState.isFullscreen && allowArtworkExpansion
+    val isFullscreen = uiState.isFullscreen
     val playerThumbnailStyle = Settings.shared.playerThumbnailStyle
     val artworkRequestSize = playerArtworkRequestSize(windowSize, playerThumbnailStyle, isFullscreen)
-    val onToggleFullscreen = viewModel::toggleFullscreen.takeIf { allowArtworkExpansion }
-    LaunchedEffect(allowArtworkExpansion, uiState.isFullscreen) {
-        if (!allowArtworkExpansion && uiState.isFullscreen) viewModel.setFullscreen(false)
-    }
+    val onToggleFullscreen = viewModel::toggleFullscreen
     val currentSongs = remember(viewModel) { viewModel.uiState.map { it.currentSong }.distinctUntilChanged() }
     val artworkPrefetchUrls by remember(viewModel) {
         viewModel.uiState.map { it.adjacentArtworkUrls() }.distinctUntilChanged()
@@ -578,7 +573,7 @@ fun PlayerScreen(
     val isVideoModeResolving by playerConnection?.isVideoModeResolving?.collectWhilePlayerActive(isPlayerContentVisible && isScreenVisible)
         ?: remember { mutableStateOf(false) }
     val showVideoButton =
-        Settings.shared.showPlayerVideoButton && platform.supportsVideoPlayback &&
+        platform.supportsVideoPlayback &&
             shouldShowVideoButton(
                 isListenTogetherGuest = isListenTogetherGuest,
                 hideVideoSongs = Settings.shared.hideVideoSongs,
@@ -645,7 +640,7 @@ fun PlayerScreen(
         !isInPipMode &&
             (
                 (isFullscreen && isPlayerContentVisible) ||
-                    (bottomSheetState.isExpanded && (isImmersive || uiState.isLyricsExpanded))
+                    (bottomSheetState.isExpanded && uiState.isLyricsExpanded)
             )
 
     val playerType = Settings.shared.playerType
@@ -792,7 +787,7 @@ fun PlayerScreen(
     )
 
     var canvasMinimalUi by rememberSaveable { mutableStateOf(false) }
-    if (!isCanvasBackdropVisible || !allowArtworkExpansion) canvasMinimalUi = false
+    if (!isCanvasBackdropVisible) canvasMinimalUi = false
     val shouldFetchLyrics = Legacy.lyrics && playerContentState.isActive && (uiState.isLyricsVisible || uiState.isSubtitleActive)
     val shouldLoadLyrics =
         shouldFetchLyrics || (Legacy.lyrics && playerContentState.isActive && (Settings.shared.showLyricsOnPlayer || canvasMinimalUi))
@@ -864,16 +859,12 @@ fun PlayerScreen(
     val albumArtShape = ahuRounded(PlayerArtworkCornerRadius)
     val smallAlbumArtShape = if (isTv) albumArtShape else ComponentShapes.SmallThumbnailShape
     val albumArtBoundsTransform =
-        remember(allowArtworkExpansion) {
+        remember {
             BoundsTransform { _, _ ->
-                if (!allowArtworkExpansion) {
-                    snap()
-                } else {
-                    spring(
-                        stiffness = Spring.StiffnessMediumLow,
-                        dampingRatio = Spring.DampingRatioNoBouncy,
-                    )
-                }
+                spring(
+                    stiffness = Spring.StiffnessMediumLow,
+                    dampingRatio = Spring.DampingRatioNoBouncy,
+                )
             }
         }
 
@@ -909,7 +900,6 @@ fun PlayerScreen(
                 maxOf(
                     statusBarTopPadding,
                     if (displayCutoutTopPadding > 0.dp) displayCutoutTopPadding + 4.dp else 0.dp,
-                    if (isImmersive) 16.dp else 0.dp,
                 )
             val queuePeekHeight = if (useLandscapeLayout) 0.dp else QueuePeekHeight + 16.dp + navigationBarBottomPadding
             val queueSheetState =
@@ -988,7 +978,7 @@ fun PlayerScreen(
                                 ),
                             )
                         }
-                        if (!isListenTogetherGuest && platform.supportsCasting && Settings.shared.isPlayerCastButtonVisible) {
+                        if (!isListenTogetherGuest && platform.supportsCasting && Settings.shared.castEnabled) {
                             add(
                                 PlayerMenuAction(
                                     icon = if (castState.isConnected) MetrolistIcons.Filled.Cast else MetrolistIcons.Outlined.Cast,
@@ -1740,7 +1730,7 @@ fun PlayerScreen(
                                                         verticalAlignment = Alignment.CenterVertically,
                                                     ) {
                                                         if (!isTv && !isListenTogetherGuest && platform.supportsCasting &&
-                                                            Settings.shared.isPlayerCastButtonVisible
+                                                            Settings.shared.castEnabled
                                                         ) {
                                                             FilledIconButton(
                                                                 onClick = {
@@ -1806,13 +1796,13 @@ fun PlayerScreen(
                                                                 seekEnabled = !isListenTogetherGuest,
                                                                 stepMs = artworkSeekStepMs,
                                                                 onTap =
-                                                                    if (isCanvasBackdropVisible && allowArtworkExpansion) {
+                                                                    if (isCanvasBackdropVisible) {
                                                                         { canvasMinimalUi = !canvasMinimalUi }
                                                                     } else {
                                                                         null
                                                                     },
                                                                 tapLabel =
-                                                                    if (isCanvasBackdropVisible && allowArtworkExpansion) {
+                                                                    if (isCanvasBackdropVisible) {
                                                                         stringResource(
                                                                             if (canvasMinimalUi) Res.string.expand else Res.string.collapse,
                                                                         )

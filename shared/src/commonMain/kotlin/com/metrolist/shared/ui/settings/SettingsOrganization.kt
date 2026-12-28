@@ -29,6 +29,7 @@ import com.metrolist.shared.generated.resources.settings_playback
 import com.metrolist.shared.generated.resources.settings_playback_description
 import com.metrolist.shared.generated.resources.settings_sound
 import com.metrolist.shared.generated.resources.settings_ytm_description
+import com.metrolist.shared.generated.resources.video
 import com.metrolist.shared.generated.resources.youtube_music
 import com.metrolist.shared.ui.ahu.AhuKeyBindingsEditor
 import com.metrolist.shared.ui.ahu.AhuPlayerButtonsEditor
@@ -72,6 +73,7 @@ private val DRIVING_ITEM_IDS =
 private val PLAYBACK_GROUPS =
     listOf(
         "quality" to listOf("audioQuality", "audioQualityMobile", "downloadAudioQuality"),
+        "video" to listOf("musicVideoPlaybackEnabled", "musicVideoQuality"),
         "behaviour" to
             listOf(
                 "seekDuration",
@@ -139,6 +141,7 @@ internal fun organizeSettingsRegistry(registry: SettingsUiRegistry): SettingsUiR
     val playbackGroupTitles =
         mapOf(
             "quality" to stringResource(Res.string.audio_quality),
+            "video" to stringResource(Res.string.video),
             "behaviour" to stringResource(Res.string.playback_group_behaviour),
             "speed" to stringResource(Res.string.playback_group_speed),
             "sound" to stringResource(Res.string.settings_sound),

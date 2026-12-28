@@ -128,11 +128,6 @@ internal fun List<SettingsGroupRegistration>.prioritized(page: SettingsPageId): 
                         "playerType",
                         "playerThumbnailStyle",
                         "roundedPlayButton",
-                        "immersivePlayer",
-                        "showPlayerCastButton",
-                        "musicVideoPlaybackEnabled",
-                        "showPlayerVideoButton",
-                        "musicVideoQuality",
                     )
                 }
 

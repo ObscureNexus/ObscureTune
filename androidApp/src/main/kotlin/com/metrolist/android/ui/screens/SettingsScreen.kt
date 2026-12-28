@@ -219,7 +219,6 @@ fun SettingsScreen(
 
     val availablePages =
         buildSet {
-            add(SettingsPageId.PLAYER_STYLE)
             add(SettingsPageId.PLAYER_ARTWORK)
             add(SettingsPageId.LYRICS_SOURCES)
             if (!Ahu.hideExtras) add(SettingsPageId.LYRICS_AI_TRANSLATION)

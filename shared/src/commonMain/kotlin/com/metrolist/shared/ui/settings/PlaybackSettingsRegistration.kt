@@ -27,6 +27,7 @@ import com.metrolist.shared.generated.resources.warmth
 import com.metrolist.shared.settings.BufferAhead
 import com.metrolist.shared.settings.KeepScreenOnMode
 import com.metrolist.shared.settings.LoudnessLevel
+import com.metrolist.shared.settings.MusicVideoQuality
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.ahu.Legacy
 import com.metrolist.shared.ui.components.labelRes
@@ -92,6 +93,11 @@ internal fun SettingsUiRegistryBuilder.registerPlaybackSettings(host: SharedSett
                         enabled = settings.castEnabled,
                     ) { settings.castVolumeStep = it.roundToInt() }
                 }
+            }
+        }
+        if (host.platform != SettingsPlatform.IOS) {
+            group("video", stringResource(Res.string.video)) {
+                videoPlaybackSettings(host)
             }
         }
         group("audio", stringResource(Res.string.general)) {
@@ -591,6 +597,44 @@ internal fun SettingsUiRegistryBuilder.registerPlaybackSettings(host: SharedSett
                     description = stringResource(Res.string.settings_screen_awake_summary),
                 ) { settings.keepScreenOnMode = KeepScreenOnMode.valueOf(it) }
             }
+        }
+    }
+}
+
+@Composable
+private fun SettingsGroupRegistryBuilder.videoPlaybackSettings(host: SharedSettingsHost) {
+    val settings = Settings.shared
+    val musicVideoQualityChoices =
+        MusicVideoQuality.entries.map { quality ->
+            SettingsChoice(
+                quality.name,
+                if (quality == MusicVideoQuality.AUTO) {
+                    stringResource(Res.string.music_video_quality_auto)
+                } else {
+                    stringResource(Res.string.music_video_quality_resolution, quality.name.drop(1))
+                },
+            )
+        }
+    switch(
+        id = "musicVideoPlaybackEnabled",
+        title = stringResource(Res.string.play_music_videos),
+        description = stringResource(Res.string.play_music_videos_description),
+        checked = settings.musicVideoPlaybackEnabled,
+    ) { enabled ->
+        settings.musicVideoPlaybackEnabled = enabled
+        host.onSettingChanged(SettingsChangeEffect.VIDEO_PLAYBACK, enabled)
+    }
+    choice(
+        id = "musicVideoQuality",
+        title = stringResource(Res.string.music_video_quality),
+        description = stringResource(Res.string.music_video_quality_desc),
+        valueLabel = musicVideoQualityChoices.firstOrNull { it.id == settings.musicVideoQuality.name }?.label,
+        choices = musicVideoQualityChoices,
+        selectedChoiceId = settings.musicVideoQuality.name,
+        enabled = settings.musicVideoPlaybackEnabled,
+    ) { choiceId ->
+        runCatching { MusicVideoQuality.valueOf(choiceId) }.getOrNull()?.let {
+            settings.musicVideoQuality = it
         }
     }
 }

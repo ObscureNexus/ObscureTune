@@ -178,8 +178,6 @@ import com.metrolist.shared.constants.ShowLyricsOnPlayerKey
 import com.metrolist.shared.constants.ShowMiniPlayerLikeButtonKey
 import com.metrolist.shared.constants.ShowMiniPlayerPlaylistButtonKey
 import com.metrolist.shared.constants.ShowMiniPlayerSubscribeButtonKey
-import com.metrolist.shared.constants.ShowPlayerCastButtonKey
-import com.metrolist.shared.constants.ShowPlayerVideoButtonKey
 import com.metrolist.shared.constants.SleepTimerDefaultFadeOutKey
 import com.metrolist.shared.constants.SleepTimerDefaultFinishCurrentSongKey
 import com.metrolist.shared.constants.SleepTimerDefaultMinutesKey
@@ -264,6 +262,9 @@ class Settings(
             "ahuVideoTab",
             "floatingNavBar",
             "floatingTopBar",
+            "immersivePlayer",
+            "showPlayerCastButton",
+            "showPlayerVideoButton",
             "keepScreenOn",
             "listenTogetherPairedRoomCode",
             "listenTogetherAutoJoinPairedRoom",
@@ -470,11 +471,6 @@ class Settings(
     var playerThumbnailStyle by preference(PlayerThumbnailStyle.COMPACT)
     var castEnabled by preference(CastEnabledKey, false)
     var castVolumeStep by preference(CastVolumeStepKey, 5)
-    var showPlayerCastButton by preference(ShowPlayerCastButtonKey, true)
-    var showPlayerVideoButton by preference(ShowPlayerVideoButtonKey, true)
-
-    val isPlayerCastButtonVisible: Boolean
-        get() = castEnabled && showPlayerCastButton
     var playerBackgroundStyle by preference(PlayerBackgroundStyle.SOLID)
     var sliderStyle by preference(SliderStyle.DEFAULT)
     var sliderTrackThicknessDp by preference(SliderTrackThicknessDpKey, 5f)
@@ -528,7 +524,6 @@ class Settings(
     var useRoundedRectPlayButton by preference(false)
     var cropAlbumArt by preference(true)
     var swapPlayerControls by preference(false)
-    var immersivePlayer by preference(false)
     var isExpanded by preference(false)
     var densityScaleFactor by preference(DensityScaleKey, 1f)
     var enableLandscapeScaling by preference(EnableLandscapeScalingKey, false)

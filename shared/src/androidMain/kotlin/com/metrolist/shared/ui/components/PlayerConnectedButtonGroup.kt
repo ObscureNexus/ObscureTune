@@ -126,7 +126,7 @@ actual fun PlayerConnectedButtonGroup(
                     checked = repeatMode != RepeatMode.OFF,
                 )
             },
-            onCastClick?.takeIf { !LocalIsTv.current && Settings.shared.isPlayerCastButtonVisible }?.let {
+            onCastClick?.takeIf { !LocalIsTv.current && Settings.shared.castEnabled }?.let {
                 PlayerControlAction(
                     icon = MetrolistIcons.Outlined.Cast,
                     contentDescription = stringResource(Res.string.cast),
@@ -147,7 +147,7 @@ actual fun PlayerConnectedButtonGroup(
                     checked = isDeviceConnectActive,
                 )
             },
-            onVideoClick?.takeIf { Settings.shared.showPlayerVideoButton }?.let {
+            onVideoClick?.let {
                 PlayerControlAction(
                     icon = MetrolistIcons.Filled.Movie,
                     contentDescription = stringResource(Res.string.video_viewer),
