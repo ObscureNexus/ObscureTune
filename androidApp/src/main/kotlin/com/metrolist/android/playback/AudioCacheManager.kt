@@ -35,6 +35,7 @@ import com.metrolist.shared.generated.resources.unknown_artist
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.isPodcast
 import com.metrolist.shared.network.sharedOkHttpClient
+import com.metrolist.shared.playback.CACHED_AUDIO_PROFILE_ID
 import com.metrolist.shared.playback.PlaybackPreCache
 import com.metrolist.shared.playback.canReuseCachedAudio
 import com.metrolist.shared.playback.downloadSabrAudio
@@ -1877,8 +1878,6 @@ internal class DownloadSpaceBudget(
 }
 
 internal class InsufficientAudioStorageException : IOException("Insufficient space for audio download")
-
-internal const val CACHED_AUDIO_PROFILE_ID = "cached-audio"
 
 internal fun isCorruptCachedAudioFailure(
     resource: PlaybackResource?,
