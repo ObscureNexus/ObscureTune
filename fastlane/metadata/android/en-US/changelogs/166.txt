@@ -13,3 +13,4 @@ Songs that do not start because of audio offload recover, and offload is tried a
 Half-stored cached songs are fetched again instead of ending early.
 Other apps and media controllers no longer stop or destabilise playback.
 Updated the stream extractor for wrong device clocks, refused connections and slow starts.
+Songs played at a lower pitch end cleanly in their last seconds.
