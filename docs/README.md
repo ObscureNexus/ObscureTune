@@ -15,6 +15,7 @@ Read these when working on the corresponding feature. They are not prerequisites
 | Area | Reference |
 | --- | --- |
 | Package-manager recipes and distribution automation | [Distribution](distribution.md) |
+| Sizes, type, headers, lines and separators of the flat themes | [UI rules](UI.md) |
 | Artwork, animated covers and system colors | [Rendering](rendering.md) |
 | Playlist folders and manual library ordering | [Playlist folders](playlist-folders.md) |
 | Media menus, action ownership and platform differences | [Media menus](media-menus.md) |

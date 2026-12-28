@@ -36,6 +36,8 @@ Everything ObscureTune does, in one place. The [README](../README.md) names the 
 - Three panes on wide screens: content on the left, queue in the middle, player on the right. A button next to the home tab folds the left column away; queue and player then share the whole window as two panes, and the choice is remembered. The panes stay in place, empty, when nothing is playing.
 - A maximise button on every player tab slides the title and player buttons away; a second tap brings them back.
 - Mirroring puts the player on the left.
+- Column widths for wide screens: standard, wide queue or wide player (Display → Layout). With a wide queue the list shows artist and time in their own columns.
+- The queue search opens from a symbol in the queue header.
 - Context menus open as a side panel instead of a bottom sheet on wide screens.
 - Ten freely assignable player buttons, the play button included: choose which of previous, rewind, play/pause, next, forward, radio, like, song actions, shuffle, repeat, audio, share, sleep timer, video, download, speed and private session sits on which button, with a preview in the settings.
 - Adjustable list density, touch target size and text size.
