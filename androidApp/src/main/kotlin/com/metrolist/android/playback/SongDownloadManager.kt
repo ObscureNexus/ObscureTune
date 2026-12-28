@@ -38,7 +38,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -831,10 +830,7 @@ internal fun downloadFailureCode(error: Throwable): DownloadFailureCode {
         causes.any {
             it is SocketException || it is SocketTimeoutException || it is UnknownHostException ||
                 it is HttpRequestTimeoutException ||
-                (
-                    it is StreamResolveException && it.reason == StreamResolveException.Reason.NETWORK &&
-                        it.cause is TimeoutCancellationException
-                )
+                (it is StreamResolveException && it.reason == StreamResolveException.Reason.NETWORK)
         } -> DownloadFailureCode.NETWORK
 
         causes.any {
