@@ -16,13 +16,16 @@ import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.time.TimeSource
 
 object PlaybackNetworkRecovery {
+    // Checks run every 250 ms, so a longer gap means the system suspended the app and no attempt could run.
+    private const val MAX_CHECK_GAP_MS = 2_000L
+
     fun handles(category: PlaybackFailureCategory): Boolean =
         category == PlaybackFailureCategory.NETWORK || category == PlaybackFailureCategory.TIMEOUT
 
     fun handles(
         failure: PlaybackFailure,
         preparationCategory: PlaybackFailureCategory,
-    ): Boolean = failure.isMediaSourceFailure && (handles(failure.category) || handles(preparationCategory))
+    ): Boolean = handles(preparationCategory) || (failure.isMediaSourceFailure && handles(failure.category))
 
     suspend fun recover(
         isCurrent: () -> Boolean,
@@ -81,11 +84,12 @@ object PlaybackNetworkRecovery {
                         pausedAttemptRevision = pausedRevision
                     }
                     val position = positionMs()
+                    val sinceLastCheckMs = (now - previousTime).coerceAtMost(MAX_CHECK_GAP_MS)
                     // Time without a connection is not a failed recovery; the stall limit counts only connected time.
                     stalledMs =
                         when {
                             !wantsPlayback() || position != previousPosition -> 0L
-                            connected() -> stalledMs + (now - previousTime)
+                            connected() -> stalledMs + sinceLastCheckMs
                             else -> stalledMs
                         }
                     previousTime = now

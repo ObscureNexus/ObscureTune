@@ -1608,7 +1608,7 @@ class MusicService :
             error = failure.cause,
         )
         while (
-            !(failure.isMediaSourceFailure && failureCategory == PlaybackFailureCategory.NETWORK) &&
+            failureCategory != PlaybackFailureCategory.NETWORK &&
             budget.canStart(SystemClock.elapsedRealtime()) &&
             player.currentPlaybackInstanceId == failedPlaybackInstanceId &&
             player.latestQueuePlaybackRequestId == queueRequestId &&
@@ -1735,7 +1735,13 @@ class MusicService :
                 lastHttpStatusCode?.let(PlaybackFailureClassifier::fromHttpStatus)
                     ?: lastFailure.media3PlaybackFailureCategory()
             if (PlaybackRecoveryPolicy.requiresFreshUrl(failureCategory)) {
-                budget = budget.forPlaybackFailure(failure.playbackPositionMs, SystemClock.elapsedRealtime(), failureCategory)
+                budget =
+                    budget.forPlaybackFailure(
+                        failure.playbackPositionMs,
+                        SystemClock.elapsedRealtime(),
+                        failureCategory,
+                        duringRecovery = true,
+                    )
             }
         }
 
@@ -2212,7 +2218,7 @@ class MusicService :
                         httpStatusCode?.let(PlaybackFailureClassifier::fromHttpStatus)
                             ?: currentFailure.media3PlaybackFailureCategory()
                     if (PlaybackRecoveryPolicy.requiresFreshUrl(category)) {
-                        budget = budget.forPlaybackFailure(playbackPosition, SystemClock.elapsedRealtime(), category)
+                        budget = budget.forPlaybackFailure(playbackPosition, SystemClock.elapsedRealtime(), category, duringRecovery = true)
                     }
                     val decision =
                         PlaybackRecoveryPolicy.decide(
