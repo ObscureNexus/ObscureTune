@@ -12,6 +12,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -146,7 +147,8 @@ fun AhuPaneTabs(
                     Box(
                         modifier =
                             Modifier
-                                .then(if (scrolls) Modifier.widthIn(min = MIN_TAB_WIDTH) else Modifier.weight(1f))
+                                // A scrolling row leaves the width open, and the mark under the label needs a fixed one to fill.
+                                .then(if (scrolls) Modifier.width(IntrinsicSize.Max).widthIn(min = MIN_TAB_WIDTH) else Modifier.weight(1f))
                                 .fillMaxHeight()
                                 .onPlaced { tabBounds[tab] = it.positionInParent().x.toInt() to it.size.width }
                                 .clickable { onSelect(tab) }

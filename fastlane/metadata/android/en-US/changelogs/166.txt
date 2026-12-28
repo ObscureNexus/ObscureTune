@@ -18,3 +18,4 @@ Plugging in or removing a keyboard no longer closes the full screen player.
 Wide screens: choose between standard, wide queue and wide player column widths.
 Queue search opens from a symbol in the queue header instead of a bar at the bottom.
 Pane header buttons and section lines match, and list details are separated by a middle dot.
+The mark under the selected player tab shows again when the tabs scroll.
