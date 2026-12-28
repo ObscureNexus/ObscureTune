@@ -525,7 +525,7 @@ internal object YouTubeItemParser {
                     browseId,
                     title,
                     thumbnail,
-                    author = artists.firstOrNull()?.name?.takeUnless { browseId.isMixPlaylistId() },
+                    author = artists.firstOrNull()?.name?.takeUnless { browseId.isMixPlaylistId() || it == countText },
                     songCount = countText,
                     isEditable = isEditable,
                     subtitle = subtitle,
