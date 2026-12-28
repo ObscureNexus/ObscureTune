@@ -211,7 +211,7 @@ not tested with a real metered/unmetered switch.
 ## Playlist-Taste, Video-Tab, Cover-Schalter
 
 - Untere Reihe des Players: neben dem Herz eine Playlist-Taste. Sie öffnet ein Fenster (`AhuSongActionsSheet`) mit „Add to playlist“ (öffnet die vorhandene Playlist-Auswahl über `AhuHostAudio.addToPlaylist`), „Play next“, „Add to queue“ und „Remove from queue“ (rot, zuletzt).
-- Tab „Video“ im Coverbereich, nur wenn der Titel ein Musikvideo hat (`isVideoAvailable`) und der Schalter „Music video tab“ an ist (Standard an). Das Video läuft nur, solange der Tab offen ist; beim Verlassen oder Songwechsel geht es zurück auf Audio (`setVideoMode`). Das Video wird nicht gespeichert gewählt. Hinweis: Video während der Fahrt ist in vielen Ländern verboten; der Schalter ist dafür da.
+- Tab „Video“ im Coverbereich, nur wenn der Titel ein Musikvideo hat (`isVideoAvailable`) „Play music videos“ an ist und „Video“ unter „Player tabs“ nicht abgeschaltet wurde. Das Video läuft nur, solange der Tab offen ist; beim Verlassen oder Songwechsel geht es zurück auf Audio (`setVideoMode`). Das Video wird nicht gespeichert gewählt. Hinweis: Video während der Fahrt ist in vielen Ländern verboten; der Schalter unter „Player tabs“ ist dafür da.
 - Schalter für Cover in Listen: Startseite, Warteschlange, übrige Listen (`listArtworkHome`, `listArtworkQueue`, `listArtworkOther`). Aus = Zeilen nur mit Text.
 
 ## Entfernt: Schriften, App-Icons, UI-Verbesserungen; ein Cover-Schalter; Vollbild-Player

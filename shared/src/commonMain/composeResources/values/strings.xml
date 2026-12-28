@@ -552,7 +552,6 @@
     <string name="ahu_audio_player_volume">Player volume</string>
     <string name="ahu_audio_system_volume">System volume</string>
     <string name="ahu_tab_video">Video</string>
-    <string name="ahu_video_tab">Music video tab</string>
     <string name="ahu_video_tab_desc">Shows the music video in the player pane for songs that have one. Do not watch it while driving</string>
     <string name="hide_status_bar">Hide status bar</string>
     <string name="hide_status_bar_desc">Hides the bar with the clock and notification icons. Swipe down from the top edge to show it briefly</string>

@@ -303,12 +303,6 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     selectedChoiceId = settings.ahuPaneWidths.name,
                 ) { settings.ahuPaneWidths = PaneWidths.valueOf(it) }
                 switch(
-                    id = "ahuVideoTab",
-                    title = stringResource(Res.string.ahu_video_tab),
-                    description = stringResource(Res.string.ahu_video_tab_desc),
-                    checked = settings.ahuVideoTab,
-                ) { settings.ahuVideoTab = it }
-                switch(
                     id = "hideStatusBar",
                     title = stringResource(Res.string.hide_status_bar),
                     description = stringResource(Res.string.hide_status_bar_desc),

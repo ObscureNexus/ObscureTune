@@ -214,6 +214,7 @@ import com.metrolist.shared.model.PlaylistSongSort
 import com.metrolist.shared.model.SortDirection
 import com.metrolist.shared.playback.SleepTimerDefaults
 import com.metrolist.shared.ui.ahu.Ahu
+import com.metrolist.shared.ui.ahu.PlayerPaneTab
 import com.metrolist.shared.youtube.playback.PlaybackNetworkState
 import com.metrolist.shared.youtube.playback.PlaybackNetworkStateStore
 import com.russhwolf.settings.get
@@ -256,7 +257,13 @@ class Settings(
         if (!settings.hasKey("keepScreenOnMode") && settings.getBoolean("keepScreenOn", false)) {
             settings.putInt("keepScreenOnMode", KeepScreenOnMode.PLAYER_AND_LYRICS.ordinal)
         }
+        // The former "Music video tab" switch: the list of player tabs alone decides now.
+        if (!settings.getBoolean("ahuVideoTab", true)) {
+            val hidden = settings.getString("playerPaneTabsHidden", "").split(',').filter { it.isNotBlank() }
+            settings.putString("playerPaneTabsHidden", (hidden + PlayerPaneTab.VIDEO.name).distinct().joinToString(","))
+        }
         settings.removeExisting(
+            "ahuVideoTab",
             "keepScreenOn",
             "listenTogetherPairedRoomCode",
             "listenTogetherAutoJoinPairedRoom",
@@ -363,7 +370,6 @@ class Settings(
     var ahuLeftCollapsed by preference(false)
     var showStatusIcons by preference(true)
     var queueSearchBar by preference(true)
-    var ahuVideoTab by preference(true)
 
     /** Android: keep the status bar or the navigation bar hidden; both hidden is full-screen. A swipe from the edge shows them briefly. */
     var hideStatusBar by preference(false)

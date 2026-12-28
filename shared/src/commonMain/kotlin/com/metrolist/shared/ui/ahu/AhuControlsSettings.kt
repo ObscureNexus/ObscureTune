@@ -52,11 +52,14 @@ import com.metrolist.shared.generated.resources.ahu_keys_reset
 import com.metrolist.shared.generated.resources.ahu_player_bottom_row
 import com.metrolist.shared.generated.resources.ahu_player_second_row
 import com.metrolist.shared.generated.resources.ahu_player_second_row_desc
+import com.metrolist.shared.generated.resources.ahu_video_tab_desc
 import com.metrolist.shared.generated.resources.cancel
+import com.metrolist.shared.generated.resources.mini_player_video_prerequisite
 import com.metrolist.shared.generated.resources.move_down
 import com.metrolist.shared.generated.resources.move_up
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.components.ExpressiveSwitch
+import com.metrolist.shared.ui.components.HelpIconButton
 import com.metrolist.shared.ui.components.SwitchRowWithHelp
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import org.jetbrains.compose.resources.stringResource
@@ -135,15 +138,22 @@ internal fun AhuPlayerTabsEditor() =
             hidden = it
             Settings.shared.playerPaneTabsHidden = it.joinToString(",") { tab -> tab.name }
         }
+        var videoHelpOpen by remember { mutableStateOf(false) }
         Column(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
             order.forEachIndexed { index, tab ->
                 Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(tab.label(), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+                    // Without music videos there is no tab to switch; the help says where to turn them on.
+                    val videosOff = tab == PlayerPaneTab.VIDEO && !Settings.shared.musicVideoPlaybackEnabled
+                    if (tab == PlayerPaneTab.VIDEO) {
+                        HelpIconButton(videoHelpOpen, { videoHelpOpen = !videoHelpOpen })
+                    }
                     if (tab != PlayerPaneTab.COVER) {
                         // The Comments tab also has to be on in the settings of the comments themselves, so one switch sets both.
                         val comments = tab == PlayerPaneTab.COMMENTS
                         ExpressiveSwitch(
-                            checked = tab !in hidden && (!comments || Settings.shared.showComments),
+                            checked = tab !in hidden && !videosOff && (!comments || Settings.shared.showComments),
+                            enabled = !videosOff,
                             onCheckedChange = { shown ->
                                 if (comments) Settings.shared.showComments = shown
                                 saveHidden(if (shown) hidden - tab else hidden + tab)
@@ -158,6 +168,20 @@ internal fun AhuPlayerTabsEditor() =
                         onClick = { save(order.toMutableList().apply { add(index + 1, removeAt(index)) }) },
                         enabled = index < order.lastIndex,
                     ) { Icon(MetrolistIcons.Outlined.KeyboardArrowDown, stringResource(Res.string.move_down)) }
+                }
+                if (tab == PlayerPaneTab.VIDEO && videoHelpOpen) {
+                    Text(
+                        stringResource(
+                            if (Settings.shared.musicVideoPlaybackEnabled) {
+                                Res.string.ahu_video_tab_desc
+                            } else {
+                                Res.string.mini_player_video_prerequisite
+                            },
+                        ),
+                        Modifier.padding(horizontal = 16.dp),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 }
             }
             TextButton(
