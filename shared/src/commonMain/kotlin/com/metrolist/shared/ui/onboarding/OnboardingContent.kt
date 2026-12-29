@@ -80,7 +80,6 @@ import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.app_name
 import com.metrolist.shared.generated.resources.onboarding_notification_downloads
 import com.metrolist.shared.generated.resources.onboarding_notification_playback
-import com.metrolist.shared.generated.resources.onboarding_privacy_local
 import com.metrolist.shared.generated.resources.onboarding_sentry_diagnostics
 import com.metrolist.shared.generated.resources.onboarding_sentry_opt_in
 import com.metrolist.shared.generated.resources.onboarding_sentry_private
@@ -303,10 +302,6 @@ private fun OnboardingPageLayout(
                                         }
                                     }
                                 }
-                                if (pageContent.page == OnboardingPage.CRASH_REPORTS || pageWelcome) {
-                                    Spacer(Modifier.height(16.dp))
-                                    PrivacyNote()
-                                }
                                 featureContent(pageContent.page)
                                 pageContent.error?.let {
                                     Text(
@@ -331,15 +326,6 @@ private fun OnboardingPageLayout(
             }
         }
     }
-}
-
-@Composable
-private fun PrivacyNote() {
-    Text(
-        stringResource(Res.string.onboarding_privacy_local),
-        style = MaterialTheme.typography.bodyMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-    )
 }
 
 @Composable
