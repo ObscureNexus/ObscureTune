@@ -32,3 +32,4 @@ The side navigation bar marks the selected tab with a flat cell instead of a pil
 The default theme is now Midnight Synth, with a green accent instead of pink.
 Android TV: the focus ring is clearly visible on filled buttons, and the D-pad no longer jumps to the side navigation or gets lost behind title bars.
 The search field shows again beside the three panes (Android TV, tablets and head units).
+Library: in a narrow column the sort button has its own line instead of being squeezed away by the symbols.

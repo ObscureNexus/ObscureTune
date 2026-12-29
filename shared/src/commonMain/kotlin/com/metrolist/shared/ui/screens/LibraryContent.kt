@@ -24,9 +24,11 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -798,11 +800,13 @@ private fun LibraryHeader(
                 modifier = Modifier.fillMaxWidth().ahuRowDivider(),
                 height = AhuSpacing.Header - 16.dp,
             )
-            Box(Modifier.trackPressPosition { sortMenuOffset = it.round() }) {
-                Row(
-                    Modifier.fillMaxWidth().height(AhuSpacing.Header - 16.dp).ahuRowDivider(),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
+            BoxWithConstraints(Modifier.trackPressPosition { sortMenuOffset = it.round() }) {
+                val cell = AhuSpacing.Header - 16.dp
+                val symbols = 2 + (if (onHistory != null) 1 else 0) + (if (syncState != null) 1 else 0)
+                // In a narrow column the symbols would squeeze the sort field away, so they get a line of their own.
+                val stacked = maxWidth - cell * symbols < SORT_FIELD_MIN_WIDTH
+                val line = Modifier.fillMaxWidth().height(cell).ahuRowDivider()
+                val sortField: @Composable RowScope.() -> Unit = {
                     Row(
                         Modifier
                             .weight(1f)
@@ -821,10 +825,11 @@ private fun LibraryHeader(
                             )
                         }
                     }
+                }
+                val symbolCells: @Composable RowScope.() -> Unit = {
+                    val symbol = (if (stacked) Modifier.weight(1f) else Modifier.width(cell)).fillMaxHeight()
                     Box(
-                        Modifier.width(AhuSpacing.Header - 16.dp).fillMaxHeight().clickable {
-                            Settings.shared.libraryDownloadedOnly = !Settings.shared.libraryDownloadedOnly
-                        },
+                        symbol.clickable { Settings.shared.libraryDownloadedOnly = !Settings.shared.libraryDownloadedOnly },
                         contentAlignment = Alignment.Center,
                     ) {
                         Icon(
@@ -839,22 +844,27 @@ private fun LibraryHeader(
                         )
                     }
                     if (onHistory != null) {
-                        Box(
-                            Modifier.width(AhuSpacing.Header - 16.dp).fillMaxHeight().clickable(onClick = onHistory),
-                            contentAlignment = Alignment.Center,
-                        ) {
+                        Box(symbol.clickable(onClick = onHistory), contentAlignment = Alignment.Center) {
                             Icon(MetrolistIcons.Outlined.MusicHistory, contentDescription = stringResource(Res.string.menu_history))
                         }
                     }
-                    if (syncState != null) LibrarySyncSymbol(syncState, onSync)
-                    Box(
-                        Modifier.width(AhuSpacing.Header - 16.dp).fillMaxHeight().clickable(onClick = onSearchToggle),
-                        contentAlignment = Alignment.Center,
-                    ) {
+                    if (syncState != null) LibrarySyncSymbol(syncState, onSync, symbol)
+                    Box(symbol.clickable(onClick = onSearchToggle), contentAlignment = Alignment.Center) {
                         Icon(
                             if (isSearchOpen) MetrolistIcons.Default.Close else MetrolistIcons.Default.Search,
                             contentDescription = text.search,
                         )
+                    }
+                }
+                if (stacked) {
+                    Column {
+                        Row(line, verticalAlignment = Alignment.CenterVertically, content = sortField)
+                        Row(line, verticalAlignment = Alignment.CenterVertically, content = symbolCells)
+                    }
+                } else {
+                    Row(line, verticalAlignment = Alignment.CenterVertically) {
+                        sortField()
+                        symbolCells()
                     }
                 }
                 ExpressiveSelectionMenu(
@@ -1569,11 +1579,14 @@ private fun LibraryResumeRow() {
     }
 }
 
+private val SORT_FIELD_MIN_WIDTH = 140.dp
+
 /** Where the library stands against the account: grey = stored copy, turning = refreshing, accent = current, red = failed. */
 @Composable
 private fun LibrarySyncSymbol(
     state: PlaylistSyncState,
     onSync: (() -> Unit)?,
+    modifier: Modifier,
 ) {
     val busy = state == PlaylistSyncState.SYNCING
     val spin = rememberInfiniteTransition(label = "librarySync")
@@ -1586,10 +1599,7 @@ private fun LibrarySyncSymbol(
             PlaylistSyncState.SYNCING -> MaterialTheme.colorScheme.onSurface
         }
     Box(
-        Modifier
-            .width(AhuSpacing.Header - 16.dp)
-            .fillMaxHeight()
-            .clickable(enabled = !busy && onSync != null) { onSync?.invoke() },
+        modifier.clickable(enabled = !busy && onSync != null) { onSync?.invoke() },
         contentAlignment = Alignment.Center,
     ) {
         Icon(
