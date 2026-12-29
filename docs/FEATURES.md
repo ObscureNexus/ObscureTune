@@ -94,7 +94,8 @@ Every theme is a fixed palette. A switch below the theme choice ("Colours from t
 
 | Theme | Light variant |
 | --- | --- |
-| Mutagen Ooze (default) | – |
+| Midnight Synth (default) | – |
+| Mutagen Ooze | – |
 | Carbon | yes |
 | GitHub | yes |
 | Gruvbox Material | yes |

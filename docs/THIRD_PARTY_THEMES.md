@@ -24,6 +24,8 @@ The first five revisions were read on 6 December 2026, the others on 18 December
 
 GitHub colours are from the public Primer palette, not read from the theme files. Tokens live in `androidApp/.../ui/theme/AhuTheme.kt`.
 
+Midnight Synth is the default theme. Its pink accent (`#FF7EDB`) is replaced with the app's green (`#2AFF87`).
+
 ## Contrast adjustments
 
 To keep text readable (WCAG AA, 4.5:1) the accent, second colour and error colour of Snazzy Light and Dark Magic Light, the accent of Remedy Bright, the colours of the layers and secondary text of several of these themes (which have no matching VS Code value), the secondary text of Gruvbox Material light and Tokyo Night light and the text on the accent of Gruvbox Material light were darkened or lightened slightly from the original VS Code values. A unit test (`AhuThemeContrastTest`) checks the text, accent and error colours of every flat theme.

@@ -651,7 +651,7 @@ class LegacySettingsMigrationTest {
 
         assertEquals("current", settings.lastFmUsername)
         assertEquals("secret", settings.lyricsAiApiKey)
-        assertEquals(ThemeMode.MUTAGEN_OOZE, settings.themeMode)
+        assertEquals(ThemeMode.MIDNIGHT_SYNTH, settings.themeMode)
         assertEquals(10f, settings.crossfadeDuration)
     }
 

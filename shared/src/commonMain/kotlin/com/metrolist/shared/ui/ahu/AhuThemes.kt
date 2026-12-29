@@ -41,10 +41,10 @@ object AhuThemes {
     /** Themes in the order the picker lists them. */
     val all: List<AhuThemeSpec> =
         listOf(
+            pairedSpec(ThemeMode.MIDNIGHT_SYNTH, false, 0xFF0C0020, 0xFF2AFF87, null),
             AhuThemeSpec(ThemeMode.MUTAGEN_OOZE, false, ThemeFont.PLEX, Color(0xFF1D0038), Color(0xFF2AFF87)),
             pairedSpec(ThemeMode.CARBON, false, 0xFF161616, 0xFF0F62FE, ThemeMode.CARBON_LIGHT),
             pairedSpec(ThemeMode.CARBON_LIGHT, true, 0xFFFFFFFF, 0xFF0F62FE, ThemeMode.CARBON, listed = false),
-            pairedSpec(ThemeMode.MIDNIGHT_SYNTH, false, 0xFF0C0020, 0xFFFF7EDB, null),
             pairedSpec(ThemeMode.AMETHYST_LIGHT, true, 0xFFEDDDFF, 0xFF7D16BF, null),
             pairedSpec(ThemeMode.DARK_MAGIC_LIGHT, true, 0xFFEAEAFF, 0xFF00753A, null),
             pairedSpec(ThemeMode.JELLYFISH, false, 0xFF00002C, 0xFFFF0055, null),

@@ -24,7 +24,7 @@ Eigenständiger Fork von Metrolist für Android-Tablets/Head Units (8–14 Zoll,
 
 Drei Schalter, nach Zweck getrennt:
 - `Ahu.active`: Layout und Dichte (Listen, Header-Tabs, Touchziele, Schriftgröße ×1,2, gekürzter Einrichtungsassistent).
-- `Ahu.mutagenTheme`: wahr, wenn „Theme mode“ auf **Mutagen Ooze** steht (eigener Eintrag neben Auto, Light, Dark, Pure black, unabhängig vom Layout-Profil). Feste dunkle Palette statt Upstream-Farben. Standard für neue Installationen.
+- `Ahu.mutagenTheme`: wahr, wenn „Theme mode“ auf **Mutagen Ooze** steht (eigener Eintrag neben Auto, Light, Dark, Pure black, unabhängig vom Layout-Profil). Feste dunkle Palette statt Upstream-Farben. Standard ist inzwischen **Midnight Synth** mit grünem Akzent.
 - `Ahu.hideExtras` (`active` und nicht `showAdvancedFeatures`): blendet Statistiken, Integrationen, Listen Together, Android Auto, AI-Übersetzung aus.
 
 Updater: seit 1.0.2 aktiv und auf die GitHub-Releases dieses Projekts gerichtet (siehe Eintrag „Updater“ am Ende); die Prüfung ist aus, bis der Nutzer sie einschaltet.

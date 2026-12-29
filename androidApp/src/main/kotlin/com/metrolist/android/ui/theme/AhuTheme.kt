@@ -547,7 +547,7 @@ internal val SnazzyLight =
         error = Color(0xFFD33A35),
     )
 
-/** Midnight Synth (Eric Kelley, MIT): deep violet canvas with a neon pink accent and cyan. */
+/** Midnight Synth (Eric Kelley, MIT): deep violet canvas and cyan; the pink accent of the original is replaced with the app's green. */
 internal val MidnightSynth =
     AhuTokens(
         dark = true,
@@ -558,7 +558,7 @@ internal val MidnightSynth =
         borderStrong = Color(0xFF6D2980),
         text = Color(0xFFDBD4FA),
         textSecondary = Color(0xFFA79CD0),
-        accent = Color(0xFFFF7EDB),
+        accent = AhuPalette.green,
         onAccent = Color(0xFF0C0020),
         accentAlt = Color(0xFF03EDF9),
         error = Color(0xFFFE4450),

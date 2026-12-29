@@ -343,7 +343,7 @@ class Settings(
 
     var materialYouEnabled by preference(true)
     var dynamicTheme by preference(true)
-    var themeMode by preference(ThemeMode.MUTAGEN_OOZE)
+    var themeMode by preference(ThemeMode.MIDNIGHT_SYNTH)
     var useThemeFont by preference(true)
 
     /** Switches off animated covers, screen transitions and the loading shimmer for weak devices. */

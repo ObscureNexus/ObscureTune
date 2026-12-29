@@ -29,3 +29,4 @@ Android TV now uses the three-pane layout; the old player is gone.
 Removed settings that only the old player used, such as swiping the cover, lyrics on the player and progressive seek. Artist artwork settings moved to Content.
 Playlist and album pages use the flat layout: title bar, a row of square buttons and ruled lists without the large cover.
 The side navigation bar marks the selected tab with a flat cell instead of a pill.
+The default theme is now Midnight Synth, with a green accent instead of pink.
