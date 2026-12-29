@@ -63,6 +63,8 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
@@ -650,6 +652,8 @@ fun PlaylistScreen(
                 selectionBar()
             } else {
                 TopAppBar(
+                    // Nothing is above the bar; a search would pick a button of the neighbouring column.
+                    modifier = Modifier.focusProperties { up = FocusRequester.Cancel },
                     title = {
                         // The flat themes name the collection in the bar at all times, like the other columns.
                         if (Ahu.carbon || isTopBarCollapsed) {
@@ -687,9 +691,16 @@ fun PlaylistScreen(
             }
         },
     ) { paddingValues ->
-        Box(modifier = Modifier.fillMaxSize().padding(bottom = paddingValues.calculateBottomPadding())) {
+        // The list starts below the bar: behind it, a D-pad neither finds its rows nor shows the focused one.
+        Box(
+            modifier =
+                Modifier.fillMaxSize().padding(
+                    top = paddingValues.calculateTopPadding(),
+                    bottom = paddingValues.calculateBottomPadding(),
+                ),
+        ) {
             if (playlistInfo == null && preview == null && (isLoading || errorMessage == null)) {
-                CollectionLoadingPlaceholder(Modifier.padding(top = paddingValues.calculateTopPadding()))
+                CollectionLoadingPlaceholder()
             } else if (playlistInfo == null && !isLoading && errorMessage != null) {
                 Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(errorMessage ?: stringResource(Res.string.error_unknown))
@@ -805,7 +816,6 @@ fun PlaylistScreen(
                     listState = listState,
                     contentPadding =
                         PaddingValues(
-                            top = paddingValues.calculateTopPadding(),
                             bottom =
                                 paddingValues.calculateBottomPadding() +
                                     miniPlayerInset,
@@ -966,8 +976,7 @@ fun PlaylistScreen(
                 Box(
                     modifier =
                         Modifier
-                            .align(Alignment.TopCenter)
-                            .padding(top = paddingValues.calculateTopPadding()),
+                            .align(Alignment.TopCenter),
                 ) {
                     ContainedLoadingIndicator()
                 }
@@ -977,8 +986,7 @@ fun PlaylistScreen(
                     modifier =
                         Modifier
                             .align(Alignment.TopCenter)
-                            .fillMaxWidth()
-                            .padding(top = paddingValues.calculateTopPadding()),
+                            .fillMaxWidth(),
                 )
             }
         }

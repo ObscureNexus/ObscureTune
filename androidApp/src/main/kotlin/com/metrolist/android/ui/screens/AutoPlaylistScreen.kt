@@ -70,6 +70,8 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -744,6 +746,8 @@ fun AutoPlaylistScreen(
                 selectionBar()
             } else {
                 TopAppBar(
+                    // Nothing is above the bar; a search would pick a button of the neighbouring column.
+                    modifier = Modifier.focusProperties { up = FocusRequester.Cancel },
                     title = {
                         if (Ahu.carbon) Text(autoPlaylistTitle(currentType), maxLines = 1, overflow = TextOverflow.Ellipsis)
                     },
@@ -845,7 +849,14 @@ fun AutoPlaylistScreen(
             },
             modifier = Modifier.fillMaxSize(),
         ) {
-            Box(modifier = Modifier.fillMaxSize().padding(bottom = paddingValues.calculateBottomPadding())) {
+            // The list starts below the bar: behind it, a D-pad neither finds its rows nor shows the focused one.
+            Box(
+                modifier =
+                    Modifier.fillMaxSize().padding(
+                        top = paddingValues.calculateTopPadding(),
+                        bottom = paddingValues.calculateBottomPadding(),
+                    ),
+            ) {
                 PlaylistContent(
                     selectionActive = selection.active,
                     onMoreOptions = { showCollectionMenu = true },
@@ -928,7 +939,6 @@ fun AutoPlaylistScreen(
                     },
                     contentPadding =
                         PaddingValues(
-                            top = paddingValues.calculateTopPadding(),
                             bottom = paddingValues.calculateBottomPadding() + miniPlayerInset,
                         ),
                     currentSongId = currentSong?.id,
@@ -1134,8 +1144,7 @@ fun AutoPlaylistScreen(
                     Box(
                         modifier =
                             Modifier
-                                .align(Alignment.TopCenter)
-                                .padding(top = paddingValues.calculateTopPadding()),
+                                .align(Alignment.TopCenter),
                     ) {
                         ContainedLoadingIndicator()
                     }

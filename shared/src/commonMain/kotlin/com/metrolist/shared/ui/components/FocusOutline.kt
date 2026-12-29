@@ -8,7 +8,13 @@ import androidx.compose.foundation.interaction.InteractionSource
 import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.LocalMinimumInteractiveComponentSize
+import androidx.compose.material3.LocalRippleConfiguration
+import androidx.compose.material3.LocalRippleThemeConfiguration
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RippleConfiguration
+import androidx.compose.material3.RippleDefaults
+import androidx.compose.material3.RippleThemeConfiguration
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.State
@@ -71,7 +77,22 @@ fun FocusOutlineProvider(
                 fallback
             }
         }
-    CompositionLocalProvider(LocalIndication provides indication, content = content)
+    if (!enabled && !ringOnly) {
+        CompositionLocalProvider(LocalIndication provides indication, content = content)
+        return
+    }
+    // Material components bring their own ripple and ignore LocalIndication. Its two-tone inset ring keeps focus
+    // visible on filled buttons, where the plain focus layer all but disappears.
+    // A remote needs no touch targets. Without their padding, a component's ring and an outer focusOutline coincide.
+    val minimumSize = if (enabled) Dp.Unspecified else LocalMinimumInteractiveComponentSize.current
+    CompositionLocalProvider(
+        LocalIndication provides indication,
+        LocalMinimumInteractiveComponentSize provides minimumSize,
+        LocalRippleThemeConfiguration provides if (enabled) TvFocusRing else RippleDefaults.InsetFocusRingThemeConfiguration,
+        LocalRippleConfiguration provides
+            RippleConfiguration(focus = RippleConfiguration.Focus.InsetRing(ring.first, ring.second)),
+        content = content,
+    )
 }
 
 /**
@@ -86,6 +107,17 @@ internal fun focusRingColors(colors: ColorScheme): Pair<Color, Color> =
     }
 
 private const val MIN_RING_CONTRAST = 3.0
+
+/** Wider than the Material default, to read from across the room. The inner stroke starts under the outer one. */
+private val TvFocusRing =
+    RippleThemeConfiguration(
+        RippleThemeConfiguration.Focus.InsetRing(
+            outerStrokeInset = 0.dp,
+            outerStrokeWidth = 3.dp,
+            innerStrokeInset = 2.dp,
+            innerStrokeWidth = 5.dp,
+        ),
+    )
 
 @Composable
 fun Modifier.focusOutline(

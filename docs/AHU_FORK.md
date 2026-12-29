@@ -894,3 +894,9 @@ Fixes and internals
 
 - Playlist- und Albumseite haben in den flachen Themes kein großes Cover und keinen Info-Kasten mehr (ersetzt „Cover klein links im Kopf“). Oben liegt eine gefüllte Leiste mit dem Namen, darunter Autor, Anzahl und Dauer, Beschreibung, eine Zellenreihe (Play, Shuffle, Favorit, Bearbeiten) und die Liste mit Trennlinien statt Kacheln.
 - Die seitliche Navigationsleiste nutzt statt der Material-Pille dieselbe Form wie die untere Leiste: gefüllte Zelle mit Akzentlinie.
+
+## TV-Fernbedienung: Fokusring und Fokussprünge
+
+- Material-Komponenten ignorieren `LocalIndication`; sie bekommen den zweifarbigen Innenring über `LocalRippleConfiguration`. Auf TV entfällt die Mindest-Touchfläche, damit dieser Ring und `focusOutline` deckungsgleich liegen.
+- Die Listen auf Album-, Playlist- und Auto-Playlist-Seite beginnen unter der Titelleiste, sonst findet das Steuerkreuz die Zeilen nicht und der Fokus verschwindet hinter der Leiste.
+- `focusRestorer()` ersetzt `onExit` am selben Fokusziel; die Ausstiegsregel des Inhaltsbereichs hat deshalb eine eigene Fokusgruppe.

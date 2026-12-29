@@ -39,6 +39,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
@@ -48,6 +49,7 @@ import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.edit_playlist
 import com.metrolist.shared.model.PlaylistItem
+import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
@@ -226,7 +228,9 @@ private fun PlaylistTitleAndDescription(
         ) {
             Column {
                 Spacer(Modifier.height(8.dp))
-                SelectionContainer(modifier = Modifier.retainPlaybackKeyFocus()) {
+                // A remote cannot select text, so on TV this would only be a focus stop without a ring.
+                val isTv = LocalIsTv.current
+                SelectionContainer(modifier = Modifier.retainPlaybackKeyFocus().focusProperties { if (isTv) canFocus = false }) {
                     Text(
                         description.orEmpty(),
                         style = MaterialTheme.typography.bodyMedium,

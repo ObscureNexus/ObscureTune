@@ -52,6 +52,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextOverflow
@@ -260,6 +262,8 @@ fun AlbumScreen(
                 selectionBar()
             } else {
                 TopAppBar(
+                    // Nothing is above the bar; a search would pick a button of the neighbouring column.
+                    modifier = Modifier.focusProperties { up = FocusRequester.Cancel },
                     title = {
                         Text(
                             text = albumInfo?.title ?: "",
@@ -294,12 +298,17 @@ fun AlbumScreen(
             }
         },
     ) { paddingValues ->
-        Box(modifier = Modifier.fillMaxSize().padding(bottom = paddingValues.calculateBottomPadding())) {
+        // The list starts below the bar: behind it, a D-pad neither finds its rows nor shows the focused one.
+        Box(
+            modifier =
+                Modifier.fillMaxSize().padding(
+                    top = paddingValues.calculateTopPadding(),
+                    bottom = paddingValues.calculateBottomPadding(),
+                ),
+        ) {
             when {
                 isLoading && albumInfo == null && preview == null -> {
-                    CollectionLoadingPlaceholder(
-                        modifier = Modifier.padding(top = paddingValues.calculateTopPadding()),
-                    )
+                    CollectionLoadingPlaceholder()
                 }
 
                 error != null && albumInfo == null -> {
@@ -404,7 +413,7 @@ fun AlbumScreen(
                             onAlbumArtworkClick = onAlbumArtworkClick,
                             contentPadding =
                                 PaddingValues(
-                                    top = paddingValues.calculateTopPadding() + 16.dp,
+                                    top = 16.dp,
                                     bottom = miniPlayerInset,
                                 ),
                             trackContainer = { song, content ->
@@ -424,8 +433,7 @@ fun AlbumScreen(
                 Box(
                     modifier =
                         Modifier
-                            .align(Alignment.TopCenter)
-                            .padding(top = paddingValues.calculateTopPadding()),
+                            .align(Alignment.TopCenter),
                 ) {
                     ContainedLoadingIndicator()
                 }

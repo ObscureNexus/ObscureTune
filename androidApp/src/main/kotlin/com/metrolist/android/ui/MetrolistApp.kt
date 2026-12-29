@@ -1750,6 +1750,12 @@ fun MetrolistApp(
                                                     }
                                                 }
                                                 TopAppBar(
+                                                    // The content reaches up behind the bar, so a plain search finds only the rail below it.
+                                                    modifier =
+                                                        Modifier.focusProperties {
+                                                            up = FocusRequester.Cancel
+                                                            down = contentFocusRequester
+                                                        },
                                                     expandedHeight = TabTopBarHeight,
                                                     navigationIcon = {
                                                     },
@@ -1805,21 +1811,29 @@ fun MetrolistApp(
                                                                 } else {
                                                                     Modifier
                                                                 },
-                                                            ).focusRequester(contentFocusRequester)
-                                                            .focusRestorer()
+                                                            )
+                                                            // Its own focus group: on the restorer's target, focusRestorer replaces onExit.
                                                             .then(
                                                                 if (useNavigationRail && shouldShowNavigationBar) {
-                                                                    Modifier.focusProperties {
-                                                                        onExit = {
-                                                                            if (requestedFocusDirection == directionToNavigationRail) {
-                                                                                selectedRailFocusRequester.requestFocus()
+                                                                    Modifier
+                                                                        .focusProperties {
+                                                                            onExit = {
+                                                                                if (requestedFocusDirection == directionToNavigationRail) {
+                                                                                    selectedRailFocusRequester.requestFocus()
+                                                                                } else if (ahuThreePane &&
+                                                                                    requestedFocusDirection == FocusDirection.Down
+                                                                                ) {
+                                                                                    // Nothing is below the column; a search would pick the rail.
+                                                                                    cancelFocusChange()
+                                                                                }
                                                                             }
-                                                                        }
-                                                                    }
+                                                                        }.focusGroup()
                                                                 } else {
                                                                     Modifier
                                                                 },
-                                                            ).focusGroup(),
+                                                            ).focusRequester(contentFocusRequester)
+                                                            .focusRestorer()
+                                                            .focusGroup(),
                                                 ) {
                                                     val navEntryProvider =
                                                         remember(

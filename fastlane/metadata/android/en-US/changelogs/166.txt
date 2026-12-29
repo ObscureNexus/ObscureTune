@@ -30,3 +30,4 @@ Removed settings that only the old player used, such as swiping the cover, lyric
 Playlist and album pages use the flat layout: title bar, a row of square buttons and ruled lists without the large cover.
 The side navigation bar marks the selected tab with a flat cell instead of a pill.
 The default theme is now Midnight Synth, with a green accent instead of pink.
+Android TV: the focus ring is clearly visible on filled buttons, and the D-pad no longer jumps to the side navigation or gets lost behind title bars.
