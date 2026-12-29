@@ -1021,8 +1021,13 @@ fun MetrolistApp(
             maxOf(
                 navigationBarBottomPadding,
                 WindowInsets.safeDrawing.asPaddingValues().calculateBottomPadding(),
-                // The gesture area stays reported while the bar is hidden.
-                if (navigationBarHidden) 0.dp else WindowInsets.mandatorySystemGestures.asPaddingValues().calculateBottomPadding(),
+                // The gesture area stays reported while the bar is hidden. It is taller than the navigation bar,
+                // so the flat mini player would float above it; it sits on the bar itself instead.
+                if (navigationBarHidden || Ahu.carbon) {
+                    0.dp
+                } else {
+                    WindowInsets.mandatorySystemGestures.asPaddingValues().calculateBottomPadding()
+                },
             )
         val navigationVisibilityProgress =
             animateFloatAsState(
@@ -1978,15 +1983,18 @@ fun MetrolistApp(
                             }
                         }
 
-                        // Flat themes: without the bottom bar the system gesture area is empty, and the list would scroll under it.
+                        // Flat themes: without the bottom bar the system navigation area is empty, and the list would scroll
+                        // under it. In the colour of the mini player it reads as one bar down to the edge.
                         if (Ahu.carbon && !ahuThreePane) {
+                            val navigationAreaColor =
+                                if (shouldRenderMiniPlayer) MaterialTheme.colorScheme.surfaceContainer else appBackground
                             Box(
                                 Modifier
                                     .align(Alignment.BottomCenter)
                                     .fillMaxWidth()
                                     .windowInsetsBottomHeight(WindowInsets.navigationBars)
                                     .graphicsLayer { alpha = if (hasBottomNavigation) 1f - navigationVisibilityProgress.value else 1f }
-                                    .background(appBackground),
+                                    .background(navigationAreaColor),
                             )
                         }
 
