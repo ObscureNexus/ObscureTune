@@ -227,6 +227,7 @@ class MainActivity : ComponentActivity() {
             }
         }
         Ahu.deviceSmallestWidthDp = resources.configuration.smallestScreenWidthDp
+        Ahu.television = isAndroidTv()
         updateAhuDisplay()
         lifecycleScope.launch {
             recovery.report.collect { id -> if (id != null) showStartupRecovery() }

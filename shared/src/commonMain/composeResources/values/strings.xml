@@ -858,21 +858,14 @@
     <!-- Translators: Supporting text for Apple Music artist profile video quality. -->
     <string name="apple_music_artist_video_quality_description">Choose the maximum resolution for animated artist profile videos</string>
     <!-- Translators: Quality setting for YouTube music videos used as animated canvas backgrounds. -->
-    <string name="youtube_canvas_quality">YouTube canvas quality</string>
     <!-- Translators: Supporting text for YouTube canvas quality. This is independent from normal music video quality. -->
-    <string name="youtube_canvas_quality_desc">Resolution for YouTube music videos used as canvas backgrounds</string>
     <!-- Translators: Option or section label for YouTube canvas playback mode. -->
-    <string name="youtube_canvas_mode">YouTube canvas playback</string>
     <!-- Translators: Section heading for YouTube videos used as animated Canvas artwork. -->
-    <string name="youtube_video_canvas">YouTube video canvas</string>
     <!-- Translators: Switch that enables music-video playback while retaining audio-only playback for video songs when off. -->
     <string name="play_music_videos">Play music videos</string>
     <!-- Translators: YouTube canvas mode that loops several short segments. -->
-    <string name="youtube_canvas_mode_short_clips">Short clips</string>
     <!-- Translators: YouTube canvas mode that plays the full video. -->
-    <string name="youtube_canvas_mode_full_video">Full music video</string>
     <!-- Translators: Supporting text beneath the Canvas option in the settings. -->
-    <string name="player_canvas_desc">Play Spotify and YouTube Canvas videos behind the expanded player when available. Uses more storage and mobile data.</string>
     <!-- Translators: Imperative action label for enable animated covers in the settings. -->
     <string name="enable_animated_covers">Animated covers</string>
     <string name="disable_animated_artwork_on_mobile_data">Disable animated artwork on mobile data</string>
@@ -1275,7 +1268,6 @@
     <!-- Translators: Option or section label for song gestures in the settings. -->
     <string name="song_gestures">Song gestures</string>
     <!-- Translators: Option or section label for enable swipe to change track in the Appearance settings. -->
-    <string name="appearance_enable_swipe_to_change_track">Swipe artwork to change tracks</string>
     <!-- Translators: Imperative action label for play videos in mini player in the Appearance settings. -->
     <string name="appearance_play_videos_in_mini_player" tools:ignore="MissingTranslation">Play videos in mini-player</string>
     <!-- Translators: Supporting text beneath the play videos in mini player option in the Appearance settings. -->
@@ -1369,16 +1361,13 @@
     <!-- Translators: Supporting text beneath the respect agent positioning option in the lyrics. -->
     <string name="lyrics_respect_agent_positioning_desc">Use singer roles to align lyric lines, including background vocals</string>
     <!-- Translators: Label for alignment in the lyrics. -->
-    <string name="active_lyrics_alignment">Active lyric line alignment</string>
     <string name="lyrics_alignment">Lyrics alignment</string>
     <!-- Translators: Label for behavior in the lyrics. -->
     <string name="lyrics_behavior">Lyrics behavior</string>
     <!-- Translators: Label for source preference in the lyrics. -->
     <string name="lyrics_source_preference">Manual lyrics sources</string>
     <!-- Translators: Imperative action label for hide status bar fullscreen in the lyrics. -->
-    <string name="lyrics_hide_status_bar_fullscreen">Hide media controls in fullscreen</string>
     <!-- Translators: Supporting text beneath the hide status bar fullscreen option in the lyrics. -->
-    <string name="lyrics_hide_status_bar_fullscreen_desc">Hide media controls when lyrics are fullscreen</string>
     <!-- Translators: Imperative action label for change on tap in the lyrics. -->
     <string name="lyrics_change_on_tap">Tap lyrics to seek</string>
     <!-- Translators: Supporting text beneath the change on tap option in the lyrics. -->
@@ -1388,9 +1377,7 @@
     <!-- Translators: Supporting text beneath the auto scroll option in the lyrics. -->
     <string name="lyrics_auto_scroll_desc">Scroll synced lyrics automatically with playback</string>
     <!-- Translators: Imperative action label for show on player in the lyrics. -->
-    <string name="lyrics_show_on_player">Active lyric line</string>
     <!-- Translators: Supporting text beneath the show on player option in the lyrics. -->
-    <string name="lyrics_show_on_player_desc">Show the current lyric line in the player</string>
     <!-- Translators: Heading for general lyric-display options. -->
     <string name="lyrics_display">Display</string>
     <!-- Translators: Heading for lyric accessibility options. -->
@@ -3026,9 +3013,7 @@
     <!-- Translators: Short overlay label showing how many seconds the player skipped. -->
     <string name="seek_feedback_seconds">%1$d s</string>
     <!-- Translators: Option label that makes each successive double-tap seek skip further. -->
-    <string name="seek_seconds_addup">Progressive seek</string>
     <!-- Translators: Supporting text beneath the progressive seek option in the settings. -->
-    <string name="seek_seconds_addup_desc">Increase the skip amount with each rapid seek</string>
     <!-- Translators: Screen-reader description for the seek overlay; %1$s is the direction (e.g. "Forward") and %2$s is the amount (e.g. "10 s"). -->
     <string name="seek_feedback_description">%1$s, %2$s</string>
     <!-- Translators: Option or section label for gradient in the settings. -->
@@ -3264,7 +3249,6 @@
     <!-- Translators: Label for line spacing in the lyrics. -->
     <string name="lyrics_line_spacing">Lyrics line spacing</string>
     <!-- Translators: Option or section label for subtitle text size in the settings. -->
-    <string name="subtitle_text_size">Video subtitle text size</string>
 
     <!-- Translators: Generic error-dialog title used outside playback errors. -->
     <string name="error_title">Error</string>
@@ -4577,7 +4561,6 @@
 <string name="errors">Errors</string>
 <string name="offset">Offset</string>
 <string name="selected">Selected</string>
-<string name="canvas">Canvas</string>
 <string name="canvas_cache">Canvas cache</string>
 <string name="library_grid_columns">Library grid columns</string>
 <string name="metroeq_profiles">Saved profiles</string>
@@ -4851,7 +4834,6 @@
     <string name="settings_swipe_sensitivity_summary">Adjust how easily a swipe changes tracks</string>
     <string name="settings_mini_player_control_summary">Show this control in the mini player</string>
     <string name="settings_mini_player_progress_summary">Show playback progress around the mini player's artwork</string>
-    <string name="settings_canvas_playback_summary">Play short clips or the full music video behind the player</string>
     <string name="settings_normalization_summary">Balance volume between songs to avoid large changes</string>
     <string name="settings_loudness_target_summary">Set the target loudness when audio normalization is on</string>
     <string name="settings_stop_on_close_summary">Stop playback when ObscureTune is swiped out of recent apps. On Android TV, playback also pauses when you leave the app.</string>

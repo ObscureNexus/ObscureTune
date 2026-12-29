@@ -23,6 +23,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextDecoration
 import com.metrolist.shared.generated.resources.*
 import com.metrolist.shared.settings.AiSlopBlocklist
+import com.metrolist.shared.settings.AnimatedCoverResolution
 import com.metrolist.shared.settings.BlockedContent
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.SongShareLink
@@ -219,7 +220,22 @@ internal fun SettingsUiRegistryBuilder.registerContentSettings(host: SharedSetti
         }
         val artistIconSourceChoices = host.hostChoices[SettingsHostChoice.ARTIST_ICON_SOURCE].orEmpty()
         val artistBannerSourceChoices = host.hostChoices[SettingsHostChoice.ARTIST_BANNER_SOURCE].orEmpty()
-        if (artistIconSourceChoices.isNotEmpty() || artistBannerSourceChoices.isNotEmpty()) {
+        val hasArtistArtwork = host.platform != SettingsPlatform.IOS
+        if (hasArtistArtwork || artistIconSourceChoices.isNotEmpty() || artistBannerSourceChoices.isNotEmpty()) {
+            val resolutionChoices =
+                AnimatedCoverResolution.entries.map { resolution ->
+                    SettingsChoice(
+                        resolution.name,
+                        stringResource(
+                            when (resolution) {
+                                AnimatedCoverResolution.LOW_360 -> Res.string.animated_cover_resolution_low
+                                AnimatedCoverResolution.MEDIUM_720 -> Res.string.animated_cover_resolution_medium
+                                AnimatedCoverResolution.HIGH_1080 -> Res.string.animated_cover_resolution_high
+                                AnimatedCoverResolution.ORIGINAL -> Res.string.animated_cover_resolution_original
+                            },
+                        ),
+                    )
+                }
             group("artistSources", stringResource(Res.string.settings_artist_sources)) {
                 if (artistIconSourceChoices.isNotEmpty()) {
                     choice(
@@ -240,6 +256,28 @@ internal fun SettingsUiRegistryBuilder.registerContentSettings(host: SharedSetti
                         selectedChoiceId = settings.artistBannerSource,
                         description = stringResource(Res.string.settings_artist_banner_summary),
                     ) { host.onHostChoiceSelected(SettingsHostChoice.ARTIST_BANNER_SOURCE, it) }
+                }
+                if (hasArtistArtwork) {
+                    switch(
+                        id = "appleMusicArtistImages",
+                        title = stringResource(Res.string.apple_music_artist_images_title),
+                        description = stringResource(Res.string.apple_music_artist_images_description),
+                        checked = settings.enableAppleMusicArtistImages,
+                    ) { settings.enableAppleMusicArtistImages = it }
+                    switch(
+                        id = "appleMusicArtistVideos",
+                        title = stringResource(Res.string.apple_music_artist_videos_title),
+                        description = stringResource(Res.string.apple_music_artist_videos_description),
+                        checked = settings.enableAppleMusicArtistVideos,
+                    ) { settings.enableAppleMusicArtistVideos = it }
+                    choice(
+                        id = "appleMusicArtistVideoResolution",
+                        title = stringResource(Res.string.apple_music_artist_video_quality_title),
+                        description = stringResource(Res.string.apple_music_artist_video_quality_description),
+                        valueLabel = resolutionChoices.first { it.id == settings.appleMusicArtistVideoResolution.name }.label,
+                        choices = resolutionChoices,
+                        selectedChoiceId = settings.appleMusicArtistVideoResolution.name,
+                    ) { settings.appleMusicArtistVideoResolution = AnimatedCoverResolution.valueOf(it) }
                 }
             }
         }

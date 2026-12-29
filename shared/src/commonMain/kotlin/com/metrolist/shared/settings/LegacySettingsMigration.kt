@@ -428,6 +428,14 @@ internal fun migrateAnimatedArtworkCacheSettings(settings: KmpSettings) {
         )
     }
     settings.removeExisting(CanvasCacheSizeKey, AnimatedCoverCacheSizeKey)
+    settings.removeExisting(
+        "swipeThumbnail",
+        "activeLyricsTextPosition",
+        "lyricsHideStatusBarInFullscreen",
+        "showLyricsOnPlayer",
+        "subtitleTextSize",
+        "seekExtraSeconds",
+    )
 }
 
 private fun rawLegacyValue(

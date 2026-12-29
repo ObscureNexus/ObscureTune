@@ -40,7 +40,7 @@ internal fun List<SettingsGroupRegistration>.prioritized(page: SettingsPageId): 
             }
 
             SettingsPageId.PLAYER_ARTWORK -> {
-                listOf("animatedCovers", "sources", "youtubeCanvas", "artistArtwork")
+                listOf("animatedCovers", "sources")
             }
 
             else -> {
@@ -99,11 +99,11 @@ internal fun List<SettingsGroupRegistration>.prioritized(page: SettingsPageId): 
                 }
 
                 SettingsPageId.LYRICS to "behavior" -> {
-                    listOf("showLyricsOnPlayer", "lyricsAutoScroll", "lyricsClickToSeek", "hideStatusBar")
+                    listOf("lyricsAutoScroll", "lyricsClickToSeek")
                 }
 
                 SettingsPageId.LYRICS to "display" -> {
-                    listOf("lyricsTextSize", "lyricsColor", "lyricsAnimation", "lyricsLineSpacing", "subtitleTextSize")
+                    listOf("lyricsTextSize", "lyricsColor", "lyricsAnimation", "lyricsLineSpacing")
                 }
 
                 SettingsPageId.LYRICS to "accessibility" -> {

@@ -25,3 +25,5 @@ The Player style page is gone: music video playback and quality are under Playba
 Setup and settings: the player row switches sit above the preview, so "Second row" is no longer hidden below it.
 The outdated privacy paragraph is gone from the welcome page.
 Home: a playlist no longer shows its song count twice.
+Android TV now uses the three-pane layout; the old player is gone.
+Removed settings that only the old player used, such as swiping the cover, lyrics on the player and progressive seek. Artist artwork settings moved to Content.

@@ -7,6 +7,7 @@ package com.metrolist.shared.ui.ahu
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.metrolist.shared.settings.ListDensity
 import com.metrolist.shared.settings.Settings
@@ -74,25 +75,30 @@ object Ahu {
      * side below 600 dp at a high density, so the smallest side alone would take it for a phone.
      */
     var deviceLongestWidthDp by mutableIntStateOf(0)
-    var deviceLandscapeByNature by androidx.compose.runtime.mutableStateOf(false)
+    var deviceLandscapeByNature by mutableStateOf(false)
+
+    /** A television, set by the host activity. */
+    var television by mutableStateOf(false)
 
     /** True when the large-screen layout applies: lists, header tabs, larger touch targets and type. */
     val active: Boolean
         get() =
-            when (Settings.shared.uiProfile) {
-                UiProfile.DRIVE -> {
-                    true
-                }
+            // A TV always gets the large-screen layout: it is operated from across the room and has the width for the columns.
+            television ||
+                when (Settings.shared.uiProfile) {
+                    UiProfile.DRIVE -> {
+                        true
+                    }
 
-                UiProfile.STANDARD -> {
-                    false
-                }
+                    UiProfile.STANDARD -> {
+                        false
+                    }
 
-                UiProfile.AUTO -> {
-                    deviceSmallestWidthDp >= AUTO_MIN_SMALLEST_WIDTH_DP ||
-                        (deviceLandscapeByNature && deviceLongestWidthDp >= AUTO_MIN_LONGEST_WIDTH_DP)
+                    UiProfile.AUTO -> {
+                        deviceSmallestWidthDp >= AUTO_MIN_SMALLEST_WIDTH_DP ||
+                            (deviceLandscapeByNature && deviceLongestWidthDp >= AUTO_MIN_LONGEST_WIDTH_DP)
+                    }
                 }
-            }
 
     /** True when rarely used features are tucked away, so the interface keeps to the essentials. */
     val hideExtras: Boolean

@@ -882,3 +882,10 @@ Fixes and internals
 
 - 1.1.1: fixes a crash (`NetworkOnMainThreadException`) in the IPv4 retry of 1.1.0. After a refused stream link the failure handler, which runs on the main thread, closed the pooled connections, and closing a TLS socket writes to the network. The pool is now cleared on a background thread (`SharedHttp.kt`). Closing is slightly delayed, so an old connection could still be reused for a moment; a crash is no longer possible.
 - 1.1.2: music effects (compressor, warmth, lo-fi, reverb, limiter), a bottom player button row that can be hidden and an optional second row, colours from the cover for the flat themes, reorderable and hideable player tabs, sleep timer by track count, merge into playlist, play over other audio, hide status and navigation bar, volume and mute keys for steering-wheel buttons, info-icon help texts with hidden square sliders, grouped Playback settings, title and artist inside the seek bar (option), Lite mode renamed Performance mode. Auto playlists are off by default, so users who never switched them lose them from the library until they turn them on again. Checked on the API 36 emulator: effects, settings pages, player rows, seek bar title, release APK install over the previous release. Not checked: phone layout, real head unit, sound and CPU of the effects on weak hardware.
+
+## Ein Player, auch auf Android TV
+
+- Der ursprüngliche Metrolist-Player ist entfernt. Er war zuletzt nur noch auf Android TV mit dem Layout-Profil „Standard“ erreichbar. Vollbild-Player und rechte Spalte sind derselbe `AhuPlayerPane`.
+- Android TV nutzt immer das Großbild-Layout (`Ahu.television`); die Auswahl „Layout profile“ wird dort nicht angeboten.
+- Mit dem alten Player sind die Einstellungen entfernt, die nur er gelesen hat (u. a. Wischen über das Cover, Lyrics auf dem Player, Untertitelgröße, Progressive seek). Die Seite „Artwork“ ist auf Android ausgeblendet, die Künstlerbild-Schalter stehen unter Inhalt.
+- Offen: Der Ladecode für animierte Cover im `PlayerViewModel` läuft nicht mehr, ist aber noch vorhanden.

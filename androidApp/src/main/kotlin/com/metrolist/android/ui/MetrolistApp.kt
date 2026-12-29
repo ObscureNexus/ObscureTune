@@ -1256,7 +1256,6 @@ fun MetrolistApp(
                     // Nav entries retain this State; keep its identity stable while updating the inputs.
                     // Read the sheet offset lazily so animation frames do not recompose the app root.
                     val floatingActionsBottomInset = remember { derivedStateOf { calculateFloatingActionsBottomInset() } }
-                    var focusPlayPauseOnPlayerExpand by remember { mutableStateOf(false) }
                     var pendingOpenPlayer by rememberSaveable { mutableStateOf(false) }
                     val miniPlayerFocusRequester = remember { FocusRequester() }
                     val youtubeMusicLabel = stringResource(Res.string.youtube_music)
@@ -2056,13 +2055,11 @@ fun MetrolistApp(
                                             onExpand = {
                                                 focusManager.clearFocus(force = true)
                                                 keyboardController?.hide()
-                                                focusPlayPauseOnPlayerExpand = false
                                                 playerBottomSheetState.expandSoft()
                                             },
                                             onDpadExpand = {
                                                 focusManager.clearFocus(force = true)
                                                 keyboardController?.hide()
-                                                focusPlayPauseOnPlayerExpand = true
                                                 playerBottomSheetState.expandSoft()
                                             },
                                             bottomSheetState = playerBottomSheetState,
@@ -2099,8 +2096,6 @@ fun MetrolistApp(
                                     isScreenVisible = playerLifecycleState.isAtLeast(Lifecycle.State.STARTED),
                                     viewModel = playerViewModel,
                                     bottomSheetState = playerBottomSheetState,
-                                    requestPlayPauseFocus = focusPlayPauseOnPlayerExpand,
-                                    onPlayPauseFocusRequested = { focusPlayPauseOnPlayerExpand = false },
                                     onLyricsVisibleChange = { lyricsVisible = it },
                                     onClose = {
                                         playerBottomSheetState.collapseSoft()

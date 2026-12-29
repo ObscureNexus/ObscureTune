@@ -197,14 +197,6 @@ internal fun SettingsUiRegistryBuilder.registerPlaybackSettings(host: SharedSett
                 range = 5f..30f,
                 steps = 4,
             ) { settings.seekDurationSeconds = it.roundToInt() }
-            if (host.platform != SettingsPlatform.DESKTOP) {
-                switch(
-                    id = "seekExtraSeconds",
-                    title = stringResource(Res.string.seek_seconds_addup),
-                    description = stringResource(Res.string.seek_seconds_addup_desc),
-                    checked = settings.seekExtraSeconds,
-                ) { settings.seekExtraSeconds = it }
-            }
             switch(
                 id = "varispeed",
                 title = stringResource(Res.string.varispeed),

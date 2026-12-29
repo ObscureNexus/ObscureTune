@@ -13,7 +13,6 @@ import androidx.compose.runtime.setValue
 import com.metrolist.shared.api.lyrics.AiProviderPresets
 import com.metrolist.shared.auth.hasSupportedYouTubeAuthCookie
 import com.metrolist.shared.backup.AutoBackupFrequency
-import com.metrolist.shared.constants.ActiveLyricsTextPositionKey
 import com.metrolist.shared.constants.AiSlopBlocklistCacheKey
 import com.metrolist.shared.constants.AiSlopBlocklistUpdatedAtKey
 import com.metrolist.shared.constants.AndroidAutoPinnedPlaylistPlaybackModeKey
@@ -174,7 +173,6 @@ import com.metrolist.shared.constants.ShowExpressiveMiniPlayerPlaylistButtonKey
 import com.metrolist.shared.constants.ShowExpressiveMiniPlayerPreviousButtonKey
 import com.metrolist.shared.constants.ShowExpressiveMiniPlayerProgressKey
 import com.metrolist.shared.constants.ShowExpressiveMiniPlayerSubscribeButtonKey
-import com.metrolist.shared.constants.ShowLyricsOnPlayerKey
 import com.metrolist.shared.constants.ShowMiniPlayerLikeButtonKey
 import com.metrolist.shared.constants.ShowMiniPlayerPlaylistButtonKey
 import com.metrolist.shared.constants.ShowMiniPlayerSubscribeButtonKey
@@ -581,7 +579,6 @@ class Settings(
     var skipSilenceInstant by preference(false)
     var keepPausedOnSongChange by preference(KeepPausedOnSongChangeKey, false)
     var autoSkipNextOnError by preference(false)
-    var seekExtraSeconds by preference(false)
     var seekDurationSeconds by preference(SeekDurationSecondsKey, 10)
     var pauseOnMute by preference(PauseOnMuteKey, false)
     var resumeOnBluetoothConnect by preference(ResumeOnBluetoothConnectKey, false)
@@ -598,14 +595,11 @@ class Settings(
     var lyricsLineSpacing by preference(1.3f)
     var lyricsPlusLighter by preference(LyricsPlusLighterKey, true)
     var lyricsNeutralColor by preference(LyricsNeutralColorKey, false)
-    var subtitleTextSize by preference(16f)
     var lyricsClickToSeek by preference(true)
-    var showLyricsOnPlayer by preference(ShowLyricsOnPlayerKey, false)
     var lyricsActiveByRealTiming by preference(LyricsActiveByRealTimingKey, false)
     var lyricsProgressiveBlur by preference(LyricsProgressiveBlurKey, false)
 
     var lyricsTextPosition by preference("CENTER")
-    var activeLyricsTextPosition by preference(ActiveLyricsTextPositionKey, "CENTER")
     var lyricsShareImageStyle by preference(LyricsShareImageStyleKey, "")
     var lyricsAutoScroll by preference(true)
     var lyricsProviderOrder by preference(LyricsProvider.userConfigurable.joinToString(",") { it.name })
@@ -683,8 +677,6 @@ class Settings(
     )
 
     var respectAgentPositioning by preference(true)
-
-    var lyricsHideStatusBarInFullscreen by preference(false)
 
     var pauseListenHistory by preference(false)
     var pauseSearchHistory by preference(false)
@@ -817,7 +809,6 @@ class Settings(
     var deviceConnectPairedDevices by preference("")
     var deviceConnectDefaultDeviceId by preference(DeviceConnectDefaultDeviceIdKey, "")
 
-    var swipeThumbnail by preference(false)
     var swipeSensitivity by preference(73f)
     var swipeToSong by preference(SwipeToSongKey, false)
     var swipeToRemoveSong by preference(SwipeToRemoveSongKey, false)

@@ -83,7 +83,7 @@ On a phone the player takes the whole screen and the same settings sit in one co
 
 ![The Codecs tab in the phone layout: codec, bitrate, buffer, download rate and network](media/phone-codecs.webp)
 
-The large-screen layout is chosen from the physical display, not from the current window (smallest side at least 540 dp, or a landscape-built display with a longest side of at least 640 dp), so entering split screen does not rebuild the whole interface. You can force it on or off under Display → Layout profile.
+The large-screen layout is chosen from the physical display, not from the current window (smallest side at least 540 dp, or a landscape-built display with a longest side of at least 640 dp), so entering split screen does not rebuild the whole interface. You can force it on or off under Display → Layout profile. Android TV always uses it.
 
 ## Themes
 

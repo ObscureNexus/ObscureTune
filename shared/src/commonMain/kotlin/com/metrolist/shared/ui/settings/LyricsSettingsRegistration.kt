@@ -70,13 +70,6 @@ internal fun SettingsUiRegistryBuilder.registerLyricsSettings(host: SharedSettin
                 choices = lyricsPositionChoices,
                 selectedChoiceId = settings.lyricsTextPosition.uppercase(),
             ) { settings.lyricsTextPosition = it }
-            choice(
-                id = "activeLyricsPosition",
-                title = stringResource(Res.string.active_lyrics_alignment),
-                valueLabel = lyricsPositionChoices.firstOrNull { it.id == settings.activeLyricsTextPosition.uppercase() }?.label,
-                choices = lyricsPositionChoices,
-                selectedChoiceId = settings.activeLyricsTextPosition.uppercase(),
-            ) { settings.activeLyricsTextPosition = it }
             switch(
                 id = "respectAgentPositioning",
                 title = stringResource(Res.string.lyrics_respect_agent_positioning),
@@ -126,18 +119,6 @@ internal fun SettingsUiRegistryBuilder.registerLyricsSettings(host: SharedSettin
                 description = stringResource(Res.string.lyrics_auto_scroll_desc),
                 checked = settings.lyricsAutoScroll,
             ) { settings.lyricsAutoScroll = it }
-            switch(
-                id = "showLyricsOnPlayer",
-                title = stringResource(Res.string.lyrics_show_on_player),
-                description = stringResource(Res.string.lyrics_show_on_player_desc),
-                checked = settings.showLyricsOnPlayer,
-            ) { settings.showLyricsOnPlayer = it }
-            switch(
-                id = "hideStatusBar",
-                title = stringResource(Res.string.lyrics_hide_status_bar_fullscreen),
-                description = stringResource(Res.string.lyrics_hide_status_bar_fullscreen_desc),
-                checked = settings.lyricsHideStatusBarInFullscreen,
-            ) { settings.lyricsHideStatusBarInFullscreen = it }
         }
         group("display", stringResource(Res.string.lyrics_display)) {
             val colorChoices =
@@ -178,15 +159,6 @@ internal fun SettingsUiRegistryBuilder.registerLyricsSettings(host: SharedSettin
                 range = 1f..2.5f,
                 steps = 14,
             ) { settings.lyricsLineSpacing = (it * 10).roundToInt() / 10f }
-            inlineSlider(
-                id = "subtitleTextSize",
-                title = stringResource(Res.string.subtitle_text_size),
-                valueLabel = settings.subtitleTextSize.roundToInt().toString(),
-                value = settings.subtitleTextSize,
-                defaultValue = settings.defaultValue(settings::subtitleTextSize),
-                range = 10f..40f,
-                steps = 29,
-            ) { settings.subtitleTextSize = it.roundToInt().toFloat() }
         }
         group("accessibility", stringResource(Res.string.lyrics_accessibility)) {
             switch(

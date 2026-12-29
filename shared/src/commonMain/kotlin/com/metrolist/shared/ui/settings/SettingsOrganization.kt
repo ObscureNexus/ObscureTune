@@ -77,7 +77,6 @@ private val PLAYBACK_GROUPS =
         "behaviour" to
             listOf(
                 "seekDuration",
-                "seekExtraSeconds",
                 "skipSilence",
                 "skipSilenceInstant",
                 "autoSkipOnError",
