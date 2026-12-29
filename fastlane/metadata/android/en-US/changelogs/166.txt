@@ -22,3 +22,4 @@ The mark under the selected player tab shows again when the tabs scroll.
 One switch for the video tab: the "Music video tab" switch is gone, use Player tabs. The tab also hides when music videos are off.
 The floating navigation bar and the floating top bar are gone.
 The Player style page is gone: music video playback and quality are under Playback; the cast, audio/video picker and immersive switches are removed.
+Setup and settings: the player row switches sit above the preview, so "Second row" is no longer hidden below it.

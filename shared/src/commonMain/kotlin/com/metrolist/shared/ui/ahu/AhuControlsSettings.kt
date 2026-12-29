@@ -74,6 +74,17 @@ internal fun AhuPlayerButtonsEditor() =
                 AhuPlayerCells.assign(slot, option)
                 cells = AhuPlayerCells.current()
             }
+            var bottomRow by remember { mutableStateOf(Settings.shared.ahuPlayerBottomRow) }
+            var secondRow by remember { mutableStateOf(Settings.shared.ahuPlayerSecondRow) }
+            // The switches come first: below the preview the second one is off screen on a short display.
+            SwitchRowWithHelp(stringResource(Res.string.ahu_player_bottom_row), bottomRow, {
+                bottomRow = it
+                Settings.shared.ahuPlayerBottomRow = it
+            })
+            SwitchRowWithHelp(stringResource(Res.string.ahu_player_second_row), secondRow, {
+                secondRow = it
+                Settings.shared.ahuPlayerSecondRow = it
+            }, help = stringResource(Res.string.ahu_player_second_row_desc))
             // The preview has the layout of the player: transport block (left grid, large centre, right grid), then the bottom row.
             Row(Modifier.fillMaxWidth().height(112.dp)) {
                 Column(Modifier.weight(1f).fillMaxHeight()) {
@@ -86,8 +97,6 @@ internal fun AhuPlayerButtonsEditor() =
                     PlayerButtonSlot(4, cells[4], pick, Modifier.weight(1f).fillMaxWidth())
                 }
             }
-            var bottomRow by remember { mutableStateOf(Settings.shared.ahuPlayerBottomRow) }
-            var secondRow by remember { mutableStateOf(Settings.shared.ahuPlayerSecondRow) }
             if (bottomRow) {
                 Row(Modifier.fillMaxWidth().height(56.dp)) {
                     for (slot in AhuPlayerCells.TRANSPORT_SLOTS until AhuPlayerCells.SLOTS) {
@@ -102,14 +111,6 @@ internal fun AhuPlayerButtonsEditor() =
                     }
                 }
             }
-            SwitchRowWithHelp(stringResource(Res.string.ahu_player_bottom_row), bottomRow, {
-                bottomRow = it
-                Settings.shared.ahuPlayerBottomRow = it
-            })
-            SwitchRowWithHelp(stringResource(Res.string.ahu_player_second_row), secondRow, {
-                secondRow = it
-                Settings.shared.ahuPlayerSecondRow = it
-            }, help = stringResource(Res.string.ahu_player_second_row_desc))
             TextButton(
                 onClick = {
                     AhuPlayerCells.reset()
