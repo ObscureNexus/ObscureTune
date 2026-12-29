@@ -37,6 +37,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -103,6 +104,7 @@ import com.metrolist.shared.generated.resources.drag_to_reorder_x
 import com.metrolist.shared.generated.resources.expand_sidebar
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.ahu.Ahu
+import com.metrolist.shared.ui.ahu.ahuEdges
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
 import com.metrolist.shared.ui.haptics.HapticEvent
 import com.metrolist.shared.ui.haptics.rememberMetrolistHaptics
@@ -359,7 +361,9 @@ fun <T> AdaptiveNavigationScaffold(
             )
     // The flat themes replace the Material bottom bar (pill indicator) by a flat one.
     val slimBar = navigationSuiteType.isShortNavigationBar || (Ahu.carbon && navigationSuiteType.isNavigationBar)
-    val customNavigation = desktopRail || slimBar
+    val flatRail =
+        Ahu.carbon && !desktopRail && !navigationSuiteType.isNavigationBar && navigationSuiteType != NavigationSuiteType.None
+    val customNavigation = desktopRail || slimBar || flatRail
 
     // Keep the screen under one lookahead parent when navigation preferences or window size change.
     NavigationSuiteScaffold(
@@ -388,6 +392,9 @@ fun <T> AdaptiveNavigationScaffold(
                     onReorderFinished = onReorderFinished,
                     onToggleVisibility = onToggleVisibility,
                 )
+            }
+            if (flatRail && navigationVisible) {
+                FlatNavigationRail(visibleItems, selectedKey, onSelect, containerColor, itemModifier)
             }
             Column(Modifier.weight(1f).fillMaxHeight()) {
                 Box(
@@ -827,6 +834,59 @@ private fun <T> FlatNavigationBarContent(
 }
 
 @Composable
+private fun <T> FlatNavigationRail(
+    items: List<AdaptiveNavigationItem<T>>,
+    selectedKey: T?,
+    onSelect: (T) -> Unit,
+    containerColor: Color,
+    itemModifier: @Composable (T) -> Modifier,
+) {
+    val line = MaterialTheme.colorScheme.outlineVariant
+    Column(
+        Modifier
+            .fillMaxHeight()
+            .background(containerColor)
+            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Start + WindowInsetsSides.Vertical))
+            .width(WideNavigationRailCollapsedWidth)
+            .ahuEdges(line, end = true),
+        verticalArrangement = Arrangement.Center,
+    ) {
+        items.forEach { item ->
+            val selected = item.key == selectedKey
+            val tint = if (selected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant
+            Box(
+                modifier =
+                    itemModifier(item.key)
+                        .fillMaxWidth()
+                        .height(FLAT_RAIL_ITEM_HEIGHT)
+                        .background(if (selected) MaterialTheme.colorScheme.surfaceContainerHigh else Color.Transparent)
+                        .selectable(selected = selected, role = Role.Tab, onClick = { onSelect(item.key) }),
+                contentAlignment = Alignment.Center,
+            ) {
+                if (selected) {
+                    Box(
+                        Modifier
+                            .align(Alignment.CenterStart)
+                            .fillMaxHeight()
+                            .width(2.dp)
+                            .background(MaterialTheme.colorScheme.primary),
+                    )
+                }
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Icon(
+                        imageVector = if (selected) item.selectedIcon else item.icon,
+                        contentDescription = null,
+                        tint = tint,
+                        modifier = Modifier.size(24.dp),
+                    )
+                    Text(text = item.label, style = MaterialTheme.typography.labelMedium, color = tint, maxLines = 1)
+                }
+            }
+        }
+    }
+}
+
+@Composable
 private fun <T> RowScope.FlatNavigationItems(
     items: List<AdaptiveNavigationItem<T>>,
     selectedKey: T?,
@@ -879,3 +939,4 @@ private fun <T> RowScope.FlatNavigationItems(
 
 private val FLAT_BAR_HEIGHT = 56.dp
 private val FLAT_SLIM_BAR_HEIGHT = 44.dp
+private val FLAT_RAIL_ITEM_HEIGHT = 72.dp

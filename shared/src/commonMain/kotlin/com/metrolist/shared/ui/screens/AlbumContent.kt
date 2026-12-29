@@ -350,6 +350,7 @@ fun AlbumContent(
                                                 val playback by rememberItemPlayback(song.id, currentSongIdState, isPlayingState)
                                                 trackContainer(song) {
                                                     GroupedListItem(
+                                                        flat = Ahu.carbon,
                                                         index = index,
                                                         count = displayedSongs.size,
                                                         isSelected = isTrackSelected(song),
@@ -431,6 +432,7 @@ fun AlbumContent(
                             horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
                             val headerPadding = CollectionHeaderHorizontalPadding
+                            val rowPadding = if (Ahu.carbon) 0.dp else CollectionHeaderHorizontalPadding
                             val controlsModifier =
                                 Modifier.padding(
                                     start = headerPadding,
@@ -521,9 +523,10 @@ fun AlbumContent(
                                     val playback by rememberItemPlayback(song.id, currentSongIdState, isPlayingState)
                                     trackContainer(song) {
                                         GroupedListItem(
+                                            flat = Ahu.carbon,
                                             index = index,
                                             count = displayedSongs.size,
-                                            modifier = itemModifier.padding(horizontal = CollectionHeaderHorizontalPadding),
+                                            modifier = itemModifier.padding(horizontal = rowPadding),
                                             isCurrent = playback.isCurrent,
                                         ) {
                                             SongListItem(

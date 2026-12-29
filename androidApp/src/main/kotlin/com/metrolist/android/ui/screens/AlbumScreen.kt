@@ -288,11 +288,7 @@ fun AlbumScreen(
                             Icon(MetrolistIcons.Default.MoreVert, contentDescription = stringResource(Res.string.more_actions))
                         }
                     },
-                    colors =
-                        TopAppBarDefaults.topAppBarColors(
-                            containerColor = if (isTopBarCollapsed) MaterialTheme.colorScheme.surface else Color.Transparent,
-                            scrolledContainerColor = if (isTopBarCollapsed) MaterialTheme.colorScheme.surface else Color.Transparent,
-                        ),
+                    colors = collectionTopBarColors(isTopBarCollapsed),
                     scrollBehavior = scrollBehavior,
                 )
             }

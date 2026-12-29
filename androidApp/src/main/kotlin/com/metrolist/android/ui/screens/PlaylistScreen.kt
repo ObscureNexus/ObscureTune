@@ -45,6 +45,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarColors
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -143,6 +144,7 @@ import com.metrolist.shared.settings.SavedPlaylistSongSorting
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.state.SongLikeState
 import com.metrolist.shared.state.SongMetadataState
+import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
@@ -649,7 +651,8 @@ fun PlaylistScreen(
             } else {
                 TopAppBar(
                     title = {
-                        if (isTopBarCollapsed) {
+                        // The flat themes name the collection in the bar at all times, like the other columns.
+                        if (Ahu.carbon || isTopBarCollapsed) {
                             Text(
                                 text = playlistInfo?.title ?: "",
                                 maxLines = 1,
@@ -678,11 +681,7 @@ fun PlaylistScreen(
                             Icon(MetrolistIcons.Default.MoreVert, contentDescription = stringResource(Res.string.more))
                         }
                     },
-                    colors =
-                        TopAppBarDefaults.topAppBarColors(
-                            containerColor = if (isTopBarCollapsed) MaterialTheme.colorScheme.surface else Color.Transparent,
-                            scrolledContainerColor = if (isTopBarCollapsed) MaterialTheme.colorScheme.surface else Color.Transparent,
-                        ),
+                    colors = collectionTopBarColors(isTopBarCollapsed),
                     scrollBehavior = scrollBehavior,
                 )
             }
@@ -1370,3 +1369,15 @@ private fun AddSongResultRow(
 private fun Set<String>.toggle(value: String): Set<String> = if (value in this) this - value else this + value
 
 private const val PLAYLIST_ARTWORK_PREFETCH_COUNT = 10
+
+/** Filled like the other column headers in the flat themes; otherwise only once the header has scrolled away. */
+@Composable
+internal fun collectionTopBarColors(collapsed: Boolean): TopAppBarColors {
+    val color =
+        when {
+            Ahu.carbon -> MaterialTheme.colorScheme.surfaceContainer
+            collapsed -> MaterialTheme.colorScheme.surface
+            else -> Color.Transparent
+        }
+    return TopAppBarDefaults.topAppBarColors(containerColor = color, scrolledContainerColor = color)
+}

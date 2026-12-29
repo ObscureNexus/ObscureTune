@@ -163,6 +163,7 @@ import com.metrolist.shared.settings.displayName
 import com.metrolist.shared.state.GlobalYouTubeRepository
 import com.metrolist.shared.state.SongLikeState
 import com.metrolist.shared.state.SongMetadataState
+import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.AhuCircle
 import com.metrolist.shared.ui.ahu.ahuButtonShapes
 import com.metrolist.shared.ui.ahu.ahuIconButtonShapes
@@ -743,7 +744,9 @@ fun AutoPlaylistScreen(
                 selectionBar()
             } else {
                 TopAppBar(
-                    title = {},
+                    title = {
+                        if (Ahu.carbon) Text(autoPlaylistTitle(currentType), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    },
                     navigationIcon = {
                         IconButton(
                             onClick = onBackClick,
@@ -809,7 +812,11 @@ fun AutoPlaylistScreen(
                             }
                         }
                     },
-                    colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surface),
+                    colors =
+                        TopAppBarDefaults.topAppBarColors(
+                            containerColor =
+                                if (Ahu.carbon) MaterialTheme.colorScheme.surfaceContainer else MaterialTheme.colorScheme.surface,
+                        ),
                 )
             }
         },

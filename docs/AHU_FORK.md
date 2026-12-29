@@ -889,3 +889,8 @@ Fixes and internals
 - Android TV nutzt immer das Großbild-Layout (`Ahu.television`); die Auswahl „Layout profile“ wird dort nicht angeboten.
 - Mit dem alten Player sind die Einstellungen entfernt, die nur er gelesen hat (u. a. Wischen über das Cover, Lyrics auf dem Player, Untertitelgröße, Progressive seek). Die Seite „Artwork“ ist auf Android ausgeblendet, die Künstlerbild-Schalter stehen unter Inhalt.
 - Offen: Der Ladecode für animierte Cover im `PlayerViewModel` läuft nicht mehr, ist aber noch vorhanden.
+
+## Flache Playlist- und Albumseite, flache Seitenleiste
+
+- Playlist- und Albumseite haben in den flachen Themes kein großes Cover und keinen Info-Kasten mehr (ersetzt „Cover klein links im Kopf“). Oben liegt eine gefüllte Leiste mit dem Namen, darunter Autor, Anzahl und Dauer, Beschreibung, eine Zellenreihe (Play, Shuffle, Favorit, Bearbeiten) und die Liste mit Trennlinien statt Kacheln.
+- Die seitliche Navigationsleiste nutzt statt der Material-Pille dieselbe Form wie die untere Leiste: gefüllte Zelle mit Akzentlinie.

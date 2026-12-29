@@ -159,16 +159,19 @@ private fun PlaylistTitleAndDescription(
     Column(
         modifier = Modifier.animateContentSize(MaterialTheme.motionScheme.defaultSpatialSpec()),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            ExpandablePlaylistTitle(
-                title = playlist?.title.orEmpty(),
-                style = style,
-                playlistId = playlist?.id,
-                modifier = Modifier.weight(1f).then(titleModifier),
-            )
-            if (onEdit != null) {
-                IconButton(onClick = onEdit, shapes = ahuIconButtonShapes()) {
-                    Icon(MetrolistIcons.Default.Edit, contentDescription = stringResource(Res.string.edit_playlist))
+        // The flat themes show the title in the title bar and edit with the button row.
+        if (!Ahu.carbon) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                ExpandablePlaylistTitle(
+                    title = playlist?.title.orEmpty(),
+                    style = style,
+                    playlistId = playlist?.id,
+                    modifier = Modifier.weight(1f).then(titleModifier),
+                )
+                if (onEdit != null) {
+                    IconButton(onClick = onEdit, shapes = ahuIconButtonShapes()) {
+                        Icon(MetrolistIcons.Default.Edit, contentDescription = stringResource(Res.string.edit_playlist))
+                    }
                 }
             }
         }
@@ -200,9 +203,11 @@ private fun PlaylistTitleAndDescription(
         AnimatedVisibility(
             visibleState = metadataVisible,
             enter =
-                expandVertically(MaterialTheme.motionScheme.defaultSpatialSpec()) + fadeIn(MaterialTheme.motionScheme.defaultEffectsSpec()),
+                expandVertically(MaterialTheme.motionScheme.defaultSpatialSpec()) +
+                    fadeIn(MaterialTheme.motionScheme.defaultEffectsSpec()),
             exit =
-                shrinkVertically(MaterialTheme.motionScheme.defaultSpatialSpec()) + fadeOut(MaterialTheme.motionScheme.fastEffectsSpec()),
+                shrinkVertically(MaterialTheme.motionScheme.defaultSpatialSpec()) +
+                    fadeOut(MaterialTheme.motionScheme.fastEffectsSpec()),
         ) {
             Text(
                 text = metadataLabel,

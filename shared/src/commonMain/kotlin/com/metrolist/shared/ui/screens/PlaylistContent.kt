@@ -461,7 +461,7 @@ fun PlaylistContent(
                                         onAuthorClick = onArtistClick,
                                         fallbackIcon = fallbackIcon,
                                         actions =
-                                            if (showPlayback || onAddToLibrary != null) {
+                                            if (showPlayback || onAddToLibrary != null || (Ahu.carbon && onEdit != null)) {
                                                 {
                                                     PlaylistHeaderActions(
                                                         onPlayAll = onPlayAll,
@@ -471,6 +471,7 @@ fun PlaylistContent(
                                                         showPlayback = showPlayback,
                                                         isFavorite = isFavorite,
                                                         onFavorite = onAddToLibrary,
+                                                        onEdit = onEdit,
                                                         buttonHeight = 48.dp,
                                                     )
                                                 }
@@ -625,6 +626,7 @@ fun PlaylistContent(
                             horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
                             val headerPadding = CollectionHeaderHorizontalPadding
+                            val rowPadding = if (Ahu.carbon) 0.dp else CollectionHeaderHorizontalPadding
                             val controlsModifier =
                                 Modifier.padding(
                                     start = headerPadding,
@@ -666,7 +668,7 @@ fun PlaylistContent(
                                             isMedium = isMedium,
                                             mediumArtworkSize = mediumArtworkSize,
                                             actions =
-                                                if (showPlayback || onAddToLibrary != null) {
+                                                if (showPlayback || onAddToLibrary != null || (Ahu.carbon && onEdit != null)) {
                                                     {
                                                         PlaylistHeaderActions(
                                                             onPlayAll = onPlayAll,
@@ -676,6 +678,7 @@ fun PlaylistContent(
                                                             showPlayback = showPlayback,
                                                             isFavorite = isFavorite,
                                                             onFavorite = onAddToLibrary,
+                                                            onEdit = onEdit,
                                                             buttonHeight = 40.dp,
                                                         )
                                                     }
@@ -736,7 +739,7 @@ fun PlaylistContent(
                                         count = displayedSongs.size,
                                         sourceIndex = displayedIndices?.get(index) ?: index,
                                         itemKey = songKeys[index],
-                                        modifier = itemModifier.padding(horizontal = CollectionHeaderHorizontalPadding),
+                                        modifier = itemModifier.padding(horizontal = rowPadding),
                                         currentSongId = currentSongIdState,
                                         currentQueueItemId = currentQueueItemIdState,
                                         preferQueueItemId = preferQueueItemIdState,
@@ -783,7 +786,7 @@ fun PlaylistContent(
                                         index = index,
                                         count = effectiveSuggestions.size,
                                         offset = displayedSongs.size,
-                                        modifier = itemModifier.padding(horizontal = CollectionHeaderHorizontalPadding),
+                                        modifier = itemModifier.padding(horizontal = rowPadding),
                                         currentSongId = currentSongIdState,
                                         currentQueueItemId = currentQueueItemIdState,
                                         preferQueueItemId = preferQueueItemIdState,
@@ -988,6 +991,7 @@ private fun LazyItemScope.PlaylistSongItemRow(
         container = { content ->
             trackContainer(song, reorderableState != null) {
                 GroupedListItem(
+                    flat = Ahu.carbon,
                     index = index,
                     count = count,
                     modifier = modifier,
@@ -1038,7 +1042,7 @@ private fun PlaylistSuggestionItemRow(
 ) {
     val playback by rememberItemPlayback(song.id, currentSongId, isPlaying, currentQueueItemId, preferQueueItemId)
     trackContainer(song, true) {
-        GroupedListItem(index = index, count = count, modifier = modifier, isCurrent = playback.isCurrent) {
+        GroupedListItem(index = index, count = count, modifier = modifier, isCurrent = playback.isCurrent, flat = Ahu.carbon) {
             SongListItem(
                 song = song,
                 index = null,

@@ -67,13 +67,15 @@ fun AlbumHeader(
         artwork = { artworkModifier, cornerRadius -> AlbumHeaderArtwork(album, artworkModifier, cornerRadius) },
         actions = actions,
     ) {
-        Text(
-            text = album.title,
-            modifier = titleModifier,
-            style = if (Ahu.carbon) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.headlineMediumEmphasized,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
-        )
+        if (!Ahu.carbon) {
+            Text(
+                text = album.title,
+                modifier = titleModifier,
+                style = MaterialTheme.typography.headlineMediumEmphasized,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
         Text(
             text = artistLinksText(album.artists, onArtistClick) ?: AnnotatedString(""),
             style = MaterialTheme.typography.titleLarge,

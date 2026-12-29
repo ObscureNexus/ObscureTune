@@ -46,6 +46,7 @@ import com.metrolist.shared.generated.resources.settings
 import com.metrolist.shared.generated.resources.statistics
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.LocalIsTv
+import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.ahuRounded
 import com.metrolist.shared.ui.haptics.HapticEvent
 import com.metrolist.shared.ui.haptics.rememberMetrolistHaptics
@@ -213,7 +214,7 @@ fun MetrolistNavigationScaffold(
                 .focusProperties { canFocus = navigationVisible }
                 .tvFocusHighlight(
                     shape = ahuRounded(16.dp),
-                    scale = 1.04f,
+                    scale = if (Ahu.carbon) 1f else 1.04f,
                     bringIntoView = false,
                 ).then(
                     if (usesNavigationRail && isTv) {

@@ -51,8 +51,6 @@ internal fun mediumCollectionArtworkSize(
         contentHeight.coerceAtLeast(0.dp) * 0.4f,
     )
 
-private val FlatHeaderArtworkSize = 96.dp
-
 fun collectionCoverShape(): RoundedCornerShape = ahuRounded(uiEnhanced(8.dp, 28.dp))
 
 fun collectionInfoCardShape(): RoundedCornerShape = ahuRounded(uiEnhanced(8.dp, 20.dp))
@@ -67,6 +65,14 @@ internal fun CollectionHeader(
     actions: @Composable (() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    if (Ahu.carbon) {
+        // The title bar above names the collection, so only the details and the button row follow, edge to edge like the rest of the lists.
+        Column(modifier.fillMaxWidth()) {
+            Column(Modifier.fillMaxWidth().padding(horizontal = CollectionHeaderHorizontalPadding, vertical = 12.dp), content = content)
+            actions?.invoke()
+        }
+        return
+    }
     val headerModifier =
         when {
             isWide -> Modifier.fillMaxWidth()
@@ -74,13 +80,13 @@ internal fun CollectionHeader(
             else -> Modifier.fillMaxWidth().padding(horizontal = CollectionHeaderHorizontalPadding).padding(vertical = 8.dp)
         }
     Column(modifier.then(headerModifier)) {
-        if (Ahu.carbon || (isMedium && !isWide)) {
+        if (isMedium && !isWide) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(24.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                artwork(Modifier.size(if (Ahu.carbon) FlatHeaderArtworkSize else mediumArtworkSize), uiEnhanced(8.dp, 16.dp))
+                artwork(Modifier.size(mediumArtworkSize), uiEnhanced(8.dp, 16.dp))
                 CollectionInfoCard(Modifier.weight(1f), content)
             }
         } else {

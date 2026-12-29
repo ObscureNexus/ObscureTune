@@ -2,8 +2,11 @@
 
 package com.metrolist.shared.ui.components
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -21,24 +24,27 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.ToggleButtonDefaults
-import androidx.compose.material3.ToggleButtonShapes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.add_to_favorites
+import com.metrolist.shared.generated.resources.edit_playlist
 import com.metrolist.shared.generated.resources.remove_from_favorites
 import com.metrolist.shared.ui.ahu.Ahu
 import com.metrolist.shared.ui.ahu.AhuCircle
-import com.metrolist.shared.ui.ahu.ahuButtonShapes
+import com.metrolist.shared.ui.ahu.ahuEdges
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.tv.tvFocusHighlight
 import org.jetbrains.compose.resources.stringResource
@@ -53,7 +59,12 @@ fun PlaylistHeaderActions(
     isFavorite: Boolean,
     onFavorite: (() -> Unit)?,
     buttonHeight: Dp,
+    onEdit: (() -> Unit)? = null,
 ) {
+    if (Ahu.carbon) {
+        FlatHeaderActions(onPlayAll, onShuffle, playLabel, shuffleLabel, showPlayback, isFavorite, onFavorite, onEdit)
+        return
+    }
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -69,12 +80,7 @@ fun PlaylistHeaderActions(
                 checked = isFavorite,
                 onCheckedChange = { onFavorite() },
                 modifier = Modifier.height(buttonHeight).width(48.dp).tvFocusHighlight(AhuCircle),
-                shapes =
-                    if (Ahu.carbon) {
-                        ToggleButtonShapes(RectangleShape, RectangleShape, RectangleShape)
-                    } else {
-                        ToggleButtonDefaults.shapesFor(buttonHeight).withStaticCorners()
-                    },
+                shapes = ToggleButtonDefaults.shapesFor(buttonHeight).withStaticCorners(),
                 contentPadding = PaddingValues(0.dp),
             ) {
                 Icon(
@@ -83,6 +89,63 @@ fun PlaylistHeaderActions(
                     Modifier.size(20.dp),
                 )
             }
+        }
+    }
+}
+
+/** One row of equally wide cells, ruled like the player's buttons; play is the only filled one. */
+@Composable
+private fun FlatHeaderActions(
+    onPlayAll: () -> Unit,
+    onShuffle: () -> Unit,
+    playLabel: String,
+    shuffleLabel: String,
+    showPlayback: Boolean,
+    isFavorite: Boolean,
+    onFavorite: (() -> Unit)?,
+    onEdit: (() -> Unit)?,
+) {
+    val line = MaterialTheme.colorScheme.outlineVariant
+    Row(Modifier.fillMaxWidth().ahuEdges(line, top = true, bottom = true)) {
+        @Composable
+        fun cell(
+            icon: ImageVector,
+            label: String,
+            onClick: () -> Unit,
+            filled: Boolean = false,
+        ) {
+            Box(
+                modifier =
+                    Modifier
+                        .weight(1f)
+                        .height(56.dp)
+                        .tvFocusHighlight(RectangleShape)
+                        .background(if (filled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainer)
+                        .clickable(onClickLabel = label, role = Role.Button, onClick = onClick)
+                        .ahuEdges(line, end = true),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    icon,
+                    contentDescription = label,
+                    tint = if (filled) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.size(24.dp),
+                )
+            }
+        }
+        if (showPlayback) {
+            cell(MetrolistIcons.Default.PlayArrow, playLabel, onPlayAll, filled = true)
+            cell(MetrolistIcons.Rounded.Shuffle, shuffleLabel, onShuffle)
+        }
+        if (onFavorite != null) {
+            cell(
+                if (isFavorite) MetrolistIcons.Filled.Favorite else MetrolistIcons.Default.FavoriteBorder,
+                stringResource(if (isFavorite) Res.string.remove_from_favorites else Res.string.add_to_favorites),
+                onFavorite,
+            )
+        }
+        if (onEdit != null) {
+            cell(MetrolistIcons.Default.Edit, stringResource(Res.string.edit_playlist), onEdit)
         }
     }
 }
@@ -133,15 +196,7 @@ internal fun HeaderPlaybackButtons(
                             .animateWidth(interactionSource, 12.dp)
                             .height(buttonHeight)
                             .tvFocusHighlight(shapes.shape)
-                    val buttonShapes =
-                        if (Ahu.carbon) {
-                            ahuButtonShapes()
-                        } else {
-                            ButtonDefaults.shapes(
-                                shape = shapes.shape,
-                                pressedShape = shapes.pressedShape,
-                            )
-                        }
+                    val buttonShapes = ButtonDefaults.shapes(shape = shapes.shape, pressedShape = shapes.pressedShape)
                     val content: @Composable RowScope.() -> Unit = {
                         Icon(icons[index], null, Modifier.size(20.dp))
                         Spacer(Modifier.width(8.dp))

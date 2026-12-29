@@ -30,6 +30,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.loading
+import com.metrolist.shared.ui.ahu.Ahu
 import com.valentinilk.shimmer.shimmer
 import org.jetbrains.compose.resources.stringResource
 
@@ -106,7 +107,7 @@ private fun CollectionCoverPlaceholder(modifier: Modifier) {
 @Composable
 private fun CollectionHeaderPlaceholder(modifier: Modifier = Modifier) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        CollectionCoverPlaceholder(Modifier.fillMaxWidth().aspectRatio(1f))
+        if (!Ahu.carbon) CollectionCoverPlaceholder(Modifier.fillMaxWidth().aspectRatio(1f))
         CollectionDetailsPlaceholder()
     }
 }
