@@ -24,3 +24,4 @@ The floating navigation bar and the floating top bar are gone.
 The Player style page is gone: music video playback and quality are under Playback; the cast, audio/video picker and immersive switches are removed.
 Setup and settings: the player row switches sit above the preview, so "Second row" is no longer hidden below it.
 The outdated privacy paragraph is gone from the welcome page.
+Home: a playlist no longer shows its song count twice.
