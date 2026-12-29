@@ -1,36 +1,50 @@
-Pull to refresh and the remaining spinners use the turning logo.
-The notification symbol and the welcome page show the current logo instead of the old one.
-Queue: songs you queued stay in place when shuffle is turned off.
-Playlists reopen at the scroll position you left.
-Automatic backup has a switch.
-Updates show "Downloading the update" while the file loads.
-A restored backup can no longer redirect lyrics AI keys to another address or change the update installer.
-A backup from another version or from Metrolist now restores instead of failing on settings this version does not know.
-Swiping the cover to the right goes to the previous song even when the current one has played for a while.
-The mini player sits at the bottom edge when the navigation bar is hidden.
-Fewer playback hangs on slow or lost connections, and a song whose last seconds never arrive now moves on.
-Songs that do not start because of audio offload recover, and offload is tried again after a system update.
-Half-stored cached songs are fetched again instead of ending early.
-Other apps and media controllers no longer stop or destabilise playback.
-Updated the stream extractor for wrong device clocks, refused connections and slow starts.
-Songs played at a lower pitch end cleanly in their last seconds.
-Plugging in or removing a keyboard no longer closes the full screen player.
-Wide screens: choose between standard, wide queue and wide player column widths.
-Queue search opens from a symbol in the queue header instead of a bar at the bottom.
-Pane header buttons and section lines match, and list details are separated by a middle dot.
-The mark under the selected player tab shows again when the tabs scroll.
-One switch for the video tab: the "Music video tab" switch is gone, use Player tabs. The tab also hides when music videos are off.
-The floating navigation bar and the floating top bar are gone.
-The Player style page is gone: music video playback and quality are under Playback; the cast, audio/video picker and immersive switches are removed.
-Setup and settings: the player row switches sit above the preview, so "Second row" is no longer hidden below it.
-The outdated privacy paragraph is gone from the welcome page.
-Home: a playlist no longer shows its song count twice.
-Android TV now uses the three-pane layout; the old player is gone.
-Removed settings that only the old player used, such as swiping the cover, lyrics on the player and progressive seek. Artist artwork settings moved to Content.
-Playlist and album pages use the flat layout: title bar, a row of square buttons and ruled lists without the large cover.
-The side navigation bar marks the selected tab with a flat cell instead of a pill.
-The default theme is now Midnight Synth, with a green accent instead of pink.
-Android TV: the focus ring is clearly visible on filled buttons, and the D-pad no longer jumps to the side navigation or gets lost behind title bars.
-The search field shows again beside the three panes (Android TV, tablets and head units).
-Library: in a narrow column the sort button has its own line instead of being squeezed away by the symbols.
-With gesture navigation, the mini player now sits on the system bar on playlist, album and other pages without the bottom bar, instead of floating above it with the list showing through.
+Design
+- The default theme is now Midnight Synth, with a green accent instead of pink.
+- Playlist and album pages use the flat layout: title bar, a row of square buttons and ruled lists without the large cover.
+- The side navigation bar marks the selected tab with a flat cell instead of a pill.
+- Pane header buttons and section lines match, and list details are separated by a middle dot.
+- Pull to refresh and the remaining spinners use the turning logo.
+- The notification symbol and the welcome page show the current logo instead of the old one.
+- The mini player sits at the bottom edge when the navigation bar is hidden, and with gesture navigation on playlist, album and other pages without the bottom bar.
+
+Player and queue
+- Wide screens: choose between standard, wide queue and wide player column widths.
+- Queue search opens from a symbol in the queue header instead of a bar at the bottom.
+- Songs you queued stay in place when shuffle is turned off.
+- Gesture mode: swiping the cover to the right goes to the previous song even when the current one has played for a while.
+- The mark under the selected player tab shows again when the tabs scroll.
+- Plugging in or removing a keyboard no longer closes the full screen player.
+
+Playback
+- Fewer playback hangs on slow or lost connections, and a song whose last seconds never arrive now moves on.
+- Songs that do not start because of audio offload recover, and offload is tried again after a system update.
+- Half-stored cached songs are fetched again instead of ending early.
+- Songs played at a lower pitch end cleanly in their last seconds.
+- Other apps and media controllers no longer stop or destabilise playback.
+- Updated the stream extractor for wrong device clocks, refused connections and slow starts.
+
+Android TV, tablets and car
+- Android TV now uses the three-pane layout; the old player is gone.
+- Android TV: the focus ring is clearly visible on filled buttons, and the D-pad no longer jumps to the side navigation or gets lost behind title bars.
+- The search field shows again beside the three panes.
+
+Library and home
+- Playlists reopen at the scroll position you left.
+- Library: in a narrow column the sort button has its own line instead of being squeezed away by the symbols.
+- Home: a playlist no longer shows its song count twice.
+
+Settings and setup
+- One switch for the video tab: the "Music video tab" switch is gone, use Player tabs. The tab also hides when music videos are off.
+- Setup and settings: the player row switches sit above the preview, so "Second row" is no longer hidden below it.
+- The outdated privacy paragraph is gone from the welcome page.
+
+Backup and updates
+- Automatic backup has a switch.
+- A backup from another version or from Metrolist now restores instead of failing on settings this version does not know.
+- A restored backup can no longer redirect lyrics AI keys to another address or change the update installer.
+- Updates show "Downloading the update" while the file loads.
+
+Removed
+- The floating navigation bar and the floating top bar.
+- The Player style page: music video playback and quality are under Playback; the cast, audio/video picker and immersive switches are gone.
+- Settings that only the old player used, such as lyrics on the player and progressive seek. Artist artwork settings moved to Content.
