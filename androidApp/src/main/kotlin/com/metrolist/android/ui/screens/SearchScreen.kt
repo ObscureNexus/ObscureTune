@@ -440,7 +440,9 @@ fun SearchScreen(
                 if (isResultsPage) {
                     safeStartPadding
                 } else {
-                    (fullWindowWidth - maxWidth).coerceAtLeast(0.dp)
+                    // Mirrors the rail so the bar is centred in the window. Beside the panes of the three-pane
+                    // layout that would leave the bar no width at all.
+                    (fullWindowWidth - maxWidth).coerceAtLeast(0.dp).takeIf { it < maxWidth / 4 } ?: 0.dp
                 }
 
             PredictiveNavigationContent(
